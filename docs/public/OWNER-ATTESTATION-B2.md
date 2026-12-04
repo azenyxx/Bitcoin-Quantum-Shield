@@ -22,5 +22,5 @@
 
 **Effect.**
 - The MIT [LICENSE](../../LICENSE) applies to the BQS-authored materials listed above.
-- Third-party material (NIST ACVP vectors, Bitcoin Core patch context, referenced Fireblocks PQB) remains under its own terms ([THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)).
+- Third-party material (NIST ACVP vectors, Bitcoin Core patch context, referenced Fireblocks PQB) remains under its own terms ([THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)).
 - This record is the Owner's statement. The executor has not independently verified legal title.

@@ -34,7 +34,7 @@ $$SEC=3(-\log_2 p)-\log_2(6\cdot12\cdot4)\approx128.10765,$$
 
 $$QSEC_{nominal}=SEC/2\approx64.05383.$$
 
-The modeled baseline assumes independent puzzle trials and other protocol assumptions. CP3 derived a sequential-renewal owner-work estimate of $2^{47.198}$ candidate tests; the roughly $3.06 GPU cost is an estimate, not a reproduced GPU benchmark. CP2 accounted for 199 of 201 counted operations in the examined fixture. CP3–CP4 explored script compression, hash-chain tables, direct hash selection and alternative layouts. The bounded search identified configurations reaching approximately 64.85 modeled quantum bits within 100× baseline owner work at measured costs. These findings informed the transition to a dedicated experimental Native authorization design; the current-consensus research track remains open. The conclusions apply only to the investigated family. See [`research/baseline/BASELINE.md`](../../research/baseline/BASELINE.md), [`evidence/checkpoints/CP2-REPORT.md`](../../evidence/checkpoints/CP2-REPORT.md), `CP3-REPORT.md` and `CP4-REPORT.md` (latter two in the same directory).
+The modeled baseline assumes independent puzzle trials and other protocol assumptions. CP3 derived a sequential-renewal owner-work estimate of $2^{47.198}$ candidate tests; the roughly USD 3.06 GPU cost is an estimate, not a reproduced GPU benchmark. CP2 accounted for 199 of 201 counted operations in the examined fixture. CP3–CP4 explored script compression, hash-chain tables, direct hash selection and alternative layouts. The bounded search identified configurations reaching approximately 64.85 modeled quantum bits within 100× baseline owner work at measured costs. These findings informed the transition to a dedicated experimental Native authorization design; the current-consensus research track remains open. The conclusions apply only to the investigated family. See [`research/baseline/BASELINE.md`](../../research/baseline/BASELINE.md), [`evidence/checkpoints/CP2-REPORT.md`](../../evidence/checkpoints/CP2-REPORT.md), `CP3-REPORT.md` and `CP4-REPORT.md` (latter two in the same directory).
 
 ## 5. BQS Native 320 architecture
 
@@ -90,7 +90,7 @@ Shield is a separate offline Rust prototype for synthetic fixtures. It classifie
 
 $$\sum_i v_i=\sum_j v'_j+fee.$$
 
-The active regression suite contains 57 tests. In the historical c12 conservation test, 274 of 300 synthetic scenarios yielded accepted plans, including 79 partial migrations with valid change. These are planning outputs, not spendable transactions or evidence of wallet readiness. The synthetic marker is not proof that input data contains no real information; only synthetic data is authorized. See [`crates/bqs-shield/`](../../crates/bqs-shield/), [`research/shield/ACTIVE-REGRESSION-COVERAGE-V0.3.1.md`](../../research/shield/ACTIVE-REGRESSION-COVERAGE-V0.3.1.md) and [`docs/release/RESEARCH-LIMITATIONS.md`](../../docs/release/RESEARCH-LIMITATIONS.md).
+The active regression suite contains 57 tests. In the historical c12 conservation test, 274 of 300 synthetic scenarios yielded accepted plans, including 79 partial migrations with valid change. These are planning outputs, not spendable transactions or evidence of wallet readiness. The synthetic marker is not proof that input data contains no real information; only synthetic data is authorized. See [`crates/bqs-shield/`](../../crates/bqs-shield/), [`research/shield/ACTIVE-REGRESSION-COVERAGE-V0.3.1.md`](../../research/shield/ACTIVE-REGRESSION-COVERAGE-V0.3.1.md) and [`docs/release/RESEARCH-LIMITATIONS.md`](../release/RESEARCH-LIMITATIONS.md).
 
 ![Historical CP7 Shield performance](assets/charts/shield-scaling.svg)
 
@@ -154,12 +154,12 @@ This remains incomplete; unknown terms cannot be assigned zero. The prototype ac
 | Quantum security | ~64 nominal bits in reported/reproduced arithmetic model | ≥128 bits — research target |
 | Commitment width | 160 bits | 320 bits |
 | Architecture | Hash puzzles | SLH-DSA + H320 |
-| Owner computation | ~$3 GPU, estimated and not reproduced | ~0.54 s CPU signing median (CP6 historical measurement) |
+| Owner computation | ~USD 3 GPU, estimated and not reproduced | ~0.54 s CPU signing median (CP6 historical measurement) |
 | Spending transaction size | 1,508 vB (historical fixture) | 7,591 vB (synthetic historical fixture) |
 | Repeated signing | Restricted; exposure affects security | Supported by the signature primitive; lifecycle security under research |
 | Consensus changes | Not required by PQB design; examined script nonstandard for relay | Required; stock nodes do not enforce Native |
 | Open source | Yes | MIT open-source research package v0.1.0-research |
-| License | MIT per pinned baseline | MIT for BQS-owned material (Owner attestation recorded); NIST, Bitcoin Core and Fireblocks notices in THIRD_PARTY_NOTICES.md |
+| License | MIT per pinned baseline | MIT for BQS-owned material (Owner attestation recorded); NIST, Bitcoin Core and Fireblocks notices in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) |
 | Full-protocol 128-bit proof scope | Outside the reported ~64-bit nominal model | Ongoing mathematical qualification |
 
 ![Historical transaction size comparison](assets/charts/transaction-size.svg)
@@ -216,7 +216,7 @@ cmp /tmp/bqs-v6.json evidence/checkpoints/CP8D-A-R3-MATHEMATICAL-RESULTS.json
 cmp /tmp/bqs-v6.md research/mathematics/MODEL-OUTPUT-V6.md
 ```
 
-With the pinned Rust toolchain and dependencies available, run `cargo build --release --workspace --locked` and `cargo test --release --locked -p bqs-shield`. Native suite commands are recorded in [`docs/release/REPRODUCIBILITY-GUIDE.md`](../../docs/release/REPRODUCIBILITY-GUIDE.md). All commands are for research and synthetic fixtures only. The upstream Core source is pinned in repository evidence and is not included as a complete checkout. The `Cargo.lock` has 79 packages; `slh-dsa 0.1.0` is reported unaudited and relies on `signature 2.3.0-pre.4`. No dependency vulnerability database was consulted. The RC1 release-index scripts relied on Git history; the portable `*_v2.py` generators use a frozen provenance snapshot and the verified ledger [`docs/report/HISTORICAL-ARCHIVE-HASHES.sha256`](../../docs/report/HISTORICAL-ARCHIVE-HASHES.sha256), and were validated from an extracted archive without `.git`. CP8E build provenance is documented by recorded exit codes and binary hashes; Rust execution is supported by historical evidence. Chart sources: [`docs/report/generate_charts.py`](../../docs/report/generate_charts.py) (regeneration with a different matplotlib version produces visually equivalent but not byte-identical SVGs).
+With the pinned Rust toolchain and dependencies available, run `cargo build --release --workspace --locked` and `cargo test --release --locked -p bqs-shield`. Native suite commands are recorded in [`docs/release/REPRODUCIBILITY-GUIDE.md`](../release/REPRODUCIBILITY-GUIDE.md). All commands are for research and synthetic fixtures only. The upstream Core source is pinned in repository evidence and is not included as a complete checkout. The `Cargo.lock` has 79 packages; `slh-dsa 0.1.0` is reported unaudited and relies on `signature 2.3.0-pre.4`. No dependency vulnerability database was consulted. The RC1 release-index scripts relied on Git history; the portable `*_v2.py` generators use a frozen provenance snapshot and the verified ledger [`docs/report/HISTORICAL-ARCHIVE-HASHES.sha256`](HISTORICAL-ARCHIVE-HASHES.sha256), and were validated from an extracted archive without `.git`. CP8E build provenance is documented by recorded exit codes and binary hashes; Rust execution is supported by historical evidence. Chart sources: [`docs/report/generate_charts.py`](generate_charts.py) (regeneration with a different matplotlib version produces visually equivalent but not byte-identical SVGs).
 
 ## 16. Future research and release constraints
 
@@ -239,7 +239,7 @@ The V0.1 research release makes the code, models and experimental results availa
 - [Breaking Category Five SPHINCS+ with SHA-256 (2022/1061)](https://eprint.iacr.org/2022/1061).
 - [Chung, Fehr, Huang and Liao, On the Compressed-Oracle Technique (arXiv:2010.11658)](https://arxiv.org/abs/2010.11658).
 - [Dubhashi and Ranjan, Balls and Bins: A Study in Negative Dependence](https://www.brics.dk/RS/96/25/).
-- RC1 source evidence: [`docs/release/`](../../docs/release/), [`docs/audit/`](../../docs/audit/), [`research/mathematics/MODEL-OUTPUT-V5.md`](../../research/mathematics/MODEL-OUTPUT-V5.md), [`research/mathematics/MODEL-OUTPUT-V6.md`](../../research/mathematics/MODEL-OUTPUT-V6.md), [`evidence/checkpoints/`](../../evidence/checkpoints/).
+- RC1 source evidence: [`docs/release/`](../release/), [`docs/audit/`](../audit/), [`research/mathematics/MODEL-OUTPUT-V5.md`](../../research/mathematics/MODEL-OUTPUT-V5.md), [`research/mathematics/MODEL-OUTPUT-V6.md`](../../research/mathematics/MODEL-OUTPUT-V6.md), [`evidence/checkpoints/`](../../evidence/checkpoints/).
 
 **Publication note:** Based on the frozen RC1 source and historical evidence, not a fresh audit of the referenced external literature. No independent cryptographic audit has been performed. Publication status: [PUBLICATION-CLEARANCE-REPORT](../public/PUBLICATION-CLEARANCE-REPORT.md).
 
@@ -248,5 +248,3 @@ The V0.1 research release makes the code, models and experimental results availa
 Bitcoin Quantum Shield is an open-source research initiative by Cyberdyne Systems. If you find this work valuable and would like to support continued development, mathematical research, reproducibility and independent security review, voluntary contributions are welcome.
 
 **BTC mainnet:** `bc1qrxegtdynmn2rnhnu24gqvljlsxn83h5jhhwkk9`
-
-Contributions are entirely optional and do not grant equity, tokens or any financial entitlement. This is a conventional Bitcoin donation address, separate from the experimental BQS authorization system. Do not fund experimental BQS outputs.

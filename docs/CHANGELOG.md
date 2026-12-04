@@ -1,5 +1,9 @@
 # Changelog
 
+## V0.1 — research home page refresh
+- Full technical report, formulas and six research charts surfaced in the root README.
+- Project documents moved to `docs/`; code, tests and historical checkpoint evidence unchanged.
+
 ## v0.1.0-research — final closure (CP8E-R2)
 - Owner attestation recorded (B-2 closed); B-1 NIST notice verified; `license = "MIT"` added to the three BQS crates; deterministic evidence index v3.
 
@@ -11,4 +15,4 @@
 
 ## Research history
 
-See docs/release/RESEARCH-CHANGELOG.md (per-checkpoint commit log) and docs/audit/RESEARCH-EVIDENCE-INDEX-V2.md.
+See [research changelog](release/RESEARCH-CHANGELOG.md) and [evidence index v3](audit/RESEARCH-EVIDENCE-INDEX-V3.md).
