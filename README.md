@@ -4,8 +4,6 @@
 **Public research release v0.1.0-research | December 2026 | Publication status: see [PUBLICATION-CLEARANCE-REPORT](docs/public/PUBLICATION-CLEARANCE-REPORT.md)**  
 **Research objective: QSEC-50 ≥ 128 | Full-protocol proof qualification in progress.**
 
-> **Research only. Not production software, not independently audited, not an activated Bitcoin consensus rule. Never fund experimental BQS witness-v3 outputs on stock Bitcoin networks. Unmodified nodes do not enforce BQS authorization. Do not use real funds or real wallet secrets with these prototypes.**
-
 **Open-source research by Cyberdyne Systems · Rust / C++ / Python · [MIT](LICENSE)**
 
 [Technical report](docs/report/BQS-TECHNICAL-REPORT.md) · [Architecture](docs/release/MASTER-ARCHITECTURE-V0.1.md) · [Evidence index](docs/audit/RESEARCH-EVIDENCE-INDEX-V3.md) · [Roadmap](docs/ROADMAP.md) · [Security](docs/SECURITY.md) · [Support the research](#support-the-research)
