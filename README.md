@@ -72,7 +72,7 @@ flowchart TD
 
 The H320 primitive in the implementation is
 
-$$H_{320}(t,d)=\operatorname{Trunc}_{320}(\operatorname{SHA512}(|t|_{8}\parallel t\parallel d)).$$
+$$H_{320}(t,d)=\mathrm{Trunc}_{320}(\mathrm{SHA512}(|t|_{8}\parallel t\parallel d)).$$
 
 Leaves and branches use different tags; branch children are sorted lexicographically. The verifier checks the commitment, leaf template, algorithm identifier and signature. The profile imposes a 33,000-byte experimental witness cap and a maximum proof depth of 32. The cap is a BQS rule, not a universal Bitcoin limit.
 
