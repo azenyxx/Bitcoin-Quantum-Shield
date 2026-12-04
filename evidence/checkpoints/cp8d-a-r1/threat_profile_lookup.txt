@@ -1,0 +1,4 @@
+research/mathematics/BQS-COMPOSITION-SECURITY.md:21:- **S6:** collision terms 106.67 (H320) and 170.67 (SHA-512) → outside scope.
+research/mathematics/H320-SECURITY-ANALYSIS-V0.3.md:20:| S1–S5 (honest tree) | **No** | A spend needs a leaf (with an attacker key) whose path folds into an **existing honest** root or revealed node. That is a second-preimage or preimage-type problem against fixed targets. A collision between two attacker-chosen values matches no honest target |
+research/mathematics/SECURITY-DEFINITIONS-V0.7.md:35:| S1 | single UTXO, leaf undisclosed |
+research/mathematics/QSEC-QUALIFICATION-REPORT.md:7:| S1 | commitment (T ≤ 2^40) | 140 – 160 | about 140 if H320 is a random oracle | honest tree, QROM preimage bound (UNVERIFIED citation) | MATHEMATICALLY DERIVED / UPSTREAM (unverified) | membership/QRAM cost | QUALIFIED-CONDITIONAL (term only) |

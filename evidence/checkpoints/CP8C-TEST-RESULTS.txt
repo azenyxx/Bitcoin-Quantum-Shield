@@ -1,0 +1,69 @@
+BQS-001 CP8C TEST RESULTS (fresh workspace build; see cp8c/fresh_binaries.txt)
+
+Run 1 (cargo test, fail-fast): CP7 suite 35/36 (c03 = intended F-60 deviation); cargo stopped before cp8c -> cp8c NOT RUN in run 1 (tests_run1_raw.txt).
+Run 2 (--no-fail-fast, same build): CP7 35/36 (c03); CP8C 15/15 (tests_run2_raw.txt).
+Run 3 (--no-fail-fast, after make-fixtures fix, fresh build) - FINAL: exit 101 due to c03 only
+  test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  c03_partial_with_change --- FAILED
+  test result: FAILED. 35 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+  test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+  test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+CP8C test list:
+  f59_key_revealed_in_script_reused_in_other_type
+  f59_compressed_uncompressed_equivalence
+  f59_xonly_and_negation_identity
+  f59_known_private_script_is_not_exposure
+  f63_point_validation
+  f67_multisig_semantics
+  f60_destination_policy
+  f61_destination_change_key_reuse
+  f62_conservative_weights
+  f64_standard_weight_boundary
+  f68_money_range_and_conservation
+  f69_bounded_input
+  f65_private_material_refused_without_echo
+  f66_public_api_gate
+  deterministic_versioned_json
+
+Differential defect reproduction (v0.1 baseline sha256 973284906ec3ed17... vs v0.2):
+s01_revealed_script_cross_type         scan         | v0.1 rc=0 risks=CONDITIONAL
+                                                    | v0.2 rc=0 risks=CRITICAL
+s02_cross_encoding                     scan         | v0.1 rc=0 risks=CONDITIONAL
+                                                    | v0.2 rc=0 risks=CRITICAL
+s03_xonly_negation                     scan         | v0.1 rc=0 risks=CRITICAL,CONDITIONAL
+                                                    | v0.2 rc=0 risks=CRITICAL,CRITICAL
+s04_invalid_point                      scan         | v0.1 rc=0 risks=CONDITIONAL
+                                                    | v0.2 rc=3 ERROR INVALID_KEY
+s05_known_private_script               scan         | v0.1 rc=0 risks=CONDITIONAL,CONDITIONAL
+                                                    | v0.2 rc=0 risks=HIGH,HIGH
+s06_multisig_partial                   policy-check | v0.1 rc=0 findings=EXPOSED_CLASSICAL_KEY
+                                                    | v0.2 rc=0 findings=MULTISIG_PARTIAL_EXPOSURE
+s07_p2wsh_destination_no_script        plan         | v0.1 rc=0 PLAN weight=487 outputs_sum=199756 status=n/a (v0.1)
+                                                    | v0.2 rc=4 ERROR INVALID_DESTINATION
+s08_commitment_mismatch                plan         | v0.1 rc=0 PLAN weight=487 outputs_sum=199756 status=n/a (v0.1)
+                                                    | v0.2 rc=4 ERROR INVALID_DESTINATION
+s09_dest_change_key_reuse              plan         | v0.1 rc=0 PLAN weight=575 outputs_sum=199712 status=n/a (v0.1)
+                                                    | v0.2 rc=4 ERROR INVALID_CHANGE
+s10_uncompressed_p2pkh_weight          plan         | v0.1 rc=0 PLAN weight=760 outputs_sum=99620 status=n/a (v0.1)
+                                                    | v0.2 rc=0 PLAN weight=888 outputs_sum=99556 status=READY_DRY_RUN_ESTIMATE
+s11_aggregate_above_max_money          plan         | v0.1 rc=0 PLAN weight=712 outputs_sum=2999999999999644 status=n/a (v0.1)
+                                                    | v0.2 rc=3 ERROR AMOUNT_OUT_OF_RANGE
+s12_overweight_plan                    plan         | v0.1 rc=0 PLAN weight=409674 outputs_sum=14795162 status=n/a (v0.1)
+                                                    | v0.2 rc=4 ERROR PLAN_OVERWEIGHT
+s13_oversized_json                     scan         | v0.1 rc=0 risks=CONDITIONAL
+                                                    | v0.2 rc=3 ERROR INPUT_TOO_LARGE
+s14_schema_error_echo                  scan         | v0.1 rc=3 ERROR INVALID_FIXTURE [ECHOES INPUT]
+                                                    | v0.2 rc=3 ERROR INVALID_FIXTURE
+s15_wif_shaped_descriptor              policy-check | v0.1 rc=0 findings=UNKNOWN_DESCRIPTOR_SEMANTICS
+                                                    | v0.2 rc=0 findings=PRIVATE_MATERIAL_REJECTED
+s16_unconditional_inner_script         plan         | v0.1 rc=0 PLAN weight=487 outputs_sum=99756 status=n/a (v0.1)
+                                                    | v0.2 rc=4 ERROR INVALID_DESTINATION
+
+CLI: broadcast/sign -> exit 2; scan JSON deterministic (identical SHA-256).
+
+Historical Native regression (fresh build; Native source diff 0 lines):
+  CP5 SUMMARY pass=118 fail=0 | CP6 SUMMARY pass=64 fail=0 | CP6 fixtures byte-identical | CP8A SUMMARY pass=24 fail=0 (jobs byte-identical) | CP8B F-71/F-72 SUMMARY pass=10 fail=0
+  Not executed: CP6/CP8A Core harnesses (need the C++ harness objects; out of CP8C scope); no Core full-node build (prohibited).
+  Note: libbqs_native.a hash differs from CP8B because the workspace Cargo.lock changed (secp256k1 added for Shield); Native sources and test vectors are unchanged.

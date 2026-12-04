@@ -1,0 +1,8 @@
+Portable regeneration from an extracted archive of 63a4c94 (no .git present: yes)
+evidence index: 16 checkpoints; 15 with archive hash; 16 with report
+findings: {'UNAVAILABLE': 20, 'OPEN': 80, 'CONDITIONALLY RESOLVED': 21, 'PARTIAL': 3, 'BLOCKED': 1, 'CLOSED IN TESTED SCOPE': 3}
+archive hashes: 15
+UNAVAILABLE: 20
+register v2 JSON identical to committed
+index v2 JSON identical to committed
+v2 register == v1 register rows: True

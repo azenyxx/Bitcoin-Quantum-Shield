@@ -1,0 +1,26 @@
+BQS-001 CP8B BENCHMARKS
+Node-path measurements: NONE (node not built).
+
+Derived (MATHEMATICALLY DERIVED, VALIDATION-RESOURCE-MODEL-V0.4): min BQS-320-HIGH input weight 30,031 WU; <= 133 PQ input verifications per block.
+
+Harness/Rust path re-measured on fresh CP8B binaries (EXPERIMENTALLY VERIFIED - HARNESS; timings HEURISTIC; 2 vCPU):
+   ctx: tx_parse=1 tx_parse_bytes=479242 tx_serialize=0 txctx_hash_320=1 sig_verify=16 ctx_create=1 ctx_destroy=1 spent_parse=1
+   legacy: tx_parse=16 tx_parse_bytes=7667872 tx_serialize=0 txctx_hash_320=16 sig_verify=16 ctx_create=0 ctx_destroy=0 spent_parse=16
+BENCH env: release, single thread unless stated; SLH-DSA-SHA2-256s via RustCrypto slh-dsa 0.1.0 (unaudited); synthetic txs; Rust-side path (Core-side measured by the C++ harness)
+BENCH k= 1 tx_bytes=30022 spent_bytes=58 legacy_total_ms=0.83 [parse=1 txctx=1 sigv=1 parse_bytes=30022] ctx_cold_median_ms=0.031 ctx_total_ms=0.77 per_input_ms=0.744 [parse=1 txctx=1 sigv=1 parse_bytes=30022] invalid_sig_ms=0.747 valid=true invalid_rejected=true
+BENCH k= 2 tx_bytes=59970 spent_bytes=112 legacy_total_ms=1.54 [parse=2 txctx=2 sigv=2 parse_bytes=119940] ctx_cold_median_ms=0.036 ctx_total_ms=1.70 per_input_ms=0.830 [parse=1 txctx=1 sigv=2 parse_bytes=59970] invalid_sig_ms=0.872 valid=true invalid_rejected=true
+BENCH k= 4 tx_bytes=119866 spent_bytes=220 legacy_total_ms=3.07 [parse=4 txctx=4 sigv=4 parse_bytes=479464] ctx_cold_median_ms=0.071 ctx_total_ms=3.23 per_input_ms=0.790 [parse=1 txctx=1 sigv=4 parse_bytes=119866] invalid_sig_ms=0.814 valid=true invalid_rejected=true
+BENCH k= 8 tx_bytes=239658 spent_bytes=436 legacy_total_ms=6.20 [parse=8 txctx=8 sigv=8 parse_bytes=1917264] ctx_cold_median_ms=0.149 ctx_total_ms=6.33 per_input_ms=0.773 [parse=1 txctx=1 sigv=8 parse_bytes=239658] invalid_sig_ms=0.799 valid=true invalid_rejected=true
+BENCH k=16 tx_bytes=479242 spent_bytes=868 legacy_total_ms=12.81 [parse=16 txctx=16 sigv=16 parse_bytes=7667872] ctx_cold_median_ms=0.312 ctx_total_ms=12.69 per_input_ms=0.774 [parse=1 txctx=1 sigv=16 parse_bytes=479242] invalid_sig_ms=0.779 valid=true invalid_rejected=true
+BENCH proof_depth=32 verdict_code=0 ms=0.824
+BENCH proof_depth=33 verdict_code=10 ms=0.000
+BENCH malformed_control_block verdict_code=8 ms=0.0002
+BENCH mixed_good native_input_code=0 ms=0.748 (conventional input validated by Core interpreter, see harness)
+BENCH mixed_bad_conventional native_input_code=0 ms=0.731 (conventional input validated by Core interpreter, see harness)
+BENCH VmHWM:     9016 kB
+SCALE:k1 verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=30361 ms=0.689671
+SCALE:k2 verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=2 core_ser=1 weight=60432 ms=1.36082
+SCALE:k4 verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=4 core_ser=1 weight=120574 ms=2.58848
+SCALE:k8 verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=8 core_ser=1 weight=240858 ms=5.30794
+SCALE:k16 verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=16 core_ser=1 weight=481426 ms=10.4645
+RESOURCE VmHWM:	   13608 kB

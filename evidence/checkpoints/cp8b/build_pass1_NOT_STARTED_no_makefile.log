@@ -1,0 +1,4 @@
+gmake: Makefile: No such file or directory
+gmake: *** No rule to make target 'Makefile'.
+gmake: Failed to remake makefile 'Makefile'.
+gmake: *** No rule to make target 'bitcoind'.

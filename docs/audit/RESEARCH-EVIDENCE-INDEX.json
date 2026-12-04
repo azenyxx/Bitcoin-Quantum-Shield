@@ -1,0 +1,350 @@
+{
+ "generated_by": "scripts/release/build_evidence_index.py",
+ "head": "ae86f27",
+ "checkpoints": [
+  {
+   "checkpoint": "CP1",
+   "report": "evidence/checkpoints/CP1-REPORT.md",
+   "reported_status": "**STATUS: PARTIAL.** Every CP1 acceptance criterion is met except one: Bitcoin-Core-backed reproduction of the lock/spend fixtures. No bitcoind or docker was available, so the regtest/interop/end-to-end suites were skipped. One upstream unit test also errors during temp-directory teardown, and its root cause was not investigated.",
+   "qsec_or_verdict": null,
+   "archive_sha256": null,
+   "archive_sha256_note": "not available in repository (no archive-hash file)",
+   "manifest": "evidence/checkpoints/CP1-MANIFEST.sha256",
+   "test_results": [
+    "evidence/checkpoints/CP1-TEST-RESULTS.txt"
+   ],
+   "mathematical_results": [],
+   "evidence_subdir": null,
+   "commits": [
+    "f8adfe7 BQS-001 CP1+CP2: baseline, Core consensus harness, opcode accounting, model verification, conditional bound"
+   ],
+   "independent_supervisor_disposition": "as recorded in the next checkpoint's specification (Owner-supplied text); not stored in the repository unless quoted in a report",
+   "failed_or_incomplete_attempts": []
+  },
+  {
+   "checkpoint": "CP2",
+   "report": "evidence/checkpoints/CP2-REPORT.md",
+   "reported_status": "**STATUS: PASS (script-level scope).** Interpretation call: \"actual Bitcoin Core consensus verification\" was met with Core v32.1's own interpreter, built from the signature-verified tag, because the official binary was unreachable (R2 blocker). No bitcoind node or regtest was run. If node-level verification is required, read this as PARTIAL.",
+   "qsec_or_verdict": null,
+   "archive_sha256": "a39f7448881a66b7a8e17b0ae889eb432dd27c247d4450b34fcb4c79e72bc3ea",
+   "archive_sha256_note": null,
+   "manifest": "evidence/checkpoints/CP2-MANIFEST.sha256",
+   "test_results": [
+    "evidence/checkpoints/CP2-TEST-RESULTS.txt"
+   ],
+   "mathematical_results": [],
+   "evidence_subdir": null,
+   "commits": [
+    "f8adfe7 BQS-001 CP1+CP2: baseline, Core consensus harness, opcode accounting, model verification, conditional bound"
+   ],
+   "independent_supervisor_disposition": "as recorded in the next checkpoint's specification (Owner-supplied text); not stored in the repository unless quoted in a report",
+   "failed_or_incomplete_attempts": []
+  },
+  {
+   "checkpoint": "CP3",
+   "report": "evidence/checkpoints/CP3-REPORT.md",
+   "reported_status": "**STATUS: PASS (component and model level; not production; no node-level verification).** The CP2 status is recorded as PARTIAL, per the Owner; the CP2 documents are unchanged.",
+   "qsec_or_verdict": null,
+   "archive_sha256": "dc20ac32d5b3b6b2dee3a05e3dead03ab3aa1de956a696a7657a2bdddc7b5af1",
+   "archive_sha256_note": null,
+   "manifest": "evidence/checkpoints/CP3-MANIFEST.sha256",
+   "test_results": [
+    "evidence/checkpoints/CP3-TEST-RESULTS.txt"
+   ],
+   "mathematical_results": [],
+   "evidence_subdir": null,
+   "commits": [
+    "7e78a9d BQS-001 CP3: renewal owner model, joint envelope v3, H05/H08 synthetic component with Core-verified tests"
+   ],
+   "independent_supervisor_disposition": "as recorded in the next checkpoint's specification (Owner-supplied text); not stored in the repository unless quoted in a report",
+   "failed_or_incomplete_attempts": []
+  },
+  {
+   "checkpoint": "CP4",
+   "report": "evidence/checkpoints/CP4-REPORT.md",
+   "reported_status": "**STATUS: PASS (research level).** No new architecture qualifies; 128-bit QSEC not achieved; no production claim.",
+   "qsec_or_verdict": null,
+   "archive_sha256": "98fe8ba4f82d56a72b9894185a90dc71d810900bd859dccaf184a98edc00d50b",
+   "archive_sha256_note": null,
+   "manifest": "evidence/checkpoints/CP4-MANIFEST.sha256",
+   "test_results": [
+    "evidence/checkpoints/CP4-TEST-RESULTS.txt"
+   ],
+   "mathematical_results": [],
+   "evidence_subdir": null,
+   "commits": [
+    "c91b1d0 BQS-001 CP4: architecture pivot research, DHS closure, asymmetry envelope, CPU bench, QRES refs"
+   ],
+   "independent_supervisor_disposition": "as recorded in the next checkpoint's specification (Owner-supplied text); not stored in the repository unless quoted in a report",
+   "failed_or_incomplete_attempts": []
+  },
+  {
+   "checkpoint": "CP5",
+   "report": "evidence/checkpoints/CP5-REPORT.md",
+   "reported_status": "**STATUS: PARTIAL.** Levels 1\u20132 are implemented and pass. Level 3 (modified copy of the Core interpreter) is not implemented. Interpretation call: \u00a710 asks for the harness to use a Core-interpreter copy/adapter.",
+   "qsec_or_verdict": null,
+   "archive_sha256": "567f00d3f5be0a92f902e2266e2da2ad83002bc5a7e6d7b53f01d31b2f8d0b9f",
+   "archive_sha256_note": null,
+   "manifest": "evidence/checkpoints/CP5-MANIFEST.sha256",
+   "test_results": [
+    "evidence/checkpoints/CP5-BENCHMARKS.txt",
+    "evidence/checkpoints/CP5-TEST-RESULTS.txt"
+   ],
+   "mathematical_results": [],
+   "evidence_subdir": null,
+   "commits": [
+    "037fb13 BQS-001 CP5: BQS Native experimental SLH-DSA authorization (levels 1-2), ACVP-validated, binding suite, benchmarks"
+   ],
+   "independent_supervisor_disposition": "as recorded in the next checkpoint's specification (Owner-supplied text); not stored in the repository unless quoted in a report",
+   "failed_or_incomplete_attempts": []
+  },
+  {
+   "checkpoint": "CP6",
+   "report": "evidence/checkpoints/CP6-REPORT.md",
+   "reported_status": "**STATUS: PASS (combined: Level 3 + BQS-320-HIGH).** Scope: isolated harness; L4 (node) not done; transaction/block-level checks outside the verified scope. **No 128-bit system security is claimed as demonstrated.**",
+   "qsec_or_verdict": null,
+   "archive_sha256": "0fb52534a72bd5374fb8e2d1a95cb55080ddca5bc1c5bb049b1ce7333f5c0c86",
+   "archive_sha256_note": null,
+   "manifest": "evidence/checkpoints/CP6-MANIFEST.sha256",
+   "test_results": [
+    "evidence/checkpoints/CP6-BENCHMARKS.txt",
+    "evidence/checkpoints/CP6-TEST-RESULTS.txt"
+   ],
+   "mathematical_results": [],
+   "evidence_subdir": null,
+   "commits": [
+    "e7c9add BQS-001 CP6: Level-3 Core integration (patched interpreter copy + C ABI), BQS-320-HIGH profile, parser/ACVP hardening, benchmarks"
+   ],
+   "independent_supervisor_disposition": "as recorded in the next checkpoint's specification (Owner-supplied text); not stored in the repository unless quoted in a report",
+   "failed_or_incomplete_attempts": []
+  },
+  {
+   "checkpoint": "CP7",
+   "report": "evidence/checkpoints/CP7-REPORT.md",
+   "reported_status": null,
+   "qsec_or_verdict": null,
+   "archive_sha256": "9994b3565fe755f4a98fe8afec7c94acae79666577b346306ec9018b35c95161",
+   "archive_sha256_note": null,
+   "manifest": "evidence/checkpoints/CP7-MANIFEST.sha256",
+   "test_results": [
+    "evidence/checkpoints/CP7-BENCHMARKS.txt",
+    "evidence/checkpoints/CP7-TEST-RESULTS.txt"
+   ],
+   "mathematical_results": [],
+   "evidence_subdir": null,
+   "commits": [
+    "529f591 BQS-001 CP7: BQS Shield offline exposure scanner, risk model, dry-run migration planner, policy checker, CLI"
+   ],
+   "independent_supervisor_disposition": "as recorded in the next checkpoint's specification (Owner-supplied text); not stored in the repository unless quoted in a report",
+   "failed_or_incomplete_attempts": []
+  },
+  {
+   "checkpoint": "CP8A",
+   "report": "evidence/checkpoints/CP8A-REPORT.md",
+   "reported_status": "**STATUS: PARTIAL.** Priority A: PASS. Level 4: BLOCKED (resource limits).",
+   "qsec_or_verdict": null,
+   "archive_sha256": "2a07bec3df250b23646712cebc5974e91c4625fa345fdc74290a824049073676",
+   "archive_sha256_note": null,
+   "manifest": "evidence/checkpoints/CP8A-MANIFEST.sha256",
+   "test_results": [
+    "evidence/checkpoints/CP8A-BENCHMARKS.txt",
+    "evidence/checkpoints/CP8A-TEST-RESULTS.txt"
+   ],
+   "mathematical_results": [],
+   "evidence_subdir": null,
+   "commits": [
+    "966233b BQS-001 CP8A: shared immutable BQSAM v2 context, context-handle FFI, fail-closed compile-time v3 validation (harness); L4 blocked"
+   ],
+   "independent_supervisor_disposition": "as recorded in the next checkpoint's specification (Owner-supplied text); not stored in the repository unless quoted in a report",
+   "failed_or_incomplete_attempts": []
+  },
+  {
+   "checkpoint": "CP8B",
+   "report": "evidence/checkpoints/CP8B-REPORT.md",
+   "reported_status": "**STATUS: BLOCKED.** Level 4 is unqualified: the experimental node could not be built because Boost and libevent could not be installed from the trusted repository. No production-readiness and no 128-bit system-security claim is made; the no-fork 128-bit objective remains OPEN.",
+   "qsec_or_verdict": null,
+   "archive_sha256": "20d5264815c8aa7169da20f0814051c59a43c4e8b321961f534a40537a8930e6",
+   "archive_sha256_note": null,
+   "manifest": "evidence/checkpoints/CP8B-MANIFEST.sha256",
+   "test_results": [
+    "evidence/checkpoints/CP8B-BENCHMARKS.txt",
+    "evidence/checkpoints/CP8B-TEST-RESULTS.txt"
+   ],
+   "mathematical_results": [],
+   "evidence_subdir": "evidence/checkpoints/cp8b",
+   "commits": [
+    "afcd102 BQS-001 CP8B: node-path BQS integration in source (Core v32.1 patch), F-71/F-72 bound verification + C ABI v2, regtest guard; Level 4 BLOCKED (build deps unavailable)"
+   ],
+   "independent_supervisor_disposition": "as recorded in the next checkpoint's specification (Owner-supplied text); not stored in the repository unless quoted in a report",
+   "failed_or_incomplete_attempts": [
+    "evidence/checkpoints/cp8b/cp8b_rust_suite_run1_raw.txt",
+    "evidence/checkpoints/cp8b/compilecheck_interpreter_attempt1_FAILED.log"
+   ]
+  },
+  {
+   "checkpoint": "CP8C",
+   "report": "evidence/checkpoints/CP8C-REPORT.md",
+   "reported_status": "**STATUS: PASS (Shield hardening scope).**",
+   "qsec_or_verdict": null,
+   "archive_sha256": "ac24dfff7f02a58091e6afec18d4eb03cf626cc1d1c6255312acd0d47c1e920c",
+   "archive_sha256_note": null,
+   "manifest": "evidence/checkpoints/CP8C-MANIFEST.sha256",
+   "test_results": [
+    "evidence/checkpoints/CP8C-BENCHMARKS.txt",
+    "evidence/checkpoints/CP8C-TEST-RESULTS.txt"
+   ],
+   "mathematical_results": [],
+   "evidence_subdir": "evidence/checkpoints/cp8c",
+   "commits": [
+    "733c250 BQS-001 CP8C: Shield v0.2 security hardening (F-59..F-70): secp256k1 point validation, provenance exposure index, destination allowlist, conservative weights, weight/MoneyRange enforcement, bounded strict input"
+   ],
+   "independent_supervisor_disposition": "as recorded in the next checkpoint's specification (Owner-supplied text); not stored in the repository unless quoted in a report",
+   "failed_or_incomplete_attempts": [
+    "evidence/checkpoints/cp8c/tests_run1_raw.txt",
+    "evidence/checkpoints/cp8c/scenarios/s14_schema_error_echo.json"
+   ]
+  },
+  {
+   "checkpoint": "CP8D-A",
+   "report": "evidence/checkpoints/CP8D-A-REPORT.md",
+   "reported_status": "**STATUS: PARTIAL.** Primary sources could not be hash-pinned, and the SPHINCS+ proof texts could not be read.",
+   "qsec_or_verdict": "QSEC128-NOT-ESTABLISHED.**",
+   "archive_sha256": "b463ced443e232ecfd1c8edff8a939c6a4babc732e7b46f79231a354865b711d",
+   "archive_sha256_note": null,
+   "manifest": "evidence/checkpoints/CP8D-A-MANIFEST.sha256",
+   "test_results": [
+    "evidence/checkpoints/CP8D-A-MATHEMATICAL-RESULTS.json",
+    "evidence/checkpoints/CP8D-A-TEST-RESULTS.txt"
+   ],
+   "mathematical_results": [
+    "evidence/checkpoints/CP8D-A-MATHEMATICAL-RESULTS.json"
+   ],
+   "evidence_subdir": "evidence/checkpoints/cp8d-a",
+   "commits": [
+    "bf31da8 BQS-001 CP8D-A: mathematical & cryptographic security qualification (research only); QSEC128-NOT-ESTABLISHED; F-83..F-88 registered"
+   ],
+   "independent_supervisor_disposition": "as recorded in the next checkpoint's specification (Owner-supplied text); not stored in the repository unless quoted in a report",
+   "failed_or_incomplete_attempts": []
+  },
+  {
+   "checkpoint": "CP8D-B",
+   "report": "evidence/checkpoints/CP8D-B-REPORT.md",
+   "reported_status": "**STATUS: PASS (CP8D-B scope).**",
+   "qsec_or_verdict": "QSEC128-NOT-ESTABLISHED (unchanged).**",
+   "archive_sha256": "c894308951795af5553d51859b3fa3543e927246a2004e50272552ad3e13fe3a",
+   "archive_sha256_note": null,
+   "manifest": "evidence/checkpoints/CP8D-B-MANIFEST.sha256",
+   "test_results": [
+    "evidence/checkpoints/CP8D-B-MATHEMATICAL-RESULTS.json",
+    "evidence/checkpoints/CP8D-B-TEST-RESULTS.txt"
+   ],
+   "mathematical_results": [
+    "evidence/checkpoints/CP8D-B-MATHEMATICAL-RESULTS.json"
+   ],
+   "evidence_subdir": "evidence/checkpoints/cp8d-b",
+   "commits": [
+    "5532321 BQS-001 CP8D-B: Shield v0.3 release hardening (F-83..F-88), active release gate exits 0, mathematical model v2 corrections (F-89..F-98)"
+   ],
+   "independent_supervisor_disposition": "as recorded in the next checkpoint's specification (Owner-supplied text); not stored in the repository unless quoted in a report",
+   "failed_or_incomplete_attempts": [
+    "evidence/checkpoints/cp8d-b/active_tests_run1_raw.txt",
+    "evidence/checkpoints/cp8d-b/scenarios/s14_schema_error_echo.json"
+   ]
+  },
+  {
+   "checkpoint": "CP8D-B-R1",
+   "report": "evidence/checkpoints/CP8D-B-R1-REPORT.md",
+   "reported_status": "**STATUS: PASS (CP8D-B-R1 scope). QSEC VERDICT: QSEC128-NOT-ESTABLISHED (unchanged).**",
+   "qsec_or_verdict": "QSEC128-NOT-ESTABLISHED (unchanged).**",
+   "archive_sha256": "5b782849e3553dcfd79b483316c02cc0f40be4014aa943d5f75b91d6c69633e8",
+   "archive_sha256_note": null,
+   "manifest": "evidence/checkpoints/CP8D-B-R1-MANIFEST.sha256",
+   "test_results": [
+    "evidence/checkpoints/CP8D-B-R1-MATHEMATICAL-RESULTS.json",
+    "evidence/checkpoints/CP8D-B-R1-TEST-RESULTS.txt"
+   ],
+   "mathematical_results": [
+    "evidence/checkpoints/CP8D-B-R1-MATHEMATICAL-RESULTS.json"
+   ],
+   "evidence_subdir": "evidence/checkpoints/cp8d-b-r1",
+   "commits": [
+    "c801e51 BQS-001 CP8D-B-R1: active historical regression coverage (F-99), model v3 input validation and Grover boundary semantics (F-100..F-103), F-104 registered"
+   ],
+   "independent_supervisor_disposition": "as recorded in the next checkpoint's specification (Owner-supplied text); not stored in the repository unless quoted in a report",
+   "failed_or_incomplete_attempts": []
+  },
+  {
+   "checkpoint": "CP8D-A-R1",
+   "report": "evidence/checkpoints/CP8D-A-R1-REPORT.md",
+   "reported_status": "**STATUS: RESEARCH PARTIAL.** Substantive theorem analysis was done on partially extracted primary sources plus the verified EasyCrypt source. Full-text and hash-pinned verification of coefficients and FIPS 205 retrieval remain open.",
+   "qsec_or_verdict": "QSEC128-NOT-ESTABLISHED.**",
+   "archive_sha256": "ad87247e7de0f8a25fb118f9a92b06da0088ee82636d9ba3ba9220a082b334af",
+   "archive_sha256_note": null,
+   "manifest": "evidence/checkpoints/CP8D-A-R1-MANIFEST.sha256",
+   "test_results": [
+    "evidence/checkpoints/CP8D-A-R1-MATHEMATICAL-RESULTS.json",
+    "evidence/checkpoints/CP8D-A-R1-TEST-RESULTS.txt"
+   ],
+   "mathematical_results": [
+    "evidence/checkpoints/CP8D-A-R1-MATHEMATICAL-RESULTS.json"
+   ],
+   "evidence_subdir": "evidence/checkpoints/cp8d-a-r1",
+   "commits": [
+    "0aa6078 BQS-001 CP8D-A-R1: record S7 as out of scope (per SECURITY-DEFINITIONS-V0.7); manifest refreshed",
+    "f7f1c53 BQS-001 CP8D-A-R1: cryptographic proof qualification (RESEARCH PARTIAL), model v4 (F-105, F-106, FORS conditional-history bound)"
+   ],
+   "independent_supervisor_disposition": "as recorded in the next checkpoint's specification (Owner-supplied text); not stored in the repository unless quoted in a report",
+   "failed_or_incomplete_attempts": [
+    "evidence/checkpoints/cp8d-a-r1/model_v4_run1_failed.txt"
+   ]
+  },
+  {
+   "checkpoint": "CP8D-A-R2",
+   "report": "evidence/checkpoints/CP8D-A-R2-REPORT.md",
+   "reported_status": "**STATUS: RESEARCH PASS** (gate decided; QSEC128 not required).",
+   "qsec_or_verdict": "QSEC128-NOT-ESTABLISHED** (system level).",
+   "archive_sha256": "7aab203c6b4ab480c4098b57e59ad0d3064ed3c87fa8bc8429df1ed822723e57",
+   "archive_sha256_note": null,
+   "manifest": "evidence/checkpoints/CP8D-A-R2-MANIFEST.sha256",
+   "test_results": [
+    "evidence/checkpoints/CP8D-A-R2-MATHEMATICAL-RESULTS.json",
+    "evidence/checkpoints/CP8D-A-R2-TEST-RESULTS.txt"
+   ],
+   "mathematical_results": [
+    "evidence/checkpoints/CP8D-A-R2-MATHEMATICAL-RESULTS.json"
+   ],
+   "evidence_subdir": "evidence/checkpoints/cp8d-a-r2",
+   "commits": [
+    "c6f0876 BQS-001 CP8D-A-R2: security margin & architectural feasibility gate; model v5 certified FORS bounds (F-112); F-113..F-117"
+   ],
+   "independent_supervisor_disposition": "as recorded in the next checkpoint's specification (Owner-supplied text); not stored in the repository unless quoted in a report",
+   "failed_or_incomplete_attempts": [
+    "evidence/checkpoints/cp8d-a-r2/model_v5_run1_syntax_error.txt"
+   ]
+  },
+  {
+   "checkpoint": "CP8D-A-R3",
+   "report": "evidence/checkpoints/CP8D-A-R3-REPORT.md",
+   "reported_status": "**STATUS: RESEARCH PASS** (bounded gate completed; the A1 commitment layer is OPEN).",
+   "qsec_or_verdict": "QSEC128-NOT-ESTABLISHED.**",
+   "archive_sha256": "5d55c15b1a9bb72cde4e0e438b3d14fd62571506940cb0bf73cd9401d6c9c5a0",
+   "archive_sha256_note": null,
+   "manifest": "evidence/checkpoints/CP8D-A-R3-MANIFEST.sha256",
+   "test_results": [
+    "evidence/checkpoints/CP8D-A-R3-MATHEMATICAL-RESULTS.json",
+    "evidence/checkpoints/CP8D-A-R3-TEST-RESULTS.txt"
+   ],
+   "mathematical_results": [
+    "evidence/checkpoints/CP8D-A-R3-MATHEMATICAL-RESULTS.json"
+   ],
+   "evidence_subdir": "evidence/checkpoints/cp8d-a-r3",
+   "commits": [
+    "ae86f27 BQS-001 CP8D-A-R3: A1 pre-disclosure security & entropy qualification gate; model v6 (F-121); F-116..F-122"
+   ],
+   "independent_supervisor_disposition": "as recorded in the next checkpoint's specification (Owner-supplied text); not stored in the repository unless quoted in a report",
+   "failed_or_incomplete_attempts": [
+    "evidence/checkpoints/cp8d-a-r3/model_v6_run1_quantize_error.txt"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+  "format": "bqs-shield-plan/v1",
+  "warning": "RESEARCH PROTOTYPE - not a wallet. Risk categories are evidence-based classifications, not attack probabilities. Hash-hidden outputs reduce long-exposure risk only; spending any classical output reveals quantum-vulnerable authorization data before confirmation. No complete post-quantum protection is provided.",
+  "dry_run": true,
+  "is_transaction": false,
+  "input_sha256": "72d33ac3c0f4b0ac1aaae86ce3657a5d2ee35661331151f73aabeb40af280c30",
+  "fee_rate_sat_per_vb": 5,
+  "selected_inputs": [
+    {
+      "outpoint": "20b162c067a7d7001717bec363de04c198cd63c6030316feb0197536b8d0941f:0",
+      "amount_sat": 100000,
+      "script_type": "P2PK",
+      "risk": "CRITICAL",
+      "est_weight_wu": 460,
+      "segwit": false
+    },
+    {
+      "outpoint": "3e3a733ebc642d509e5fb74f2b8972d1a05c5b95a9e49c6133a713917899ec3a:0",
+      "amount_sat": 500000,
+      "script_type": "P2WSH",
+      "risk": "HIGH",
+      "est_weight_wu": 420,
+      "segwit": true
+    },
+    {
+      "outpoint": "6b7c9b855fa9a474adce3460a95b05044194f2e84aa36db54ad39e5d27237b3e:0",
+      "amount_sat": 90000,
+      "script_type": "P2SH",
+      "risk": "CONDITIONAL",
+      "est_weight_wu": 604,
+      "segwit": false
+    },
+    {
+      "outpoint": "7818ba4cf8cf33f35cf8cd603638fc3d5c6a2ae6cd7c43da3fccbaf5fa7d4e2a:0",
+      "amount_sat": 120000,
+      "script_type": "P2WPKH",
+      "risk": "CRITICAL",
+      "est_weight_wu": 273,
+      "segwit": true
+    },
+    {
+      "outpoint": "789324fc966095d43ea7ad6494cc63d42deaa57e138a25342fec021152d924c8:0",
+      "amount_sat": 200000,
+      "script_type": "P2PKH",
+      "risk": "CRITICAL",
+      "est_weight_wu": 596,
+      "segwit": false
+    },
+    {
+      "outpoint": "88242231b9f74c7c5f339779a73b29edb7cf74b9cb69b88918aacdc27ea7a14a:0",
+      "amount_sat": 80000,
+      "script_type": "P2SH",
+      "risk": "CONDITIONAL",
+      "est_weight_wu": 365,
+      "segwit": true
+    },
+    {
+      "outpoint": "b8a60931a74de08af9e3bf4e674de4ddf5498e78d4cdfe9b7898439235511002:0",
+      "amount_sat": 400000,
+      "script_type": "P2TR",
+      "risk": "CRITICAL",
+      "est_weight_wu": 231,
+      "segwit": true
+    },
+    {
+      "outpoint": "d3945df756ff1f4428cd06eb37848c88297a052ef51d76f98b316bf319805c98:0",
+      "amount_sat": 150000,
+      "script_type": "P2PKH",
+      "risk": "UNKNOWN",
+      "est_weight_wu": 596,
+      "segwit": false
+    },
+    {
+      "outpoint": "e5849ecc277333629a65db6f52db0d57f9806a3e9f6e55ae5288e13bc9eb9c20:0",
+      "amount_sat": 300000,
+      "script_type": "P2WPKH",
+      "risk": "CONDITIONAL",
+      "est_weight_wu": 273,
+      "segwit": true
+    }
+  ],
+  "excluded_inputs": [
+    {
+      "outpoint": "c789e5e45d56caf7ed8913837d9f08e242a8e3156e306021dbe9bc3e948fff76:0",
+      "reason": "RequiresScript: P2sh"
+    },
+    {
+      "outpoint": "1b70f1228c1fdf53195ce198cc7c31c9800f6e88443b3eda105c05cd6afef932:0",
+      "reason": "RequiresScript: P2wsh"
+    },
+    {
+      "outpoint": "bbab6856c94a074cffa8a9c0df7efbd179d85e465accae954552895568155cc5:0",
+      "reason": "Ineligible: WitnessUnknown"
+    },
+    {
+      "outpoint": "8327c6f3dc4b1ca720cd8dfbfaada10d80374e83f2bac84857b6f9a4d210b307:0",
+      "reason": "Ineligible: BqsNativeExperimental"
+    },
+    {
+      "outpoint": "1dac731ead2751a3acf9efed788160713430aa23ea67a5411dcd1eec3def7b94:0",
+      "reason": "Ineligible: BqsNativeExperimental"
+    },
+    {
+      "outpoint": "1ce3500dcf99760afe883829deb1de635701effe705ae133c7709511e8aba0dc:0",
+      "reason": "Ineligible: OpReturn"
+    },
+    {
+      "outpoint": "736c39278e020792d1e7bb08414694c6fa7edadcc577f82ae40c4ce044d71c6a:0",
+      "reason": "Ineligible: Nonstandard"
+    }
+  ],
+  "outputs": [
+    {
+      "role": "destination",
+      "script_type": "P2WPKH",
+      "script_pubkey": "00143b190f8ffcfc099e668f3535164d726ffc37748f",
+      "amount_sat": 1935015,
+      "dust_threshold_sat": 294
+    }
+  ],
+  "total_input_sat": 1940000,
+  "estimated_weight_wu": 3988,
+  "estimated_vsize_vb": 997,
+  "estimated_fee_sat": 4985,
+  "destination_amount_sat": 1935015,
+  "change_amount_sat": 0,
+  "change_dropped_to_fee_sat": 0,
+  "conservation_holds": true,
+  "dust_policy": "Bitcoin Core GetDustThreshold with dustRelayFee 3000 sat/kvB (relay policy, not consensus)",
+  "estimation_uncertainty": [
+    "upper bound: ECDSA signatures assumed 73 B incl. sighash (low-R signatures save 1 B each)",
+    "P2PKH/P2PK keys assumed compressed (+32 B scriptSig per uncompressed key)",
+    "Schnorr signatures assumed 65 B (64 B with default sighash)",
+    "P2SH/P2WSH sizes only for known single-key, multisig and P2SH-P2WPKH scripts"
+  ],
+  "consensus_vs_policy": [
+    "consensus: block weight <= 4000000 WU; outputs >= 0 and sum(outputs) <= sum(inputs)",
+    "relay policy (not consensus): standard tx weight <= 400000 WU; dust thresholds per Core GetDustThreshold"
+  ],
+  "migration_warnings": [
+    "Spending a classical UTXO reveals its public key/script BEFORE confirmation (publication window).",
+    "Once practical quantum key recovery exists, no migration of exposed classical outputs can be promised safe.",
+    "Consolidating inputs links them and discloses all their keys in one transaction.",
+    "The hash-hidden destination is protected only until it is itself spent; never reuse it.",
+    "A reorganisation or stuck transaction extends the exposure window; rebroadcast the identical transaction, never a re-signed variant with new keys exposed.",
+    "This is an ESTIMATE, not a signed or valid transaction; Shield never signs or broadcasts.",
+    "Shield provides no post-quantum authorization; BQS Native/PQB outputs are not used."
+  ]
+}

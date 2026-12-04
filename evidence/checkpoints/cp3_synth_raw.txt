@@ -1,0 +1,45 @@
+
+### A_160_r1: mode=160 n=109 t=(8,) rung_ops=[1] spk_bytes=3568 static_ops=68 model_dynamic_ops=77 scriptSig_bytes=589 tx_bytes=673 weight=2692
+  P1 honest: VALID err=No error [consensus]
+  TRACE: run0: ops_traced=25 max_off=587 final_nOpCount=0 max_stack=25 max_top_elem=33 run1: ops_traced=317 max_off=3567 final_nOpCount=77 max_stack=247 max_top_elem=39 SPK: counted_ops_static_executed=68 unexecuted_counted=0 final_nOpCount=77 CMS_key_increments=[(3567, 'CMS', 9)]
+  N1 wrong secret (random 32B) r0 s0: INVALID err=Script failed an OP_EQUALVERIFY operation [consensus]
+  N2 duplicate entry within round 0 (secret known): INVALID err=Non-canonical DER signature [consensus]
+  N5 stack padding (+1 scriptSig item): INVALID err=Script failed an OP_EQUALVERIFY operation [consensus]
+  N6 index off-by-one (points at dummy): INVALID err=Script failed an OP_EQUALVERIFY operation [consensus]
+  N8 key order swapped (ECDSA-dependent control): INVALID err=Script evaluated without error but finished with a false/empty top stack element [consensus]
+  N9 permuted selection order within round 0 (same set): VALID err=No error [consensus] digest_identical_to_honest=True
+  M1 non-minimal index push (harmless malleability): VALID err=No error [consensus] | INVALID err=Data push larger than necessary [standard_minus_constscriptcode]
+  N10 forger: new outputs, same revealed values, keys recomputed (puzzle ELIDED): VALID err=No error [consensus]
+
+### B_256_r2: mode=256 n=109 t=(8, 9) rung_ops=[1, 1] spk_bytes=5077 static_ops=142 model_dynamic_ops=161 scriptSig_bytes=1247 tx_bytes=1331 weight=5324
+  P1 honest: VALID err=No error [consensus]
+  TRACE: run0: ops_traced=53 max_off=1244 final_nOpCount=0 max_stack=53 max_top_elem=33 run1: ops_traced=423 max_off=5076 final_nOpCount=161 max_stack=275 max_top_elem=39 SPK: counted_ops_static_executed=142 unexecuted_counted=0 final_nOpCount=161 CMS_key_increments=[(4875, 'CMSVERIFY', 9), (5076, 'CMS', 10)]
+  N1 wrong secret (random 32B) r0 s0: INVALID err=Script failed an OP_EQUALVERIFY operation [consensus]
+  N2 duplicate entry within round 0 (secret known): INVALID err=Non-canonical DER signature [consensus]
+  N5 stack padding (+1 scriptSig item): INVALID err=Script failed an OP_EQUALVERIFY operation [consensus]
+  N6 index off-by-one (points at dummy): INVALID err=Script failed an OP_EQUALVERIFY operation [consensus]
+  N8 key order swapped (ECDSA-dependent control): INVALID err=Script failed an OP_CHECKMULTISIGVERIFY operation [consensus]
+  N9 permuted selection order within round 0 (same set): VALID err=No error [consensus] digest_identical_to_honest=True
+  M1 non-minimal index push (harmless malleability): VALID err=No error [consensus] | INVALID err=Data push larger than necessary [standard_minus_constscriptcode]
+  N10 forger: new outputs, same revealed values, keys recomputed (puzzle ELIDED): VALID err=No error [consensus]
+  N3 cross-round reuse: round-1 slot re-opens an entry consumed in round 0: INVALID err=Script evaluated without error but finished with a false/empty top stack element [consensus]
+  N4 rung downgrade: round-0 slot uses an entry revealed only at round-1 rung: INVALID err=Script failed an OP_EQUALVERIFY operation [consensus]
+
+### C_256_r3: mode=256 n=109 t=(5, 5, 5) rung_ops=[2, 1, 1] spk_bytes=5097 static_ops=133 model_dynamic_ops=151 scriptSig_bytes=1142 tx_bytes=1226 weight=4904
+  P1 honest: VALID err=No error [consensus]
+  TRACE: run0: ops_traced=48 max_off=1140 final_nOpCount=0 max_stack=48 max_top_elem=33 run1: ops_traced=413 max_off=5096 final_nOpCount=151 max_stack=270 max_top_elem=40 SPK: counted_ops_static_executed=133 unexecuted_counted=0 final_nOpCount=151 CMS_key_increments=[(4829, 'CMSVERIFY', 6), (4962, 'CMSVERIFY', 6), (5096, 'CMS', 6)]
+  N1 wrong secret (random 32B) r0 s0: INVALID err=Script failed an OP_EQUALVERIFY operation [consensus]
+  N2 duplicate entry within round 0 (secret known): INVALID err=Non-canonical DER signature [consensus]
+  N5 stack padding (+1 scriptSig item): INVALID err=Script failed an OP_EQUALVERIFY operation [consensus]
+  N6 index off-by-one (points at dummy): INVALID err=Script failed an OP_EQUALVERIFY operation [consensus]
+  N8 key order swapped (ECDSA-dependent control): INVALID err=Script failed an OP_CHECKMULTISIGVERIFY operation [consensus]
+  N9 permuted selection order within round 0 (same set): VALID err=No error [consensus] digest_identical_to_honest=True
+  M1 non-minimal index push (harmless malleability): VALID err=No error [consensus] | INVALID err=Data push larger than necessary [standard_minus_constscriptcode]
+  N10 forger: new outputs, same revealed values, keys recomputed (puzzle ELIDED): VALID err=No error [consensus]
+  N3 cross-round reuse: round-1 slot re-opens an entry consumed in round 0: INVALID err=Script failed an OP_CHECKMULTISIGVERIFY operation [consensus]
+  N4 rung downgrade: round-0 slot uses an entry revealed only at round-1 rung: INVALID err=Script failed an OP_EQUALVERIFY operation [consensus]
+
+### D_256_r3_over201: mode=256 n=109 t=(7, 7, 7) rung_ops=[2, 1, 1] spk_bytes=5201 static_ops=183 model_dynamic_ops=207 scriptSig_bytes=1557 tx_bytes=1641 weight=6564
+  P1 honest: INVALID err=Operation limit exceeded [consensus]
+
+CORR N=60000 recover_fail=0 c0=40176 c1=5687 c2=5830 c3=785 c4=5793 c5=774 c6=836 c7=119

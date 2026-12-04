@@ -1,0 +1,16 @@
+{
+  "evidence": {
+    "source": "SECRETSYNTH-private-note"
+  },
+  "format": "bqs-shield-fixture/v1",
+  "synthetic": true,
+  "utxos": [
+    {
+      "amount_sat": 100000,
+      "history": "complete",
+      "script_pubkey": "00142398244e1148e151aa9213f9bbbf62eb74d9f76c",
+      "txid": "34521b02c50b66db580de378dcb8550df53b695d772e07d5e1b1b286150387fa",
+      "vout": 0
+    }
+  ]
+}

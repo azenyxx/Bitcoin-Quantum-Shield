@@ -1,0 +1,19 @@
+{
+  "evidence": {
+    "revealed_pubkeys": [
+      "022a09d4c3777f4f9cad630b61a93dff8b2de28d00d286b1aa9afaa5218d1f8b18"
+    ],
+    "source": "synthetic-cp8c"
+  },
+  "format": "bqs-shield-fixture/v1",
+  "synthetic": true,
+  "utxos": [
+    {
+      "amount_sat": 100000,
+      "history": "complete",
+      "script_pubkey": "76a9147dc07960a354be452293e9ee8f8121c59bed463588ac",
+      "txid": "ccf85b6907b31477102f91faabf2d51c2396d60f7a8b82ce9a6f8dae7d7c319c",
+      "vout": 0
+    }
+  ]
+}

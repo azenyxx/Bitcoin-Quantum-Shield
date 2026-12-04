@@ -1,0 +1,33 @@
+Bitcoin Core v32.1 tag f0de87f040621468b956f01f526a43a010310501 (git verify-tag: Good signature, RSA key CFB16E21C950F67FA95E558F2EEB9F5CC09526C1, fanquake; key from bitcoin-core/guix.sigs builder-keys, not web-of-trust certified)
+script.h:29:inline constexpr unsigned int MAX_SCRIPT_ELEMENT_SIZE = 520;
+script.h:32:inline constexpr int MAX_OPS_PER_SCRIPT = 201;
+script.h:35:inline constexpr int MAX_PUBKEYS_PER_MULTISIG = 20;
+script.h:41:inline constexpr int MAX_SCRIPT_SIZE{10'000};
+script.h:44:inline constexpr int MAX_STACK_SIZE = 1000;
+script.h:566:        return (size() > 0 && *begin() == OP_RETURN) || (size() > MAX_SCRIPT_SIZE);
+interpreter.cpp:239:int FindAndDelete(CScript& script, const CScript& b)
+interpreter.cpp:333:    assert(sigversion == SigVersion::BASE || sigversion == SigVersion::WITNESS_V0);
+interpreter.cpp:339:    if (sigversion == SigVersion::BASE) {
+interpreter.cpp:340:        int found = FindAndDelete(scriptCode, CScript() << vchSig);
+interpreter.cpp:341:        if (found > 0 && (flags & SCRIPT_VERIFY_CONST_SCRIPTCODE))
+interpreter.cpp:428:    assert(sigversion == SigVersion::BASE || sigversion == SigVersion::WITNESS_V0 || sigversion == SigVersion::TAPSCRIPT);
+interpreter.cpp:438:    if ((sigversion == SigVersion::BASE || sigversion == SigVersion::WITNESS_V0) && script.size() > MAX_SCRIPT_SIZE) {
+interpreter.cpp:441:    int nOpCount = 0;
+interpreter.cpp:460:            if (sigversion == SigVersion::BASE || sigversion == SigVersion::WITNESS_V0) {
+interpreter.cpp:462:                if (opcode > OP_16 && ++nOpCount > MAX_OPS_PER_SCRIPT) {
+interpreter.cpp:484:            // With SCRIPT_VERIFY_CONST_SCRIPTCODE, OP_CODESEPARATOR in non-segwit script is rejected even in an unexecuted branch
+interpreter.cpp:485:            if (opcode == OP_CODESEPARATOR && sigversion == SigVersion::BASE && (flags & SCRIPT_VERIFY_CONST_SCRIPTCODE))
+interpreter.cpp:486:                return set_error(serror, SCRIPT_ERR_OP_CODESEPARATOR);
+interpreter.cpp:1058:                case OP_CODESEPARATOR:
+interpreter.cpp:1060:                    // If SCRIPT_VERIFY_CONST_SCRIPTCODE flag is set, use of OP_CODESEPARATOR is rejected in pre-segwit
+interpreter.cpp:1064:                    pbegincodehash = pc;
+interpreter.cpp:1097:                    if (sigversion == SigVersion::BASE || sigversion == SigVersion::WITNESS_V0) return set_error(serror, SCRIPT_ERR_BAD_OPCODE);
+interpreter.cpp:1118:                    if (sigversion == SigVersion::TAPSCRIPT) return set_error(serror, SCRIPT_ERR_TAPSCRIPT_CHECKMULTISIG);
+interpreter.cpp:1129:                    nOpCount += nKeysCount;
+interpreter.cpp:1130:                    if (nOpCount > MAX_OPS_PER_SCRIPT)
+interpreter.cpp:1155:                        if (sigversion == SigVersion::BASE) {
+interpreter.cpp:1156:                            int found = FindAndDelete(scriptCode, CScript() << vchSig);
+interpreter.cpp:1157:                            if (found > 0 && (flags & SCRIPT_VERIFY_CONST_SCRIPTCODE))
+interpreter.cpp:1281:    /** Serialize the passed scriptCode, skipping OP_CODESEPARATORs */
+interpreter.cpp:1289:            if (opcode == OP_CODESEPARATOR)
+interpreter.cpp:1295:            if (opcode == OP_CODESEPARATOR) {

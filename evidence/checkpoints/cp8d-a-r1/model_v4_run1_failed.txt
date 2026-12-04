@@ -1,0 +1,16 @@
+{"passed": 22, "total": 26}
+FAIL F-105 sweep p=2^-3..2^-30 x 4 thresholds: all 112 certified (achieved - error >= s) [(3, 0.1, 'EXACT_ANALYTIC')]
+FAIL F-106 compose: v3 raises OverflowError on 10**400; v4 returns ERROR 
+FAIL F-106 compose: subnormal budget rejected; NaN still rejected; valid still COMPLETE 
+FAIL composition INCOMPLETE (all four terms unbounded at a common budget) 
+FORS q=1     G=  2 bound= -372.000 mean= -372.000 iters= 184.651 dom_g=1 m=1
+FORS q=2^16  G=  4 bound= -336.131 mean= -356.000 iters= 166.717 dom_g=3 m=2
+FORS q=2^24  G=  5 bound= -326.999 mean= -348.000 iters= 162.151 dom_g=4 m=2
+FORS q=2^32  G=  6 bound= -319.918 mean= -339.999 iters= 158.610 dom_g=5 m=2
+FORS q=2^48  G= 11 bound= -297.917 mean= -318.904 iters= 147.610 dom_g=10 m=2
+FORS q=2^56  G= 18 bound= -281.075 mean= -298.950 iters= 139.189 dom_g=17 m=2
+FORS q=2^60  G= 27 bound= -267.590 mean= -282.649 iters= 132.447 dom_g=26 m=2
+FORS q=2^64  G= 46 bound= -250.152 mean= -256.008 iters= 123.728 dom_g=45 m=2
+SM-UD single term c=12 [123.415, 113.415, 103.415, 93.415, 83.415]
+SM-UD x w=16 (HK22 Thm 3) c=192 [119.415, 109.415, 99.415, 89.415, 79.415]
+SM-UD x (w-2)=14 (EasyCrypt) c=168 [119.608, 109.608, 99.608, 89.608, 79.608]

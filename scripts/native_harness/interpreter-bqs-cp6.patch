@@ -1,0 +1,21 @@
+--- /home/claude/btc/core/src/script/interpreter.cpp	2026-12-03 16:18:28.729018550 +0600
++++ /home/claude/btc/build/interpreter_bqs_cp6.cpp	2026-12-03 19:40:54.121536630 +0600
+@@ -1924,8 +1924,18 @@
+     return q.CheckTapTweak(p, merkle_root, control[0] & 1);
+ }
+ 
++// BQS-CP6 EXPERIMENTAL (isolated copy; harness-only; NOT for any network)
++int (*bqs_experimental_hook)(const CScriptWitness*, const unsigned char*, size_t, const BaseSignatureChecker&) = nullptr;
++
+ static bool VerifyWitnessProgram(const CScriptWitness& witness, int witversion, const std::vector<unsigned char>& program, script_verify_flags flags, const BaseSignatureChecker& checker, ScriptError* serror, bool is_p2sh)
+ {
++    // BQS-CP6 EXPERIMENTAL: when the harness installs the hook, witness v3 is validated fail-closed by BQS Native.
++    if (witversion == 3 && !is_p2sh && bqs_experimental_hook != nullptr) {
++        const int bqs_rc = bqs_experimental_hook(&witness, program.data(), program.size(), checker);
++        if (bqs_rc == 0) return set_success(serror);
++        return set_error(serror, SCRIPT_ERR_UNKNOWN_ERROR);
++    }
++
+     CScript exec_script; //!< Actually executed script (last stack item in P2WSH; implied P2PKH script in P2WPKH; leaf script in P2TR)
+     std::span stack{witness.stack};
+     ScriptExecutionData execdata;

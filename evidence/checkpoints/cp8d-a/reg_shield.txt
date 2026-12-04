@@ -1,0 +1,47 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 36 tests
+................................... 35/36
+c03_partial_with_change --- FAILED
+
+failures:
+
+---- c03_partial_with_change stdout ----
+
+thread 'c03_partial_with_change' (471) panicked at crates/bqs-shield/tests/cp7.rs:49:173:
+called `Result::unwrap()` on an `Err` value: InvalidChange("UNSUPPORTED_DESTINATION_POLICY: P2SH/P2WSH destination requires its inner script (requires the inner script); a script hash alone is not evidence of secure ownership")
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::result::unwrap_failed
+   3: <cp7::c03_partial_with_change::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    c03_partial_with_change
+
+test result: FAILED. 35 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+error: test failed, to rerun pass `-p bqs-shield --test cp7`
+
+running 15 tests
+...............
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p bqs-shield --test cp7`

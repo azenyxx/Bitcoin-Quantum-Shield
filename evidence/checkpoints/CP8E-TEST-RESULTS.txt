@@ -1,0 +1,8 @@
+BQS-001 CP8E TEST RESULTS (newly executed; historical results are in earlier checkpoint files)
+
+Fresh build: cargo clean of bqs-native, bqs-shield and bqs-pqcrypto, then cargo build --release --workspace: exit 0 (cp8e/build.log; binaries cp8e/fresh_binaries.txt).
+Native CP5: SUMMARY pass=118 fail=0 (includes 56 ACVP sigVer) | CP6: SUMMARY pass=64 fail=0, fixtures byte-identical | CP8A: SUMMARY pass=24 fail=0, jobs byte-identical | CP8B: SUMMARY pass=10 fail=0
+Shield: cargo test --release -p bqs-shield -> exit 0; 36 + 15 + 6 = 57 passed (cp8e/shield_tests_raw.txt)
+Mathematics: v6 reproduction {"passed": 8, "total": 8}; JSON and markdown byte-identical; v5..v1 reproduced recursively.
+Release indices: scripts/release/build_evidence_index.py (16 checkpoints; 15 archive hashes; CP1 has none) and build_findings_register.py (128 IDs: 20 UNAVAILABLE).
+NOT EXECUTED: C++ isolated harness (scripts/native_harness/build.sh): needs a rebuild against the pinned Core sources and the freshly rebuilt Rust library; not re-run, so no stale binaries were used. Full node / L4: prohibited / blocked. EasyCrypt: not available. Vulnerability-database scan: not available.

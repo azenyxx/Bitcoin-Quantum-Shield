@@ -1,0 +1,11 @@
+{
+  "descriptors": [
+    "pkh(5KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK)"
+  ],
+  "evidence": {
+    "source": "synthetic-cp8c"
+  },
+  "format": "bqs-shield-fixture/v1",
+  "synthetic": true,
+  "utxos": []
+}

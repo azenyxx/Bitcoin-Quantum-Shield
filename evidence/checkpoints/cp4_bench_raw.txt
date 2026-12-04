@@ -1,0 +1,8 @@
+BENCH spk_bytes=532 legacy_sighash_ns=2118.43 copy+FindAndDelete_ns=423.063
+BENCH spk_bytes=2356 legacy_sighash_ns=7122.41 copy+FindAndDelete_ns=1607.33
+BENCH spk_bytes=4636 legacy_sighash_ns=14468.4 copy+FindAndDelete_ns=3209.67
+BENCH spk_bytes=9956 legacy_sighash_ns=30520.5 copy+FindAndDelete_ns=6326.77
+BENCH ecdsa_recover(scalar-mult class)_ns=33842.6 ok=20000
+BENCH candidate_test(point_add+affine+serialize+SHA256+DERcheck)_ns=2353.93 der_hits=0
+BENCH sha256_33B_ns=252.831
+BENCH python_hashlib_sha256_MBps=1693

@@ -1,0 +1,11 @@
+BQS Shield DRY-RUN migration estimate (NOT a transaction)
+RESEARCH PROTOTYPE - not a wallet. Risk categories are evidence-based classifications, not attack probabilities. Hash-hidden outputs reduce long-exposure risk only; spending any classical output reveals quantum-vulnerable authorization data before confirmation. No complete post-quantum protection is provided.
+inputs=4 total=890000 sat weight=1908 WU vsize=477 vB fee=2385 sat destination=500000 sat change=387615 sat dropped_to_fee=0 sat conservation=true
+  excluded ba8ac572305c930d6bb30fc6cb7d953304740462665cb18df3c26cbde92f0067:0 (Ineligible: WitnessUnknown)
+  ! Spending a classical UTXO reveals its public key/script BEFORE confirmation (publication window).
+  ! Once practical quantum key recovery exists, no migration of exposed classical outputs can be promised safe.
+  ! Consolidating inputs links them and discloses all their keys in one transaction.
+  ! The hash-hidden destination is protected only until it is itself spent; never reuse it.
+  ! A reorganisation or stuck transaction extends the exposure window; rebroadcast the identical transaction, never a re-signed variant with new keys exposed.
+  ! This is an ESTIMATE, not a signed or valid transaction; Shield never signs or broadcasts.
+  ! Shield provides no post-quantum authorization; BQS Native/PQB outputs are not used.

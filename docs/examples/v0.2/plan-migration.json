@@ -1,0 +1,114 @@
+{
+  "format": "bqs-shield-plan/v2",
+  "warning": "RESEARCH PROTOTYPE - not a wallet. Risk categories are evidence-based classifications, not attack probabilities. Hash-hidden outputs reduce long-exposure risk only; spending any classical output reveals quantum-vulnerable authorization data before confirmation. No complete post-quantum protection is provided.",
+  "plan_status": "READY_DRY_RUN_ESTIMATE",
+  "dry_run": true,
+  "is_transaction": false,
+  "input_sha256": "12aa112b8f252a9d83792bc6fc60c03e18a6b48cb576e67cf12f180978382f49",
+  "fee_rate_sat_per_vb": 5,
+  "destination_policy": {
+    "role": "destination",
+    "script_type": "P2WPKH",
+    "policy": "single-key (key hash)",
+    "key_independence": "NOT_ESTABLISHED_HASH_LEVEL_ONLY",
+    "keys": 1
+  },
+  "change_policy": {
+    "role": "change",
+    "script_type": "P2WSH",
+    "policy": "single-key CHECKSIG script",
+    "key_independence": "ESTABLISHED_AGAINST_SUPPLIED_EVIDENCE",
+    "keys": 1
+  },
+  "selected_inputs": [
+    {
+      "outpoint": "39222021af53c8e68ed6bb6b071e8ea549a79417a07c7a5765c1bac401652c5b:0",
+      "amount_sat": 90000,
+      "script_type": "P2SH",
+      "risk": "CONDITIONAL",
+      "est_weight_wu": 604,
+      "segwit": false,
+      "estimate_basis": "known redeem script (single key)"
+    },
+    {
+      "outpoint": "57572f49b10d0a2a34494af58009ff9c5bd4f1be1447c626f7fa56707f60bbd1:0",
+      "amount_sat": 400000,
+      "script_type": "P2TR",
+      "risk": "CRITICAL",
+      "est_weight_wu": 231,
+      "segwit": true,
+      "estimate_basis": "key-path; Schnorr sig <= 65 B incl. sighash"
+    },
+    {
+      "outpoint": "61c9dc1b2694a08eabd5a50ab790721e0f339b03c340a8918aeb1cca1d1bdc97:0",
+      "amount_sat": 100000,
+      "script_type": "P2PK",
+      "risk": "CRITICAL",
+      "est_weight_wu": 460,
+      "segwit": false,
+      "estimate_basis": "exact template: push(ECDSA sig <= 73 B)"
+    },
+    {
+      "outpoint": "ad6859e02de046f8a9b81a40c2e86f38ab6facfe09a7ec3b9f22981d32c549be:0",
+      "amount_sat": 300000,
+      "script_type": "P2WPKH",
+      "risk": "CONDITIONAL",
+      "est_weight_wu": 273,
+      "segwit": true,
+      "estimate_basis": "compressed key (required by standardness policy for P2WPKH spends); ECDSA sig <= 73 B"
+    }
+  ],
+  "excluded_inputs": [
+    {
+      "outpoint": "ba8ac572305c930d6bb30fc6cb7d953304740462665cb18df3c26cbde92f0067:0",
+      "reason": "Ineligible: WitnessUnknown"
+    }
+  ],
+  "outputs": [
+    {
+      "role": "destination",
+      "script_type": "P2WPKH",
+      "script_pubkey": "0014206870f026411f8e4e833d812ee3698f11cf6dd3",
+      "amount_sat": 500000,
+      "dust_threshold_sat": 294
+    },
+    {
+      "role": "change",
+      "script_type": "P2WSH",
+      "script_pubkey": "002040c7af06fcf7d324513bfc55cda235951836e9c05980d867a13ffcf61ce9f068",
+      "amount_sat": 387615,
+      "dust_threshold_sat": 330
+    }
+  ],
+  "total_input_sat": 890000,
+  "weight_kind": "UPPER_BOUND_ESTIMATE",
+  "estimated_weight_wu": 1908,
+  "estimated_vsize_vb": 477,
+  "relay_policy_limit_wu": 400000,
+  "estimated_fee_sat": 2385,
+  "destination_amount_sat": 500000,
+  "change_amount_sat": 387615,
+  "change_dropped_to_fee_sat": 0,
+  "conservation_holds": true,
+  "dust_policy": "Bitcoin Core GetDustThreshold with dustRelayFee 3000 sat/kvB (relay policy, not consensus)",
+  "estimation_uncertainty": [
+    "upper bound: ECDSA signatures assumed 73 B incl. sighash (low-R signatures are smaller)",
+    "P2PKH keys absent from evidence assumed uncompressed (65 B)",
+    "P2WPKH/P2SH-P2WPKH keys compressed (standardness policy)",
+    "Schnorr signatures assumed 65 B",
+    "P2SH/P2WSH only for known single-key, multisig and P2SH-P2WPKH scripts; unknown templates are excluded, never estimated"
+  ],
+  "consensus_vs_policy": [
+    "consensus: block weight <= 4000000 WU; each output and the output sum within [0, MAX_MONEY]; sum(outputs) <= sum(inputs)",
+    "relay policy (not consensus): standard tx weight <= 400000 WU - Shield REJECTS larger plans (PLAN_OVERWEIGHT); dust thresholds per Core GetDustThreshold"
+  ],
+  "migration_warnings": [
+    "Spending a classical UTXO reveals its public key/script BEFORE confirmation (publication window).",
+    "Once practical quantum key recovery exists, no migration of exposed classical outputs can be promised safe.",
+    "Consolidating inputs links them and discloses all their keys in one transaction.",
+    "The hash-hidden destination is protected only until it is itself spent; never reuse it.",
+    "A reorganisation or stuck transaction extends the exposure window; rebroadcast the identical transaction, never a re-signed variant with new keys exposed.",
+    "This is an ESTIMATE, not a signed or valid transaction; Shield never signs or broadcasts.",
+    "Shield provides no post-quantum authorization; BQS Native/PQB outputs are not used."
+  ]
+}

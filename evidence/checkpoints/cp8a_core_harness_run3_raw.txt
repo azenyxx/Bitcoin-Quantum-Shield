@@ -1,0 +1,86 @@
+PASS CP6:IN:REF256-valid verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=0 sigv=1 core_ser=1 weight=30321 ms=0.79256
+PASS CP6:TX:REF256-tx1 verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=0 sigv=1 core_ser=1 weight=30321 ms=0.677561
+PASS CP6:IN:REF256-badsig verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=0 sigv=1 core_ser=1 weight=30321 ms=0.647418
+PASS CP6:IN:REF256-amount verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=0 sigv=1 core_ser=1 weight=30321 ms=0.620076
+PASS CP6:IN:H320-valid verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=30361 ms=0.683387
+PASS CP6:TX:H320-tx1 verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=30361 ms=0.665732
+PASS CP6:IN:H320-badsig verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=30361 ms=0.683174
+PASS CP6:IN:H320-recipient verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=30361 ms=0.628105
+PASS CP6:IN:H320-amount verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=30361 ms=0.637747
+PASS CP6:IN:H320-spent-amount verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=30361 ms=0.652201
+PASS CP6:IN:H320-path-tampered verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=0 core_ser=1 weight=30361 ms=0.031083
+PASS CP6:IN:H320-width32-proof verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=0 core_ser=1 weight=30353 ms=0.029382
+PASS CP6:IN:H320-missing-item verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=0 core_ser=1 weight=566 ms=0.004886
+PASS CP6:IN:H320-extra-item verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=0 core_ser=1 weight=30363 ms=0.02907
+PASS CP6:IN:H320-program39 verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=0 sigv=0 core_ser=1 weight=30361 ms=0.05386
+PASS CP6:IN:H320-unknown-leafver verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=0 core_ser=1 weight=30321 ms=0.030949
+PASS CP6:IN:H320-unknown-alg verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=0 core_ser=1 weight=30321 ms=0.054682
+PASS CP6:IN:H320-valid-128s-forbidden verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=0 core_ser=1 weight=8353 ms=0.011601
+PASS CP6:IN:XPROFILE-320sig-in-256tree verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=0 sigv=1 core_ser=1 weight=30321 ms=0.658131
+PASS CP6:IN:XPROFILE-256sig-in-320tree verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=30361 ms=0.632631
+PASS CP6:TX:H320-tx2-both-native verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=2 core_ser=1 weight=60432 ms=1.35056
+PASS CP6:IN:H320-tx2-input1 verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=60432 ms=0.666726
+PASS CP6:IN:H320-cross-input-replay verdict=INVALID[in1:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=60432 ms=0.69575
+PASS CP6:TX:H320-tx2-second-input-bad verdict=INVALID[in1:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=2 core_ser=1 weight=60432 ms=1.30745
+PASS CP6:IN:H320-tx2-first-input-still-ok verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=60432 ms=0.718306
+PASS CP6:IN:H320-other-spent-amount verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=60432 ms=0.7164
+PASS CP6:TX:H320-mixed-native+p2wsh verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=30528 ms=0.623762
+PASS CP6:TX:H320-mixed-conventional-bad verdict=INVALID[in1:Witness program hash mismatch ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=30528 ms=0.63692
+PASS N8A:valid-2in verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=2 core_ser=1 weight=60432 ms=1.29582
+PASS N8A:invalid-signature verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=60432 ms=0.691047
+PASS N8A:modified-recipient verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=60432 ms=0.708778
+PASS N8A:modified-amount verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=60432 ms=0.680776
+PASS N8A:cross-input-replay verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=60432 ms=0.658352
+PASS N8A:mixed-conventional-native-good verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=30528 ms=0.647144
+PASS N8A:mixed-conventional-bad(conventional failure, not PQ) verdict=INVALID[in1:Witness program hash mismatch ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=30528 ms=0.660989
+PASS N8A:proof-depth-32 verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=31603 ms=0.696159
+PASS N8A:proof-depth-33 verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=0 core_ser=1 weight=31643 ms=0.03155
+PASS N8A:reference-profile-in-320-only-mode verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=0 sigv=0 core_ser=1 weight=30321 ms=0.028057
+PASS N8A:reference-profile-in-research-mode verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=0 sigv=1 core_ser=1 weight=30321 ms=0.629684
+PASS SCALE:k1 verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=30361 ms=0.656023
+PASS C03-core parallel determinism (threads 1/2/k, 3 reps) k1 
+PASS C07-core op counts k1: core_ser=1 ctx_create=1 rust_parse=1 txctx=1 sigv=k k=1
+PASS SCALE:k1-last-invalid verdict=INVALID[in0:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=30361 ms=0.648291
+PASS C03-core parallel determinism (threads 1/2/k, 3 reps) k1-last-invalid 
+PASS SCALE:k2 verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=2 core_ser=1 weight=60432 ms=1.32255
+PASS C03-core parallel determinism (threads 1/2/k, 3 reps) k2 
+PASS C07-core op counts k2: core_ser=1 ctx_create=1 rust_parse=1 txctx=1 sigv=k k=2
+PASS SCALE:k2-last-invalid verdict=INVALID[in1:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=2 core_ser=1 weight=60432 ms=1.33387
+PASS C03-core parallel determinism (threads 1/2/k, 3 reps) k2-last-invalid 
+PASS SCALE:k4 verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=4 core_ser=1 weight=120574 ms=3.10261
+PASS C03-core parallel determinism (threads 1/2/k, 3 reps) k4 
+PASS C07-core op counts k4: core_ser=1 ctx_create=1 rust_parse=1 txctx=1 sigv=k k=4
+PASS SCALE:k4-last-invalid verdict=INVALID[in3:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=4 core_ser=1 weight=120574 ms=3.59104
+PASS C03-core parallel determinism (threads 1/2/k, 3 reps) k4-last-invalid 
+PASS SCALE:k8 verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=8 core_ser=1 weight=240858 ms=7.1834
+PASS C03-core parallel determinism (threads 1/2/k, 3 reps) k8 
+PASS C07-core op counts k8: core_ser=1 ctx_create=1 rust_parse=1 txctx=1 sigv=k k=8
+PASS SCALE:k8-last-invalid verdict=INVALID[in7:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=8 core_ser=1 weight=240858 ms=6.35049
+PASS C03-core parallel determinism (threads 1/2/k, 3 reps) k8-last-invalid 
+PASS SCALE:k16 verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=16 core_ser=1 weight=481426 ms=11.0115
+PASS C03-core parallel determinism (threads 1/2/k, 3 reps) k16 
+PASS C07-core op counts k16: core_ser=1 ctx_create=1 rust_parse=1 txctx=1 sigv=k k=16
+PASS SCALE:k16-last-invalid verdict=INVALID[in15:unknown error ] expect=INVALID ctx_create=1 rust_parse=1 txctx=1 sigv=16 core_ser=1 weight=481426 ms=14.5209
+PASS C03-core parallel determinism (threads 1/2/k, 3 reps) k16-last-invalid 
+PASS C02-core missing provider (stock checker) fails closed - no anyone-can-spend fallback unknown error
+PASS C02-core provider with NULL context fails closed unknown error
+PASS B07-core stale context (ctx of another tx) rejected unknown error
+PASS B04-core context from altered spent-output set rejected 
+PASS B02-core valid 2-input spend with one shared context 
+PASS W01 P2SH-wrapped v3 is NOT BQS-protected: consensus accepts garbage witness, BQS verifier never invoked sigv=0
+PASS W02 P2SH-wrapped v3 rejected by policy flag DISCOURAGE_UPGRADABLE_WITNESS_PROGRAM (policy, not consensus) Witness version reserved for soft-fork upgrades
+PASS D01 valid native spend accepted with UTXO-provided prevouts 
+PASS D07 missing input rejected; UTXO unchanged bad-txns-inputs-missingorspent
+PASS D08 double spend after connect rejected bad-txns-inputs-missingorspent
+PASS E01 disconnect restores exact UTXO set 
+PASS E02 revalidation after disconnect accepted 
+PASS E03 restart EMULATION (UTXO serialize/reload) consistent not a node restart
+PASS D09 duplicate input rejected (Core CheckTransaction) CheckTransaction:bad-txns-inputs-duplicate
+PASS D10a invalid amount > MAX_MONEY rejected (CheckTransaction) CheckTransaction:bad-txns-vout-toolarge
+PASS D10b negative amount rejected (CheckTransaction) CheckTransaction:bad-txns-vout-negative
+PASS D10c value creation rejected by PQ authorization (outputs changed -> signature invalid) in0:unknown error in1:unknown error 
+PASS D12 block with invalid PQ authorization rejected at block validation (no mempool involved); UTXO unchanged in0:unknown error 
+PASS D13 block with valid mixed + multi-input native spends connected; UTXO updated 
+PASS D11 emulated block weight limit enforced before script validation bad-blk-weight 4332834 k16_weight=481426 policy_std_limit=400000
+RESOURCE VmHWM:	   13860 kB
+SUMMARY total=84 pass=84

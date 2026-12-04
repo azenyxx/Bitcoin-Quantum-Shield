@@ -1,0 +1,13 @@
+BENCH6 env: single thread, release; varied messages (distinct locktimes => distinct BQSAM messages and signatures)
+BENCH6 BQS-256-REFERENCE sign_ms med=581.3 p95=668.3 (n=6) | verify_valid_ms med=0.793 p95=1.162 (n=30, 6 distinct msgs) | verify_invalid_sig_ms med=0.650 p95=0.998 (n=18) | malformed_len_ms med=0.0003 p95=0.0005 (n=120) | msg_prep_us med=0.17 p95=0.31
+BENCH6 BQS-320-HIGH sign_ms med=539.6 p95=549.3 (n=6) | verify_valid_ms med=0.734 p95=0.811 (n=30, 6 distinct msgs) | verify_invalid_sig_ms med=0.718 p95=0.790 (n=18) | malformed_len_ms med=0.0007 p95=0.0010 (n=120) | msg_prep_us med=0.69 p95=1.37
+BENCH6 merkle depth=0 verify_us: 320-profile=0.30 256-profile=0.27
+BENCH6 merkle depth=8 verify_us: 320-profile=2.62 256-profile=2.10
+BENCH6 merkle depth=32 verify_us: 320-profile=10.15 256-profile=7.56
+BENCH6 scale k= 1 inputs: sign_total_ms=536 verify_tx_ms=0.74 (0.743/input) | prep_us v2_recompute=5.2 v2_cached_ctx=1.9 v1_full=2.1 (v1 bytes hashed by SLH-DSA=253) | base=113 total=30022 weight=30361 vsize=7591 spent_ctx_bytes_not_in_weight=54
+BENCH6 scale k= 2 inputs: sign_total_ms=1079 verify_tx_ms=1.43 (0.715/input) | prep_us v2_recompute=6.3 v2_cached_ctx=1.8 v1_full=2.7 (v1 bytes hashed by SLH-DSA=694) | base=154 total=59970 weight=60432 vsize=15108 spent_ctx_bytes_not_in_weight=108
+BENCH6 scale k= 4 inputs: sign_total_ms=2242 verify_tx_ms=2.93 (0.733/input) | prep_us v2_recompute=6.5 v2_cached_ctx=1.3 v1_full=2.5 (v1 bytes hashed by SLH-DSA=2140) | base=236 total=119866 weight=120574 vsize=30144 spent_ctx_bytes_not_in_weight=216
+BENCH6 scale k= 8 inputs: sign_total_ms=4104 verify_tx_ms=6.70 (0.837/input) | prep_us v2_recompute=18.1 v2_cached_ctx=2.0 v1_full=4.0 (v1 bytes hashed by SLH-DSA=7288) | base=400 total=239658 weight=240858 vsize=60215 spent_ctx_bytes_not_in_weight=432
+BENCH6 scale k=16 inputs: sign_total_ms=8938 verify_tx_ms=11.09 (0.693/input) | prep_us v2_recompute=41.4 v2_cached_ctx=2.9 v1_full=6.1 (v1 bytes hashed by SLH-DSA=26608) | base=728 total=479242 weight=481426 vsize=120357 spent_ctx_bytes_not_in_weight=864
+BENCH6 BIP340-Schnorr(k256) varied-msg verify_ms med=0.0453 p95=0.0603 (n=500)
+BENCH6 VmHWM:     3836 kB

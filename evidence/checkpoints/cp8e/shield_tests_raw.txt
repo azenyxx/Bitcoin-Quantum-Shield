@@ -1,0 +1,95 @@
+   Compiling bqs-shield v0.1.0 (/home/claude/BQS/crates/bqs-shield)
+    Finished `release` profile [optimized] target(s) in 9.85s
+     Running unittests src/lib.rs (target/release/deps/bqs_shield-50fd880fd9aa1047)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/release/deps/bqs_shield-688caf53427072c2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cp7_regression_v3.rs (target/release/deps/cp7_regression_v3-e60dccb62ab5fea5)
+
+running 36 tests
+test a02_p2pkh_previously_exposed ... ok
+test a01_p2pk ... ok
+test a03_p2pkh_incomplete_history ... ok
+test a04_p2wpkh_previously_exposed ... ok
+test a05_p2wpkh_fresh_bounded ... ok
+test a06_p2sh_known_and_unknown ... ok
+test a08_p2tr ... ok
+test a09_unknown_witness ... ok
+test a07_p2wsh_known_and_unknown ... ok
+test a10_bqs_native_experimental ... ok
+test a11_malformed_and_unsupported ... ok
+test b01_missing_history_never_safe ... ok
+test b02_explicit_exposure_overrides ... ok
+test b04_key_reuse_without_reveal_is_high ... ok
+test b03_cross_type_reuse ... ok
+test b05_contradiction_reported ... ok
+test b06_unsupported_never_low ... ok
+test b07_rejects_non_synthetic_and_duplicates ... ok
+test c02_known_weight_p2wpkh ... ok
+test c01_valid_sweep_and_conservation ... ok
+test c04_insufficient_funds ... ok
+test c05_fee_exceeds_value ... ok
+test c03_partial_with_change_v3 ... ok
+test c06_overflow ... ok
+test c08_dust_output ... ok
+test c09_invalid_change ... ok
+test c10_change_below_dust_dropped_to_fee ... ok
+test c11_empty_selection_and_unsupported_input ... ok
+test c07_invalid_destinations ... ok
+test d01_no_network_or_broadcast_code ... ok
+test d02_cli_has_no_broadcast_or_key_options ... ok
+test d03_no_full_protection_claim ... ok
+test c12_conservation_property_nonvacuous ... ok
+test d05_policy_check_refuses_private_material_and_xpubs ... ok
+test d04_deterministic_reports ... ok
+test d06_policy_check_dataset_findings ... ok
+
+test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/cp8c.rs (target/release/deps/cp8c-d16b6c44d4f905c9)
+
+running 15 tests
+test f59_compressed_uncompressed_equivalence ... ok
+test f59_key_revealed_in_script_reused_in_other_type ... ok
+test f59_known_private_script_is_not_exposure ... ok
+test f59_xonly_and_negation_identity ... ok
+test f60_destination_policy ... ok
+test f61_destination_change_key_reuse ... ok
+test deterministic_versioned_json ... ok
+test f63_point_validation ... ok
+test f62_conservative_weights ... ok
+test f65_private_material_refused_without_echo ... ok
+test f66_public_api_gate ... ok
+test f67_multisig_semantics ... ok
+test f68_money_range_and_conservation ... ok
+test f64_standard_weight_boundary ... ok
+test f69_bounded_input ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests/cp8d_b.rs (target/release/deps/cp8d_b-55529b1e8062d7ed)
+
+running 6 tests
+test f84_segwit_v0_key_policy ... ok
+test f85_bare_multisig_and_unrecognized_scripts ... ok
+test f86_p2wsh_change_gate ... ok
+test f83_p2sh_redeem_script_limits ... ok
+test f87_no_free_form_echo ... ok
+test f88_typed_aggregate_bound ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+   Doc-tests bqs_shield
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

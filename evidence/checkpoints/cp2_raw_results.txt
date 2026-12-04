@@ -1,0 +1,131 @@
+== model_verification.py ==
+DER total=32B form=DER-only: log2(1/p)=45.4259  [EXACT]
+DER total=32B form=verify(recoverable): log2(1/p)=46.0116  [HEUR]
+DER total=20B form=DER-only: log2(1/p)=46.4254  [EXACT]
+DER total=20B form=verify(recoverable): log2(1/p)=46.8423  [HEUR]
+SINGLE-class filter cost = -log2(31/32) = 0.0458 bits  [EXACT]
+45.840 = 46.840 - log2(2) (m>=2: (x,+-y) indistinguishable); 3*45.840 = 137.52 SEC; /2 = 68.76 Grover  [arithmetic on upstream best case]
+recovery points by r (EXACT curve arithmetic): 1:2 2:4 3:2 4:4 5:0 6:4 7:2 8:2 9:2 10:0 11:2 12:2 13:2 14:2 15:2 16:4 17:0 18:2 19:2 20:4 21:0 22:4 23:0 24:0 25:2 26:2 27:2 28:2 29:2 30:2 31:0 32:2 33:2 34:0 35:2 36:2 37:2 38:4 39:4 40:0
+r=1: lift(1) on curve: True  lift(1+n) on curve: False  -> m_pin = pts*3 encodings = 6
+first r with 4 points: [2, 4, 6, 16, 20] -> m=4*3=12 (all encodings), 4*1=4 (OP_SIZE 33: compressed only)
+SEC(6,12,4) = 128.1076526994; QSEC = 64.0538263497  [EXACT given model]
+
+OWNER COST (expected; units separated). K: pin 12, R1 16, R2 16 [UPSTREAM CLAIM]
+  pin: candidate tests 2^45.426; digest evals (=EC scalar mults) 2^39.256; point additions ~ tests
+  R1: candidate tests 2^45.426; digest evals (=EC scalar mults) 2^37.841; point additions ~ tests
+  R2: candidate tests 2^45.426; digest evals (=EC scalar mults) 2^39.426; point additions ~ tests
+  total candidate tests 2^47.011; total digests 2^40.578
+  sum of 3 ~equal exponential stages: p50=0.89x p95=2.10x p99=2.80x mean
+  @ 4.7e+09 tests/s/RTX4090 [UPSTREAM CLAIM]: mean 8.38 GPU-h
+  @ 6.4e+09 tests/s/RTX4090 [UPSTREAM CLAIM]: mean 6.15 GPU-h
+
+C(109,8)=2^38.47; C(101,9)=2^40.93; needed per round ~2^37.84 (R1) / 2^39.43 (R2)
+
+== core jobs/tx index ==
+SKIP pqb-lock-real-puzzles.hex IndexError index out of range
+TX main-0b2b0ea10d58adf4e35e6010ad345d53ff0 txid 0b2b0ea10d58adf4 size 1508 vsize 1508 weight 6032 segwit False txid_matches_filename True
+TX main-305a24ffea912b9cf428f29ebf952321c96 txid 305a24ffea912b9c size 1403 vsize 1321 weight 5282 segwit True txid_matches_filename True
+TX main-43d8d42e3c2b986cd3791eae6ee09775eab txid 43d8d42e3c2b986c size 10125 vsize 10044 weight 40173 segwit True txid_matches_filename True
+TX main-7bad128d9968b6256977061ea896b838fd2 txid 7bad128d9968b625 size 4867 vsize 4786 weight 19141 segwit True txid_matches_filename True
+TX main-ff70bb3068c8692e391c3f8481187243659 txid ff70bb3068c8692e size 10125 vsize 10044 weight 40173 segwit True txid_matches_filename True
+TX regtest-32ddded68e0b202bd01a8e190569920a txid 32ddded68e0b202b size 1509 vsize 1509 weight 6036 segwit False txid_matches_filename True
+TX regtest-d6ac5e288bdcd050c0f5e8436fe331c4 txid d6ac5e288bdcd050 size 4898 vsize 4817 weight 19265 segwit True txid_matches_filename True
+TX testnet4-cab358a3d8b08341ebaf38172b09e0f txid cab358a3d8b08341 size 4868 vsize 4786 weight 19142 segwit True txid_matches_filename True
+TX legacy-4887-lock-4dc28fb1.hex txid 4dc28fb1ad54ed5b size 5059 vsize 4977 weight 19906 segwit True txid_matches_filename False
+TX legacy-4887-spend-d85acaef.hex txid d85acaefef4a4b82 size 1566 vsize 1566 weight 6264 segwit False txid_matches_filename False
+TX legacy-4908-lock-0c3e8dfd.hex txid 0c3e8dfd332e35f6 size 5080 vsize 4998 weight 19990 segwit True txid_matches_filename False
+TX legacy-4908-spend-3b53187f.hex txid 3b53187f7596428e size 1606 vsize 1606 weight 6424 segwit False txid_matches_filename False
+
+== core verification results ==
+JOB original main-0b2b0ea10d58adf4e35e6010a in 0 spk_len 4696 RESULT VALID err=No error flags=consensus legacy_sigops_spk=45 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=4696
+JOB original main-0b2b0ea10d58adf4e35e6010a in 0 spk_len 4696 RESULT INVALID err=Signature hash type missing or not understood flags=standard legacy_sigops_spk=45 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=4696
+JOB original main-0b2b0ea10d58adf4e35e6010a in 0 spk_len 4696 RESULT INVALID err=Signature hash type missing or not understood flags=standard_minus_constscriptcode legacy_sigops_spk=45 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=4696
+JOB original main-0b2b0ea10d58adf4e35e6010a in 0 spk_len 4696 RESULT INVALID err=Signature hash type missing or not understood flags=standard_minus_nullfail_constscriptcode legacy_sigops_spk=45 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=4696
+JOB original main-305a24ffea912b9cf428f29eb in 0 spk_len 22 RESULT VALID err=No error flags=consensus legacy_sigops_spk=0 accurate_sigops_spk=0 sigops_scriptSig=0 spk_bytes=22
+JOB original main-305a24ffea912b9cf428f29eb in 0 spk_len 22 RESULT VALID err=No error flags=standard legacy_sigops_spk=0 accurate_sigops_spk=0 sigops_scriptSig=0 spk_bytes=22
+JOB original main-305a24ffea912b9cf428f29eb in 0 spk_len 22 RESULT VALID err=No error flags=standard_minus_constscriptcode legacy_sigops_spk=0 accurate_sigops_spk=0 sigops_scriptSig=0 spk_bytes=22
+JOB original main-305a24ffea912b9cf428f29eb in 0 spk_len 22 RESULT VALID err=No error flags=standard_minus_nullfail_constscriptcode legacy_sigops_spk=0 accurate_sigops_spk=0 sigops_scriptSig=0 spk_bytes=22
+JOB original main-305a24ffea912b9cf428f29eb in 1 spk_len 9923 RESULT VALID err=No error flags=consensus legacy_sigops_spk=44 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=9923
+JOB original main-305a24ffea912b9cf428f29eb in 1 spk_len 9923 RESULT INVALID err=Signature is found in scriptCode flags=standard legacy_sigops_spk=44 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=9923
+JOB original main-305a24ffea912b9cf428f29eb in 1 spk_len 9923 RESULT INVALID err=Signature hash type missing or not understood flags=standard_minus_constscriptcode legacy_sigops_spk=44 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=9923
+JOB original main-305a24ffea912b9cf428f29eb in 1 spk_len 9923 RESULT INVALID err=Signature hash type missing or not understood flags=standard_minus_nullfail_constscriptcode legacy_sigops_spk=44 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=9923
+JOB original regtest-32ddded68e0b202bd01a8e in 0 spk_len 4696 RESULT VALID err=No error flags=consensus legacy_sigops_spk=42 accurate_sigops_spk=21 sigops_scriptSig=0 spk_bytes=4696
+JOB original regtest-32ddded68e0b202bd01a8e in 0 spk_len 4696 RESULT INVALID err=Signature is found in scriptCode flags=standard legacy_sigops_spk=42 accurate_sigops_spk=21 sigops_scriptSig=0 spk_bytes=4696
+JOB original regtest-32ddded68e0b202bd01a8e in 0 spk_len 4696 RESULT INVALID err=Stack size must be exactly one after execution flags=standard_minus_constscriptcode legacy_sigops_spk=42 accurate_sigops_spk=21 sigops_scriptSig=0 spk_bytes=4696
+JOB original regtest-32ddded68e0b202bd01a8e in 0 spk_len 4696 RESULT INVALID err=Stack size must be exactly one after execution flags=standard_minus_nullfail_constscriptcode legacy_sigops_spk=42 accurate_sigops_spk=21 sigops_scriptSig=0 spk_bytes=4696
+JOB original legacy-4887-spend-d85acaef.hex in 0 spk_len 4887 RESULT VALID err=No error flags=consensus legacy_sigops_spk=44 accurate_sigops_spk=23 sigops_scriptSig=0 spk_bytes=4887
+JOB original legacy-4887-spend-d85acaef.hex in 0 spk_len 4887 RESULT INVALID err=Signature hash type missing or not understood flags=standard legacy_sigops_spk=44 accurate_sigops_spk=23 sigops_scriptSig=0 spk_bytes=4887
+JOB original legacy-4887-spend-d85acaef.hex in 0 spk_len 4887 RESULT INVALID err=Signature hash type missing or not understood flags=standard_minus_constscriptcode legacy_sigops_spk=44 accurate_sigops_spk=23 sigops_scriptSig=0 spk_bytes=4887
+JOB original legacy-4887-spend-d85acaef.hex in 0 spk_len 4887 RESULT INVALID err=Signature hash type missing or not understood flags=standard_minus_nullfail_constscriptcode legacy_sigops_spk=44 accurate_sigops_spk=23 sigops_scriptSig=0 spk_bytes=4887
+JOB original legacy-4908-spend-3b53187f.hex in 0 spk_len 4908 RESULT VALID err=No error flags=consensus legacy_sigops_spk=45 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=4908
+JOB original legacy-4908-spend-3b53187f.hex in 0 spk_len 4908 RESULT INVALID err=Signature hash type missing or not understood flags=standard legacy_sigops_spk=45 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=4908
+JOB original legacy-4908-spend-3b53187f.hex in 0 spk_len 4908 RESULT INVALID err=Signature hash type missing or not understood flags=standard_minus_constscriptcode legacy_sigops_spk=45 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=4908
+JOB original legacy-4908-spend-3b53187f.hex in 0 spk_len 4908 RESULT INVALID err=Signature hash type missing or not understood flags=standard_minus_nullfail_constscriptcode legacy_sigops_spk=45 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=4908
+NEG value_minus_1sat 0b2b0ea1-value_minus_1sat.hex in 0 spk_len 4696 RESULT INVALID err=Script failed an OP_CHECKSIGVERIFY operation flags=consensus legacy_sigops_spk=45 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=4696
+NEG locktime_bitflip 0b2b0ea1-locktime_bitflip.hex in 0 spk_len 4696 RESULT INVALID err=Script failed an OP_CHECKSIGVERIFY operation flags=consensus legacy_sigops_spk=45 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=4696
+NEG recipient_spk_bitflip 0b2b0ea1-recipient_spk_bitflip in 0 spk_len 4696 RESULT INVALID err=Script failed an OP_CHECKSIGVERIFY operation flags=consensus legacy_sigops_spk=45 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=4696
+NEG scriptsig_mid_bitflip 0b2b0ea1-scriptsig_mid_bitflip in 0 spk_len 4696 RESULT INVALID err=Script number overflowed or is non-minimally encoded flags=consensus legacy_sigops_spk=45 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=4696
+NEG value_minus_1sat 305a24ff-value_minus_1sat.hex in 1 spk_len 9923 RESULT INVALID err=Script failed an OP_CHECKSIGVERIFY operation flags=consensus legacy_sigops_spk=44 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=9923
+NEG locktime_bitflip 305a24ff-locktime_bitflip.hex in 1 spk_len 9923 RESULT INVALID err=Script failed an OP_CHECKSIGVERIFY operation flags=consensus legacy_sigops_spk=44 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=9923
+NEG recipient_spk_bitflip 305a24ff-recipient_spk_bitflip in 1 spk_len 9923 RESULT INVALID err=Script failed an OP_CHECKSIGVERIFY operation flags=consensus legacy_sigops_spk=44 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=9923
+NEG scriptsig_mid_bitflip 305a24ff-scriptsig_mid_bitflip in 1 spk_len 9923 RESULT INVALID err=Non-canonical DER signature flags=consensus legacy_sigops_spk=44 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=9923
+NEG value_minus_1sat 32ddded6-value_minus_1sat.hex in 0 spk_len 4696 RESULT INVALID err=Script failed an OP_CHECKSIGVERIFY operation flags=consensus legacy_sigops_spk=42 accurate_sigops_spk=21 sigops_scriptSig=0 spk_bytes=4696
+NEG locktime_bitflip 32ddded6-locktime_bitflip.hex in 0 spk_len 4696 RESULT INVALID err=Script failed an OP_CHECKSIGVERIFY operation flags=consensus legacy_sigops_spk=42 accurate_sigops_spk=21 sigops_scriptSig=0 spk_bytes=4696
+NEG recipient_spk_bitflip 32ddded6-recipient_spk_bitflip in 0 spk_len 4696 RESULT INVALID err=Script failed an OP_CHECKSIGVERIFY operation flags=consensus legacy_sigops_spk=42 accurate_sigops_spk=21 sigops_scriptSig=0 spk_bytes=4696
+NEG scriptsig_mid_bitflip 32ddded6-scriptsig_mid_bitflip in 0 spk_len 4696 RESULT INVALID err=Attempted to use a disabled opcode flags=consensus legacy_sigops_spk=42 accurate_sigops_spk=21 sigops_scriptSig=0 spk_bytes=4696
+NEG value_minus_1sat d85acaef-value_minus_1sat.hex in 0 spk_len 4887 RESULT INVALID err=Script failed an OP_CHECKSIGVERIFY operation flags=consensus legacy_sigops_spk=44 accurate_sigops_spk=23 sigops_scriptSig=0 spk_bytes=4887
+NEG locktime_bitflip d85acaef-locktime_bitflip.hex in 0 spk_len 4887 RESULT INVALID err=Script failed an OP_CHECKSIGVERIFY operation flags=consensus legacy_sigops_spk=44 accurate_sigops_spk=23 sigops_scriptSig=0 spk_bytes=4887
+NEG recipient_spk_bitflip d85acaef-recipient_spk_bitflip in 0 spk_len 4887 RESULT INVALID err=Script failed an OP_CHECKSIGVERIFY operation flags=consensus legacy_sigops_spk=44 accurate_sigops_spk=23 sigops_scriptSig=0 spk_bytes=4887
+NEG scriptsig_mid_bitflip d85acaef-scriptsig_mid_bitflip in 0 spk_len 4887 RESULT INVALID err=Script failed an OP_EQUALVERIFY operation flags=consensus legacy_sigops_spk=44 accurate_sigops_spk=23 sigops_scriptSig=0 spk_bytes=4887
+NEG value_minus_1sat 3b53187f-value_minus_1sat.hex in 0 spk_len 4908 RESULT INVALID err=Script failed an OP_CHECKSIGVERIFY operation flags=consensus legacy_sigops_spk=45 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=4908
+NEG locktime_bitflip 3b53187f-locktime_bitflip.hex in 0 spk_len 4908 RESULT INVALID err=Script failed an OP_CHECKSIGVERIFY operation flags=consensus legacy_sigops_spk=45 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=4908
+NEG recipient_spk_bitflip 3b53187f-recipient_spk_bitflip in 0 spk_len 4908 RESULT INVALID err=Script failed an OP_CHECKSIGVERIFY operation flags=consensus legacy_sigops_spk=45 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=4908
+NEG scriptsig_mid_bitflip 3b53187f-scriptsig_mid_bitflip in 0 spk_len 4908 RESULT INVALID err=Script failed an OP_EQUALVERIFY operation flags=consensus legacy_sigops_spk=45 accurate_sigops_spk=24 sigops_scriptSig=0 spk_bytes=4908
+
+== multiplicity (Core VerifyScript) ==
+MULT r=1 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=2 recovery_points=4 consensus_accepted=12 compressed_only=4 strictenc_accepted=8
+MULT r=3 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=4 recovery_points=4 consensus_accepted=12 compressed_only=4 strictenc_accepted=8
+MULT r=5 recovery_points=0 consensus_accepted=0 compressed_only=0 strictenc_accepted=0
+MULT r=6 recovery_points=4 consensus_accepted=12 compressed_only=4 strictenc_accepted=8
+MULT r=7 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=8 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=9 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=10 recovery_points=0 consensus_accepted=0 compressed_only=0 strictenc_accepted=0
+MULT r=11 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=12 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=13 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=14 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=15 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=16 recovery_points=4 consensus_accepted=12 compressed_only=4 strictenc_accepted=8
+MULT r=17 recovery_points=0 consensus_accepted=0 compressed_only=0 strictenc_accepted=0
+MULT r=18 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=19 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=20 recovery_points=4 consensus_accepted=12 compressed_only=4 strictenc_accepted=8
+MULT r=21 recovery_points=0 consensus_accepted=0 compressed_only=0 strictenc_accepted=0
+MULT r=22 recovery_points=4 consensus_accepted=12 compressed_only=4 strictenc_accepted=8
+MULT r=23 recovery_points=0 consensus_accepted=0 compressed_only=0 strictenc_accepted=0
+MULT r=24 recovery_points=0 consensus_accepted=0 compressed_only=0 strictenc_accepted=0
+MULT r=25 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=26 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=27 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=28 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=29 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=30 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=31 recovery_points=0 consensus_accepted=0 compressed_only=0 strictenc_accepted=0
+MULT r=32 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=33 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=34 recovery_points=0 consensus_accepted=0 compressed_only=0 strictenc_accepted=0
+MULT r=35 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=36 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=37 recovery_points=2 consensus_accepted=6 compressed_only=2 strictenc_accepted=4
+MULT r=38 recovery_points=4 consensus_accepted=12 compressed_only=4 strictenc_accepted=8
+MULT r=39 recovery_points=4 consensus_accepted=12 compressed_only=4 strictenc_accepted=8
+MULT r=40 recovery_points=0 consensus_accepted=0 compressed_only=0 strictenc_accepted=0
+
+== trace accounting ==
+run0: ops_traced=62 max_off=1390 final_nOpCount=0 max_stack=62 max_top_elem=72
+run1: ops_traced=517 max_off=4695 final_nOpCount=199 max_stack=307 max_top_elem=41
+SPK: counted_ops_static_executed=180 unexecuted_counted=0 final_nOpCount=199 CHECKMULTISIG_key_increments=[(4174, 'CHECKMULTISIGVERIFY', 9), (4695, 'CHECKMULTISIG', 10)]
+SEQ DEPTH@0[n=1] p1 EQUALVERIFY DUP HASH160 p1 EQUALVERIFY CHECKSIGVERIFY@28[n=6] 0x6e CHECKSIGVERIFY@30[n=8] SHA256 p1 CHECKSIG@33[n=10] p13 ROLL p1 MIN ROLL p1 ROLL SHA1@293[n=15] EQUALVERIFY p237 ROLL DUP PICK p1 ROLL HASH160 EQUALVERIFY ROLL p1 ROLL DUP PICK p1 ROLL HASH160 EQUALVERIFY ROLL p1 ROLL DUP PICK p1 ROLL HASH160 EQUALVERIFY ROLL p1 ROLL DUP PICK p1 ROLL HASH160 EQUALVERIFY ROLL p1 ROLL DUP PICK p1 ROLL HASH160 EQUALVERIFY ROLL p1 ROLL DUP PICK p1 ROLL HASH160 EQUALVERIFY ROLL p1 ROLL DUP PICK p1 ROLL HASH160 EQUALVERIFY ROLL p1 ROLL DUP PICK p1 ROLL HASH160 EQUALVERIFY ROLL p1 ROLL p1 MIN ROLL p1 ROLL TUCK SHA1@4129[n=78] EQUALVERIFY p2 ROLL p1 ROLL p1 ROLL p1 ROLL p1 ROLL p1 ROLL p1 ROLL p1 ROLL p1 ROLL DUP SHA256 p1 CHECKSIG@4171[n=91] DROP p1 CHECKMULTISIGVERIFY@4174[n=102] p18 ROLL DUP PICK p1 ROLL RIPEMD160 EQUALVERIFY ROLL p1 ROLL DUP PICK p1 ROLL RIPEMD160 EQUALVERIFY ROLL p1 ROLL DUP PICK p1 ROLL RIPEMD160 EQUALVERIFY ROLL p1 ROLL DUP PICK p1 ROLL RIPEMD160 EQUALVERIFY ROLL p1 ROLL DUP PICK p1 ROLL RIPEMD160 EQUALVERIFY ROLL p1 ROLL DUP PICK p1 ROLL RIPEMD160 EQUALVERIFY ROLL p1 ROLL DUP PICK p1 ROLL RIPEMD160 EQUALVERIFY ROLL p1 ROLL DUP PICK p1 ROLL RIPEMD160 EQUALVERIFY ROLL p1 ROLL DUP PICK p1 ROLL RIPEMD160 EQUALVERIFY ROLL p1 ROLL p1 MIN ROLL p1 ROLL TUCK SHA1@4642[n=171] EQUALVERIFY p2 ROLL p1 ROLL p1 ROLL p1 ROLL p1 ROLL p1 ROLL p1 ROLL p1 ROLL p1 ROLL p1 ROLL SIZE p1 EQUALVERIFY DUP SHA256 p1 CHECKSIG@4692[n=187] DROP p1 CHECKMULTISIG@4695[n=199]

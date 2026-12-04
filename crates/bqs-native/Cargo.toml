@@ -1,0 +1,15 @@
+[package]
+name = "bqs-native"
+license = "MIT"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["rlib", "staticlib"]
+
+[dependencies]
+bqs-pqcrypto = { version = "0.1.0", path = "../bqs-pqcrypto" }
+hex = "0.4.3"
+k256 = { version = "0.14.0", features = ["schnorr"] }
+serde_json = "1.0.154"
+sha2 = "0.11.3"

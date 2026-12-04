@@ -1,0 +1,9 @@
+BQS-001 CP8D-A-R3 TEST RESULTS
+
+Model v6: {"passed": 8, "total": 8} (MODEL-OUTPUT-V6.md; run log cp8d-a-r3/model_v6_run.txt).
+  First run aborted with decimal.InvalidOperation: quantizing to 30 places exceeded the default 28-digit context; no results were written (cp8d-a-r3/model_v6_run1_quantize_error.txt). Fixed by quantizing in an explicit 400-digit context.
+  Checks: F-121 round-trip and lower<=upper; v5 upper preserved; v5 lower inward truncations identified (7/8); malformed intervals rejected (4/4); A1 opening table; entropy thresholds; A1 budget INCOMPLETE; historical v5 rerun byte-identical (v4..v1 transitively).
+Strict JSON parse: OK. Frozen sources and models v1-v5 vs c6f0876: 0 diff lines.
+Sources: CFHL arXiv 2010.11658v4 and ePrint 2020/1305: ABSTRACT ONLY.
+Not executed: Native/Shield suites (unchanged), Core, EasyCrypt.
+Reproduce: python3 -I research/mathematics/bqs_qsec_models_v6.py <out.json> <out.md> evidence/checkpoints research/mathematics

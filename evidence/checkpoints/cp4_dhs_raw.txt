@@ -1,0 +1,6 @@
+spk_bytes=84 counted_static_ops=3 (IF, ENDIF, CHECKMULTISIG) table_entries=8 table_in_non_executed_branch=True
+CONTROL honest distinct {D1..D4}: RESULT VALID err=No error z= c7cd1f40de013a6d
+MULTISETS of size 4 over 4 revealed items: tried=35 consensus_VALID=35 distinct_digests=15 (expected 2^4-1=15)
+  every digest corresponds to exactly one deletion SET: True
+FILLER (D1,D2,D3,+non-table DER sig): RESULT VALID err=No error | digest equals {D1,D2,D3}-subset digest: True
+NON-EXECUTED-BRANCH deletion changes digest (z{D1} != z{filler}): True

@@ -1,0 +1,15 @@
+276d7a25c4f520f47764ad8c1c05a1f7c0bbbb37979dc459ea8147cceb82c954  ./.gitignore
+2e04036ad00f133982e4a5860745ecd823ad94072504bfb16e1640dc0a87854a  ./README.md
+5be40a0b15ef83b7a12bbc021f325fabdd1b5c9875ca39f4befefb77c0e5b343  ./evidence/checkpoints/CP1-REPORT.md
+430bc1f7d5e69d927fb6a96300a3907cbc68e69ee7b11c950b8f4053f4e60675  ./evidence/checkpoints/CP1-TEST-RESULTS.txt
+395c421b78c1e7570710ccd16cc5f7773d80803a2fbfcfc97605fc559ae019c7  ./reference/python/__pycache__/der_probability.cpython-313.pyc
+56bc18c26e7e2ec8c6558c9fc027debc1bf64577508881c783854927ce1a7064  ./reference/python/der_probability.py
+5937e3ee8cfb98bbd0baa871a0d48b33d6fc55ab09da34ec237d2dd3d510ea8a  ./reference/python/sec_model.py
+87b8f105a681d06a5b35dc3c545ce1aa8f6585070153aea4311e1ec64ceb3ec1  ./research/baseline/BASELINE.md
+4d610d4ca657cbf10251bccbecc071da02a7f0fce722cdccead056f4b782a064  ./research/candidates/CANDIDATE-MATRIX.md
+1c599689f2f971dedcdcca5e4f33f4ab992517590d7972c46add90e0071143a5  ./research/mathematics/128-BIT-FEASIBILITY.md
+8e950503df1080e797928f6fdebe296a333944025f099db25f073e40bcb27fea  ./research/mathematics/PQB-SECURITY-ANALYSIS.md
+9b4eb25630d0ad3d47a438e5b2ec8efbb61d641b71d8a0a6574ae00584ac4c00  ./research/threat-model/THREAT-MODEL-V0.1.md
+4e9901026d1f479c05b3c732a94a77941a8cebf6b7b76e53ddc20710355d0490  ./scripts/fixture_check.py
+c0c9b45d0d53ab74079445b07095574ad9e3f39caa3a1ba014242a47e8fdf18f  ./scripts/opcount.py
+third_party/pqb git HEAD e99da3d2ed5d7e248bfdadb6f935ca837214572d clean=yes

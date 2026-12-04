@@ -1,0 +1,10 @@
+s17_p2sh_16of16_over_520           plan         | v0.2 rc=0 PLAN weight=443
+                                                | v0.3 rc=4 ERROR INVALID_DESTINATION UNSPENDABLE (consensus): P2SH redeemScript exceeds the 520-b
+s18_p2wsh_uncompressed_key         plan         | v0.2 rc=0 PLAN weight=487
+                                                | v0.3 rc=4 ERROR INVALID_DESTINATION UNSUPPORTED_DESTINATION_POLICY (relay policy WITNESS_PUBKEYT
+s19_bare_multisig_key_reuse        scan         | v0.2 rc=0 risks=UNSUPPORTED,CONDITIONAL source=synthetic-cp8c
+                                                | v0.3 rc=0 risks=UNSUPPORTED,CRITICAL source=declared source (sha256:b488ad304096cd59
+s20_source_privacy                 scan         | v0.2 rc=0 risks=CONDITIONAL source=SECRETSYNTH-private-note [ECHOES INPUT]
+                                                | v0.3 rc=0 risks=CONDITIONAL source=declared source (sha256:23fc5c06d2ae18c2
+s21_unrecognized_revealed_script   policy-check | v0.2 rc=0 findings=EXPOSED_CLASSICAL_KEY
+                                                | v0.3 rc=0 findings=POSSIBLE_KEY_IN_UNRECOGNIZED_SCRIPT

@@ -1,0 +1,489 @@
+{
+  "format": "bqs-shield-report/v2",
+  "warning": "RESEARCH PROTOTYPE - not a wallet. Risk categories are evidence-based classifications, not attack probabilities. Hash-hidden outputs reduce long-exposure risk only; spending any classical output reveals quantum-vulnerable authorization data before confirmation. No complete post-quantum protection is provided.",
+  "synthetic": true,
+  "input_sha256": "d801eb680acf6d4a2bc9d4c46d6a275e6ea64dcbaeb0e6c90eb9814afbe92d1c",
+  "assumptions": [
+    "A_q: adversary can recover secp256k1 private keys from public keys (Shor); no timing assumption is made",
+    "NOT_OBSERVED_EXPOSED never proves non-exposure; evidence is only what the fixture supplies",
+    "Hash-hidden protection is conditional and ends when the key/script is revealed",
+    "P2TR output keys are exposed by construction; a NUMS internal key does not remove key-path exposure",
+    "Categories are classifications, not probabilities of attack; no market data is used",
+    "Key identity is the x-coordinate of a validated point: exposure of P covers both encodings and the negation -P",
+    "revealed_* evidence is public disclosure; known_scripts is private wallet metadata and is NOT treated as exposure"
+  ],
+  "summary_count": {
+    "CONDITIONAL": 3,
+    "CRITICAL": 4,
+    "HIGH": 1,
+    "UNKNOWN": 3,
+    "UNSUPPORTED": 5
+  },
+  "summary_sat": {
+    "CONDITIONAL": 470000,
+    "CRITICAL": 820000,
+    "HIGH": 500000,
+    "UNKNOWN": 280000,
+    "UNSUPPORTED": 35000
+  },
+  "contradictions": [
+    "20b162c067a7d7001717bec363de04c198cd63c6030316feb0197536b8d0941f:0: history 'none' but exposure evidence present; exposure evidence takes precedence"
+  ],
+  "assessments": [
+    {
+      "outpoint": "20b162c067a7d7001717bec363de04c198cd63c6030316feb0197536b8d0941f:0",
+      "amount_sat": 100000,
+      "script_type": "P2PK",
+      "exposure": "CONFIRMED_EXPOSED",
+      "exposure_provenance": [
+        "p2pk_output"
+      ],
+      "evidence_source": "synthetic-cp7-example",
+      "evidence_completeness": "NONE",
+      "evidence_notes": [
+        "public key is in the locking script"
+      ],
+      "risk": "CRITICAL",
+      "confidence": "HIGH",
+      "multisig": null,
+      "risk_dimensions": {
+        "long_exposure": "EXPOSED_NOW: classical public key (or an authorization key) is known; under the A_q model (Shor) the key is recoverable while funds remain",
+        "short_exposure": "PUBLICATION_WINDOW: any spend reveals the key/script before confirmation; a sufficiently fast A_q could race the spend",
+        "post_disclosure": "AFTER_SPEND: outputs sharing the same key (any encoding) or script become CONFIRMED_EXPOSED",
+        "migration": "MIGRATION_SPEND_REVEALS_KEY: the migration transaction itself discloses the classical key; only safe while key recovery is slower than confirmation",
+        "recovery_reorg": "REORG_OR_STUCK_TX: reorganisation or a stuck migration extends the exposure window; rebroadcast the identical transaction"
+      },
+      "migration_eligibility": "ELIGIBLE",
+      "limitations": [
+        "Evidence limited to the supplied fixture; not blockchain-complete"
+      ],
+      "recommended_action": "PRIORITISE_MIGRATION: move to a fresh, never-reused hash-hidden output (risk reduction only); accept the publication-window risk"
+    },
+    {
+      "outpoint": "789324fc966095d43ea7ad6494cc63d42deaa57e138a25342fec021152d924c8:0",
+      "amount_sat": 200000,
+      "script_type": "P2PKH",
+      "exposure": "CONFIRMED_EXPOSED",
+      "exposure_provenance": [
+        "revealed_pubkey"
+      ],
+      "evidence_source": "synthetic-cp7-example",
+      "evidence_completeness": "COMPLETE",
+      "evidence_notes": [
+        "key (any encoding, either point parity) publicly exposed via: revealed_pubkey"
+      ],
+      "risk": "CRITICAL",
+      "confidence": "HIGH",
+      "multisig": null,
+      "risk_dimensions": {
+        "long_exposure": "EXPOSED_NOW: classical public key (or an authorization key) is known; under the A_q model (Shor) the key is recoverable while funds remain",
+        "short_exposure": "PUBLICATION_WINDOW: any spend reveals the key/script before confirmation; a sufficiently fast A_q could race the spend",
+        "post_disclosure": "AFTER_SPEND: outputs sharing the same key (any encoding) or script become CONFIRMED_EXPOSED",
+        "migration": "MIGRATION_SPEND_REVEALS_KEY: the migration transaction itself discloses the classical key; only safe while key recovery is slower than confirmation",
+        "recovery_reorg": "REORG_OR_STUCK_TX: reorganisation or a stuck migration extends the exposure window; rebroadcast the identical transaction"
+      },
+      "migration_eligibility": "ELIGIBLE",
+      "limitations": [
+        "Evidence limited to the supplied fixture; not blockchain-complete"
+      ],
+      "recommended_action": "PRIORITISE_MIGRATION: move to a fresh, never-reused hash-hidden output (risk reduction only); accept the publication-window risk"
+    },
+    {
+      "outpoint": "d3945df756ff1f4428cd06eb37848c88297a052ef51d76f98b316bf319805c98:0",
+      "amount_sat": 150000,
+      "script_type": "P2PKH",
+      "exposure": "UNKNOWN",
+      "exposure_provenance": [],
+      "evidence_source": "synthetic-cp7-example",
+      "evidence_completeness": "INCOMPLETE",
+      "evidence_notes": [
+        "history incomplete/absent: non-exposure cannot be inferred"
+      ],
+      "risk": "UNKNOWN",
+      "confidence": "LOW",
+      "multisig": null,
+      "risk_dimensions": {
+        "long_exposure": "HASH_HIDDEN (HASH160): protected only while the public key remains unrevealed",
+        "short_exposure": "PUBLICATION_WINDOW: any spend reveals the key/script before confirmation; a sufficiently fast A_q could race the spend",
+        "post_disclosure": "AFTER_SPEND: outputs sharing the same key (any encoding) or script become CONFIRMED_EXPOSED",
+        "migration": "MIGRATION_SPEND_REVEALS_KEY: the migration transaction itself discloses the classical key; only safe while key recovery is slower than confirmation",
+        "recovery_reorg": "REORG_OR_STUCK_TX: reorganisation or a stuck migration extends the exposure window; rebroadcast the identical transaction"
+      },
+      "migration_eligibility": "ELIGIBLE",
+      "limitations": [
+        "Evidence limited to the supplied fixture; not blockchain-complete",
+        "Key not present in supplied evidence: encoding (compressed/uncompressed) unknown"
+      ],
+      "recommended_action": "OBTAIN_EVIDENCE: supply complete history or the script; treat as potentially exposed"
+    },
+    {
+      "outpoint": "7818ba4cf8cf33f35cf8cd603638fc3d5c6a2ae6cd7c43da3fccbaf5fa7d4e2a:0",
+      "amount_sat": 120000,
+      "script_type": "P2WPKH",
+      "exposure": "CONFIRMED_EXPOSED",
+      "exposure_provenance": [
+        "p2pk_output"
+      ],
+      "evidence_source": "synthetic-cp7-example",
+      "evidence_completeness": "COMPLETE",
+      "evidence_notes": [
+        "key (any encoding, either point parity) publicly exposed via: p2pk_output",
+        "CROSS_TYPE_REUSE: the same key is exposed by another script/output type"
+      ],
+      "risk": "CRITICAL",
+      "confidence": "HIGH",
+      "multisig": null,
+      "risk_dimensions": {
+        "long_exposure": "EXPOSED_NOW: classical public key (or an authorization key) is known; under the A_q model (Shor) the key is recoverable while funds remain",
+        "short_exposure": "PUBLICATION_WINDOW: any spend reveals the key/script before confirmation; a sufficiently fast A_q could race the spend",
+        "post_disclosure": "AFTER_SPEND: outputs sharing the same key (any encoding) or script become CONFIRMED_EXPOSED",
+        "migration": "MIGRATION_SPEND_REVEALS_KEY: the migration transaction itself discloses the classical key; only safe while key recovery is slower than confirmation",
+        "recovery_reorg": "REORG_OR_STUCK_TX: reorganisation or a stuck migration extends the exposure window; rebroadcast the identical transaction"
+      },
+      "migration_eligibility": "ELIGIBLE",
+      "limitations": [
+        "Evidence limited to the supplied fixture; not blockchain-complete"
+      ],
+      "recommended_action": "PRIORITISE_MIGRATION: move to a fresh, never-reused hash-hidden output (risk reduction only); accept the publication-window risk"
+    },
+    {
+      "outpoint": "e5849ecc277333629a65db6f52db0d57f9806a3e9f6e55ae5288e13bc9eb9c20:0",
+      "amount_sat": 300000,
+      "script_type": "P2WPKH",
+      "exposure": "NOT_OBSERVED_EXPOSED",
+      "exposure_provenance": [],
+      "evidence_source": "synthetic-cp7-example",
+      "evidence_completeness": "COMPLETE",
+      "evidence_notes": [
+        "no exposure observed in supplied (claimed complete) history; NOT proof of non-exposure"
+      ],
+      "risk": "CONDITIONAL",
+      "confidence": "MEDIUM",
+      "multisig": null,
+      "risk_dimensions": {
+        "long_exposure": "HASH_HIDDEN (HASH160): protected only while the public key remains unrevealed",
+        "short_exposure": "PUBLICATION_WINDOW: any spend reveals the key/script before confirmation; a sufficiently fast A_q could race the spend",
+        "post_disclosure": "AFTER_SPEND: outputs sharing the same key (any encoding) or script become CONFIRMED_EXPOSED",
+        "migration": "MIGRATION_SPEND_REVEALS_KEY: the migration transaction itself discloses the classical key; only safe while key recovery is slower than confirmation",
+        "recovery_reorg": "REORG_OR_STUCK_TX: reorganisation or a stuck migration extends the exposure window; rebroadcast the identical transaction"
+      },
+      "migration_eligibility": "ELIGIBLE",
+      "limitations": [
+        "Evidence limited to the supplied fixture; not blockchain-complete"
+      ],
+      "recommended_action": "PRESERVE_NON_EXPOSURE: do not reuse; spend only to migrate; keep key/script unrevealed"
+    },
+    {
+      "outpoint": "6b7c9b855fa9a474adce3460a95b05044194f2e84aa36db54ad39e5d27237b3e:0",
+      "amount_sat": 90000,
+      "script_type": "P2SH",
+      "exposure": "NOT_OBSERVED_EXPOSED",
+      "exposure_provenance": [],
+      "evidence_source": "synthetic-cp7-example",
+      "evidence_completeness": "COMPLETE",
+      "evidence_notes": [
+        "script known from private wallet metadata (known_scripts): not treated as public exposure",
+        "no exposure observed in supplied history; NOT proof"
+      ],
+      "risk": "CONDITIONAL",
+      "confidence": "MEDIUM",
+      "multisig": null,
+      "risk_dimensions": {
+        "long_exposure": "SCRIPT_HASH_HIDDEN (HASH160): depends on the unrevealed script and keys",
+        "short_exposure": "PUBLICATION_WINDOW: any spend reveals the key/script before confirmation; a sufficiently fast A_q could race the spend",
+        "post_disclosure": "AFTER_SPEND: outputs sharing the same key (any encoding) or script become CONFIRMED_EXPOSED",
+        "migration": "MIGRATION_SPEND_REVEALS_KEY: the migration transaction itself discloses the classical key; only safe while key recovery is slower than confirmation",
+        "recovery_reorg": "REORG_OR_STUCK_TX: reorganisation or a stuck migration extends the exposure window; rebroadcast the identical transaction"
+      },
+      "migration_eligibility": "ELIGIBLE",
+      "limitations": [
+        "Evidence limited to the supplied fixture; not blockchain-complete"
+      ],
+      "recommended_action": "PRESERVE_NON_EXPOSURE: do not reuse; spend only to migrate; keep key/script unrevealed"
+    },
+    {
+      "outpoint": "88242231b9f74c7c5f339779a73b29edb7cf74b9cb69b88918aacdc27ea7a14a:0",
+      "amount_sat": 80000,
+      "script_type": "P2SH",
+      "exposure": "NOT_OBSERVED_EXPOSED",
+      "exposure_provenance": [],
+      "evidence_source": "synthetic-cp7-example",
+      "evidence_completeness": "COMPLETE",
+      "evidence_notes": [
+        "script known from private wallet metadata (known_scripts): not treated as public exposure",
+        "no exposure observed in supplied (claimed complete) history; NOT proof of non-exposure"
+      ],
+      "risk": "CONDITIONAL",
+      "confidence": "MEDIUM",
+      "multisig": null,
+      "risk_dimensions": {
+        "long_exposure": "SCRIPT_HASH_HIDDEN (HASH160): depends on the unrevealed script and keys",
+        "short_exposure": "PUBLICATION_WINDOW: any spend reveals the key/script before confirmation; a sufficiently fast A_q could race the spend",
+        "post_disclosure": "AFTER_SPEND: outputs sharing the same key (any encoding) or script become CONFIRMED_EXPOSED",
+        "migration": "MIGRATION_SPEND_REVEALS_KEY: the migration transaction itself discloses the classical key; only safe while key recovery is slower than confirmation",
+        "recovery_reorg": "REORG_OR_STUCK_TX: reorganisation or a stuck migration extends the exposure window; rebroadcast the identical transaction"
+      },
+      "migration_eligibility": "ELIGIBLE",
+      "limitations": [
+        "Evidence limited to the supplied fixture; not blockchain-complete"
+      ],
+      "recommended_action": "PRESERVE_NON_EXPOSURE: do not reuse; spend only to migrate; keep key/script unrevealed"
+    },
+    {
+      "outpoint": "c789e5e45d56caf7ed8913837d9f08e242a8e3156e306021dbe9bc3e948fff76:0",
+      "amount_sat": 70000,
+      "script_type": "P2SH",
+      "exposure": "UNKNOWN",
+      "exposure_provenance": [],
+      "evidence_source": "synthetic-cp7-example",
+      "evidence_completeness": "COMPLETE",
+      "evidence_notes": [
+        "script not supplied: spending conditions cannot be evaluated"
+      ],
+      "risk": "UNKNOWN",
+      "confidence": "LOW",
+      "multisig": null,
+      "risk_dimensions": {
+        "long_exposure": "SCRIPT_HASH_HIDDEN (HASH160): depends on the unrevealed script and keys",
+        "short_exposure": "PUBLICATION_WINDOW: any spend reveals the key/script before confirmation; a sufficiently fast A_q could race the spend",
+        "post_disclosure": "AFTER_SPEND: outputs sharing the same key (any encoding) or script become CONFIRMED_EXPOSED",
+        "migration": "MIGRATION_SPEND_REVEALS_KEY: the migration transaction itself discloses the classical key; only safe while key recovery is slower than confirmation",
+        "recovery_reorg": "REORG_OR_STUCK_TX: reorganisation or a stuck migration extends the exposure window; rebroadcast the identical transaction"
+      },
+      "migration_eligibility": "REQUIRES_SCRIPT",
+      "limitations": [
+        "Evidence limited to the supplied fixture; not blockchain-complete"
+      ],
+      "recommended_action": "OBTAIN_EVIDENCE: supply complete history or the script; treat as potentially exposed"
+    },
+    {
+      "outpoint": "3e3a733ebc642d509e5fb74f2b8972d1a05c5b95a9e49c6133a713917899ec3a:0",
+      "amount_sat": 500000,
+      "script_type": "P2WSH",
+      "exposure": "CONFIRMED_EXPOSED",
+      "exposure_provenance": [
+        "revealed_pubkey"
+      ],
+      "evidence_source": "synthetic-cp7-example",
+      "evidence_completeness": "COMPLETE",
+      "evidence_notes": [
+        "script known from private wallet metadata (known_scripts): not treated as public exposure",
+        "2-of-3 CHECKMULTISIG; exposed key slots 1 (distinct exposed keys 1); duplicate key slots 0"
+      ],
+      "risk": "HIGH",
+      "confidence": "MEDIUM",
+      "multisig": {
+        "m": 2,
+        "n": 3,
+        "exposed_slots": 1,
+        "distinct_exposed_keys": 1,
+        "duplicate_key_slots": 0,
+        "threshold_reachable_under_a_q": false,
+        "interpretation": "PARTIAL_EXPOSURE: below threshold; NOT sufficient under A_q alone; remaining keys must stay unexposed"
+      },
+      "risk_dimensions": {
+        "long_exposure": "EXPOSED_NOW: classical public key (or an authorization key) is known; under the A_q model (Shor) the key is recoverable while funds remain",
+        "short_exposure": "PUBLICATION_WINDOW: any spend reveals the key/script before confirmation; a sufficiently fast A_q could race the spend",
+        "post_disclosure": "AFTER_SPEND: outputs sharing the same key (any encoding) or script become CONFIRMED_EXPOSED",
+        "migration": "MIGRATION_SPEND_REVEALS_KEY: the migration transaction itself discloses the classical key; only safe while key recovery is slower than confirmation",
+        "recovery_reorg": "REORG_OR_STUCK_TX: reorganisation or a stuck migration extends the exposure window; rebroadcast the identical transaction"
+      },
+      "migration_eligibility": "ELIGIBLE",
+      "limitations": [
+        "Evidence limited to the supplied fixture; not blockchain-complete"
+      ],
+      "recommended_action": "REVIEW_AND_MIGRATE: resolve key/script reuse or partial exposure; migrate before further keys are revealed"
+    },
+    {
+      "outpoint": "1b70f1228c1fdf53195ce198cc7c31c9800f6e88443b3eda105c05cd6afef932:0",
+      "amount_sat": 60000,
+      "script_type": "P2WSH",
+      "exposure": "UNKNOWN",
+      "exposure_provenance": [],
+      "evidence_source": "synthetic-cp7-example",
+      "evidence_completeness": "INCOMPLETE",
+      "evidence_notes": [
+        "script not supplied: spending conditions cannot be evaluated"
+      ],
+      "risk": "UNKNOWN",
+      "confidence": "LOW",
+      "multisig": null,
+      "risk_dimensions": {
+        "long_exposure": "SCRIPT_HASH_HIDDEN (SHA-256): depends on the unrevealed script and keys",
+        "short_exposure": "PUBLICATION_WINDOW: any spend reveals the key/script before confirmation; a sufficiently fast A_q could race the spend",
+        "post_disclosure": "AFTER_SPEND: outputs sharing the same key (any encoding) or script become CONFIRMED_EXPOSED",
+        "migration": "MIGRATION_SPEND_REVEALS_KEY: the migration transaction itself discloses the classical key; only safe while key recovery is slower than confirmation",
+        "recovery_reorg": "REORG_OR_STUCK_TX: reorganisation or a stuck migration extends the exposure window; rebroadcast the identical transaction"
+      },
+      "migration_eligibility": "REQUIRES_SCRIPT",
+      "limitations": [
+        "Evidence limited to the supplied fixture; not blockchain-complete"
+      ],
+      "recommended_action": "OBTAIN_EVIDENCE: supply complete history or the script; treat as potentially exposed"
+    },
+    {
+      "outpoint": "b8a60931a74de08af9e3bf4e674de4ddf5498e78d4cdfe9b7898439235511002:0",
+      "amount_sat": 400000,
+      "script_type": "P2TR",
+      "exposure": "CONFIRMED_EXPOSED",
+      "exposure_provenance": [
+        "p2tr_output_key"
+      ],
+      "evidence_source": "synthetic-cp7-example",
+      "evidence_completeness": "COMPLETE",
+      "evidence_notes": [
+        "x-only output key is in the locking script; key-path spend needs only dlog(Q); NUMS internal key does not help"
+      ],
+      "risk": "CRITICAL",
+      "confidence": "HIGH",
+      "multisig": null,
+      "risk_dimensions": {
+        "long_exposure": "EXPOSED_NOW: classical public key (or an authorization key) is known; under the A_q model (Shor) the key is recoverable while funds remain",
+        "short_exposure": "PUBLICATION_WINDOW: any spend reveals the key/script before confirmation; a sufficiently fast A_q could race the spend",
+        "post_disclosure": "AFTER_SPEND: outputs sharing the same key (any encoding) or script become CONFIRMED_EXPOSED",
+        "migration": "MIGRATION_SPEND_REVEALS_KEY: the migration transaction itself discloses the classical key; only safe while key recovery is slower than confirmation",
+        "recovery_reorg": "REORG_OR_STUCK_TX: reorganisation or a stuck migration extends the exposure window; rebroadcast the identical transaction"
+      },
+      "migration_eligibility": "ELIGIBLE",
+      "limitations": [
+        "Evidence limited to the supplied fixture; not blockchain-complete"
+      ],
+      "recommended_action": "PRIORITISE_MIGRATION: move to a fresh, never-reused hash-hidden output (risk reduction only); accept the publication-window risk"
+    },
+    {
+      "outpoint": "bbab6856c94a074cffa8a9c0df7efbd179d85e465accae954552895568155cc5:0",
+      "amount_sat": 10000,
+      "script_type": "WITNESS_UNKNOWN",
+      "exposure": "UNSUPPORTED",
+      "exposure_provenance": [],
+      "evidence_source": "synthetic-cp7-example",
+      "evidence_completeness": "NONE",
+      "evidence_notes": [
+        "unknown witness version/program: anyone-can-spend under current consensus"
+      ],
+      "risk": "UNSUPPORTED",
+      "confidence": "HIGH",
+      "multisig": null,
+      "risk_dimensions": {
+        "long_exposure": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "short_exposure": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "post_disclosure": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "migration": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "recovery_reorg": "NOT_ASSESSABLE: outside implemented scope; manual review required"
+      },
+      "migration_eligibility": "INELIGIBLE",
+      "limitations": [
+        "Evidence limited to the supplied fixture; not blockchain-complete"
+      ],
+      "recommended_action": "MANUAL_REVIEW: Shield cannot assess this output"
+    },
+    {
+      "outpoint": "8327c6f3dc4b1ca720cd8dfbfaada10d80374e83f2bac84857b6f9a4d210b307:0",
+      "amount_sat": 10000,
+      "script_type": "BQS_NATIVE_EXPERIMENTAL",
+      "exposure": "UNSUPPORTED",
+      "exposure_provenance": [],
+      "evidence_source": "synthetic-cp7-example",
+      "evidence_completeness": "NONE",
+      "evidence_notes": [
+        "BQS Native EXPERIMENTAL pattern (witness v3): NOT activated; anyone-can-spend on real nodes; never a Shield source or destination"
+      ],
+      "risk": "UNSUPPORTED",
+      "confidence": "HIGH",
+      "multisig": null,
+      "risk_dimensions": {
+        "long_exposure": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "short_exposure": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "post_disclosure": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "migration": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "recovery_reorg": "NOT_ASSESSABLE: outside implemented scope; manual review required"
+      },
+      "migration_eligibility": "INELIGIBLE",
+      "limitations": [
+        "Evidence limited to the supplied fixture; not blockchain-complete"
+      ],
+      "recommended_action": "MANUAL_REVIEW: Shield cannot assess this output"
+    },
+    {
+      "outpoint": "1dac731ead2751a3acf9efed788160713430aa23ea67a5411dcd1eec3def7b94:0",
+      "amount_sat": 10000,
+      "script_type": "BQS_NATIVE_EXPERIMENTAL",
+      "exposure": "UNSUPPORTED",
+      "exposure_provenance": [],
+      "evidence_source": "synthetic-cp7-example",
+      "evidence_completeness": "NONE",
+      "evidence_notes": [
+        "BQS Native EXPERIMENTAL pattern (witness v3): NOT activated; anyone-can-spend on real nodes; never a Shield source or destination"
+      ],
+      "risk": "UNSUPPORTED",
+      "confidence": "HIGH",
+      "multisig": null,
+      "risk_dimensions": {
+        "long_exposure": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "short_exposure": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "post_disclosure": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "migration": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "recovery_reorg": "NOT_ASSESSABLE: outside implemented scope; manual review required"
+      },
+      "migration_eligibility": "INELIGIBLE",
+      "limitations": [
+        "Evidence limited to the supplied fixture; not blockchain-complete"
+      ],
+      "recommended_action": "MANUAL_REVIEW: Shield cannot assess this output"
+    },
+    {
+      "outpoint": "1ce3500dcf99760afe883829deb1de635701effe705ae133c7709511e8aba0dc:0",
+      "amount_sat": 0,
+      "script_type": "OP_RETURN",
+      "exposure": "UNSUPPORTED",
+      "exposure_provenance": [],
+      "evidence_source": "synthetic-cp7-example",
+      "evidence_completeness": "NONE",
+      "evidence_notes": [
+        "OP_RETURN: provably unspendable"
+      ],
+      "risk": "UNSUPPORTED",
+      "confidence": "HIGH",
+      "multisig": null,
+      "risk_dimensions": {
+        "long_exposure": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "short_exposure": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "post_disclosure": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "migration": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "recovery_reorg": "NOT_ASSESSABLE: outside implemented scope; manual review required"
+      },
+      "migration_eligibility": "INELIGIBLE",
+      "limitations": [
+        "Evidence limited to the supplied fixture; not blockchain-complete"
+      ],
+      "recommended_action": "MANUAL_REVIEW: Shield cannot assess this output"
+    },
+    {
+      "outpoint": "736c39278e020792d1e7bb08414694c6fa7edadcc577f82ae40c4ce044d71c6a:0",
+      "amount_sat": 5000,
+      "script_type": "NONSTANDARD",
+      "exposure": "UNSUPPORTED",
+      "exposure_provenance": [],
+      "evidence_source": "synthetic-cp7-example",
+      "evidence_completeness": "NONE",
+      "evidence_notes": [
+        "nonstandard/unrecognised script"
+      ],
+      "risk": "UNSUPPORTED",
+      "confidence": "LOW",
+      "multisig": null,
+      "risk_dimensions": {
+        "long_exposure": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "short_exposure": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "post_disclosure": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "migration": "NOT_ASSESSABLE: outside implemented scope; manual review required",
+        "recovery_reorg": "NOT_ASSESSABLE: outside implemented scope; manual review required"
+      },
+      "migration_eligibility": "INELIGIBLE",
+      "limitations": [
+        "Evidence limited to the supplied fixture; not blockchain-complete"
+      ],
+      "recommended_action": "MANUAL_REVIEW: Shield cannot assess this output"
+    }
+  ]
+}

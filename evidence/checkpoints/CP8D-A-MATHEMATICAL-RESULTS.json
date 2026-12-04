@@ -1,0 +1,283 @@
+{
+ "parameters": {
+  "n": 32,
+  "h": 64,
+  "d": 8,
+  "hp": 8,
+  "a": 14,
+  "k": 22,
+  "lg_w": 4,
+  "m": 47,
+  "pk": 64,
+  "sig": 29792,
+  "category": 5
+ },
+ "derived": {
+  "wots_len": 67,
+  "sig": 29792,
+  "pk": 64,
+  "m": 47,
+  "hp": 8
+ },
+ "bqsam_v2_bytes": 138,
+ "bqsam_v2_layout": {
+  "magic": 5,
+  "version": 1,
+  "domain_len_byte": 1,
+  "domain": 21,
+  "alg": 1,
+  "bind": 1,
+  "txctx": 64,
+  "input_index": 4,
+  "leaf_hash": 40
+ },
+ "checks": [
+  {
+   "name": "FIPS205 SLH-DSA-SHA2-256s sig bytes = 29,792 from (1+k(1+a)+h+d*len)*n",
+   "ok": true,
+   "detail": "{'wots_len': 67, 'sig': 29792, 'pk': 64, 'm': 47, 'hp': 8}"
+  },
+  {
+   "name": "pk bytes = 2n = 64; m = 47; h' = h/d = 8; WOTS len = 67",
+   "ok": true,
+   "detail": "{'wots_len': 67, 'sig': 29792, 'pk': 64, 'm': 47, 'hp': 8}"
+  },
+  {
+   "name": "BQSAM v2 message = 138 bytes",
+   "ok": true,
+   "detail": "138"
+  },
+  {
+   "name": "CP6 H320 table reproduced (160,155,150,145,140)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CP4 PQB conditional reproduced: QSEC = SEC/2 (128.108 -> 64.054 ~ 64.05)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "monotonic: preimage exponent strictly decreasing in T",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "monotonic: FORS exposure exponent non-increasing in signing count",
+   "ok": true,
+   "detail": "[372.0, 371.0, 368.0, 364.0, 356.0, 348.0, 340.0, 256.01]"
+  },
+  {
+   "name": "log2 exactness: log2(2^40) via bit_length",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "aggregation: log2(2^-10 + 2^-10) = -9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "boundary: q = 0 signatures -> FORS term absent (-inf)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "unknown security term -> INCOMPLETE, no numeric guarantee",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bound direction: attack-estimate minimum kept separate from guarantees",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Grover convention: success-1/2 is exactly 1 bit below success~1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no underflow: FORS log2 p finite for q = 2^64",
+   "ok": true,
+   "detail": "-256.00752170004876"
+  }
+ ],
+ "commitment_table": {
+  "256": {
+   "preimage_multi_target": {
+    "T=2^0": 128.0,
+    "T=2^10": 123.0,
+    "T=2^20": 118.0,
+    "T=2^30": 113.0,
+    "T=2^40": 108.0
+   },
+   "preimage_success_half_single_target": 126.65149612947232,
+   "collision_bht": 85.33333333333333,
+   "classical_preimage_T=1": 256,
+   "classical_collision": 128.0
+  },
+  "288": {
+   "preimage_multi_target": {
+    "T=2^0": 144.0,
+    "T=2^10": 139.0,
+    "T=2^20": 134.0,
+    "T=2^30": 129.0,
+    "T=2^40": 124.0
+   },
+   "preimage_success_half_single_target": 142.65149612947232,
+   "collision_bht": 96.0,
+   "classical_preimage_T=1": 288,
+   "classical_collision": 144.0
+  },
+  "320": {
+   "preimage_multi_target": {
+    "T=2^0": 160.0,
+    "T=2^10": 155.0,
+    "T=2^20": 150.0,
+    "T=2^30": 145.0,
+    "T=2^40": 140.0
+   },
+   "preimage_success_half_single_target": 158.65149612947232,
+   "collision_bht": 106.66666666666667,
+   "classical_preimage_T=1": 320,
+   "classical_collision": 160.0
+  },
+  "384": {
+   "preimage_multi_target": {
+    "T=2^0": 192.0,
+    "T=2^10": 187.0,
+    "T=2^20": 182.0,
+    "T=2^30": 177.0,
+    "T=2^40": 172.0
+   },
+   "preimage_success_half_single_target": 190.65149612947232,
+   "collision_bht": 128.0,
+   "classical_preimage_T=1": 384,
+   "classical_collision": 192.0
+  },
+  "512": {
+   "preimage_multi_target": {
+    "T=2^0": 256.0,
+    "T=2^10": 251.0,
+    "T=2^20": 246.0,
+    "T=2^30": 241.0,
+    "T=2^40": 236.0
+   },
+   "preimage_success_half_single_target": 254.65149612947232,
+   "collision_bht": 170.66666666666666,
+   "classical_preimage_T=1": 512,
+   "classical_collision": 256.0
+  }
+ },
+ "fors_signing_count": {
+  "1": {
+   "log2_p": -372.0,
+   "csec": 372.0,
+   "qsec_success_half": 184.65149612947232,
+   "qsec_success_one": 185.65149612947232
+  },
+  "2": {
+   "log2_p": -370.99999999999983,
+   "csec": 370.99999999999983,
+   "qsec_success_half": 184.15149612947224,
+   "qsec_success_one": 185.15149612947224
+  },
+  "16": {
+   "log2_p": -367.99999999999756,
+   "csec": 367.99999999999756,
+   "qsec_success_half": 182.6514961294711,
+   "qsec_success_one": 183.6514961294711
+  },
+  "256": {
+   "log2_p": -363.9999999999582,
+   "csec": 363.9999999999582,
+   "qsec_success_half": 180.65149612945143,
+   "qsec_success_one": 181.65149612945143
+  },
+  "2^16": {
+   "log2_p": -355.99999998925847,
+   "csec": 355.99999998925847,
+   "qsec_success_half": 176.65149612410156,
+   "qsec_success_one": 177.65149612410156
+  },
+  "2^24": {
+   "log2_p": -347.99999725012856,
+   "csec": 347.99999725012856,
+   "qsec_success_half": 172.6514947545366,
+   "qsec_success_one": 173.6514947545366
+  },
+  "2^32": {
+   "log2_p": -339.9992962034866,
+   "csec": 339.9992962034866,
+   "qsec_success_half": 168.65114423121562,
+   "qsec_success_one": 169.65114423121562
+  },
+  "2^64": {
+   "log2_p": -256.00752170004876,
+   "csec": 256.00752170004876,
+   "qsec_success_half": 126.6552569794967,
+   "qsec_success_one": 127.6552569794967
+  }
+ },
+ "fors_threshold_log2q_qsec_half_below_128": 63.75,
+ "multi_user": {
+  "U=2^0": {
+   "reduction_loss_bits": 0,
+   "guarantee_if_single_user_known": "G_SU - 0 (G_SU NOT ESTABLISHED)",
+   "hypothetical_G_SU_128": 128,
+   "idealized_generic_attack_change_bits": 0
+  },
+  "U=2^10": {
+   "reduction_loss_bits": 10,
+   "guarantee_if_single_user_known": "G_SU - 10 (G_SU NOT ESTABLISHED)",
+   "hypothetical_G_SU_128": 118,
+   "idealized_generic_attack_change_bits": 0
+  },
+  "U=2^20": {
+   "reduction_loss_bits": 20,
+   "guarantee_if_single_user_known": "G_SU - 20 (G_SU NOT ESTABLISHED)",
+   "hypothetical_G_SU_128": 108,
+   "idealized_generic_attack_change_bits": 0
+  },
+  "U=2^30": {
+   "reduction_loss_bits": 30,
+   "guarantee_if_single_user_known": "G_SU - 30 (G_SU NOT ESTABLISHED)",
+   "hypothetical_G_SU_128": 98,
+   "idealized_generic_attack_change_bits": 0
+  },
+  "U=2^40": {
+   "reduction_loss_bits": 40,
+   "guarantee_if_single_user_known": "G_SU - 40 (G_SU NOT ESTABLISHED)",
+   "hypothetical_G_SU_128": 88,
+   "idealized_generic_attack_change_bits": 0
+  }
+ },
+ "composition": {
+  "S1_principal": {
+   "status": "INCOMPLETE",
+   "guarantee_exponent": null,
+   "missing": [
+    "signature_EUF_CMA_quantum"
+   ]
+  },
+  "S6_attacker_built_tree": {
+   "status": "INCOMPLETE",
+   "guarantee_exponent": null,
+   "missing": [
+    "signature_EUF_CMA_quantum"
+   ]
+  }
+ },
+ "attack_estimates_min_enumerated_not_a_lower_bound": {
+  "slh_dsa_n256_generic_preimage_success_half": 126.65149612947232,
+  "fors_q_2_64_success_half": 126.6552569794967,
+  "h320_preimage_T_2_40": 140.0,
+  "sha512_collision": 170.66666666666666,
+  "bitcoin_txid_sha256d_second_preimage_success_half": 126.65149612947232
+ },
+ "summary": {
+  "passed": 14,
+  "total": 14
+ }
+}

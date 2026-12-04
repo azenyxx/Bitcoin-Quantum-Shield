@@ -1,0 +1,9 @@
+source: base afcd102c740beeca92c198b7579c512b815323bb + CP8C working tree (see CP8C-MANIFEST)
+7d652e49a0f1c40fc2c749975b6468db610e5b676fb192a14d8314583dd8a785  target/release/bqs-shield
+dd96530ca970fc9ca08eaf3bb0b7fb5c926082cdd825304c671d724f94dad586  target/release/bqs-native
+6ea5540c2fce6e5a1f602f8581f16c8760bd32944cc518789368f28295dee98d  target/release/libbqs_native.a
+d87db5d2393dba959a3db84f6b31aa4174ae91f315a3e17c16a10c78b1d5693a  Cargo.lock
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+rustc 1.97.0 (2d8144b78 2026-07-07)
+cargo 1.97.0 (c980f4866 2026-06-30)
+name = "secp256k1" version = "0.29.1" -- name = "secp256k1-sys" version = "0.10.1" 

@@ -1,0 +1,8 @@
+source_rev_base=966233b12bf1ca7da45761495ed70c825d5e3270 (+ uncommitted CP8B changes, see CP8B-MANIFEST)
+c24dc5d7bcf61b3ea213a9168412e4a78873d7006642da5c1e4b6284e19a52bb  target/release/bqs-native
+86d5e1c802729c222cbc84fda850597119cbb7c8eb97ef6acbf6880822a4e050  target/release/libbqs_native.a
+100b8396593d3bf0a579ecb8ea89f6dd0856ddd7303526b82b8bbf20daff1114  Cargo.lock
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+rustc 1.97.0 (2d8144b78 2026-07-07)
+7613a19c96cb7ad4f5b96346c8ab183cbb7c7a0311f2fea65ba68300d6479be8  /home/claude/btc/build/cp8a/bqs_native_harness_cp8a
+2fe5059bc95f7368ed91e35e4f4e526b32a2236730f568742de7d1e225e99e0a  /home/claude/btc/build/cp8a/bqs_native_harness_cp6_relinked

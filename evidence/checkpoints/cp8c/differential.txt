@@ -1,0 +1,32 @@
+s01_revealed_script_cross_type         scan         | v0.1 rc=0 risks=CONDITIONAL
+                                                    | v0.2 rc=0 risks=CRITICAL
+s02_cross_encoding                     scan         | v0.1 rc=0 risks=CONDITIONAL
+                                                    | v0.2 rc=0 risks=CRITICAL
+s03_xonly_negation                     scan         | v0.1 rc=0 risks=CRITICAL,CONDITIONAL
+                                                    | v0.2 rc=0 risks=CRITICAL,CRITICAL
+s04_invalid_point                      scan         | v0.1 rc=0 risks=CONDITIONAL
+                                                    | v0.2 rc=3 ERROR INVALID_KEY
+s05_known_private_script               scan         | v0.1 rc=0 risks=CONDITIONAL,CONDITIONAL
+                                                    | v0.2 rc=0 risks=HIGH,HIGH
+s06_multisig_partial                   policy-check | v0.1 rc=0 findings=EXPOSED_CLASSICAL_KEY
+                                                    | v0.2 rc=0 findings=MULTISIG_PARTIAL_EXPOSURE
+s07_p2wsh_destination_no_script        plan         | v0.1 rc=0 PLAN weight=487 outputs_sum=199756 status=n/a (v0.1)
+                                                    | v0.2 rc=4 ERROR INVALID_DESTINATION
+s08_commitment_mismatch                plan         | v0.1 rc=0 PLAN weight=487 outputs_sum=199756 status=n/a (v0.1)
+                                                    | v0.2 rc=4 ERROR INVALID_DESTINATION
+s09_dest_change_key_reuse              plan         | v0.1 rc=0 PLAN weight=575 outputs_sum=199712 status=n/a (v0.1)
+                                                    | v0.2 rc=4 ERROR INVALID_CHANGE
+s10_uncompressed_p2pkh_weight          plan         | v0.1 rc=0 PLAN weight=760 outputs_sum=99620 status=n/a (v0.1)
+                                                    | v0.2 rc=0 PLAN weight=888 outputs_sum=99556 status=READY_DRY_RUN_ESTIMATE
+s11_aggregate_above_max_money          plan         | v0.1 rc=0 PLAN weight=712 outputs_sum=2999999999999644 status=n/a (v0.1)
+                                                    | v0.2 rc=3 ERROR AMOUNT_OUT_OF_RANGE
+s12_overweight_plan                    plan         | v0.1 rc=0 PLAN weight=409674 outputs_sum=14795162 status=n/a (v0.1)
+                                                    | v0.2 rc=4 ERROR PLAN_OVERWEIGHT
+s13_oversized_json                     scan         | v0.1 rc=0 risks=CONDITIONAL
+                                                    | v0.2 rc=3 ERROR INPUT_TOO_LARGE
+s14_schema_error_echo                  scan         | v0.1 rc=3 ERROR INVALID_FIXTURE [ECHOES INPUT]
+                                                    | v0.2 rc=3 ERROR INVALID_FIXTURE
+s15_wif_shaped_descriptor              policy-check | v0.1 rc=0 findings=UNKNOWN_DESCRIPTOR_SEMANTICS
+                                                    | v0.2 rc=0 findings=PRIVATE_MATERIAL_REJECTED
+s16_unconditional_inner_script         plan         | v0.1 rc=0 PLAN weight=487 outputs_sum=99756 status=n/a (v0.1)
+                                                    | v0.2 rc=4 ERROR INVALID_DESTINATION

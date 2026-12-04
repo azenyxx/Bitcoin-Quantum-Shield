@@ -1,0 +1,20 @@
+BQS Shield scan (synthetic) input_sha256=72d33ac3c0f4b0ac1aaae86ce3657a5d2ee35661331151f73aabeb40af280c30
+RESEARCH PROTOTYPE - not a wallet. Risk categories are evidence-based classifications, not attack probabilities. Hash-hidden outputs reduce long-exposure risk only; spending any classical output reveals quantum-vulnerable authorization data before confirmation. No complete post-quantum protection is provided.
+  20b162c067a7d7001717bec363de04c198cd63c6030316feb0197536b8d0941f:0         100000 sat P2pk exposure=ConfirmedExposed risk=Critical confidence=High eligibility=Eligible
+  789324fc966095d43ea7ad6494cc63d42deaa57e138a25342fec021152d924c8:0         200000 sat P2pkh exposure=ConfirmedExposed risk=Critical confidence=High eligibility=Eligible
+  d3945df756ff1f4428cd06eb37848c88297a052ef51d76f98b316bf319805c98:0         150000 sat P2pkh exposure=Unknown risk=Unknown confidence=Low eligibility=Eligible
+  7818ba4cf8cf33f35cf8cd603638fc3d5c6a2ae6cd7c43da3fccbaf5fa7d4e2a:0         120000 sat P2wpkh exposure=ConfirmedExposed risk=Critical confidence=High eligibility=Eligible
+  e5849ecc277333629a65db6f52db0d57f9806a3e9f6e55ae5288e13bc9eb9c20:0         300000 sat P2wpkh exposure=NotObservedExposed risk=Conditional confidence=Medium eligibility=Eligible
+  6b7c9b855fa9a474adce3460a95b05044194f2e84aa36db54ad39e5d27237b3e:0          90000 sat P2sh exposure=NotObservedExposed risk=Conditional confidence=Medium eligibility=Eligible
+  88242231b9f74c7c5f339779a73b29edb7cf74b9cb69b88918aacdc27ea7a14a:0          80000 sat P2sh exposure=NotObservedExposed risk=Conditional confidence=Medium eligibility=Eligible
+  c789e5e45d56caf7ed8913837d9f08e242a8e3156e306021dbe9bc3e948fff76:0          70000 sat P2sh exposure=Unknown risk=Unknown confidence=Low eligibility=RequiresScript
+  3e3a733ebc642d509e5fb74f2b8972d1a05c5b95a9e49c6133a713917899ec3a:0         500000 sat P2wsh exposure=ConfirmedExposed risk=High confidence=Medium eligibility=Eligible
+  1b70f1228c1fdf53195ce198cc7c31c9800f6e88443b3eda105c05cd6afef932:0          60000 sat P2wsh exposure=Unknown risk=Unknown confidence=Low eligibility=RequiresScript
+  b8a60931a74de08af9e3bf4e674de4ddf5498e78d4cdfe9b7898439235511002:0         400000 sat P2tr exposure=ConfirmedExposed risk=Critical confidence=High eligibility=Eligible
+  bbab6856c94a074cffa8a9c0df7efbd179d85e465accae954552895568155cc5:0          10000 sat WitnessUnknown exposure=Unsupported risk=Unsupported confidence=High eligibility=Ineligible
+  8327c6f3dc4b1ca720cd8dfbfaada10d80374e83f2bac84857b6f9a4d210b307:0          10000 sat BqsNativeExperimental exposure=Unsupported risk=Unsupported confidence=High eligibility=Ineligible
+  1dac731ead2751a3acf9efed788160713430aa23ea67a5411dcd1eec3def7b94:0          10000 sat BqsNativeExperimental exposure=Unsupported risk=Unsupported confidence=High eligibility=Ineligible
+  1ce3500dcf99760afe883829deb1de635701effe705ae133c7709511e8aba0dc:0              0 sat OpReturn exposure=Unsupported risk=Unsupported confidence=High eligibility=Ineligible
+  736c39278e020792d1e7bb08414694c6fa7edadcc577f82ae40c4ce044d71c6a:0           5000 sat Nonstandard exposure=Unsupported risk=Unsupported confidence=Low eligibility=Ineligible
+summary: {"CONDITIONAL": 3, "CRITICAL": 4, "HIGH": 1, "UNKNOWN": 3, "UNSUPPORTED": 5}
+CONTRADICTION: 20b162c067a7d7001717bec363de04c198cd63c6030316feb0197536b8d0941f:0: history 'none' but exposure evidence present; exposure evidence takes precedence

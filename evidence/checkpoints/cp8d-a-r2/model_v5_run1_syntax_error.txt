@@ -1,0 +1,4 @@
+  File "/home/claude/BQS/research/mathematics/bqs_qsec_models_v5.py", line 96
+    idealized_grover_log2_iterations_from_bound=it, failure_probability_le_2^-128=r["failure_ok"], failure_log2_upper=math.log2(r["total_failure"]) if r["total_failure"] > 0 else None,
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: expression cannot contain assignment, perhaps you meant "=="?

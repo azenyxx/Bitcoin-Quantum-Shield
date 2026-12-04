@@ -1,0 +1,6 @@
+[workspace]
+resolver = "2"
+members = ["crates/bqs-pqcrypto", "crates/bqs-native", "crates/bqs-shield"]
+
+[profile.release]
+opt-level = 3

@@ -1,0 +1,310 @@
+BQS-001 / CP6 — TEST RESULTS
+env: Intel(R) Xeon(R) Processor @ 2.30GHz; rustc 1.97.0 (2d8144b78 2026-07-07); Core v32.1 f0de87f (patched COPY of interpreter.cpp); slh-dsa 0.1.0
+
+Counting convention (per review): ACVP = 4 groups / 56 individual vectors (8 expected-accept, 48 expected-reject), reported separately from other checks.
+
+== A. Historical regression: CP5 suite (118 checks = 114 non-ACVP + 4 ACVP groups) ==
+PASS ACVP19  NIST ACVP sigVer SLH-DSA-SHA2-128s external (expected-reject cases 12) 14/14
+PASS ACVP23  NIST ACVP sigVer SLH-DSA-SHA2-256s external (expected-reject cases 12) 14/14
+PASS ACVP31  NIST ACVP sigVer SLH-DSA-SHA2-128s internal (expected-reject cases 12) 14/14
+PASS ACVP33  NIST ACVP sigVer SLH-DSA-SHA2-256s internal (expected-reject cases 12) 14/14
+PASS C1      SLH-DSA-SHA2-128s sizes pk=32 sig=7856 (expected 32 / 7856)            
+PASS C2      SLH-DSA-SHA2-128s valid signature accepted                             
+PASS C3      SLH-DSA-SHA2-128s bit-flipped signature rejected                       
+PASS C4      SLH-DSA-SHA2-128s wrong public key rejected                            
+PASS C5      SLH-DSA-SHA2-128s modified message rejected                            
+PASS C6      SLH-DSA-SHA2-128s truncated signature rejected                         Err(BadLength { what: "signature", expected: 7856, got: 7855 })
+PASS C7      SLH-DSA-SHA2-128s oversized signature (+1 byte) rejected               
+PASS C8      invalid algorithm identifiers 0x00/0x03/0xff rejected                  
+PASS C9      SLH-DSA-SHA2-128s wrong FIPS 205 context rejected (domain separation)  
+PASS C10     SLH-DSA-SHA2-128s signature presented as SLH-DSA-SHA2-256s rejected    
+PASS C11     SLH-DSA-SHA2-128s malformed public-key length rejected                 
+PASS C12     SLH-DSA-SHA2-128s deterministic variant reproducible                   
+PASS B0      SLH-DSA-SHA2-128s honest spend VALID (integrated verifier)             
+PASS B0s     serialization round-trip                                               8100 bytes
+PASS P6      SLH-DSA-SHA2-128s experimental mode DISABLED by default                
+PASS B1      SLH-DSA-SHA2-128s recipient script changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B2      SLH-DSA-SHA2-128s output amount -1 sat -> rejected by PQ signature     Err(Crypto(VerificationFailed))
+PASS B3      SLH-DSA-SHA2-128s own input outpoint txid changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B4      SLH-DSA-SHA2-128s own input vout changed -> rejected by PQ signature   Err(Crypto(VerificationFailed))
+PASS B5      SLH-DSA-SHA2-128s prevout amount changed -> rejected by PQ signature   Err(Crypto(VerificationFailed))
+PASS B6      SLH-DSA-SHA2-128s other input's prevout script changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B7      SLH-DSA-SHA2-128s locktime changed -> rejected by PQ signature         Err(Crypto(VerificationFailed))
+PASS B8      SLH-DSA-SHA2-128s own input sequence changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B9      SLH-DSA-SHA2-128s other input sequence changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B10     SLH-DSA-SHA2-128s output added -> rejected by PQ signature             Err(Crypto(VerificationFailed))
+PASS B11     SLH-DSA-SHA2-128s output removed -> rejected by PQ signature           Err(Crypto(VerificationFailed))
+PASS B12     SLH-DSA-SHA2-128s outputs reordered -> rejected by PQ signature        Err(Crypto(VerificationFailed))
+PASS B13     SLH-DSA-SHA2-128s tx version changed -> rejected by PQ signature       Err(Crypto(VerificationFailed))
+PASS B14     SLH-DSA-SHA2-128s other input outpoint changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B15     SLH-DSA-SHA2-128s own prevout script changed -> commitment mismatch    
+PASS B16     SLH-DSA-SHA2-128s message-level: own prevout script bound by signature 
+PASS B17     SLH-DSA-SHA2-128s cross-input replay (input0 witness on input1) rejected Err(Crypto(VerificationFailed))
+PASS D1      SLH-DSA-SHA2-128s wrong FIPS 205 context rejected                      
+PASS D2      SLH-DSA-SHA2-128s empty context (plain FIPS 205) rejected              
+PASS D3      SLH-DSA-SHA2-128s altered protocol domain rejected                     
+PASS D4      SLH-DSA-SHA2-128s algorithm-id substitution in message rejected        
+PASS D5      SLH-DSA-SHA2-128s cross-protocol: raw tx bytes as message rejected     
+PASS D6      SLH-DSA-SHA2-128s truncated message rejected                           
+PASS L1      SLH-DSA-SHA2-128s signature for leaf A presented with leaf B -> rejected Err(Crypto(VerificationFailed))
+PASS L2      SLH-DSA-SHA2-128s tampered Merkle path -> commitment mismatch          
+PASS P1      missing signature rejected                                             
+PASS P2      empty witness rejected                                                 
+PASS P7      key-path-style single-item witness rejected (no key path exists)       
+PASS P8      extra (annex-like) 4th witness item rejected                           
+PASS P3      committed leaf with unknown algorithm 0x09 rejected (fail-closed)      Err(Crypto(UnknownAlgorithm(9)))
+PASS P4a     signature with appended hashtype-like byte rejected                    
+PASS P4b     committed leaf with non-minimal pk push rejected                       
+PASS P5      committed unknown leaf version 0xb2 rejected (no OP_SUCCESS semantics) 
+PASS P9      committed leaf ending OP_1 (would 'succeed' in Script) rejected        
+PASS P10     non-empty scriptSig on native input rejected                           
+PASS P11     non-native prevout not handled by experimental rule                    
+PASS R1      witness total above per-input budget rejected before verification      
+PASS R2      control path depth 33 (> 32) rejected                                  
+PASS R3      malformed control block length rejected                                
+PASS R4      truncated transaction bytes -> parse error, no panic                   
+PASS R5      declared 2^64-1 inputs -> bounded rejection, no allocation             
+PASS R6      trailing bytes rejected                                                
+PASS C1      SLH-DSA-SHA2-256s sizes pk=64 sig=29792 (expected 64 / 29792)          
+PASS C2      SLH-DSA-SHA2-256s valid signature accepted                             
+PASS C3      SLH-DSA-SHA2-256s bit-flipped signature rejected                       
+PASS C4      SLH-DSA-SHA2-256s wrong public key rejected                            
+PASS C5      SLH-DSA-SHA2-256s modified message rejected                            
+PASS C6      SLH-DSA-SHA2-256s truncated signature rejected                         Err(BadLength { what: "signature", expected: 29792, got: 29791 })
+PASS C7      SLH-DSA-SHA2-256s oversized signature (+1 byte) rejected               
+PASS C8      invalid algorithm identifiers 0x00/0x03/0xff rejected                  
+PASS C9      SLH-DSA-SHA2-256s wrong FIPS 205 context rejected (domain separation)  
+PASS C10     SLH-DSA-SHA2-256s signature presented as SLH-DSA-SHA2-128s rejected    
+PASS C11     SLH-DSA-SHA2-256s malformed public-key length rejected                 
+PASS C12     SLH-DSA-SHA2-256s deterministic variant reproducible                   
+PASS B0      SLH-DSA-SHA2-256s honest spend VALID (integrated verifier)             
+PASS B0s     serialization round-trip                                               30068 bytes
+PASS P6      SLH-DSA-SHA2-256s experimental mode DISABLED by default                
+PASS B1      SLH-DSA-SHA2-256s recipient script changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B2      SLH-DSA-SHA2-256s output amount -1 sat -> rejected by PQ signature     Err(Crypto(VerificationFailed))
+PASS B3      SLH-DSA-SHA2-256s own input outpoint txid changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B4      SLH-DSA-SHA2-256s own input vout changed -> rejected by PQ signature   Err(Crypto(VerificationFailed))
+PASS B5      SLH-DSA-SHA2-256s prevout amount changed -> rejected by PQ signature   Err(Crypto(VerificationFailed))
+PASS B6      SLH-DSA-SHA2-256s other input's prevout script changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B7      SLH-DSA-SHA2-256s locktime changed -> rejected by PQ signature         Err(Crypto(VerificationFailed))
+PASS B8      SLH-DSA-SHA2-256s own input sequence changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B9      SLH-DSA-SHA2-256s other input sequence changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B10     SLH-DSA-SHA2-256s output added -> rejected by PQ signature             Err(Crypto(VerificationFailed))
+PASS B11     SLH-DSA-SHA2-256s output removed -> rejected by PQ signature           Err(Crypto(VerificationFailed))
+PASS B12     SLH-DSA-SHA2-256s outputs reordered -> rejected by PQ signature        Err(Crypto(VerificationFailed))
+PASS B13     SLH-DSA-SHA2-256s tx version changed -> rejected by PQ signature       Err(Crypto(VerificationFailed))
+PASS B14     SLH-DSA-SHA2-256s other input outpoint changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B15     SLH-DSA-SHA2-256s own prevout script changed -> commitment mismatch    
+PASS B16     SLH-DSA-SHA2-256s message-level: own prevout script bound by signature 
+PASS B17     SLH-DSA-SHA2-256s cross-input replay (input0 witness on input1) rejected Err(Crypto(VerificationFailed))
+PASS D1      SLH-DSA-SHA2-256s wrong FIPS 205 context rejected                      
+PASS D2      SLH-DSA-SHA2-256s empty context (plain FIPS 205) rejected              
+PASS D3      SLH-DSA-SHA2-256s altered protocol domain rejected                     
+PASS D4      SLH-DSA-SHA2-256s algorithm-id substitution in message rejected        
+PASS D5      SLH-DSA-SHA2-256s cross-protocol: raw tx bytes as message rejected     
+PASS D6      SLH-DSA-SHA2-256s truncated message rejected                           
+PASS L1      SLH-DSA-SHA2-256s signature for leaf A presented with leaf B -> rejected Err(Crypto(VerificationFailed))
+PASS L2      SLH-DSA-SHA2-256s tampered Merkle path -> commitment mismatch          
+PASS P1      missing signature rejected                                             
+PASS P2      empty witness rejected                                                 
+PASS P7      key-path-style single-item witness rejected (no key path exists)       
+PASS P8      extra (annex-like) 4th witness item rejected                           
+PASS P3      committed leaf with unknown algorithm 0x09 rejected (fail-closed)      Err(Crypto(UnknownAlgorithm(9)))
+PASS P4a     signature with appended hashtype-like byte rejected                    
+PASS P4b     committed leaf with non-minimal pk push rejected                       
+PASS P5      committed unknown leaf version 0xb2 rejected (no OP_SUCCESS semantics) 
+PASS P9      committed leaf ending OP_1 (would 'succeed' in Script) rejected        
+PASS P10     non-empty scriptSig on native input rejected                           
+PASS P11     non-native prevout not handled by experimental rule                    
+PASS R1      witness total above per-input budget rejected before verification      
+PASS R2      control path depth 33 (> 32) rejected                                  
+PASS R3      malformed control block length rejected                                
+PASS R4      truncated transaction bytes -> parse error, no panic                   
+PASS R5      declared 2^64-1 inputs -> bounded rejection, no allocation             
+PASS R6      trailing bytes rejected                                                
+SUMMARY pass=118 fail=0
+CP5 vectors regenerated byte-identical: 128s yes, 256s yes
+
+== B/C/E. suite6 RUN 1 (preserved; 1 failure = test-spec defect, see report) ==
+PASS A1      ACVP subset file SHA-256 matches pinned value                          d496422a89d15674
+PASS A2      ACVP complete: groups 19/23/31/33, 4x14 = 56 vectors, 8 accept / 48 reject Ok((8, 48))
+PASS A3      ACVP missing group fails qualification                                 
+PASS A4      ACVP empty group fails qualification                                   
+PASS A5      ACVP malformed JSON fails qualification                                
+PASS A6      ACVP flipped expectation fails qualification                           
+PASS J       Rust IN REF256-valid expect=true                                       Ok(())
+PASS J       Rust TX REF256-tx1 expect=true                                         Ok(1)
+PASS J       Rust IN REF256-badsig expect=false                                     Err(Crypto(VerificationFailed))
+PASS J       Rust IN REF256-amount expect=false                                     Err(Crypto(VerificationFailed))
+PASS J       Rust IN H320-valid expect=true                                         Ok(())
+PASS J       Rust TX H320-tx1 expect=true                                           Ok(1)
+PASS J       Rust IN H320-badsig expect=false                                       Err(Crypto(VerificationFailed))
+PASS J       Rust IN H320-recipient expect=false                                    Err(Crypto(VerificationFailed))
+PASS J       Rust IN H320-amount expect=false                                       Err(Crypto(VerificationFailed))
+PASS J       Rust IN H320-spent-amount expect=false                                 Err(Crypto(VerificationFailed))
+PASS J       Rust IN H320-path-tampered expect=false                                Err(CommitmentMismatch)
+PASS J       Rust IN H320-width32-proof expect=false                                Err(ControlBlockMalformed)
+PASS J       Rust IN H320-missing-item expect=false                                 Err(WitnessItemCount(2))
+PASS J       Rust IN H320-extra-item expect=false                                   Err(WitnessItemCount(4))
+PASS J       Rust IN H320-program39 expect=false                                    Err(ProgramLength(39))
+PASS J       Rust IN H320-unknown-leafver expect=false                              Err(UnknownLeafVersion(180))
+PASS J       Rust IN H320-unknown-alg expect=false                                  Err(Crypto(UnknownAlgorithm(9)))
+PASS J       Rust IN H320-valid-128s-forbidden expect=false                         Err(ProfileAlgorithmForbidden(1))
+PASS J       Rust IN XPROFILE-320sig-in-256tree expect=false                        Err(Crypto(VerificationFailed))
+PASS J       Rust IN XPROFILE-256sig-in-320tree expect=false                        Err(Crypto(VerificationFailed))
+PASS J       Rust TX H320-tx2-both-native expect=true                               Ok(2)
+PASS J       Rust IN H320-tx2-input1 expect=true                                    Ok(())
+PASS J       Rust IN H320-cross-input-replay expect=false                           Err(Crypto(VerificationFailed))
+PASS J       Rust TX H320-tx2-second-input-bad expect=false                         Err((1, Crypto(VerificationFailed)))
+PASS J       Rust IN H320-tx2-first-input-still-ok expect=true                      Ok(())
+PASS J       Rust IN H320-other-spent-amount expect=false                           Err(Crypto(VerificationFailed))
+PASS J       Rust TX H320-mixed-native+p2wsh expect=true                            Ok(1)
+FAIL J       Rust TX H320-mixed-conventional-bad expect=false                       Ok(1)
+PASS P       Rust parse P-valid-segwit expect_ok=true                               None
+PASS P       Rust parse P-valid-nowitness expect_ok=true                            None
+PASS P       Rust parse P-noncanonical-outcount expect_ok=false                     Some(Parse("non-canonical compactsize"))
+PASS P       Rust parse P-truncated expect_ok=false                                 Some(Parse("truncated"))
+PASS P       Rust parse P-trailing expect_ok=false                                  Some(Parse("trailing bytes"))
+PASS P       Rust parse P-oversized-script-len expect_ok=false                      Some(Parse("count exceeds remaining bytes"))
+PASS P       Rust parse P-superfluous-witness expect_ok=false                       Some(Parse("superfluous witness record"))
+PASS P       Rust parse P-unknown-flag expect_ok=false                              Some(Parse("unknown optional data or empty vin"))
+PASS P       Rust parse P-witness-overflow expect_ok=false                          Some(Parse("truncated"))
+PASS K1      non-minimal CompactSize fd.. rejected                                  
+PASS K2      non-minimal CompactSize fe.. rejected                                  
+PASS K3      non-minimal CompactSize ff.. rejected                                  
+PASS K4      canonical CompactSize accepted                                         
+PASS W1      BQS-320 widths: program 40 B, proof element 40 B, leaf hash 40 B       
+PASS W2      BQSAM v2 length = 5+1+1+21+1+1+64+4+40 = 138                           138
+PASS W3      BQS-320 disabled by default                                            
+PASS W4      the 128s signature IS cryptographically valid ...                      
+PASS W5      ... yet BQS-320-HIGH rejects it (no weaker path)                       
+PASS F1      FFI valid authorization -> 0                                           
+PASS F2      FFI null tx pointer -> -1                                              
+PASS F3      FFI null spent pointer -> -1                                           
+PASS F4      FFI zero / oversized length -> -2 (no read)                            
+PASS F5      FFI garbage tx -> -3                                                   
+PASS F6      FFI garbage spent -> -4                                                
+PASS F7      FFI invalid signature -> 1, detail 15                                  15
+PASS F8      FFI null detail pointer tolerated                                      
+PASS F9      FFI input index out of range -> 1, detail 3                            
+PASS H1      CP5 historical vector SLH-DSA-SHA2-128s still VALID under frozen BQS-256-REFERENCE (v1) 
+PASS H1      CP5 historical vector SLH-DSA-SHA2-256s still VALID under frozen BQS-256-REFERENCE (v1) 
+PASS M1      Q_commitment(320, T=2^0..2^40) = 160,155,150,145,140                   [160.0, 155.0, 150.0, 145.0, 140.0]
+  MODEL n=256 Q(T=1,2^10,2^20,2^30,2^40) = [128.0, 123.0, 118.0, 113.0, 108.0]
+  MODEL n=288 Q(T=1,2^10,2^20,2^30,2^40) = [144.0, 139.0, 134.0, 129.0, 124.0]
+  MODEL n=320 Q(T=1,2^10,2^20,2^30,2^40) = [160.0, 155.0, 150.0, 145.0, 140.0]
+  MODEL n=384 Q(T=1,2^10,2^20,2^30,2^40) = [192.0, 187.0, 182.0, 177.0, 172.0]
+  MODEL n=512 Q(T=1,2^10,2^20,2^30,2^40) = [256.0, 251.0, 246.0, 241.0, 236.0]
+SUMMARY pass=63 fail=1
+
+== B/C/E. suite6 RUN 2 (after rust_expect scope fix) ==
+PASS A1      ACVP subset file SHA-256 matches pinned value                          d496422a89d15674
+PASS A2      ACVP complete: groups 19/23/31/33, 4x14 = 56 vectors, 8 accept / 48 reject Ok((8, 48))
+PASS A3      ACVP missing group fails qualification                                 
+PASS A4      ACVP empty group fails qualification                                   
+PASS A5      ACVP malformed JSON fails qualification                                
+PASS A6      ACVP flipped expectation fails qualification                           
+PASS J       Rust IN REF256-valid rust_scope_expect=true                            Ok(())
+PASS J       Rust TX REF256-tx1 rust_scope_expect=true                              Ok(1)
+PASS J       Rust IN REF256-badsig rust_scope_expect=false                          Err(Crypto(VerificationFailed))
+PASS J       Rust IN REF256-amount rust_scope_expect=false                          Err(Crypto(VerificationFailed))
+PASS J       Rust IN H320-valid rust_scope_expect=true                              Ok(())
+PASS J       Rust TX H320-tx1 rust_scope_expect=true                                Ok(1)
+PASS J       Rust IN H320-badsig rust_scope_expect=false                            Err(Crypto(VerificationFailed))
+PASS J       Rust IN H320-recipient rust_scope_expect=false                         Err(Crypto(VerificationFailed))
+PASS J       Rust IN H320-amount rust_scope_expect=false                            Err(Crypto(VerificationFailed))
+PASS J       Rust IN H320-spent-amount rust_scope_expect=false                      Err(Crypto(VerificationFailed))
+PASS J       Rust IN H320-path-tampered rust_scope_expect=false                     Err(CommitmentMismatch)
+PASS J       Rust IN H320-width32-proof rust_scope_expect=false                     Err(ControlBlockMalformed)
+PASS J       Rust IN H320-missing-item rust_scope_expect=false                      Err(WitnessItemCount(2))
+PASS J       Rust IN H320-extra-item rust_scope_expect=false                        Err(WitnessItemCount(4))
+PASS J       Rust IN H320-program39 rust_scope_expect=false                         Err(ProgramLength(39))
+PASS J       Rust IN H320-unknown-leafver rust_scope_expect=false                   Err(UnknownLeafVersion(180))
+PASS J       Rust IN H320-unknown-alg rust_scope_expect=false                       Err(Crypto(UnknownAlgorithm(9)))
+PASS J       Rust IN H320-valid-128s-forbidden rust_scope_expect=false              Err(ProfileAlgorithmForbidden(1))
+PASS J       Rust IN XPROFILE-320sig-in-256tree rust_scope_expect=false             Err(Crypto(VerificationFailed))
+PASS J       Rust IN XPROFILE-256sig-in-320tree rust_scope_expect=false             Err(Crypto(VerificationFailed))
+PASS J       Rust TX H320-tx2-both-native rust_scope_expect=true                    Ok(2)
+PASS J       Rust IN H320-tx2-input1 rust_scope_expect=true                         Ok(())
+PASS J       Rust IN H320-cross-input-replay rust_scope_expect=false                Err(Crypto(VerificationFailed))
+PASS J       Rust TX H320-tx2-second-input-bad rust_scope_expect=false              Err((1, Crypto(VerificationFailed)))
+PASS J       Rust IN H320-tx2-first-input-still-ok rust_scope_expect=true           Ok(())
+PASS J       Rust IN H320-other-spent-amount rust_scope_expect=false                Err(Crypto(VerificationFailed))
+PASS J       Rust TX H320-mixed-native+p2wsh rust_scope_expect=true                 Ok(1)
+PASS J       Rust TX H320-mixed-conventional-bad rust_scope_expect=true             Ok(1)
+PASS P       Rust parse P-valid-segwit expect_ok=true                               None
+PASS P       Rust parse P-valid-nowitness expect_ok=true                            None
+PASS P       Rust parse P-noncanonical-outcount expect_ok=false                     Some(Parse("non-canonical compactsize"))
+PASS P       Rust parse P-truncated expect_ok=false                                 Some(Parse("truncated"))
+PASS P       Rust parse P-trailing expect_ok=false                                  Some(Parse("trailing bytes"))
+PASS P       Rust parse P-oversized-script-len expect_ok=false                      Some(Parse("count exceeds remaining bytes"))
+PASS P       Rust parse P-superfluous-witness expect_ok=false                       Some(Parse("superfluous witness record"))
+PASS P       Rust parse P-unknown-flag expect_ok=false                              Some(Parse("unknown optional data or empty vin"))
+PASS P       Rust parse P-witness-overflow expect_ok=false                          Some(Parse("truncated"))
+PASS K1      non-minimal CompactSize fd.. rejected                                  
+PASS K2      non-minimal CompactSize fe.. rejected                                  
+PASS K3      non-minimal CompactSize ff.. rejected                                  
+PASS K4      canonical CompactSize accepted                                         
+PASS W1      BQS-320 widths: program 40 B, proof element 40 B, leaf hash 40 B       
+PASS W2      BQSAM v2 length = 5+1+1+21+1+1+64+4+40 = 138                           138
+PASS W3      BQS-320 disabled by default                                            
+PASS W4      the 128s signature IS cryptographically valid ...                      
+PASS W5      ... yet BQS-320-HIGH rejects it (no weaker path)                       
+PASS F1      FFI valid authorization -> 0                                           
+PASS F2      FFI null tx pointer -> -1                                              
+PASS F3      FFI null spent pointer -> -1                                           
+PASS F4      FFI zero / oversized length -> -2 (no read)                            
+PASS F5      FFI garbage tx -> -3                                                   
+PASS F6      FFI garbage spent -> -4                                                
+PASS F7      FFI invalid signature -> 1, detail 15                                  15
+PASS F8      FFI null detail pointer tolerated                                      
+PASS F9      FFI input index out of range -> 1, detail 3                            
+PASS H1      CP5 historical vector SLH-DSA-SHA2-128s still VALID under frozen BQS-256-REFERENCE (v1) 
+PASS H1      CP5 historical vector SLH-DSA-SHA2-256s still VALID under frozen BQS-256-REFERENCE (v1) 
+PASS M1      Q_commitment(320, T=2^0..2^40) = 160,155,150,145,140                   [160.0, 155.0, 150.0, 145.0, 140.0]
+  MODEL n=256 Q(T=1,2^10,2^20,2^30,2^40) = [128.0, 123.0, 118.0, 113.0, 108.0]
+  MODEL n=288 Q(T=1,2^10,2^20,2^30,2^40) = [144.0, 139.0, 134.0, 129.0, 124.0]
+  MODEL n=320 Q(T=1,2^10,2^20,2^30,2^40) = [160.0, 155.0, 150.0, 145.0, 140.0]
+  MODEL n=384 Q(T=1,2^10,2^20,2^30,2^40) = [192.0, 187.0, 182.0, 177.0, 172.0]
+  MODEL n=512 Q(T=1,2^10,2^20,2^30,2^40) = [256.0, 251.0, 246.0, 241.0, 236.0]
+SUMMARY pass=64 fail=0
+
+== D. Level-3 Core integration (bqs_native_harness, reps=15) ==
+IN REF256-valid expect=VALID core_experimental=VALID[No error rc=0 detail=0] hook_calls=1 rust=VALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=711899 (reps 15) MATCH
+TX REF256-tx1 expect=VALID core_experimental_all_inputs=VALID [0:ok ] stock_core=VALID rust_native_inputs=VALID MATCH
+IN REF256-badsig expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=728346 (reps 0) MATCH
+IN REF256-amount expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=837243 (reps 0) MATCH
+IN H320-valid expect=VALID core_experimental=VALID[No error rc=0 detail=0] hook_calls=1 rust=VALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=763924 (reps 15) MATCH
+TX H320-tx1 expect=VALID core_experimental_all_inputs=VALID [0:ok ] stock_core=VALID rust_native_inputs=VALID MATCH
+IN H320-badsig expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=723314 (reps 0) MATCH
+IN H320-recipient expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=750676 (reps 0) MATCH
+IN H320-amount expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=684979 (reps 0) MATCH
+IN H320-spent-amount expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=749879 (reps 0) MATCH
+IN H320-path-tampered expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=11] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=19292 (reps 0) MATCH
+IN H320-width32-proof expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=8] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=11997 (reps 0) MATCH
+IN H320-missing-item expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=6] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=1971 (reps 0) MATCH
+IN H320-extra-item expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=6] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=11905 (reps 0) MATCH
+IN H320-program39 expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=19] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=9933 (reps 0) MATCH
+IN H320-unknown-leafver expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=9] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=9694 (reps 0) MATCH
+IN H320-unknown-alg expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=13] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=10157 (reps 0) MATCH
+IN H320-valid-128s-forbidden expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=17] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=3531 (reps 0) MATCH
+IN XPROFILE-320sig-in-256tree expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=683044 (reps 0) MATCH
+IN XPROFILE-256sig-in-320tree expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=703792 (reps 0) MATCH
+TX H320-tx2-both-native expect=VALID core_experimental_all_inputs=VALID [0:ok 1:ok ] stock_core=VALID rust_native_inputs=VALID MATCH
+IN H320-tx2-input1 expect=VALID core_experimental=VALID[No error rc=0 detail=0] hook_calls=1 rust=VALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=655800 (reps 15) MATCH
+IN H320-cross-input-replay expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=678870 (reps 0) MATCH
+TX H320-tx2-second-input-bad expect=INVALID core_experimental_all_inputs=INVALID [0:ok 1:FAIL ] stock_core=VALID rust_native_inputs=INVALID MATCH
+IN H320-tx2-first-input-still-ok expect=VALID core_experimental=VALID[No error rc=0 detail=0] hook_calls=1 rust=VALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=671151 (reps 15) MATCH
+IN H320-other-spent-amount expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=791336 (reps 0) MATCH
+TX H320-mixed-native+p2wsh expect=VALID core_experimental_all_inputs=VALID [0:ok 1:ok ] stock_core=VALID rust_native_inputs=VALID MATCH
+TX H320-mixed-conventional-bad expect=INVALID core_experimental_all_inputs=INVALID [0:ok 1:FAIL ] stock_core=INVALID rust_native_inputs=VALID MATCH
+PARSE P-valid-segwit core=OK rust=OK differential=AGREE expected=YES
+PARSE P-valid-nowitness core=OK rust=OK differential=AGREE expected=YES
+PARSE P-noncanonical-outcount core=ERR(non-canonical ReadCompactSize(): iostream error) rust=ERR differential=AGREE expected=YES
+PARSE P-truncated core=ERR(DataStream::read(): end of data: iostream error) rust=ERR differential=AGREE expected=YES
+PARSE P-trailing core=ERR(trailing bytes) rust=ERR differential=AGREE expected=YES
+PARSE P-oversized-script-len core=ERR(ReadCompactSize(): size too large: iostream error) rust=ERR differential=AGREE expected=YES
+PARSE P-superfluous-witness core=ERR(Superfluous witness record: iostream error) rust=ERR differential=AGREE expected=YES
+PARSE P-unknown-flag core=ERR(Unknown transaction optional data: iostream error) rust=ERR differential=AGREE expected=YES
+PARSE P-witness-overflow core=ERR(DataStream::read(): end of data: iostream error) rust=ERR differential=AGREE expected=YES
+SUMMARY total=37 match=37

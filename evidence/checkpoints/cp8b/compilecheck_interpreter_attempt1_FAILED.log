@@ -1,0 +1,6 @@
+In file included from /home/claude/btc/l4src/src/script/interpreter.cpp:6:
+/home/claude/btc/l4src/src/script/interpreter.h: In instantiation of 'bool GenericTransactionSignatureChecker<T>::BqsWtxid(unsigned char*) const [with T = CMutableTransaction]':
+/home/claude/btc/l4src/src/script/interpreter.cpp:1841:16:   required from here
+/home/claude/btc/l4src/src/script/interpreter.h:350:117: error: 'const struct CMutableTransaction' has no member named 'GetWitnessHash'
+  350 |     bool BqsWtxid(unsigned char* out32) const override { if (txTo == nullptr) return false; const uint256 w = txTo->GetWitnessHash().ToUint256(); std::memcpy(out32, w.begin(), 32); return true; }
+      |                                                                                                               ~~~~~~^~~~~~~~~~~~~~

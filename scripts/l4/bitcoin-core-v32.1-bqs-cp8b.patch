@@ -1,0 +1,232 @@
+diff --git a/src/bitcoind.cpp b/src/bitcoind.cpp
+index 88e73be..c053d05 100644
+--- a/src/bitcoind.cpp
++++ b/src/bitcoind.cpp
+@@ -4,6 +4,7 @@
+ // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+ 
+ #include <bitcoin-build-config.h> // IWYU pragma: keep
++#include <util/chaintype.h> // BQS-CP8B
+ 
+ #include <chainparams.h>
+ #include <clientversion.h>
+@@ -124,6 +125,22 @@ static bool ParseArgs(NodeContext& node, int argc, char* argv[])
+     if (auto error = common::InitConfig(args)) {
+         return InitError(error->message, error->details);
+     }
++    // BQS-CP8B EXPERIMENTAL BUILD: regtest-only startup guard (F-74). Runs during argument parsing, before AppInit:
++    // no networking, no datadir lock, no chainstate. Also requires external P2P to be disabled.
++    {
++        ChainType bqs_chain;
++        try {
++            bqs_chain = args.GetChainType();
++        } catch (const std::exception& e) {
++            return InitError(Untranslated(strprintf("BQS-CP8B experimental binary refuses unsupported chain configuration: %s", e.what())));
++        }
++        if (bqs_chain != ChainType::REGTEST) {
++            return InitError(Untranslated(strprintf("BQS-CP8B experimental binary refuses chain '%s': only -regtest is supported", ChainTypeToString(bqs_chain))));
++        }
++        if (args.GetBoolArg("-listen", true) || !args.IsArgNegated("-connect")) {
++            return InitError(Untranslated("BQS-CP8B experimental binary refuses to start without -listen=0 and -connect=0 (isolated regtest only)"));
++        }
++    }
+ 
+     // Error out when loose non-argument tokens are encountered on command line
+     for (int i = 1; i < argc; i++) {
+diff --git a/src/init.cpp b/src/init.cpp
+index f3b9ea1..ae9dd81 100644
+--- a/src/init.cpp
++++ b/src/init.cpp
+@@ -306,8 +306,10 @@ void Interrupt(NodeContext& node)
+     }
+ }
+ 
++std::string BqsCp8bCountersString(); // BQS-CP8B (defined in validation.cpp)
+ void Shutdown(NodeContext& node)
+ {
++    LogInfo("BQS-CP8B shutdown counters: %s", BqsCp8bCountersString());
+     static Mutex g_shutdown_mutex;
+     TRY_LOCK(g_shutdown_mutex, lock_shutdown);
+     if (!lock_shutdown) return;
+diff --git a/src/script/bqs_native.h b/src/script/bqs_native.h
+new file mode 100644
+index 0000000..ed0efc7
+--- /dev/null
++++ b/src/script/bqs_native.h
+@@ -0,0 +1,16 @@
++// BQS-001 CP8B EXPERIMENTAL (isolated research build; regtest only). C ABI of BQS Native (Rust, crates/bqs-native/src/ctx.rs).
++#ifndef BITCOIN_SCRIPT_BQS_NATIVE_H
++#define BITCOIN_SCRIPT_BQS_NATIVE_H
++#include <cstddef>
++#include <cstdint>
++extern "C" {
++struct BqsCtx;
++int32_t bqs_ctx_create(const uint8_t* tx, size_t tx_len, const uint8_t* spent, size_t spent_len, uint32_t mode, BqsCtx** out, uint32_t* detail);
++int32_t bqs_ctx_verify_input_v2(const BqsCtx* ctx, const uint8_t* wtxid32, uint32_t mode, uint32_t n_in, int64_t spent_value, const uint8_t* spent_spk, size_t spent_spk_len, uint32_t* detail);
++void bqs_ctx_destroy(BqsCtx* ctx);
++size_t bqs_counters_snapshot(uint64_t* out, size_t n);
++}
++//! Fixed, compile-time experimental rule identity (no runtime switch): BQS-320-HIGH only.
++inline constexpr uint32_t BQS_NODE_MODE = 1;
++inline constexpr char BQS_RULE_ID[] = "BQS-001/CP8B/BQS-320-HIGH-ONLY/v1";
++#endif
+diff --git a/src/script/interpreter.cpp b/src/script/interpreter.cpp
+index 98b16ec..4a09bf6 100644
+--- a/src/script/interpreter.cpp
++++ b/src/script/interpreter.cpp
+@@ -4,6 +4,7 @@
+ // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+ 
+ #include <script/interpreter.h>
++#include <script/bqs_native.h> // BQS-CP8B EXPERIMENTAL
+ 
+ #include <crypto/ripemd160.h>
+ #include <crypto/sha1.h>
+@@ -1926,6 +1927,26 @@ static bool VerifyTaprootCommitment(const std::vector<unsigned char>& control, c
+ 
+ static bool VerifyWitnessProgram(const CScriptWitness& witness, int witversion, const std::vector<unsigned char>& program, script_verify_flags flags, const BaseSignatureChecker& checker, ScriptError* serror, bool is_p2sh)
+ {
++    // BQS-CP8B EXPERIMENTAL BUILD (fixed compile-time rule BQS-320-HIGH-ONLY; regtest-only binary; no global state).
++    // Bare witness v3 is ALWAYS authorized by BQS Native against the immutable context held by the checker's own
++    // PrecomputedTransactionData. Missing data fails closed: there is no fallback to stock anyone-can-spend semantics.
++    // P2SH-wrapped v3 (is_p2sh) is deliberately NOT covered and is NOT BQS-protected.
++    if (witversion == 3 && !is_p2sh) {
++        const PrecomputedTransactionData* bqs_d = checker.BqsTxData();
++        const unsigned int bqs_n = checker.BqsInputIndex();
++        unsigned char bqs_w[32];
++        if (bqs_d == nullptr || !bqs_d->m_bqs_ctx || !checker.BqsWtxid(bqs_w)) return set_error(serror, SCRIPT_ERR_UNKNOWN_ERROR);
++        // F-72: the program Core is checking must be the bare-v3 program of spent output bqs_n held by this txdata.
++        if (bqs_n >= bqs_d->m_spent_outputs.size()) return set_error(serror, SCRIPT_ERR_UNKNOWN_ERROR);
++        const CScript& bqs_spk = bqs_d->m_spent_outputs[bqs_n].scriptPubKey;
++        int bqs_v = -1;
++        std::vector<unsigned char> bqs_prog;
++        if (!bqs_spk.IsWitnessProgram(bqs_v, bqs_prog) || bqs_v != 3 || bqs_prog != program) return set_error(serror, SCRIPT_ERR_UNKNOWN_ERROR);
++        uint32_t bqs_detail = 0;
++        const int32_t bqs_rc = bqs_ctx_verify_input_v2(bqs_d->m_bqs_ctx.get(), bqs_w, BQS_NODE_MODE, bqs_n, bqs_d->m_spent_outputs[bqs_n].nValue, bqs_spk.data(), bqs_spk.size(), &bqs_detail);
++        if (bqs_rc == 0) return set_success(serror);
++        return set_error(serror, SCRIPT_ERR_UNKNOWN_ERROR);
++    }
+     CScript exec_script; //!< Actually executed script (last stack item in P2WSH; implied P2PKH script in P2WPKH; leaf script in P2TR)
+     std::span stack{witness.stack};
+     ScriptExecutionData execdata;
+diff --git a/src/script/interpreter.h b/src/script/interpreter.h
+index 47d9bfb..9a20d85 100644
+--- a/src/script/interpreter.h
++++ b/src/script/interpreter.h
+@@ -22,6 +22,11 @@
+ #include <string>
+ #include <utility>
+ #include <vector>
++#include <cstring> // BQS-CP8B
++#include <memory> // BQS-CP8B
++#include <type_traits> // BQS-CP8B
++extern "C" { struct BqsCtx; } // BQS-CP8B EXPERIMENTAL: opaque Rust authorization context
++struct PrecomputedTransactionData;
+ 
+ class CPubKey;
+ class XOnlyPubKey;
+@@ -181,6 +186,9 @@ struct PrecomputedTransactionData
+     std::vector<CTxOut> m_spent_outputs;
+     //! Whether m_spent_outputs is initialized.
+     bool m_spent_outputs_ready = false;
++    //! BQS-CP8B EXPERIMENTAL BUILD: immutable BQS authorization context, built once in CheckInputScripts from the
++    //! chainstate-provided m_spent_outputs of THIS object; shared read-only by every queued input check; released with it.
++    std::shared_ptr<const BqsCtx> m_bqs_ctx;
+ 
+     PrecomputedTransactionData() = default;
+ 
+@@ -295,6 +303,11 @@ public:
+          return false;
+     }
+ 
++    //! BQS-CP8B EXPERIMENTAL: identity of the input being checked. Defaults expose nothing, so covered witness v3 fails closed.
++    virtual const PrecomputedTransactionData* BqsTxData() const { return nullptr; }
++    virtual unsigned int BqsInputIndex() const { return 0; }
++    virtual bool BqsWtxid(unsigned char* out32) const { (void)out32; return false; }
++
+     virtual ~BaseSignatureChecker() = default;
+ };
+ 
+@@ -332,6 +345,10 @@ public:
+     bool CheckSchnorrSignature(std::span<const unsigned char> sig, std::span<const unsigned char> pubkey, SigVersion sigversion, ScriptExecutionData& execdata, ScriptError* serror = nullptr) const override;
+     bool CheckLockTime(const CScriptNum& nLockTime) const override;
+     bool CheckSequence(const CScriptNum& nSequence) const override;
++    // BQS-CP8B EXPERIMENTAL: expose the immutable data this checker already holds (no new state).
++    const PrecomputedTransactionData* BqsTxData() const override { return txdata; }
++    unsigned int BqsInputIndex() const override { return nIn; }
++    bool BqsWtxid(unsigned char* out32) const override { if constexpr (std::is_same_v<T, CTransaction>) { if (txTo == nullptr) return false; const uint256 w = txTo->GetWitnessHash().ToUint256(); std::memcpy(out32, w.begin(), 32); return true; } else { (void)out32; return false; } } // CMutableTransaction has no GetWitnessHash in v32.1: fail closed
+ };
+ 
+ using TransactionSignatureChecker = GenericTransactionSignatureChecker<CTransaction>;
+diff --git a/src/validation.cpp b/src/validation.cpp
+index c85a3af..922ff74 100644
+--- a/src/validation.cpp
++++ b/src/validation.cpp
+@@ -4,6 +4,8 @@
+ // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+ 
+ #include <bitcoin-build-config.h> // IWYU pragma: keep
++#include <script/bqs_native.h> // BQS-CP8B EXPERIMENTAL
++#include <atomic> // BQS-CP8B
+ 
+ #include <validation.h>
+ 
+@@ -2057,6 +2059,26 @@ ValidationCache::ValidationCache(const size_t script_execution_cache_bytes, cons
+  *
+  * Non-static (and redeclared) in src/test/txvalidationcache_tests.cpp
+  */
++// ---- BQS-CP8B EXPERIMENTAL helpers. Statistics are never consulted for any validation decision. ----
++static std::atomic<uint64_t> g_bqs_core_serializations{0};
++static bool BqsIsBareV3(const CScript& s) { int v{-1}; std::vector<unsigned char> p; return s.IsWitnessProgram(v, p) && v == 3; }
++static unsigned BqsCountV3(const std::vector<CTxOut>& sp) { unsigned n{0}; for (const auto& o : sp) n += BqsIsBareV3(o.scriptPubKey) ? 1 : 0; return n; }
++static std::vector<uint8_t> BqsEncodeSpent(const std::vector<CTxOut>& s)
++{
++    std::vector<uint8_t> o;
++    auto p = [&](uint64_t v, int nb) { for (int k = 0; k < nb; ++k) o.push_back(uint8_t(v >> (8 * k))); };
++    p(s.size(), 4);
++    for (const auto& x : s) { p(uint64_t(x.nValue), 8); p(x.scriptPubKey.size(), 4); o.insert(o.end(), x.scriptPubKey.begin(), x.scriptPubKey.end()); }
++    return o;
++}
++std::string BqsCp8bCountersString()
++{
++    uint64_t c[8]{};
++    bqs_counters_snapshot(c, 8);
++    return strprintf("rust_tx_parse=%u rust_parse_bytes=%u rust_tx_serialize=%u txctx_hash_320=%u sig_verify=%u ctx_create=%u ctx_destroy=%u spent_parse=%u core_ctx_serializations=%u",
++                     c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7], g_bqs_core_serializations.load());
++}
++
+ bool CheckInputScripts(const CTransaction& tx, TxValidationState& state,
+                        const CCoinsViewCache& inputs, script_verify_flags flags, bool cacheSigStore,
+                        bool cacheFullScriptStore, PrecomputedTransactionData& txdata,
+@@ -2076,6 +2098,7 @@ bool CheckInputScripts(const CTransaction& tx, TxValidationState& state,
+     // transaction).
+     uint256 hashCacheEntry;
+     CSHA256 hasher = validation_cache.ScriptExecutionCacheHasher();
++    hasher.Write(reinterpret_cast<const unsigned char*>(BQS_RULE_ID), sizeof(BQS_RULE_ID)); // BQS-CP8B (F-73): fixed experimental-rule identity in the script-execution cache key
+     hasher.Write(UCharCast(tx.GetWitnessHash().begin()), 32).Write((unsigned char*)&flags, sizeof(flags)).Finalize(hashCacheEntry.begin());
+     AssertLockHeld(cs_main); //TODO: Remove this requirement by making CuckooCache not require external locks
+     if (validation_cache.m_script_execution_cache.contains(hashCacheEntry, !cacheFullScriptStore)) {
+@@ -2096,6 +2119,23 @@ bool CheckInputScripts(const CTransaction& tx, TxValidationState& state,
+     }
+     assert(txdata.m_spent_outputs.size() == tx.vin.size());
+ 
++    // BQS-CP8B EXPERIMENTAL (F-48/F-49/F-51/F-76): prepare the immutable BQS context ONCE per transaction and ONLY if a
++    // chainstate-provided spent output is a bare witness v3 program. Built from txdata.m_spent_outputs (UTXO set via
++    // `inputs`) and stored in this txdata, whose lifetime covers every queued CScriptCheck. Failure rejects the tx.
++    if (!txdata.m_bqs_ctx && BqsCountV3(txdata.m_spent_outputs) > 0) {
++        DataStream bqs_ss;
++        bqs_ss << TX_WITH_WITNESS(tx);
++        const std::vector<uint8_t> bqs_sp{BqsEncodeSpent(txdata.m_spent_outputs)};
++        BqsCtx* bqs_raw{nullptr};
++        uint32_t bqs_det{0};
++        const int32_t bqs_rc{bqs_ctx_create(reinterpret_cast<const uint8_t*>(bqs_ss.data()), bqs_ss.size(), bqs_sp.data(), bqs_sp.size(), BQS_NODE_MODE, &bqs_raw, &bqs_det)};
++        g_bqs_core_serializations.fetch_add(1, std::memory_order_relaxed);
++        if (bqs_rc != 0 || bqs_raw == nullptr) {
++            return state.Invalid(TxValidationResult::TX_CONSENSUS, strprintf("bqs-context-create-failed (rc=%d detail=%u)", bqs_rc, bqs_det));
++        }
++        txdata.m_bqs_ctx = std::shared_ptr<const BqsCtx>(bqs_raw, [](const BqsCtx* c) { bqs_ctx_destroy(const_cast<BqsCtx*>(c)); });
++        LogInfo("BQS-CP8B ctx created wtxid=%s inputs=%u native_v3=%u %s", tx.GetWitnessHash().ToString(), tx.vin.size(), BqsCountV3(txdata.m_spent_outputs), BqsCp8bCountersString());
++    }
+     for (unsigned int i = 0; i < tx.vin.size(); i++) {
+ 
+         // We very carefully only pass in things to CScriptCheck which

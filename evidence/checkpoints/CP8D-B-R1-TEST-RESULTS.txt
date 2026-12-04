@@ -1,0 +1,21 @@
+BQS-001 CP8D-B-R1 TEST RESULTS (fresh build after cargo clean of bqs-shield and bqs-native: exit 0; binaries in cp8d-b-r1/fresh_binaries.txt)
+
+ACTIVE Shield release command: cargo test --release -p bqs-shield -> ACTIVE exit=0
+       Running tests/cp7_regression_v3.rs (target/release/deps/cp7_regression_v3-e60dccb62ab5fea5)
+  test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+       Running tests/cp8c.rs (target/release/deps/cp8c-d16b6c44d4f905c9)
+  test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+       Running tests/cp8d_b.rs (target/release/deps/cp8d_b-55529b1e8062d7ed)
+  test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+  total active tests: 57 (cp7_regression_v3 36, cp8c 15, cp8d_b 6)
+  c12 non-vacuity: c12_v3 accepted=274 partial_with_change=79 rejected=26 (thresholds: accepted >= 100, partial-with-change >= 20)
+
+Historical CP7 archive: 03aa800073a2b0b7... unchanged before/after (not part of the active gate; its 35/36 run is recorded in cp8d-b/).
+
+Mathematical models v3: {"passed": 38, "total": 38} (MODEL-OUTPUT-V3.md). First run 37/38: the F-102 sweep CHECK wrongly required EXACT_VERIFIED for p=1/2 at s=0.9/0.99, where the model correctly returned UNREACHABLE_PROVEN; the check (not the model) was corrected and rerun. Run log: cp8d-b-r1/model_v3_run.txt
+Historical math (v1, v2, MODEL-OUTPUT*.md, CP8D-A/CP8D-B JSON): git diff 0 lines; v2 rerun byte-identical (check inside v3).
+
+Native regression (fresh build; Native diff 0 lines): CP5 SUMMARY pass=118 fail=0 | CP6 SUMMARY pass=64 fail=0 | fixtures identical jobs8a identical | CP8A SUMMARY pass=24 fail=0 | CP8B SUMMARY pass=10 fail=0
+Not executed: C++ Core harnesses, Bitcoin Core node (prohibited). Shield src diff vs 5532321: 0 lines (no implementation change needed).
+
+Reproduce: cargo build --release --workspace && cargo test --release -p bqs-shield; python3 -I research/mathematics/bqs_qsec_models_v3.py <out.json> <out.md> evidence/checkpoints/CP8D-B-MATHEMATICAL-RESULTS.json research/mathematics/MODEL-OUTPUT-V2.md

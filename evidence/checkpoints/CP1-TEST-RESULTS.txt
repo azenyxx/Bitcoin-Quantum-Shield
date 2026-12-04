@@ -1,0 +1,692 @@
+BQS-001 / CP1 — TEST RESULTS
+Upstream: fireblocks-labs/pqb @ e99da3d2ed5d7e248bfdadb6f935ca837214572d (unmodified)
+Env: Linux 6.18.44-fc-v1157 x86_64, Python 3.13.18, venv at BQS/.venv (pip -e third_party/pqb/pqb)
+Command: cd pqb/tests && PQB_HOME=$(mktemp -d) PQB_VAULT= PYTHONPATH=../src python -m unittest discover -s . -t . -p 'test_*.py' -v (upstream Makefile 'test' target)
+
+== SUMMARY ==
+----------------------------------------------------------------------
+Ran 481 tests in 583.775s
+
+FAILED (errors=1, skipped=33)
+Derived: run=481 errors=1 skipped=33 passed=447 failed=0
+Full-strength vs reduced: all executed tests are unit/fixture level. No full-strength grind was run. Reduced-difficulty grind tests (weakened DER predicate) were SKIPPED (need docker). No GPU, no cloud, no mainnet.
+
+== ERRORS / SKIPS ==
+test_with_no_box_left_any_replacement_beats_none (test_cloud.TestFleetCost.test_with_no_box_left_any_replacement_beats_none) ... ERROR
+Grind with a weakened predicate (two DER bytes instead of a full solve) at nonces ... skipped 'needs a running docker daemon'
+The real script: the rehearsal's size and shape, unspendable without the grind. ... skipped 'needs a running docker daemon'
+A solution can land on any serialisation (compressed, uncompressed, hybrid) and any ... skipped 'needs a running docker daemon'
+test_every_recommended_row_confirms (test_endtoend.TestOnARealNode.test_every_recommended_row_confirms) ... skipped 'needs a running docker daemon'
+The whole pipeline through the CLI, every stage from a grind result: export, search, ... skipped 'needs a running docker daemon'
+test_fund_spend_and_confirm (test_endtoend.TestOnARealNode.test_fund_spend_and_confirm) ... skipped 'needs a running docker daemon'
+A packet ground against a placeholder output solves a puzzle for a tx that never ... skipped 'needs a running docker daemon'
+Plain SIGHASH_ALL, so the transaction shape is not constrained -- unlike QSB, whose ... skipped 'needs a running docker daemon'
+A verifier that accepts anything proves nothing. Two faults, two distinct opcodes. ... skipped 'needs a running docker daemon'
+test_node_is_the_expected_shape (test_endtoend.TestOnARealNode.test_node_is_the_expected_shape) ... skipped 'needs a running docker daemon'
+Not just the spend: a bare multi-kilobyte output makes the FUNDING tx unrelayable. ... skipped 'needs a running docker daemon'
+test_queue_done_and_append (test_gpu.TestGpuGrinderDeterministicRounds.test_queue_done_and_append) ... skipped 'set PQB_GPU_GRINDER and PQB_GPU_CANDIDATE'
+test_every_stage (test_gpu.TestGpuGrinderOnARealPacket.test_every_stage) ... skipped 'set PQB_GPU_GRINDER and PQB_GPU_CANDIDATE'
+test_133050_is_the_first_such_nonce (test_grind.TestPipelineAgainstTheResearch.test_133050_is_the_first_such_nonce) ... skipped 'set PQB_SLOW_TESTS=1 (about two minutes)'
+test_matches_electrum (test_interop.TestElectrumScript.test_matches_electrum) ... skipped 'set PQB_ELECTRUM_PY to an Electrum venv python to cross-check against Electrum itself'
+test_a_spend_the_vault_did_not_make_raises_an_alert (test_interop.TestWithBitcoinCore.test_a_spend_the_vault_did_not_make_raises_an_alert) ... skipped 'needs a running docker daemon'
+test_auto_fee_export (test_interop.TestWithBitcoinCore.test_auto_fee_export) ... skipped 'needs a running docker daemon'
+test_external_wallet_psbt_and_handoff (test_interop.TestWithBitcoinCore.test_external_wallet_psbt_and_handoff) ... skipped 'needs a running docker daemon'
+test_observed_funding_and_double_payment (test_interop.TestWithBitcoinCore.test_observed_funding_and_double_payment) ... skipped 'needs a running docker daemon'
+test_broadcast_v1_fundings (test_mara_match.TestMaraMatch.test_broadcast_v1_fundings) ... skipped 'no ~/pqvaults on this machine'
+test_an_empty_round_is_searched_once_then_repinned (test_metal.TestLocalDriver.test_an_empty_round_is_searched_once_then_repinned) ... skipped 'needs an Apple-silicon Mac with the Xcode command-line tools'
+test_an_interrupted_round_resumes_where_it_stopped (test_metal.TestLocalDriver.test_an_interrupted_round_resumes_where_it_stopped) ... skipped 'needs an Apple-silicon Mac with the Xcode command-line tools'
+test_partial_two_runs_every_stage_in_order (test_metal.TestLocalDriver.test_partial_two_runs_every_stage_in_order) ... skipped 'needs an Apple-silicon Mac with the Xcode command-line tools'
+test_bench_reports_every_track (test_metal.TestMetalGrinder.test_bench_reports_every_track) ... skipped 'needs an Apple-silicon Mac with the Xcode command-line tools'
+test_build_is_cached_by_source_digest (test_metal.TestMetalGrinder.test_build_is_cached_by_source_digest) ... skipped 'needs an Apple-silicon Mac with the Xcode command-line tools'
+At an 8-bit gate, every z-block the GPU visits reports hits; for a sample of them the ... skipped 'needs an Apple-silicon Mac with the Xcode command-line tools'
+test_known_answer_self_test (test_metal.TestMetalGrinder.test_known_answer_self_test) ... skipped 'needs an Apple-silicon Mac with the Xcode command-line tools'
+test_partial_hits_are_accepted_by_gpu_import (test_metal.TestMetalGrinder.test_partial_hits_are_accepted_by_gpu_import) ... skipped 'needs an Apple-silicon Mac with the Xcode command-line tools'
+test_queue_done_each_range_once_and_a_restart_skips_done (test_metal.TestMetalGrinder.test_queue_done_each_range_once_and_a_restart_skips_done) ... skipped 'needs an Apple-silicon Mac with the Xcode command-line tools'
+test_deposit_uri_decodes (test_qr.Encoder.test_deposit_uri_decodes) ... skipped 'OpenCV not installed'
+Module for module against OpenCV's encoder, for the mask it picked. The one allowed ... skipped 'OpenCV not installed'
+test_full_regression_through_core (test_reproduction.TestRegression.test_full_regression_through_core) ... skipped 'set PQB_SLOW_TESTS=1 (about 10 minutes, needs lab/sxlab)'
+test_vendor_check_reproduces_the_tree (test_reproduction.TestVendoring.test_vendor_check_reproduces_the_tree) ... skipped 'set PQB_RESEARCH_TREE to the research tree to re-derive _research/'
+
+== ERROR TRACE (tail) ==
+574-
+575-======================================================================
+576:ERROR: test_with_no_box_left_any_replacement_beats_none (test_cloud.TestFleetCost.test_with_no_box_left_any_replacement_beats_none)
+577-----------------------------------------------------------------------
+578-Traceback (most recent call last):
+579-  File "/home/claude/BQS/third_party/pqb/pqb/tests/test_cloud.py", line 2475, in tearDown
+580-    self.tmp.cleanup()
+581-    ~~~~~~~~~~~~~~~~^^
+582-  File "/usr/local/lib/python3.13/tempfile.py", line 1035, in cleanup
+583-    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+584-    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+585-  File "/usr/local/lib/python3.13/tempfile.py", line 1015, in _rmtree
+586-    _shutil.rmtree(name, onexc=onexc, dir_fd=dir_fd, _onexc_kwargs=True)
+587-    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+588-  File "/usr/local/lib/python3.13/shutil.py", line 770, in rmtree
+
+== BQS INDEPENDENT CHECKS ==
+splits=24 p=2.115699e-14 log2(1/p)=45.4259
+log2(1/p)=45.4259
+PQB cfg m=(6,12,4): SEC=128.108 Grover=64.054
+upstream-stated per-stage max with recoverable-key DER p=2^-46.011 and m>=2 minimum: 46.840-1 per stage (whitepaper figure, not re-derived)
+Grover>=64: SEC>=128 -> stages>=3 (at best-case 45.84 SEC/stage)
+Grover>=80: SEC>=160 -> stages>=4 (at best-case 45.84 SEC/stage)
+Grover>=96: SEC>=192 -> stages>=5 (at best-case 45.84 SEC/stage)
+Grover>=112: SEC>=224 -> stages>=5 (at best-case 45.84 SEC/stage)
+Grover>=128: SEC>=256 -> stages>=6 (at best-case 45.84 SEC/stage)
+pin+2 rounds: stages=3 SEC<=137.5 Grover<=68.8 est_ops~204 (limit 201)
+pin+3 rounds: stages=4 SEC<=183.4 Grover<=91.7 est_ops~294 (limit 201)
+pin+4 rounds: stages=5 SEC<=229.2 Grover<=114.6 est_ops~384 (limit 201)
+pin+5 rounds: stages=6 SEC<=275.0 Grover<=137.5 est_ops~474 (limit 201)
+pin+6 rounds: stages=7 SEC<=320.9 Grover<=160.4 est_ops~564 (limit 201)
+HASH160 commitment Grover preimage ceiling ~76.6 bits (multi-target, n=109); 256-bit commitment -> ~124.6
+main-0b2b0ea10d58.. bytes=1508 segwit=False scriptSig_lens=[1424] scriptPubKey_lens=[22]
+main-305a24ffea91.. bytes=1403 segwit=True scriptSig_lens=[0, 1168] scriptPubKey_lens=[22]
+main-43d8d42e3c2b.. bytes=10125 segwit=True scriptSig_lens=[0] scriptPubKey_lens=[9923, 22]
+main-7bad128d9968.. bytes=4867 segwit=True scriptSig_lens=[0] scriptPubKey_lens=[4696]
+main-ff70bb3068c8.. bytes=10125 segwit=True scriptSig_lens=[0] scriptPubKey_lens=[9923, 22]
+script_bytes=4696 counted_ops=180 checkmultisig=2 pushes=324 max_push=20 first_byte=0x74
+
+== FULL UPSTREAM LOG ==
+test_reference_vectors (test_bip85.TestBip39Vectors.test_reference_vectors) ... ok
+test_root_fingerprint (test_bip85.TestBip39Vectors.test_root_fingerprint) ... ok
+test_typos_are_caught (test_bip85.TestBip39Vectors.test_typos_are_caught) ... ok
+test_bip39_application (test_bip85.TestBip85Vectors.test_bip39_application) ... ok
+test_derived_keys_and_entropy (test_bip85.TestBip85Vectors.test_derived_keys_and_entropy) ... ok
+test_hex_application (test_bip85.TestBip85Vectors.test_hex_application) ... ok
+test_only_hardened_paths (test_bip85.TestBip85Vectors.test_only_hardened_paths) ... ok
+test_derived_init_records_its_origin_and_refuses_a_used_index (test_bip85.TestCommands.test_derived_init_records_its_origin_and_refuses_a_used_index) ... ok
+test_off_regtest_an_unchecked_index_is_refused_unless_said (test_bip85.TestCommands.test_off_regtest_an_unchecked_index_is_refused_unless_said) ... ok
+test_restore_finds_the_funding (test_bip85.TestCommands.test_restore_finds_the_funding) ... ok
+test_restore_of_a_spent_index_locks_it_for_good (test_bip85.TestCommands.test_restore_of_a_spent_index_locks_it_for_good) ... ok
+test_scan (test_bip85.TestCommands.test_scan) ... ok
+test_the_root_never_comes_from_argv (test_bip85.TestCommands.test_the_root_never_comes_from_argv) ... ok
+test_fee_larger_than_deposit_is_refused (test_bip85.TestDeposit.test_fee_larger_than_deposit_is_refused) ... ok
+test_partial_refund_returns_the_change (test_bip85.TestDeposit.test_partial_refund_returns_the_change) ... ok
+test_sweep_signatures_verify_and_commit_to_the_vault (test_bip85.TestDeposit.test_sweep_signatures_verify_and_commit_to_the_vault) ... ok
+test_a_restore_finds_a_deposit_still_waiting (test_bip85.TestDepositIsNeverForgotten.test_a_restore_finds_a_deposit_still_waiting) ... warning: /tmp/tmpf9oas8z9/mn.txt is readable by other users of this computer; it holds a wallet root (chmod 600 it, or pipe it on stdin with "-")
+ok
+test_the_address_comes_from_the_seed_and_needs_no_file (test_bip85.TestDepositIsNeverForgotten.test_the_address_comes_from_the_seed_and_needs_no_file) ... ok
+test_roots_match_electrum (test_bip85.TestElectrumSeeds.test_roots_match_electrum) ... ok
+test_the_format_is_said_not_guessed (test_bip85.TestElectrumSeeds.test_the_format_is_said_not_guessed) ... ok
+test_pure_python_pbkdf2_matches_hashlib (test_bip85.TestFallbacks.test_pure_python_pbkdf2_matches_hashlib) ... ok
+test_account_level_xprv_is_refused (test_bip85.TestRootInput.test_account_level_xprv_is_refused) ... ok
+test_passphrase_changes_everything (test_bip85.TestRootInput.test_passphrase_changes_everything) ... ok
+test_text_forms (test_bip85.TestRootInput.test_text_forms) ... ok
+test_one_child_backs_one_script_per_network (test_bip85.TestSeedBinding.test_one_child_backs_one_script_per_network) ... ok
+test_the_binding_message_is_frozen (test_bip85.TestSeedBinding.test_the_binding_message_is_frozen) ... ok
+test_the_version_is_required (test_bip85.TestSeedBinding.test_the_version_is_required) ... ok
+test_a_refused_broadcast_can_be_replaced_once_and_only_once (test_bip85.TestVaultState.test_a_refused_broadcast_can_be_replaced_once_and_only_once) ... ok
+test_a_restored_spent_vault_is_spent_for_good (test_bip85.TestVaultState.test_a_restored_spent_vault_is_spent_for_good) ... ok
+test_funding_must_be_on_the_derived_network (test_bip85.TestVaultState.test_funding_must_be_on_the_derived_network) ... ok
+test_restored_vault_refuses_until_attested (test_bip85.TestVaultState.test_restored_vault_refuses_until_attested) ... ok
+test_cleanup_destroys_only_what_this_workdir_rented (test_cloud.TestCloudCli.test_cleanup_destroys_only_what_this_workdir_rented) ... ok
+test_nothing_is_rented_without_yes (test_cloud.TestCloudCli.test_nothing_is_rented_without_yes) ... ok
+test_renting_requires_a_cap (test_cloud.TestCloudCli.test_renting_requires_a_cap) ... ok
+test_a_box_retired_in_one_stage_is_not_in_the_next_stages_rates (test_cloud.TestFleet.test_a_box_retired_in_one_stage_is_not_in_the_next_stages_rates) ... ok
+test_a_build_log_mentioning_error_is_not_a_boot_failure (test_cloud.TestFleet.test_a_build_log_mentioning_error_is_not_a_boot_failure) ... ok
+test_a_dead_boxs_chunks_go_to_the_others (test_cloud.TestFleet.test_a_dead_boxs_chunks_go_to_the_others) ... ok
+test_a_hits_backlog_is_not_a_shortfall (test_cloud.TestFleet.test_a_hits_backlog_is_not_a_shortfall) ... ok
+test_a_stage_run_again_does_not_retire_its_boxes (test_cloud.TestFleet.test_a_stage_run_again_does_not_retire_its_boxes) ... ok
+test_an_exhausted_round_repins_exactly_at_full_coverage (test_cloud.TestFleet.test_an_exhausted_round_repins_exactly_at_full_coverage) ... ok
+test_an_offer_taken_meanwhile_is_replaced_without_using_a_spare (test_cloud.TestFleet.test_an_offer_taken_meanwhile_is_replaced_without_using_a_spare) ... ok
+test_bench_verifies_hits_reports_rates_and_destroys_everything (test_cloud.TestFleet.test_bench_verifies_hits_reports_rates_and_destroys_everything) ... ok
+test_cap_limits_how_many_boxes_are_rented (test_cloud.TestFleet.test_cap_limits_how_many_boxes_are_rented) ... ok
+test_ctrl_c_tears_down (test_cloud.TestFleet.test_ctrl_c_tears_down) ... ok
+test_errors_propagate_after_teardown (test_cloud.TestFleet.test_errors_propagate_after_teardown) ... ok
+test_every_box_arms_its_deadman_within_the_cap (test_cloud.TestFleet.test_every_box_arms_its_deadman_within_the_cap) ... ok
+test_leftovers_are_reported (test_cloud.TestFleet.test_leftovers_are_reported) ... ok
+test_liar_dropper_slow_and_wrong_card_are_retired_and_replaced (test_cloud.TestFleet.test_liar_dropper_slow_and_wrong_card_are_retired_and_replaced) ... ok
+test_no_batch_of_hits_is_in_flight (test_cloud.TestFleet.test_no_batch_of_hits_is_in_flight) ... ok
+test_no_spares_left_is_an_error_after_teardown (test_cloud.TestFleet.test_no_spares_left_is_an_error_after_teardown) ... ok
+test_spend_cap_stops_and_tears_down (test_cloud.TestFleet.test_spend_cap_stops_and_tears_down) ... ok
+test_spend_mode_solves_every_stage_on_the_same_boxes (test_cloud.TestFleet.test_spend_mode_solves_every_stage_on_the_same_boxes)
+Stage flow with a stand-in solve criterion (a real one needs 2^46 tries). ... ok
+test_surplus_hits_are_not_a_reason_to_retire_a_box (test_cloud.TestFleet.test_surplus_hits_are_not_a_reason_to_retire_a_box) ... ok
+test_an_explicit_spares_count_is_respected (test_cloud.TestFleetAttrition.test_an_explicit_spares_count_is_respected) ... ok
+test_spares_follow_the_fleet_not_a_fixed_count (test_cloud.TestFleetAttrition.test_spares_follow_the_fleet_not_a_fixed_count)
+With a fixed 2, a 20-box fleet could replace two boxes for the whole run and then die ... ok
+test_a_box_slow_to_boot_is_replaced_in_parallel (test_cloud.TestFleetCost.test_a_box_slow_to_boot_is_replaced_in_parallel) ... ok
+test_a_host_that_failed_is_skipped_for_a_while (test_cloud.TestFleetCost.test_a_host_that_failed_is_skipped_for_a_while) ... ok
+test_a_short_fleet_replaces_from_fresh_offers (test_cloud.TestFleetCost.test_a_short_fleet_replaces_from_fresh_offers) ... ok
+test_a_stage_change_reads_as_starting_not_booting (test_cloud.TestFleetCost.test_a_stage_change_reads_as_starting_not_booting) ... ok
+test_boot_overhead_matches_the_new_boot (test_cloud.TestFleetCost.test_boot_overhead_matches_the_new_boot) ... ok
+test_offers_need_a_driver_for_the_image_and_skip_excluded_countries (test_cloud.TestFleetCost.test_offers_need_a_driver_for_the_image_and_skip_excluded_countries) ... ok
+test_replacements_are_no_dearer_than_the_plan_allows (test_cloud.TestFleetCost.test_replacements_are_no_dearer_than_the_plan_allows) ... ok
+test_with_no_box_left_any_replacement_beats_none (test_cloud.TestFleetCost.test_with_no_box_left_any_replacement_beats_none) ... ERROR
+test_a_big_backlog_is_carried_over_several_pulls (test_cloud.TestFleetRedTeam.test_a_big_backlog_is_carried_over_several_pulls) ... ok
+test_a_box_whose_grinders_died_is_retired_and_its_chunks_freed (test_cloud.TestFleetRedTeam.test_a_box_whose_grinders_died_is_retired_and_its_chunks_freed) ... ok
+test_a_create_that_broke_mid_reply_is_found_by_its_label (test_cloud.TestFleetRedTeam.test_a_create_that_broke_mid_reply_is_found_by_its_label) ... ok
+test_a_ledger_is_never_saved_once_a_solution_is_in (test_cloud.TestFleetRedTeam.test_a_ledger_is_never_saved_once_a_solution_is_in) ... ok
+test_a_retired_box_whose_destroy_kept_failing_is_tried_again (test_cloud.TestFleetRedTeam.test_a_retired_box_whose_destroy_kept_failing_is_tried_again) ... ok
+test_a_run_alive_recently_elsewhere_is_not_destroyed_without_asking (test_cloud.TestFleetRedTeam.test_a_run_alive_recently_elsewhere_is_not_destroyed_without_asking) ... ok
+test_a_solution_found_in_the_last_tick_is_written_by_the_teardown (test_cloud.TestFleetRedTeam.test_a_solution_found_in_the_last_tick_is_written_by_the_teardown) ... ok
+test_a_solution_is_handled_before_top_up_can_fail (test_cloud.TestFleetRedTeam.test_a_solution_is_handled_before_top_up_can_fail) ... ok
+test_a_third_ctrl_c_abandons_the_teardown_with_a_warning (test_cloud.TestFleetRedTeam.test_a_third_ctrl_c_abandons_the_teardown_with_a_warning) ... ok
+test_after_a_long_sleep_boxes_vast_no_longer_lists_are_written_off (test_cloud.TestFleetRedTeam.test_after_a_long_sleep_boxes_vast_no_longer_lists_are_written_off) ... ok
+test_bench_leaves_no_saved_search (test_cloud.TestFleetRedTeam.test_bench_leaves_no_saved_search) ... ok
+test_cleanup_refuses_while_a_run_holds_the_workdir (test_cloud.TestFleetRedTeam.test_cleanup_refuses_while_a_run_holds_the_workdir) ... 
+Instances to destroy (instances rented from /tmp/tmpj96fvx_5)
+-------------------------------------------------------------
+  none.
+ok
+test_each_instance_gets_its_own_known_hosts (test_cloud.TestFleetRedTeam.test_each_instance_gets_its_own_known_hosts) ... ok
+test_failures_landing_in_different_ticks_are_still_one_outage (test_cloud.TestFleetRedTeam.test_failures_landing_in_different_ticks_are_still_one_outage) ... ok
+test_h100_gets_its_own_cubin (test_cloud.TestFleetRedTeam.test_h100_gets_its_own_cubin) ... ok
+test_the_teardown_gives_up_on_a_dead_api_and_says_what_is_left (test_cloud.TestFleetRedTeam.test_the_teardown_gives_up_on_a_dead_api_and_says_what_is_left) ... ok
+test_worker_threads_never_hold_up_exit (test_cloud.TestFleetRedTeam.test_worker_threads_never_hold_up_exit) ... ok
+test_a_create_that_failed_but_rented_is_used_and_nothing_foreign_is_touched (test_cloud.TestFleetReview.test_a_create_that_failed_but_rented_is_used_and_nothing_foreign_is_touched) ... ok
+test_a_later_run_destroys_only_what_this_workdir_recorded (test_cloud.TestFleetReview.test_a_later_run_destroys_only_what_this_workdir_recorded) ... ok
+test_a_ledger_round_trips (test_cloud.TestFleetReview.test_a_ledger_round_trips) ... ok
+test_a_round_batch_is_credited_in_the_pull_that_reports_it (test_cloud.TestFleetReview.test_a_round_batch_is_credited_in_the_pull_that_reports_it) ... ok
+test_a_round_start_queues_the_first_chunks (test_cloud.TestFleetReview.test_a_round_start_queues_the_first_chunks) ... ok
+test_a_second_ctrl_c_cannot_cut_the_teardown_short (test_cloud.TestFleetReview.test_a_second_ctrl_c_cannot_cut_the_teardown_short) ... ok
+test_an_eviction_whose_destroy_fails_retires_the_box_at_once (test_cloud.TestFleetReview.test_an_eviction_whose_destroy_fails_retires_the_box_at_once) ... ok
+test_an_interrupted_round_resumes_where_it_stopped (test_cloud.TestFleetReview.test_an_interrupted_round_resumes_where_it_stopped) ... ok
+test_an_unreachable_round_box_gives_its_chunks_away_before_it_is_retired (test_cloud.TestFleetReview.test_an_unreachable_round_box_gives_its_chunks_away_before_it_is_retired) ... ok
+test_cleanup_also_finds_this_workdirs_unique_labels (test_cloud.TestFleetReview.test_cleanup_also_finds_this_workdirs_unique_labels) ... ok
+test_labels_are_unique_per_run (test_cloud.TestFleetReview.test_labels_are_unique_per_run) ... ok
+test_most_of_the_fleet_failing_at_once_is_an_outage_not_strikes (test_cloud.TestFleetReview.test_most_of_the_fleet_failing_at_once_is_an_outage_not_strikes) ... ok
+test_one_command_starts_a_stage_and_a_straggler_blocks_no_one (test_cloud.TestFleetReview.test_one_command_starts_a_stage_and_a_straggler_blocks_no_one) ... ok
+test_one_controller_per_workdir (test_cloud.TestFleetReview.test_one_controller_per_workdir) ... ok
+test_onstart_guard (test_cloud.TestFleetReview.test_onstart_guard) ... ok
+test_pull_never_reports_a_batch_without_its_hits (test_cloud.TestFleetReview.test_pull_never_reports_a_batch_without_its_hits)
+The real pull.sh against grinders that write a batch's hits, then its @batch line ... ok
+test_the_grinder_is_built_for_every_rented_architecture (test_cloud.TestFleetReview.test_the_grinder_is_built_for_every_rented_architecture) ... ok
+test_the_self_test_knows_every_hit (test_cloud.TestFleetReview.test_the_self_test_knows_every_hit) ... ok
+test_the_teardown_destroys_first_even_when_reporting_fails (test_cloud.TestFleetReview.test_the_teardown_destroys_first_even_when_reporting_fails) ... ok
+test_the_teardown_sweeps_this_runs_label_only (test_cloud.TestFleetReview.test_the_teardown_sweeps_this_runs_label_only) ... ok
+test_a_box_whose_upload_does_not_check_out_is_retired (test_cloud.TestGrinderBinary.test_a_box_whose_upload_does_not_check_out_is_retired) ... ok
+test_a_shipped_binary_must_match_its_pinned_sha256 (test_cloud.TestGrinderBinary.test_a_shipped_binary_must_match_its_pinned_sha256) ... ok
+test_build_line_is_static_and_never_parallel (test_cloud.TestGrinderBinary.test_build_line_is_static_and_never_parallel) ... ok
+test_if_the_shared_build_fails_each_box_builds_its_own (test_cloud.TestGrinderBinary.test_if_the_shared_build_fails_each_box_builds_its_own) ... ok
+test_only_an_x86_64_elf_is_a_binary (test_cloud.TestGrinderBinary.test_only_an_x86_64_elf_is_a_binary) ... ok
+test_source_digest_covers_every_file_and_name (test_cloud.TestGrinderBinary.test_source_digest_covers_every_file_and_name) ... ok
+test_the_cache_round_trips_and_refuses_a_tampered_file (test_cloud.TestGrinderBinary.test_the_cache_round_trips_and_refuses_a_tampered_file) ... ok
+test_the_repository_ships_a_binary_for_its_own_grinder (test_cloud.TestGrinderBinary.test_the_repository_ships_a_binary_for_its_own_grinder) ... ok
+test_the_self_test_stops_as_soon_as_each_range_is_done (test_cloud.TestGrinderBinary.test_the_self_test_stops_as_soon_as_each_range_is_done) ... ok
+test_with_a_binary_no_box_builds_and_every_box_checks_it (test_cloud.TestGrinderBinary.test_with_a_binary_no_box_builds_and_every_box_checks_it) ... ok
+test_without_one_the_first_box_builds_for_everyone (test_cloud.TestGrinderBinary.test_without_one_the_first_box_builds_for_everyone) ... ok
+test_fast_path_matches_the_packet_and_rejects_lies (test_cloud.TestHitChecker.test_fast_path_matches_the_packet_and_rejects_lies) ... ok
+test_deadman_switch (test_cloud.TestPlan.test_deadman_switch) ... ok
+test_fastest_fleet_within_a_budget_over_the_cheapest_box (test_cloud.TestPlan.test_fastest_fleet_within_a_budget_over_the_cheapest_box) ... ok
+test_parse_pull (test_cloud.TestPlan.test_parse_pull) ... ok
+test_parse_pull_refuses_a_name_pull_sh_cannot_produce (test_cloud.TestPlan.test_parse_pull_refuses_a_name_pull_sh_cannot_produce)
+The name is the box's, and absorb() reads a GPU index out of it: check it here, where ... ok
+test_pick_offers_fills_in_4090_equivalents_and_mixes (test_cloud.TestPlan.test_pick_offers_fills_in_4090_equivalents_and_mixes) ... ok
+test_pick_offers_fills_without_overshooting (test_cloud.TestPlan.test_pick_offers_fills_without_overshooting) ... ok
+test_rate_book_learns_the_median (test_cloud.TestPlan.test_rate_book_learns_the_median) ... ok
+test_round_ledger (test_cloud.TestPlan.test_round_ledger)
+Prefix ranks map to contiguous subset ranks; chunks are handed out high ranks first, ... ok
+test_scripts_are_posix_and_need_no_secret (test_cloud.TestPlan.test_scripts_are_posix_and_need_no_secret) ... ok
+test_slow_box_is_judged_against_its_own_model (test_cloud.TestPlan.test_slow_box_is_judged_against_its_own_model) ... ok
+test_ssh_run_caps_what_a_box_sends (test_cloud.TestPlan.test_ssh_run_caps_what_a_box_sends)
+A box is untrusted: its output is read under a cap, so it cannot exhaust this machine. ... ok
+test_stage_models (test_cloud.TestPlan.test_stage_models) ... ok
+test_strictenc_pubkey_rule (test_cloud.TestPlan.test_strictenc_pubkey_rule) ... ok
+test_value_offers_rank_work_not_cards (test_cloud.TestPlan.test_value_offers_rank_work_not_cards) ... ok
+test_next_stage_needs_an_export_and_rounds_match_grind_export (test_cloud.TestStageFiles.test_next_stage_needs_an_export_and_rounds_match_grind_export) ... ok
+test_repin_moves_everything_but_the_stage0_packet (test_cloud.TestStageFiles.test_repin_moves_everything_but_the_stage0_packet) ... ok
+test_a_retry_is_jittered (test_cloud.TestVastClient.test_a_retry_is_jittered)
+Unjittered backoff makes the threads that collided retry in step and collide again, ... ok
+test_create_refusal_is_an_error (test_cloud.TestVastClient.test_create_refusal_is_an_error) ... ok
+test_destroying_a_vanished_instance_succeeds (test_cloud.TestVastClient.test_destroying_a_vanished_instance_succeeds)
+vast.ai answers 404 for an instance that is already gone: it bills nothing, so the ... ok
+test_key_from_env_then_file (test_cloud.TestVastClient.test_key_from_env_then_file) ... ok
+test_key_is_sent_but_never_shown (test_cloud.TestVastClient.test_key_is_sent_but_never_shown) ... ok
+test_offers_are_normalised_and_sorted_per_gpu (test_cloud.TestVastClient.test_offers_are_normalised_and_sorted_per_gpu) ... ok
+test_renting_is_not_retried_blind (test_cloud.TestVastClient.test_renting_is_not_retried_blind)
+A 5xx or a timeout on a rent may have rented: retrying could rent a second box. ... ok
+test_ssh_endpoint_prefers_direct (test_cloud.TestVastClient.test_ssh_endpoint_prefers_direct) ... ok
+test_the_burst_cannot_blow_the_window (test_cloud.TestVastClient.test_the_burst_cannot_blow_the_window)
+vast.ai limits a window, not an average. A bucket as deep as its rate empties into ... ok
+test_the_rate_limit_holds_across_threads (test_cloud.TestVastClient.test_the_rate_limit_holds_across_threads)
+A fleet provisions on 64 threads at once. vast.ai allows about 10 requests a second ... ok
+test_a_refused_key_is_not_papered_over (test_cloud.TestVastListingVersions.test_a_refused_key_is_not_papered_over) ... ok
+test_a_retired_v0_listing_no_longer_retires_boxes (test_cloud.TestVastListingVersions.test_a_retired_v0_listing_no_longer_retires_boxes) ... ok
+test_no_listing_at_all_falls_back_to_asking_per_box (test_cloud.TestVastListingVersions.test_no_listing_at_all_falls_back_to_asking_per_box) ... ok
+test_the_listing_uses_v1_and_follows_every_page (test_cloud.TestVastListingVersions.test_the_listing_uses_v1_and_follows_every_page) ... ok
+test_v0_is_the_fallback_when_v1_is_not_there (test_cloud.TestVastListingVersions.test_v0_is_the_fallback_when_v1_is_not_there) ... ok
+test_env_overrides_the_default (test_cloud.TestVastRateEnv.test_env_overrides_the_default) ... ok
+test_three_parallel_fleets_stay_under_the_account_limit (test_cloud.TestVastRateEnv.test_three_parallel_fleets_stay_under_the_account_limit)
+Each client paces itself, so the account sees the sum. At 2 each, three fleets put at ... ok
+test_a_missing_instances_key_is_an_error_not_an_empty_account (test_cloud.TestVastResilience.test_a_missing_instances_key_is_an_error_not_an_empty_account)
+Reading a bad answer as "nothing is running" is how a live fleet looked destroyed. ... ok
+test_a_rate_limit_does_not_spend_the_ordinary_retry_budget (test_cloud.TestVastResilience.test_a_rate_limit_does_not_spend_the_ordinary_retry_budget)
+A 429 is about our request rate, not the thing asked for, so it waits longer and the ... ok
+test_a_stale_snapshot_beats_declaring_live_boxes_dead (test_cloud.TestVastResilience.test_a_stale_snapshot_beats_declaring_live_boxes_dead) ... ok
+test_one_listing_answers_for_every_box (test_cloud.TestVastResilience.test_one_listing_answers_for_every_box)
+Thirty boxes polled per-instance is thirty requests against a ~10/s account limit. ... ok
+test_sixty_threads_share_one_fetch (test_cloud.TestVastResilience.test_sixty_threads_share_one_fetch) ... ok
+test_an_unread_der_puzzle_result_is_harmless_and_its_der_check_is_real (test_cosig.TestCore.test_an_unread_der_puzzle_result_is_harmless_and_its_der_check_is_real)
+The pinning stage's real OP_CHECKSIG: a DER-valid digest that is not a signature ... ok
+test_forged_cosigs_fail (test_cosig.TestCore.test_forged_cosigs_fail) ... ok
+test_the_cosig_does_not_carry_over_to_another_coin (test_cosig.TestCore.test_the_cosig_does_not_carry_over_to_another_coin)
+Same script, another outpoint: the signature commits to the prevout. ... ok
+test_the_honest_spend_verifies_under_consensus_and_policy (test_cosig.TestCore.test_the_honest_spend_verifies_under_consensus_and_policy) ... ok
+test_why_the_cosig_must_be_SIGHASH_ALL (test_cosig.TestCore.test_why_the_cosig_must_be_SIGHASH_ALL)
+Negative control for R9. A SIGHASH_SINGLE co-signature on an input with no matching ... ok
+test_why_the_template_needs_its_DUP (test_cosig.TestCore.test_why_the_template_needs_its_DUP)
+Negative control for R8. With OP_DUP dropped (and the owner's key pushed separately), ... ok
+test_a_mismatched_seed_is_refused_before_any_grind (test_cosig.TestDerivation.test_a_mismatched_seed_is_refused_before_any_grind) ... ok
+test_derivation_is_the_documented_one (test_cosig.TestDerivation.test_derivation_is_the_documented_one)
+d = int(SHA256("pqb/v1|" || seed || "|cosig-key")) mod (n-1) + 1. ... ok
+test_the_key_is_a_function_of_the_seed (test_cosig.TestDerivation.test_the_key_is_a_function_of_the_seed) ... ok
+test_the_key_is_not_any_other_secret (test_cosig.TestDerivation.test_the_key_is_not_any_other_secret) ... ok
+test_the_private_key_never_reaches_a_record (test_cosig.TestDerivation.test_the_private_key_never_reaches_a_record) ... ok
+test_the_public_research_seed_has_a_public_key_too (test_cosig.TestDerivation.test_the_public_research_seed_has_a_public_key_too) ... ok
+test_the_script_commits_to_its_hash (test_cosig.TestDerivation.test_the_script_commits_to_its_hash) ... ok
+test_K0_fires_on_the_public_co_signing_key (test_cosig.TestRules.test_K0_fires_on_the_public_co_signing_key)
+A seeded lock whose co-signing key is the research one (as if the seed never reached ... ok
+test_K0_names_the_co_signing_key (test_cosig.TestRules.test_K0_names_the_co_signing_key) ... ok
+test_R1_accepts_only_the_declared_unread_pin_puzzle (test_cosig.TestRules.test_R1_accepts_only_the_declared_unread_pin_puzzle) ... ok
+test_R8_fires_on_a_foreign_hash (test_cosig.TestRules.test_R8_fires_on_a_foreign_hash) ... ok
+test_R8_fires_on_the_non_VERIFY_form (test_cosig.TestRules.test_R8_fires_on_the_non_VERIFY_form) ... ok
+test_R8_fires_when_the_cosig_is_missing (test_cosig.TestRules.test_R8_fires_when_the_cosig_is_missing) ... ok
+test_R8_fires_without_the_DUP (test_cosig.TestRules.test_R8_fires_without_the_DUP)
+The 3-opcode form: the hash and the signature land on two different keys. ... ok
+test_R8_passes_on_the_shipped_script (test_cosig.TestRules.test_R8_passes_on_the_shipped_script) ... ok
+test_R9_fires_on_a_signature_over_another_transaction (test_cosig.TestRules.test_R9_fires_on_a_signature_over_another_transaction) ... ok
+test_R9_fires_on_a_wrong_key (test_cosig.TestRules.test_R9_fires_on_a_wrong_key) ... ok
+test_R9_fires_on_an_uncompressed_key (test_cosig.TestRules.test_R9_fires_on_an_uncompressed_key) ... ok
+test_R9_fires_on_every_other_hashtype (test_cosig.TestRules.test_R9_fires_on_every_other_hashtype) ... ok
+test_R9_fires_on_high_s (test_cosig.TestRules.test_R9_fires_on_high_s) ... ok
+test_R9_passes_on_the_honest_witness (test_cosig.TestRules.test_R9_passes_on_the_honest_witness) ... ok
+test_deterministic_and_low_s (test_cosig.TestSigning.test_deterministic_and_low_s) ... ok
+test_rfc6979_agrees_with_an_independent_implementation (test_cosig.TestSigning.test_rfc6979_agrees_with_an_independent_implementation)
+libsecp256k1 (coincurve) against Bitcoin Core's Python test framework. ... ok
+test_the_cosig_signs_the_full_script_sighash (test_cosig.TestSigning.test_the_cosig_signs_the_full_script_sighash) ... ok
+test_every_usable_mode_commits_to_the_funding_outpoint (test_deposit_design.TestNicksMethodCannotPreSignAVaultFunding.test_every_usable_mode_commits_to_the_funding_outpoint) ... ok
+test_pqb_uses_an_ordinary_key_from_the_vault_seed_instead (test_deposit_design.TestNicksMethodCannotPreSignAVaultFunding.test_pqb_uses_an_ordinary_key_from_the_vault_seed_instead) ... ok
+test_the_single_bug_signs_a_constant_and_so_commits_to_nothing (test_deposit_design.TestNicksMethodCannotPreSignAVaultFunding.test_the_single_bug_signs_a_constant_and_so_commits_to_nothing) ... ok
+test_every_documented_command_parses (test_docs.TestDocumentedCommands.test_every_documented_command_parses) ... ok
+test_a_pinning_solution_past_2_32_confirms (test_endtoend.TestOnARealNode.test_a_pinning_solution_past_2_32_confirms)
+Grind with a weakened predicate (two DER bytes instead of a full solve) at nonces ... skipped 'needs a running docker daemon'
+test_a_real_puzzle_script_is_rejected_until_it_is_solved (test_endtoend.TestOnARealNode.test_a_real_puzzle_script_is_rejected_until_it_is_solved)
+The real script: the rehearsal's size and shape, unspendable without the grind. ... skipped 'needs a running docker daemon'
+test_core_accepts_every_encoding_and_recovery_variant (test_endtoend.TestOnARealNode.test_core_accepts_every_encoding_and_recovery_variant)
+A solution can land on any serialisation (compressed, uncompressed, hybrid) and any ... skipped 'needs a running docker daemon'
+test_every_recommended_row_confirms (test_endtoend.TestOnARealNode.test_every_recommended_row_confirms) ... skipped 'needs a running docker daemon'
+test_every_stage_from_the_grind_confirms (test_endtoend.TestOnARealNode.test_every_stage_from_the_grind_confirms)
+The whole pipeline through the CLI, every stage from a grind result: export, search, ... skipped 'needs a running docker daemon'
+test_fund_spend_and_confirm (test_endtoend.TestOnARealNode.test_fund_spend_and_confirm) ... skipped 'needs a running docker daemon'
+test_grind_packets_bind_to_the_real_spend (test_endtoend.TestOnARealNode.test_grind_packets_bind_to_the_real_spend)
+A packet ground against a placeholder output solves a puzzle for a tx that never ... skipped 'needs a running docker daemon'
+test_multiple_outputs_are_accepted (test_endtoend.TestOnARealNode.test_multiple_outputs_are_accepted)
+Plain SIGHASH_ALL, so the transaction shape is not constrained -- unlike QSB, whose ... skipped 'needs a running docker daemon'
+test_negative_controls_are_rejected_at_the_right_opcode (test_endtoend.TestOnARealNode.test_negative_controls_are_rejected_at_the_right_opcode)
+A verifier that accepts anything proves nothing. Two faults, two distinct opcodes. ... skipped 'needs a running docker daemon'
+test_node_is_the_expected_shape (test_endtoend.TestOnARealNode.test_node_is_the_expected_shape) ... skipped 'needs a running docker daemon'
+test_the_funding_transaction_is_non_standard (test_endtoend.TestOnARealNode.test_the_funding_transaction_is_non_standard)
+Not just the spend: a bare multi-kilobyte output makes the FUNDING tx unrelayable. ... skipped 'needs a running docker daemon'
+test_queue_done_and_append (test_gpu.TestGpuGrinderDeterministicRounds.test_queue_done_and_append) ... skipped 'set PQB_GPU_GRINDER and PQB_GPU_CANDIDATE'
+test_every_stage (test_gpu.TestGpuGrinderOnARealPacket.test_every_stage) ... skipped 'set PQB_GPU_GRINDER and PQB_GPU_CANDIDATE'
+test_a_real_signature_parses (test_grind.TestDerPredicate.test_a_real_signature_parses) ... ok
+test_probability_is_in_the_right_ballpark (test_grind.TestDerPredicate.test_probability_is_in_the_right_ballpark)
+A crude sanity check that p is astronomically small, not merely small. ... ok
+test_rejects_the_usual_malformations (test_grind.TestDerPredicate.test_rejects_the_usual_malformations) ... ok
+test_the_frozen_partial_solve_is_not_valid_der (test_grind.TestDerPredicate.test_the_frozen_partial_solve_is_not_valid_der) ... ok
+test_a_problem_carries_no_secret (test_grind.TestGpuProblem.test_a_problem_carries_no_secret) ... ok
+test_every_stage_reproduces_the_sighash (test_grind.TestGpuProblem.test_every_stage_reproduces_the_sighash) ... ok
+test_hits_import_and_a_wrong_hit_is_an_error (test_grind.TestGpuProblem.test_hits_import_and_a_wrong_hit_is_an_error)
+Hits in the grinder's line format, found here with a 16-bit gate (30 1D). ... ok
+test_pqb_matches_the_benchmark_geometry (test_grind.TestGpuProblem.test_pqb_matches_the_benchmark_geometry)
+The research GPU harness measures the same PQB spend: these are its numbers. ... ok
+test_a_20_byte_predicate_with_a_selector_ends_in_ripemd160 (test_grind.TestLadder.test_a_20_byte_predicate_with_a_selector_ends_in_ripemd160) ... ok
+test_each_level_adds_one_more_hash (test_grind.TestLadder.test_each_level_adds_one_more_hash) ... ok
+test_no_selector_is_one_hash (test_grind.TestLadder.test_no_selector_is_one_hash) ... ok
+test_a_packet_carries_no_secret (test_grind.TestMenuPointExport.test_a_packet_carries_no_secret) ... ok
+test_a_packet_carries_no_secret_from_an_assembled_template (test_grind.TestMenuPointExport.test_a_packet_carries_no_secret_from_an_assembled_template)
+A caller may hand in a fully assembled spend, whose scriptSig IS the witness. The ... ok
+test_points_and_scalars_recover_the_same_keys (test_grind.TestMenuPointExport.test_points_and_scalars_recover_the_same_keys) ... ok
+test_a_v1_packet_is_refused_with_a_reason (test_grind.TestPinNonceEncoding.test_a_v1_packet_is_refused_with_a_reason) ... ok
+test_out_of_range_nonces_are_refused (test_grind.TestPinNonceEncoding.test_out_of_range_nonces_are_refused) ... ok
+test_progress_from_another_packet_is_refused (test_grind.TestPinNonceEncoding.test_progress_from_another_packet_is_refused) ... ok
+test_round_trips_and_stays_final (test_grind.TestPinNonceEncoding.test_round_trips_and_stays_final) ... ok
+test_the_nonce_bytes_come_after_the_script_in_the_preimage (test_grind.TestPinNonceEncoding.test_the_nonce_bytes_come_after_the_script_in_the_preimage)
+The midstate over the multi-kilobyte scriptCode must survive every nonce. ... ok
+test_the_packet_template_is_at_nonce_zero (test_grind.TestPinNonceEncoding.test_the_packet_template_is_at_nonce_zero) ... ok
+test_the_ranges_are_the_gpu_grinders (test_grind.TestPinNonceEncoding.test_the_ranges_are_the_gpu_grinders)
+The GPU judge's pin_ok (the research harness). Any GPU hit must map to a nonce here. ... ok
+test_the_pinning_stage_expects_at_least_64_solutions (test_grind.TestPinningSpaceIsSolvable.test_the_pinning_stage_expects_at_least_64_solutions) ... ok
+test_the_predicate_probability_is_the_one_the_cost_rests_on (test_grind.TestPinningSpaceIsSolvable.test_the_predicate_probability_is_the_one_the_cost_rests_on) ... ok
+test_133050_is_the_first_such_nonce (test_grind.TestPipelineAgainstTheResearch.test_133050_is_the_first_such_nonce) ... skipped 'set PQB_SLOW_TESTS=1 (about two minutes)'
+test_reproduces_the_research_partial_solve (test_grind.TestPipelineAgainstTheResearch.test_reproduces_the_research_partial_solve)
+One point, but a decisive one: script bytes, sighash, recovery, serialisation, hash. ... ok
+test_a_round_is_pinned_at_the_solved_nonce (test_grind.TestRoundPackets.test_a_round_is_pinned_at_the_solved_nonce) ... ok
+test_rank_inverts_unrank (test_grind.TestRoundPackets.test_rank_inverts_unrank) ... ok
+test_round_1_cannot_pick_what_round_0_consumed (test_grind.TestRoundPackets.test_round_1_cannot_pick_what_round_0_consumed) ... ok
+test_rounds_wait_for_their_inputs (test_grind.TestRoundPackets.test_rounds_wait_for_their_inputs) ... ok
+test_a_partial_solve_round_trips_through_verification (test_grind.TestSearchAndVerify.test_a_partial_solve_round_trips_through_verification) ... ok
+test_a_round_packet_searches_subsets (test_grind.TestSearchAndVerify.test_a_round_packet_searches_subsets) ... ok
+test_menu_point_budget_shrinks_the_packet (test_grind.TestSearchAndVerify.test_menu_point_budget_shrinks_the_packet) ... ok
+test_verification_rejects_a_packet_for_another_script (test_grind.TestSearchAndVerify.test_verification_rejects_a_packet_for_another_script) ... ok
+test_verification_rejects_a_tampered_result (test_grind.TestSearchAndVerify.test_verification_rejects_a_tampered_result) ... ok
+test_a_different_destination_voids_it (test_grind.TestSolutionsAreBoundToTheSpend.test_a_different_destination_voids_it) ... ok
+test_a_different_fee_voids_it (test_grind.TestSolutionsAreBoundToTheSpend.test_a_different_fee_voids_it) ... ok
+test_a_different_nonce_field_voids_it (test_grind.TestSolutionsAreBoundToTheSpend.test_a_different_nonce_field_voids_it) ... ok
+test_a_search_reports_where_to_resume (test_grind.TestSolutionsAreBoundToTheSpend.test_a_search_reports_where_to_resume) ... ok
+test_an_old_result_format_is_refused (test_grind.TestSolutionsAreBoundToTheSpend.test_an_old_result_format_is_refused) ... ok
+test_the_exact_spend_is_accepted (test_grind.TestSolutionsAreBoundToTheSpend.test_the_exact_spend_is_accepted) ... ok
+test_the_solution_is_past_2_32_and_verifies (test_grind.TestSolutionsAreBoundToTheSpend.test_the_solution_is_past_2_32_and_verifies) ... ok
+test_unrank_enumerates_lexicographically (test_grind.TestSubsetRanking.test_unrank_enumerates_lexicographically) ... ok
+test_a_menu_budget_shrinks_it (test_grind.TestTriesPerNonce.test_a_menu_budget_shrinks_it) ... ok
+test_every_stage_matches_the_hand_computed_figure (test_grind.TestTriesPerNonce.test_every_stage_matches_the_hand_computed_figure) ... ok
+test_the_cli_breakdown_agrees (test_grind.TestTriesPerNonce.test_the_cli_breakdown_agrees) ... ok
+test_a_missing_output_is_refused (test_guards.TestFundingMustBeLive.test_a_missing_output_is_refused) ... ok
+test_a_witness_for_another_outpoint_is_refused (test_guards.TestFundingMustBeLive.test_a_witness_for_another_outpoint_is_refused) ... ok
+test_an_unconfirmed_output_is_refused (test_guards.TestFundingMustBeLive.test_an_unconfirmed_output_is_refused) ... ok
+test_confirmed_and_unspent_passes (test_guards.TestFundingMustBeLive.test_confirmed_and_unspent_passes) ... ok
+test_a_mainnet_esplora_called_regtest_is_refused (test_guards.TestRegtestClaim.test_a_mainnet_esplora_called_regtest_is_refused) ... ok
+test_a_real_regtest_esplora_is_believed (test_guards.TestRegtestClaim.test_a_real_regtest_esplora_is_believed) ... ok
+test_a_seed_bound_to_another_script_refuses_to_build_this_one (test_guards.TestSeedReuse.test_a_seed_bound_to_another_script_refuses_to_build_this_one)
+The header names the script the seed belongs to (realistically: a seed copied from ... ok
+test_a_seed_file_names_its_script (test_guards.TestSeedReuse.test_a_seed_file_names_its_script) ... ok
+test_init_never_overwrites_an_existing_seed (test_guards.TestSeedReuse.test_init_never_overwrites_an_existing_seed) ... ok
+test_the_real_build_refuses_a_rehearsal_seed (test_guards.TestSeedReuse.test_the_real_build_refuses_a_rehearsal_seed) ... ok
+test_the_same_script_can_be_rebuilt_from_its_seed (test_guards.TestSeedReuse.test_the_same_script_can_be_rebuilt_from_its_seed) ... ok
+test_deposit_address_comes_from_the_home_seed (test_home.TestDepositAndRestore.test_deposit_address_comes_from_the_home_seed) ... ok
+test_deposit_alone_waits_then_sweeps (test_home.TestDepositAndRestore.test_deposit_alone_waits_then_sweeps) ... ok
+test_restore_one_and_all_from_the_home_seed (test_home.TestDepositAndRestore.test_restore_one_and_all_from_the_home_seed) ... ok
+test_restore_without_a_seed_says_where_it_goes (test_home.TestDepositAndRestore.test_restore_without_a_seed_says_where_it_goes) ... ok
+test_a_malformed_seed_file_is_refused_without_echoing_it (test_home.TestMasterSeed.test_a_malformed_seed_file_is_refused_without_echoing_it) ... ok
+test_first_new_makes_the_seed_and_the_second_reuses_it (test_home.TestMasterSeed.test_first_new_makes_the_seed_and_the_second_reuses_it) ... ok
+test_an_index_used_on_chain_is_refused (test_home.TestNaming.test_an_index_used_on_chain_is_refused) ... ok
+test_list (test_home.TestNaming.test_list) ... ok
+test_next_index_names_and_custom_names (test_home.TestNaming.test_next_index_names_and_custom_names) ... ok
+test_testnet_alias (test_home.TestNaming.test_testnet_alias) ... ok
+test_a_different_destination_after_export_is_refused (test_home.TestSpendGuards.test_a_different_destination_after_export_is_refused) ... ok
+test_nothing_runs_without_the_confirmation (test_home.TestSpendGuards.test_nothing_runs_without_the_confirmation) ... ok
+test_spend_needs_a_destination_and_a_funded_vault (test_home.TestSpendGuards.test_spend_needs_a_destination_and_a_funded_vault) ... ok
+test_after_the_grind (test_home.TestSpendResumes.test_after_the_grind) ... ok
+test_from_the_start (test_home.TestSpendResumes.test_from_the_start) ... ok
+test_local_grinds_on_this_mac_and_quotes_time_not_dollars (test_home.TestSpendResumes.test_local_grinds_on_this_mac_and_quotes_time_not_dollars) ... ok
+test_local_is_refused_without_apple_silicon (test_home.TestSpendResumes.test_local_is_refused_without_apple_silicon) ... ok
+test_mainnet_needs_the_core_oracle_before_anything_is_rented (test_home.TestSpendResumes.test_mainnet_needs_the_core_oracle_before_anything_is_rented) ... ok
+test_a_vault_folder_anywhere_keeps_working (test_home.TestVaultSelection.test_a_vault_folder_anywhere_keeps_working) ... ok
+test_name_or_path (test_home.TestVaultSelection.test_name_or_path) ... ok
+test_the_network_comes_from_the_vault (test_home.TestVaultSelection.test_the_network_comes_from_the_vault) ... ok
+test_the_newest_vault_is_the_default (test_home.TestVaultSelection.test_the_newest_vault_is_the_default) ... ok
+test_another_chains_bech32_address_is_named (test_interop.TestAddresses.test_another_chains_bech32_address_is_named) ... ok
+test_script_hashes (test_interop.TestAddresses.test_script_hashes) ... ok
+test_vectors (test_interop.TestAddresses.test_vectors) ... ok
+test_a_live_floor_beats_the_mainnet_constant (test_interop.TestBroadcastRoutes.test_a_live_floor_beats_the_mainnet_constant)
+The floor is per network. teststream answers 1.00 while mainnet Slipstream is at ... ok
+test_fee_floor (test_interop.TestBroadcastRoutes.test_fee_floor) ... ok
+test_file_route_is_private (test_interop.TestBroadcastRoutes.test_file_route_is_private) ... ok
+test_floor_is_two_with_no_live_rate (test_interop.TestBroadcastRoutes.test_floor_is_two_with_no_live_rate)
+Slipstream takes the higher of twice the mempool priority rate and 2 sat/vB. With no ... ok
+test_methods (test_interop.TestBroadcastRoutes.test_methods) ... ok
+test_a_vault_script_round_trips (test_interop.TestElectrumScript.test_a_vault_script_round_trips) ... ok
+test_matches_electrum (test_interop.TestElectrumScript.test_matches_electrum) ... skipped 'set PQB_ELECTRUM_PY to an Electrum venv python to cross-check against Electrum itself'
+test_non_minimal_pushes_are_refused (test_interop.TestElectrumScript.test_non_minimal_pushes_are_refused) ... ok
+test_descriptor_checksum (test_interop.TestEsplora.test_descriptor_checksum) ... ok
+test_queries_use_the_unreversed_hash_and_https (test_interop.TestEsplora.test_queries_use_the_unreversed_hash_and_https) ... ok
+test_retries_then_reports (test_interop.TestEsplora.test_retries_then_reports) ... ok
+test_build_parse_extract (test_interop.TestPsbt.test_build_parse_extract) ... ok
+test_funding_template (test_interop.TestPsbt.test_funding_template)
+One output paying the vault script, one null placeholder input a wallet replaces, ... ok
+test_read_tx_or_psbt (test_interop.TestPsbt.test_read_tx_or_psbt) ... ok
+test_unfinalized_and_garbage (test_interop.TestPsbt.test_unfinalized_and_garbage) ... ok
+test_a_huge_input_count_is_refused_at_once (test_interop.TestPsbtRobustness.test_a_huge_input_count_is_refused_at_once) ... ok
+test_junk_is_a_clean_refusal (test_interop.TestPsbtRobustness.test_junk_is_a_clean_refusal) ... ok
+test_mutations_never_crash_or_hang (test_interop.TestPsbtRobustness.test_mutations_never_crash_or_hang) ... ok
+test_a_client_code_goes_in_the_submission_body_only (test_interop.TestSlipstream.test_a_client_code_goes_in_the_submission_body_only) ... ok
+test_client_code_comes_from_env_or_a_file (test_interop.TestSlipstream.test_client_code_comes_from_env_or_a_file) ... ok
+test_fee_floor_uses_slipstream_rates (test_interop.TestSlipstream.test_fee_floor_uses_slipstream_rates) ... ok
+test_no_libre_relay_claim (test_interop.TestSlipstream.test_no_libre_relay_claim) ... ok
+test_rates_submit_and_refusal (test_interop.TestSlipstream.test_rates_submit_and_refusal) ... ok
+test_the_bytes_are_on_disk_before_the_api_is_called (test_interop.TestSlipstream.test_the_bytes_are_on_disk_before_the_api_is_called) ... ok
+test_funding_under_the_floor_is_refused_before_sending (test_interop.TestSlipstreamInWatchAndFund.test_funding_under_the_floor_is_refused_before_sending) ... ok
+test_watch_shows_slipstream_status (test_interop.TestSlipstreamInWatchAndFund.test_watch_shows_slipstream_status) ... ok
+test_auto_fee (test_interop.TestSlipstreamIsTheRelay.test_auto_fee) ... ok
+test_default_routes (test_interop.TestSlipstreamIsTheRelay.test_default_routes) ... ok
+test_fee_argument (test_interop.TestSlipstreamIsTheRelay.test_fee_argument) ... ok
+test_a_spend_the_vault_did_not_make_raises_an_alert (test_interop.TestWithBitcoinCore.test_a_spend_the_vault_did_not_make_raises_an_alert) ... skipped 'needs a running docker daemon'
+test_auto_fee_export (test_interop.TestWithBitcoinCore.test_auto_fee_export) ... skipped 'needs a running docker daemon'
+test_external_wallet_psbt_and_handoff (test_interop.TestWithBitcoinCore.test_external_wallet_psbt_and_handoff) ... skipped 'needs a running docker daemon'
+test_observed_funding_and_double_payment (test_interop.TestWithBitcoinCore.test_observed_funding_and_double_payment) ... skipped 'needs a running docker daemon'
+test_address_and_status (test_legacy_deposit.TestLegacyDeposit.test_address_and_status) ... ok
+test_network_from_the_journal (test_legacy_deposit.TestLegacyDeposit.test_network_from_the_journal) ... ok
+test_no_seed_is_refused (test_legacy_deposit.TestLegacyDeposit.test_no_seed_is_refused) ... ok
+test_other_commands_still_refuse (test_legacy_deposit.TestLegacyDeposit.test_other_commands_still_refuse) ... ok
+test_refund_after_funding_in_the_journal (test_legacy_deposit.TestLegacyDeposit.test_refund_after_funding_in_the_journal) ... ok
+test_refund_before_funding_needs_yes (test_legacy_deposit.TestLegacyDeposit.test_refund_before_funding_needs_yes) ... ok
+test_refund_with_only_the_spent_marker (test_legacy_deposit.TestLegacyDeposit.test_refund_with_only_the_spent_marker) ... ok
+test_sweep_refuses (test_legacy_deposit.TestLegacyDeposit.test_sweep_refuses) ... ok
+test_broadcast_v1_fundings (test_mara_match.TestMaraMatch.test_broadcast_v1_fundings) ... skipped 'no ~/pqvaults on this machine'
+test_core_verified_regtest_pair (test_mara_match.TestMaraMatch.test_core_verified_regtest_pair)
+d6ac5e28/32ddded6 were mined on regtest; that lock has stubbed puzzle stages (pqb ... ok
+test_malformed_input_never_raises (test_mara_match.TestMaraMatch.test_malformed_input_never_raises) ... ok
+test_mutated_locks (test_mara_match.TestMaraMatch.test_mutated_locks) ... ok
+test_mutated_spends (test_mara_match.TestMaraMatch.test_mutated_spends) ... ok
+test_old_4908_and_4887_formats (test_mara_match.TestMaraMatch.test_old_4908_and_4887_formats) ... ok
+test_relay_policy_flags (test_mara_match.TestMaraMatch.test_relay_policy_flags) ... ok
+test_table_matches_library (test_mara_match.TestMaraMatch.test_table_matches_library)
+Same as gen_pqb_match.py --check: the published constants cannot silently drift. ... ok
+test_v1_locks (test_mara_match.TestMaraMatch.test_v1_locks) ... ok
+test_v1_spends (test_mara_match.TestMaraMatch.test_v1_spends) ... ok
+test_an_empty_round_is_searched_once_then_repinned (test_metal.TestLocalDriver.test_an_empty_round_is_searched_once_then_repinned) ... skipped 'needs an Apple-silicon Mac with the Xcode command-line tools'
+test_an_interrupted_round_resumes_where_it_stopped (test_metal.TestLocalDriver.test_an_interrupted_round_resumes_where_it_stopped) ... skipped 'needs an Apple-silicon Mac with the Xcode command-line tools'
+test_partial_two_runs_every_stage_in_order (test_metal.TestLocalDriver.test_partial_two_runs_every_stage_in_order) ... skipped 'needs an Apple-silicon Mac with the Xcode command-line tools'
+test_bench_reports_every_track (test_metal.TestMetalGrinder.test_bench_reports_every_track) ... skipped 'needs an Apple-silicon Mac with the Xcode command-line tools'
+test_build_is_cached_by_source_digest (test_metal.TestMetalGrinder.test_build_is_cached_by_source_digest) ... skipped 'needs an Apple-silicon Mac with the Xcode command-line tools'
+test_every_stage_kind_matches_the_cpu_reference (test_metal.TestMetalGrinder.test_every_stage_kind_matches_the_cpu_reference)
+At an 8-bit gate, every z-block the GPU visits reports hits; for a sample of them the ... skipped 'needs an Apple-silicon Mac with the Xcode command-line tools'
+test_known_answer_self_test (test_metal.TestMetalGrinder.test_known_answer_self_test) ... skipped 'needs an Apple-silicon Mac with the Xcode command-line tools'
+test_partial_hits_are_accepted_by_gpu_import (test_metal.TestMetalGrinder.test_partial_hits_are_accepted_by_gpu_import) ... skipped 'needs an Apple-silicon Mac with the Xcode command-line tools'
+test_queue_done_each_range_once_and_a_restart_skips_done (test_metal.TestMetalGrinder.test_queue_done_each_range_once_and_a_restart_skips_done) ... skipped 'needs an Apple-silicon Mac with the Xcode command-line tools'
+test_a_machine_without_apple_silicon_is_refused_plainly (test_metal.TestNotOnThisMachine.test_a_machine_without_apple_silicon_is_refused_plainly) ... ok
+test_the_cuda_digest_does_not_cover_the_metal_sources (test_metal.TestNotOnThisMachine.test_the_cuda_digest_does_not_cover_the_metal_sources) ... ok
+test_no_build_machine_paths (test_no_local_paths.TestNoLocalPaths.test_no_build_machine_paths) ... ok
+test_a_partial_solve_does_not_unlock_the_round_packets (test_oracle_and_cli.TestCliSmoke.test_a_partial_solve_does_not_unlock_the_round_packets)
+Until the pinning stage really lands, a round search is against a moving sighash. ... ok
+test_check_on_a_published_row (test_oracle_and_cli.TestCliSmoke.test_check_on_a_published_row) ... ok
+test_check_on_a_real_vault (test_oracle_and_cli.TestCliSmoke.test_check_on_a_real_vault) ... ok
+test_configs (test_oracle_and_cli.TestCliSmoke.test_configs) ... ok
+test_configs_json (test_oracle_and_cli.TestCliSmoke.test_configs_json) ... ok
+test_cost (test_oracle_and_cli.TestCliSmoke.test_cost) ... ok
+test_cost_live_agrees_with_published (test_oracle_and_cli.TestCliSmoke.test_cost_live_agrees_with_published) ... ok
+test_cost_totals_equal_published_at_the_published_assumptions (test_oracle_and_cli.TestCliSmoke.test_cost_totals_equal_published_at_the_published_assumptions)
+At the frozen assumptions (5 sat/vB, $85,000) the total is the frozen total exactly ... ok
+test_grind_export_refuses_before_funding (test_oracle_and_cli.TestCliSmoke.test_grind_export_refuses_before_funding)
+Packets are bound to a real transaction, so there has to be one. ... ok
+test_help (test_oracle_and_cli.TestCliSmoke.test_help) ... ok
+test_init_then_address_then_status (test_oracle_and_cli.TestCliSmoke.test_init_then_address_then_status) ... ok
+test_inspect (test_oracle_and_cli.TestCliSmoke.test_inspect) ... ok
+test_inspect_witness_and_disasm (test_oracle_and_cli.TestCliSmoke.test_inspect_witness_and_disasm) ... ok
+test_json_after_the_subcommand (test_oracle_and_cli.TestCliSmoke.test_json_after_the_subcommand) ... ok
+test_rules (test_oracle_and_cli.TestCliSmoke.test_rules) ... ok
+test_sign_before_funding_is_refused (test_oracle_and_cli.TestCliSmoke.test_sign_before_funding_is_refused) ... ok
+test_a_python_only_oracle_admits_it_cannot_verify (test_oracle_and_cli.TestOracle.test_a_python_only_oracle_admits_it_cannot_verify) ... ok
+test_installing_an_oracle_rebinds_the_research_runners (test_oracle_and_cli.TestOracle.test_installing_an_oracle_rebinds_the_research_runners) ... ok
+test_platform_tags (test_oracle_and_cli.TestOracle.test_platform_tags) ... ok
+test_python_and_core_agree (test_oracle_and_cli.TestOracle.test_python_and_core_agree) ... ok
+test_the_included_checker_wins_unless_you_point_at_your_own (test_oracle_and_cli.TestOracle.test_the_included_checker_wins_unless_you_point_at_your_own) ... ok
+test_the_python_opcount_matches_the_generator_model (test_oracle_and_cli.TestOracle.test_the_python_opcount_matches_the_generator_model) ... ok
+test_uri (test_qr.Bip21.test_uri) ... ok
+test_deposit_uri_decodes (test_qr.Encoder.test_deposit_uri_decodes) ... skipped 'OpenCV not installed'
+test_matches_opencv_encoder (test_qr.Encoder.test_matches_opencv_encoder)
+Module for module against OpenCV's encoder, for the mask it picked. The one allowed ... skipped 'OpenCV not installed'
+test_sizes_and_finders (test_qr.Encoder.test_sizes_and_finders) ... ok
+test_terminal_has_no_bare_newlines_inside_codes (test_qr.Encoder.test_terminal_has_no_bare_newlines_inside_codes) ... ok
+test_too_long (test_qr.Encoder.test_too_long) ... ok
+test_every_config_rebuilds_to_its_published_sha256 (test_reproduction.TestPublishedArtefacts.test_every_config_rebuilds_to_its_published_sha256)
+The generator still emits the exact bytes the research published. ... ok
+test_geometry_matches_bitcoin_cores_own_measurements (test_reproduction.TestPublishedArtefacts.test_geometry_matches_bitcoin_cores_own_measurements)
+Opcodes, bytes and peak stack, against the golden Core itself produced. ... ok
+test_the_shipped_configuration_clears_nist_category_1 (test_reproduction.TestPublishedArtefacts.test_the_shipped_configuration_clears_nist_category_1) ... ok
+test_the_shipped_script_is_inside_the_consensus_caps (test_reproduction.TestPublishedArtefacts.test_the_shipped_script_is_inside_the_consensus_caps) ... ok
+test_fast_regression_passes (test_reproduction.TestRegression.test_fast_regression_passes) ... ok
+test_full_regression_through_core (test_reproduction.TestRegression.test_full_regression_through_core) ... skipped 'set PQB_SLOW_TESTS=1 (about 10 minutes, needs lab/sxlab)'
+test_a_public_seed_lock_refuses_to_be_built_by_accident (test_reproduction.TestSeeding.test_a_public_seed_lock_refuses_to_be_built_by_accident) ... ok
+test_a_seed_changes_the_script_but_not_its_cost (test_reproduction.TestSeeding.test_a_seed_changes_the_script_but_not_its_cost) ... ok
+test_a_short_seed_is_refused (test_reproduction.TestSeeding.test_a_short_seed_is_refused) ... ok
+test_every_secret_actually_changes (test_reproduction.TestSeeding.test_every_secret_actually_changes) ... ok
+test_merged_rows_cannot_be_seeded (test_reproduction.TestSeeding.test_merged_rows_cannot_be_seeded) ... ok
+test_the_same_seed_rebuilds_the_same_script (test_reproduction.TestSeeding.test_the_same_seed_rebuilds_the_same_script) ... ok
+test_manifest_lists_every_vendored_file (test_reproduction.TestVendoring.test_manifest_lists_every_vendored_file) ... ok
+test_published_numbers_re_derive (test_reproduction.TestVendoring.test_published_numbers_re_derive) ... ok
+test_vendor_check_reproduces_the_tree (test_reproduction.TestVendoring.test_vendor_check_reproduces_the_tree) ... skipped 'set PQB_RESEARCH_TREE to the research tree to re-derive _research/'
+test_no_witness_slot_is_spare (test_rules.TestDeepOneRole.test_no_witness_slot_is_spare) ... ok
+test_the_prover_can_say_yes (test_rules.TestDeepOneRole.test_the_prover_can_say_yes)
+Otherwise "every mutation was rejected" would be vacuous. ... ok
+test_a_failing_final_multisig_rejects (test_rules.TestFinalCheckMultisigInCore.test_a_failing_final_multisig_rejects) ... ok
+test_on_every_configuration (test_rules.TestHashtypePinning.test_on_every_configuration) ... ok
+test_C0_fires_when_a_script_is_over_a_cap (test_rules.TestNegativeControls.test_C0_fires_when_a_script_is_over_a_cap) ... ok
+test_K0_fires_on_the_public_research_seed (test_rules.TestNegativeControls.test_K0_fires_on_the_public_research_seed) ... ok
+test_K0_names_the_same_fingerprint_as_lock_json (test_rules.TestNegativeControls.test_K0_names_the_same_fingerprint_as_lock_json) ... ok
+test_R1_admits_only_a_script_final_OP_CHECKMULTISIG (test_rules.TestNegativeControls.test_R1_admits_only_a_script_final_OP_CHECKMULTISIG)
+v1 ends in the last round's OP_CHECKMULTISIG: its result is the final stack top, which ... ok
+test_R1_fires_on_the_live_mainnet_defect (test_rules.TestNegativeControls.test_R1_fires_on_the_live_mainnet_defect)
+OP_CHECKMULTISIG where OP_CHECKMULTISIGVERIFY was meant. ... ok
+test_R1_fires_when_a_bare_OP_CHECKSIG_is_not_dropped (test_rules.TestNegativeControls.test_R1_fires_when_a_bare_OP_CHECKSIG_is_not_dropped)
+A round's DER-only puzzle is OP_CHECKSIG OP_DROP. Without the DROP it is just a leak. ... ok
+test_R2_fires_on_OP_PICK (test_rules.TestNegativeControls.test_R2_fires_on_OP_PICK)
+OP_PICK copies instead of consuming: one preimage reaches 2^t deletion sets. ... ok
+test_R2_fires_on_a_DER_parsable_commitment (test_rules.TestNegativeControls.test_R2_fires_on_a_DER_parsable_commitment)
+With PICK, a re-selected commitment hands its neighbour to OP_CHECKMULTISIG as a ... ok
+test_R2_fires_on_a_stray_OP_PICK (test_rules.TestNegativeControls.test_R2_fires_on_a_stray_OP_PICK)
+OP_PICK anywhere but `OP_DUP OP_PICK <const> OP_ROLL <rung> OP_EQUALVERIFY OP_ROLL`. ... ok
+test_R2_fires_when_the_selection_index_is_unclamped (test_rules.TestNegativeControls.test_R2_fires_when_the_selection_index_is_unclamped)
+An index a witness can drive past the table reaches the unopened menu commitments. ... ok
+test_R2_passes_the_pick2_selection (test_rules.TestNegativeControls.test_R2_passes_the_pick2_selection)
+The shipped table: OP_PICK only in the bound form, every fetch an OP_ROLL. ... ok
+test_R3_fires_when_FindAndDelete_matches_nothing (test_rules.TestNegativeControls.test_R3_fires_when_FindAndDelete_matches_nothing)
+A PUSHDATA1-encoded table: the script still verifies, the round binds no entropy. ... ok
+test_R4_fires_on_a_wrong_hashtype (test_rules.TestNegativeControls.test_R4_fires_on_a_wrong_hashtype)
+The byte that pins the sighash mode, flipped to SIGHASH_SINGLE in one dummy signature. ... ok
+test_R7_fires_on_an_arithmetic_progression_menu (test_rules.TestNegativeControls.test_R7_fires_on_an_arithmetic_progression_menu)
+Two revealed entries publish the whole menu: 12.00 SEC bits, measured. ... ok
+test_a_deep_check_that_raises_is_a_failed_check (test_rules.TestNegativeControls.test_a_deep_check_that_raises_is_a_failed_check) ... ok
+test_tail_cms_is_one_byte_and_no_opcodes (test_rules.TestNegativeControls.test_tail_cms_is_one_byte_and_no_opcodes)
+The same lock with CHECKMULTISIGVERIFY OP_1: one byte longer, same charged opcodes, ... ok
+test_E1_forgery_verifies_in_Core_only_when_planted (test_rules.TestPick2DERScreen.test_E1_forgery_verifies_in_Core_only_when_planted)
+Re-select C_{m+1} after D_{m+1} is consumed: the ROLL hands C_m to CHECKMULTISIG. ... ok
+test_generator_refuses_a_DER_parsable_commitment (test_rules.TestPick2DERScreen.test_generator_refuses_a_DER_parsable_commitment) ... ok
+test_reselecting_a_consumed_entry_fails_in_Core (test_rules.TestPick2DERScreen.test_reselecting_a_consumed_entry_fails_in_Core)
+PICK leaves C_j on the stack. Naming it again -- twice in one round, or in round 2 ... ok
+test_rules_catch_the_planted_commitment (test_rules.TestPick2DERScreen.test_rules_catch_the_planted_commitment) ... ok
+test_screen_is_silent_on_the_shipped_build (test_rules.TestPick2DERScreen.test_screen_is_silent_on_the_shipped_build) ... ok
+test_all_rules_pass_on_every_recommended_row (test_rules.TestRulesPassOnGoodScripts.test_all_rules_pass_on_every_recommended_row) ... ok
+test_core_accepts_every_recommended_row (test_rules.TestRulesPassOnGoodScripts.test_core_accepts_every_recommended_row) ... ok
+test_r5_only_skips_because_the_puzzles_are_elided (test_rules.TestRulesPassOnGoodScripts.test_r5_only_skips_because_the_puzzles_are_elided) ... ok
+test_a_dropped_pinning_result_is_still_unobservable (test_rules.TestSingleClassFilter.test_a_dropped_pinning_result_is_still_unobservable)
+pin_keep_false=False drops the pinning false instead: still OP_0, still off. ... ok
+test_a_real_pubkey_keeps_the_filter_on (test_rules.TestSingleClassFilter.test_a_real_pubkey_keeps_the_filter_on)
+Negative control: der_pk33=True pushes a 33-byte G instead of OP_0, so Core would ... ok
+test_a_single_class_digest_solves_only_where_the_filter_is_off (test_rules.TestSingleClassFilter.test_a_single_class_digest_solves_only_where_the_filter_is_off) ... ok
+test_a_verify_form_stage_keeps_the_filter_on (test_rules.TestSingleClassFilter.test_a_verify_form_stage_keeps_the_filter_on) ... ok
+test_r5_checks_only_where_needed (test_rules.TestSingleClassFilter.test_r5_checks_only_where_needed) ... ok
+test_the_filter_rejects_exactly_the_single_family (test_rules.TestSingleClassFilter.test_the_filter_rejects_exactly_the_single_family) ... ok
+test_the_grinder_applies_it_only_where_needed (test_rules.TestSingleClassFilter.test_the_grinder_applies_it_only_where_needed)
+PQB v1: all three stages are OP_0 DER-only tails, so every packet carries the filter ... ok
+test_the_packet_predicate_fails_closed (test_rules.TestSingleClassFilter.test_the_packet_predicate_fails_closed) ... ok
+test_a_single_class_digest_verifies_in_both_tails (test_single_filter_core.TestSingleClassInAnOp0Tail.test_a_single_class_digest_verifies_in_both_tails) ... ok
+test_dersig_is_still_enforced_there (test_single_filter_core.TestSingleClassInAnOp0Tail.test_dersig_is_still_enforced_there)
+The tail still checks what it is for: a non-DER digest fails under consensus. ... ok
+test_the_bug_condition_holds (test_single_filter_core.TestSingleClassInAnOp0Tail.test_the_bug_condition_holds) ... ok
+test_the_filter_still_applies_to_a_verify_form_check (test_single_filter_core.TestSingleClassInAnOp0Tail.test_the_filter_still_applies_to_a_verify_form_check)
+Negative control, the theft itself: a VERIFY-form check on a SINGLE-class signature ... ok
+test_the_op0_result_is_false_even_for_a_signature_the_bug_validates (test_single_filter_core.TestSingleClassInAnOp0Tail.test_the_op0_result_is_false_even_for_a_signature_the_bug_validates)
+A real signature over the bug's constant 1, SINGLE-class: under OP_0 the check is ... ok
+test_these_are_the_shipped_tails (test_single_filter_core.TestSingleClassInAnOp0Tail.test_these_are_the_shipped_tails) ... ok
+test_held (test_slipstream_track.TestClassifier.test_held) ... ok
+test_mined (test_slipstream_track.TestClassifier.test_mined) ... ok
+test_not_found_and_unknown (test_slipstream_track.TestClassifier.test_not_found_and_unknown) ... ok
+test_queued (test_slipstream_track.TestClassifier.test_queued) ... ok
+test_track_is_a_get (test_slipstream_track.TestClassifier.test_track_is_a_get) ... ok
+test_after_submission_a_hold_is_explained_and_journaled (test_slipstream_track.TestFollow.test_after_submission_a_hold_is_explained_and_journaled) ... ok
+test_slipstream_status_command (test_slipstream_track.TestFollow.test_slipstream_status_command) ... ok
+test_watch_follow_alert_exits_2 (test_slipstream_track.TestFollow.test_watch_follow_alert_exits_2) ... ok
+test_watch_follow_ctrl_c (test_slipstream_track.TestFollow.test_watch_follow_ctrl_c) ... ok
+test_watch_follow_json_lines_carry_the_state (test_slipstream_track.TestFollow.test_watch_follow_json_lines_carry_the_state) ... ok
+test_watch_follow_prints_only_changes (test_slipstream_track.TestFollow.test_watch_follow_prints_only_changes) ... ok
+test_watch_once_json_has_the_state_dict (test_slipstream_track.TestFollow.test_watch_once_json_has_the_state_dict) ... ok
+test_random_and_worst_spends_stay_under_the_bound (test_spend_size.TestSpendSizeBound.test_random_and_worst_spends_stay_under_the_bound) ... ok
+test_short_cosig_probe (test_spend_size.TestSpendSizeBound.test_short_cosig_probe)
+A probe whose co-signature is 70 bytes: a constant pad of 32 * R + 3 + 1 = 68 vB (the ... ok
+test_untightened_bound_is_looser (test_spend_size.TestSpendSizeBound.test_untightened_bound_is_looser) ... ok
+test_a_second_broadcast_is_refused (test_vault.TestBroadcastOnce.test_a_second_broadcast_is_refused) ... ok
+test_a_witness_may_be_replaced_only_by_one_revealing_the_same_secrets (test_vault.TestBroadcastOnce.test_a_witness_may_be_replaced_only_by_one_revealing_the_same_secrets)
+Exposure counts revealed preimages, not transactions. A different selection is a ... ok
+test_arming_locks_the_vault_before_anything_is_published (test_vault.TestBroadcastOnce.test_arming_locks_the_vault_before_anything_is_published)
+The marker goes down first, so a crash mid-submission cannot allow a second witness. ... ok
+test_assert_not_broadcast_takes_nothing_that_could_disable_it (test_vault.TestBroadcastOnce.test_assert_not_broadcast_takes_nothing_that_could_disable_it) ... ok
+test_deleting_the_journal_does_not_clear_the_state (test_vault.TestBroadcastOnce.test_deleting_the_journal_does_not_clear_the_state) ... ok
+test_no_pqb_api_takes_an_escape_hatch (test_vault.TestBroadcastOnce.test_no_pqb_api_takes_an_escape_hatch)
+If somebody adds one, this is where it gets noticed. ... ok
+test_the_hatch_test_can_actually_see_a_classmethod (test_vault.TestBroadcastOnce.test_the_hatch_test_can_actually_see_a_classmethod)
+The positive control for the test above: it must catch what it missed before. ... ok
+test_the_journal_is_append_only_in_practice (test_vault.TestBroadcastOnce.test_the_journal_is_append_only_in_practice) ... ok
+test_the_journal_records_fingerprints_not_preimages (test_vault.TestBroadcastOnce.test_the_journal_records_fingerprints_not_preimages) ... ok
+test_the_refusal_quotes_the_measured_cost (test_vault.TestBroadcastOnce.test_the_refusal_quotes_the_measured_cost) ... ok
+test_a_missing_seed_is_named_as_missing (test_vault.TestPublicSeedRefusal.test_a_missing_seed_is_named_as_missing)
+Not rebuilt from the public research seed and reported as a mismatch. ... ok
+test_a_public_seed_lock_refuses_to_be_funded (test_vault.TestPublicSeedRefusal.test_a_public_seed_lock_refuses_to_be_funded) ... ok
+test_a_real_puzzle_script_is_fundable_anywhere (test_vault.TestPublicSeedRefusal.test_a_real_puzzle_script_is_fundable_anywhere) ... ok
+test_a_record_written_0644_by_an_older_pqb_is_tightened (test_vault.TestPublicSeedRefusal.test_a_record_written_0644_by_an_older_pqb_is_tightened) ... ok
+test_an_elided_script_is_allowed_on_regtest_and_nowhere_else (test_vault.TestPublicSeedRefusal.test_an_elided_script_is_allowed_on_regtest_and_nowhere_else)
+Core spells mainnet `main`. A refuse-list missed it; this is an allow-list now. ... ok
+test_the_seed_is_written_before_the_public_record (test_vault.TestPublicSeedRefusal.test_the_seed_is_written_before_the_public_record)
+Otherwise a crash leaves a fundable scriptPubKey with no seed that can spend it. ... ok
+test_the_spent_marker_is_not_world_readable (test_vault.TestPublicSeedRefusal.test_the_spent_marker_is_not_world_readable) ... ok
+test_the_witness_record_is_not_world_readable (test_vault.TestPublicSeedRefusal.test_the_witness_record_is_not_world_readable)
+spend.json holds the assembled scriptSig, i.e. the revealed HORS preimages. ... ok
+test_a_loose_seed_file_is_refused (test_vault.TestVaultLifecycle.test_a_loose_seed_file_is_refused) ... ok
+test_a_second_lock_in_one_vault_is_refused (test_vault.TestVaultLifecycle.test_a_second_lock_in_one_vault_is_refused) ... ok
+test_a_tampered_lock_record_is_caught (test_vault.TestVaultLifecycle.test_a_tampered_lock_record_is_caught) ... ok
+test_init_writes_a_public_record_and_a_private_seed (test_vault.TestVaultLifecycle.test_init_writes_a_public_record_and_a_private_seed) ... ok
+test_reopening_rebuilds_the_identical_script (test_vault.TestVaultLifecycle.test_reopening_rebuilds_the_identical_script) ... ok
+test_the_seed_file_is_not_readable_by_anyone_else (test_vault.TestVaultLifecycle.test_the_seed_file_is_not_readable_by_anyone_else) ... ok
+test_an_unknown_version_is_refused (test_versions.TestCli.test_an_unknown_version_is_refused) ... usage: pqb init [-h] [--seed-file PATH] [--bip85 FILE] [--bip85-words FILE]
+                [--index INDEX] [--passphrase] [--seed-type {bip39,electrum}]
+                [--no-index-check]
+                [config]
+pqb init: error: argument --version: invalid choice: 'v0' (choose from 'v1')
+ok
+test_configs_presents_one_construction (test_versions.TestCli.test_configs_presents_one_construction) ... ok
+test_help_does_not_advertise_version (test_versions.TestCli.test_help_does_not_advertise_version) ... ok
+test_init_takes_a_version_but_the_text_never_names_one (test_versions.TestCli.test_init_takes_a_version_but_the_text_never_names_one) ... ok
+test_a_pre_version_vault_is_refused_clearly (test_versions.TestLocksRecordTheirVersion.test_a_pre_version_vault_is_refused_clearly) ... ok
+test_a_vault_reloads_with_its_recorded_version (test_versions.TestLocksRecordTheirVersion.test_a_vault_reloads_with_its_recorded_version) ... ok
+test_new_defaults_to_latest_and_records_it (test_versions.TestLocksRecordTheirVersion.test_new_defaults_to_latest_and_records_it) ... ok
+test_packets_carry_the_version (test_versions.TestLocksRecordTheirVersion.test_packets_carry_the_version) ... ok
+test_every_version_is_frozen (test_versions.TestRegistry.test_every_version_is_frozen) ... ok
+test_latest_is_the_last_version_and_the_default (test_versions.TestRegistry.test_latest_is_the_last_version_and_the_default) ... ok
+test_naming_a_version (test_versions.TestRegistry.test_naming_a_version) ... ok
+test_the_generator_options_come_from_the_registry (test_versions.TestRegistry.test_the_generator_options_come_from_the_registry) ... ok
+test_errors_match (test_wasm_shim.TestShimMatchesCoincurve.test_errors_match) ... ok
+test_points (test_wasm_shim.TestShimMatchesCoincurve.test_points) ... ok
+test_signing_is_byte_identical (test_wasm_shim.TestShimMatchesCoincurve.test_signing_is_byte_identical)
+The co-signature the browser build makes is the one CPython makes. ... ok
+test_verify (test_wasm_shim.TestShimMatchesCoincurve.test_verify) ... ok
+
+======================================================================
+ERROR: test_with_no_box_left_any_replacement_beats_none (test_cloud.TestFleetCost.test_with_no_box_left_any_replacement_beats_none)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/BQS/third_party/pqb/pqb/tests/test_cloud.py", line 2475, in tearDown
+    self.tmp.cleanup()
+    ~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/tempfile.py", line 1035, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/tempfile.py", line 1015, in _rmtree
+    _shutil.rmtree(name, onexc=onexc, dir_fd=dir_fd, _onexc_kwargs=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/shutil.py", line 770, in rmtree
+    _rmtree_safe_fd(stack, onexc)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/shutil.py", line 708, in _rmtree_safe_fd
+    onexc(func, path, err, direntry=orig_entry, dir_fd=parent_fd)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/shutil.py", line 659, in _rmtree_safe_fd
+    os.rmdir(name, dir_fd=dirfd)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 39] Directory not empty: '/tmp/tmpi4v15keh/cloud'
+
+----------------------------------------------------------------------
+Ran 481 tests in 583.775s
+
+FAILED (errors=1, skipped=33)

@@ -1,0 +1,55 @@
+{
+  "change": {
+    "script": "21029636b3957ab64167ecfabe84c0f65add55bf2df18e521741f995de73d65d509fac",
+    "script_pubkey": "002040c7af06fcf7d324513bfc55cda235951836e9c05980d867a13ffcf61ce9f068"
+  },
+  "destination": {
+    "amount_sat": 500000,
+    "script_pubkey": "0014206870f026411f8e4e833d812ee3698f11cf6dd3"
+  },
+  "evidence": {
+    "known_scripts": [
+      "210243a2d47cba8f6f15ec70d09eeb6afec338d2e9c750aeb3e1dd92b24dbd0f964dac"
+    ],
+    "source": "synthetic-cp7-example"
+  },
+  "format": "bqs-shield-fixture/v2",
+  "synthetic": true,
+  "utxos": [
+    {
+      "amount_sat": 100000,
+      "history": "none",
+      "script_pubkey": "21025702e340279f60876f279e7b5e9421b3042e004235ac6c3eefb9e7e074e8be9aac",
+      "txid": "61c9dc1b2694a08eabd5a50ab790721e0f339b03c340a8918aeb1cca1d1bdc97",
+      "vout": 0
+    },
+    {
+      "amount_sat": 300000,
+      "history": "complete",
+      "script_pubkey": "0014ec8e6e1f32baf3311ed7c55b788d71c4e31c8985",
+      "txid": "ad6859e02de046f8a9b81a40c2e86f38ab6facfe09a7ec3b9f22981d32c549be",
+      "vout": 0
+    },
+    {
+      "amount_sat": 400000,
+      "history": "complete",
+      "script_pubkey": "512065e72954de53e7d11d39207bc8fbe8435863904132679fd3114f5f4aef6624c3",
+      "txid": "57572f49b10d0a2a34494af58009ff9c5bd4f1be1447c626f7fa56707f60bbd1",
+      "vout": 0
+    },
+    {
+      "amount_sat": 90000,
+      "history": "complete",
+      "script_pubkey": "a914b873e1b5629d5a29cd7399095ead9dd544c0ff4887",
+      "txid": "39222021af53c8e68ed6bb6b071e8ea549a79417a07c7a5765c1bac401652c5b",
+      "vout": 0
+    },
+    {
+      "amount_sat": 10000,
+      "history": "none",
+      "script_pubkey": "52200101010101010101010101010101010101010101010101010101010101010101",
+      "txid": "ba8ac572305c930d6bb30fc6cb7d953304740462665cb18df3c26cbde92f0067",
+      "vout": 0
+    }
+  ]
+}

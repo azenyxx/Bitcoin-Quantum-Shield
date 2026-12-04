@@ -1,0 +1,126 @@
+BQS-001 / CP4 — TEST RESULTS
+
+== integrity ==
+BQS-CP3-source.tar.gz OK; HEAD 7e78a9d clean; CP3 manifest 144/144 OK
+
+== CPU micro-benchmarks (harness bench 20000; Intel Xeon @2.30GHz, 1 thread, -O1) ==
+BENCH spk_bytes=532 legacy_sighash_ns=2118.43 copy+FindAndDelete_ns=423.063
+BENCH spk_bytes=2356 legacy_sighash_ns=7122.41 copy+FindAndDelete_ns=1607.33
+BENCH spk_bytes=4636 legacy_sighash_ns=14468.4 copy+FindAndDelete_ns=3209.67
+BENCH spk_bytes=9956 legacy_sighash_ns=30520.5 copy+FindAndDelete_ns=6326.77
+BENCH ecdsa_recover(scalar-mult class)_ns=33842.6 ok=20000
+BENCH candidate_test(point_add+affine+serialize+SHA256+DERcheck)_ns=2353.93 der_hits=0
+BENCH sha256_33B_ns=252.831
+BENCH python_hashlib_sha256_MBps=1693
+
+== DHS qualification experiment ==
+spk_bytes=84 counted_static_ops=3 (IF, ENDIF, CHECKMULTISIG) table_entries=8 table_in_non_executed_branch=True
+CONTROL honest distinct {D1..D4}: RESULT VALID err=No error z= c7cd1f40de013a6d
+MULTISETS of size 4 over 4 revealed items: tried=35 consensus_VALID=35 distinct_digests=15 (expected 2^4-1=15)
+  every digest corresponds to exactly one deletion SET: True
+FILLER (D1,D2,D3,+non-table DER sig): RESULT VALID err=No error | digest equals {D1,D2,D3}-subset digest: True
+NON-EXECUTED-BRANCH deletion changes digest (z{D1} != z{filler}): True
+
+== idealised paradigm envelope (s=2/c=6, s=0/c=4) ==
+X_CAL=-76 B; model PQB spk=4696 (4696) scriptSig=1424 (1424)
+synthetic byte-model check (no menus/pin/cosig): A=3663 B=5156 C=5181
+PQB baseline v3: E=2^47.198 tests (CP2 formula 2^47.65 w/ mixed mK approx; CP2 report 2^47.45) digests=2^40.78 P(attempt ok)=0.740 MC: mean 2^47.193 p50 2^46.88 p95 2^48.49 p99 2^49.03  $est=3.06
+  old-vs-new t=(5, 5, 5) n=272 mK=192: CP2 2^59.20 vs v3 2^59.09
+  old-vs-new t=(5, 5, 5) n=178 mK=192: CP2 2^68.44 vs v3 2^68.43
+  old-vs-new t=(6, 6, 7, 7, 7) n=154 mK=64: CP2 2^65.11 vs v3 2^64.45
+
+configs evaluated=104413
+
+=== scenario ideal_s2_c6 (HYPOTHETICAL-IDEAL s,c) ===
+  Qeff>=64: Qeff=64.85 (nom 64.85) E=2^47.01 [0.9x PQB, $2.7 est] r=2 t=(8, 8) n=268 K=16 m=4 w=160/160 ops=64 spk=9994B ss~1355B wt~5756 p95=2^48.09 p99=2^48.50
+  Qeff>=72: Qeff=78.86 (nom 84.18) E=2^47.43 [1.2x PQB, $3.6 est] r=3 t=(7, 7, 8) n=253 K=16 m=12 w=160/160 ops=99 spk=9996B ss~1847B wt~7724 p95=2^48.39 p99=2^48.75
+  Qeff>=80: Qeff=82.33 (nom 84.18) E=2^47.43 [1.2x PQB, $3.6 est] r=3 t=(8, 8, 8) n=185 K=16 m=12 w=256/160 ops=90 spk=9989B ss~1985B wt~8276 p95=2^48.39 p99=2^48.75
+  Qeff>=96: Qeff=102.60 (nom 105.10) E=2^47.75 [1.5x PQB, $4.5 est] r=4 t=(8, 8, 9, 9) n=173 K=16 m=12 w=256/160 ops=124 spk=9993B ss~2753B wt~11348 p95=2^48.63 p99=2^48.97
+  Qeff>=112: Qeff=123.02 (nom 126.02) E=2^48.01 [1.8x PQB, $5.4 est] r=5 t=(8, 9, 9, 9, 9) n=160 K=16 m=12 w=256/160 ops=168 spk=9962B ss~3521B wt~14420 p95=2^48.83 p99=2^49.15
+  Qeff>=128: Qeff=128.32 (nom 146.94) E=2^48.24 [2.1x PQB, $6.3 est] r=6 t=(8, 8, 8, 8, 9, 9) n=149 K=16 m=12 w=256/160 ops=200 spk=9957B ss~4013B wt~16388 p95=2^49.02 p99=2^49.37
+  envelope   1x baseline: max Qeff=64.85 (nom 64.85) E=2^47.01 [0.9x PQB, $2.7 est] r=2 t=(8, 8) n=268 K=16 m=4 w=160/160 ops=64 spk=9994B ss~1355B wt~5756
+  envelope   2x baseline: max Qeff=126.62 (nom 129.99) E=2^48.17 [2.0x PQB, $6.0 est] r=5 t=(9, 9, 9, 9, 9) n=134 K=16 m=4 w=256/256 ops=182 spk=9961B ss~3590B wt~14696
+  envelope   5x baseline: max Qeff=128.40 (nom 146.94) E=2^49.50 [4.9x PQB, $15.1 est] r=6 t=(7, 7, 7, 8, 8, 8) n=151 K=16 m=12 w=256/160 ops=185 spk=9967B ss~3668B wt~15008
+  envelope  10x baseline: max Qeff=128.82 (nom 146.94) E=2^50.52 [10.0x PQB, $30.5 est] r=6 t=(7, 8, 8, 9, 9, 9) n=119 K=16 m=12 w=256/256 ops=199 spk=9958B ss~4013B wt~16388
+  envelope 100x baseline: max Qeff=129.45 (nom 151.70) E=2^53.46 [77.0x PQB, $235.3 est] r=6 t=(7, 7, 7, 8, 8, 8) n=151 K=16 m=4 w=256/160 ops=197 spk=9967B ss~3668B wt~15008
+  Pareto (Qeff vs owner E), w=160: Q149.0@2^131.0; Q148.6@2^125.9; Q134.0@2^125.5; Q133.7@2^120.2; Q133.4@2^115.0; Q133.0@2^109.9; Q132.7@2^104.9; Q132.4@2^99.7; Q132.2@2^94.7; Q131.9@2^89.8; Q131.6@2^86.8; Q131.6@2^85.5; Q131.3@2^83.7; Q127.1@2^80.5
+  Pareto (Qeff vs owner E), w=256: Q175.0@2^193.5; Q174.8@2^189.8; Q174.5@2^186.3; Q174.5@2^186.1; Q174.3@2^183.2; Q174.3@2^183.0; Q174.1@2^179.9; Q174.1@2^179.6; Q168.4@2^177.1; Q168.2@2^174.3; Q168.2@2^173.6; Q168.2@2^173.4; Q168.0@2^170.6; Q167.9@2^170.3
+
+=== scenario ideal_s0_c4 (HYPOTHETICAL-IDEAL s,c) ===
+  Qeff>=64: Qeff=64.85 (nom 64.85) E=2^47.01 [0.9x PQB, $2.7 est] r=2 t=(8, 8) n=268 K=16 m=4 w=160/160 ops=28 spk=9994B ss~1355B wt~5756 p95=2^48.09 p99=2^48.50
+  Qeff>=72: Qeff=78.86 (nom 84.18) E=2^47.43 [1.2x PQB, $3.6 est] r=3 t=(7, 7, 8) n=253 K=16 m=12 w=160/160 ops=49 spk=9996B ss~1847B wt~7724 p95=2^48.39 p99=2^48.75
+  Qeff>=80: Qeff=82.33 (nom 84.18) E=2^47.43 [1.2x PQB, $3.6 est] r=3 t=(8, 8, 8) n=185 K=16 m=12 w=256/160 ops=36 spk=9989B ss~1985B wt~8276 p95=2^48.39 p99=2^48.75
+  Qeff>=96: Qeff=102.60 (nom 105.10) E=2^47.75 [1.5x PQB, $4.5 est] r=4 t=(8, 8, 9, 9) n=173 K=16 m=12 w=256/160 ops=48 spk=9993B ss~2753B wt~11348 p95=2^48.63 p99=2^48.97
+  Qeff>=112: Qeff=123.02 (nom 126.02) E=2^48.01 [1.8x PQB, $5.4 est] r=5 t=(8, 9, 9, 9, 9) n=160 K=16 m=12 w=256/160 ops=70 spk=9962B ss~3521B wt~14420 p95=2^48.83 p99=2^49.15
+  Qeff>=128: Qeff=128.24 (nom 146.94) E=2^48.23 [2.1x PQB, $6.3 est] r=6 t=(9, 9, 9, 9, 10, 10) n=147 K=16 m=12 w=256/160 ops=94 spk=9963B ss~4427B wt~18044 p95=2^49.00 p99=2^49.30
+  envelope   1x baseline: max Qeff=64.85 (nom 64.85) E=2^47.01 [0.9x PQB, $2.7 est] r=2 t=(8, 8) n=268 K=16 m=4 w=160/160 ops=28 spk=9994B ss~1355B wt~5756
+  envelope   2x baseline: max Qeff=126.62 (nom 129.99) E=2^48.17 [2.0x PQB, $6.0 est] r=5 t=(9, 9, 9, 9, 9) n=134 K=16 m=4 w=256/256 ops=82 spk=9961B ss~3590B wt~14696
+  envelope   5x baseline: max Qeff=147.44 (nom 173.41) E=2^49.46 [4.8x PQB, $14.7 est] r=7 t=(7, 8, 9, 9, 9, 9, 10) n=137 K=16 m=4 w=256/160 ops=131 spk=9993B ss~4850B wt~19736
+  envelope  10x baseline: max Qeff=161.49 (nom 188.78) E=2^50.42 [9.3x PQB, $28.5 est] r=8 t=(7, 8, 8, 9, 9, 9, 10, 10) n=125 K=16 m=12 w=256/160 ops=145 spk=10000B ss~5549B wt~22532
+  envelope 100x baseline: max Qeff=162.07 (nom 188.78) E=2^53.47 [77.2x PQB, $235.9 est] r=8 t=(7, 7, 8, 8, 8, 9, 9, 10) n=126 K=16 m=12 w=256/160 ops=139 spk=9978B ss~5273B wt~21428
+  Pareto (Qeff vs owner E), w=160: Q175.0@2^160.1; Q174.8@2^155.4; Q174.5@2^150.7; Q174.5@2^150.5; Q174.3@2^146.1; Q174.3@2^145.8; Q174.1@2^141.5; Q174.1@2^141.2; Q174.0@2^140.9; Q173.9@2^136.9; Q173.8@2^136.6; Q173.8@2^136.4; Q173.6@2^132.3; Q173.6@2^132.0
+  Pareto (Qeff vs owner E), w=256: Q175.0@2^193.5; Q174.8@2^189.8; Q174.5@2^186.3; Q174.5@2^186.1; Q174.3@2^183.2; Q174.3@2^183.0; Q174.1@2^179.9; Q174.1@2^179.6; Q174.0@2^179.3; Q173.9@2^176.2; Q173.8@2^176.0; Q173.8@2^175.7; Q173.6@2^173.6; Q173.6@2^173.3
+
+setup work (all configs): n*r SHA-256 + (r+1)*K EC mults  <= 2^13 operations (negligible) [MATHEMATICALLY DERIVED]
+
+== threshold sweep (s=3/c=6, s=4/c=6, s=2/c=8) ==
+X_CAL=-76 B; model PQB spk=4696 (4696) scriptSig=1424 (1424)
+synthetic byte-model check (no menus/pin/cosig): A=3663 B=5156 C=5181
+PQB baseline v3: E=2^47.198 tests (CP2 formula 2^47.65 w/ mixed mK approx; CP2 report 2^47.45) digests=2^40.78 P(attempt ok)=0.740 MC: mean 2^47.193 p50 2^46.88 p95 2^48.49 p99 2^49.03  $est=3.06
+  old-vs-new t=(5, 5, 5) n=272 mK=192: CP2 2^59.20 vs v3 2^59.09
+  old-vs-new t=(5, 5, 5) n=178 mK=192: CP2 2^68.44 vs v3 2^68.43
+  old-vs-new t=(6, 6, 7, 7, 7) n=154 mK=64: CP2 2^65.11 vs v3 2^64.45
+
+configs evaluated=43196
+
+=== scenario hyp_s3_c6 (HYPOTHETICAL-IDEAL s,c) ===
+  Qeff>=64: Qeff=64.85 (nom 64.85) E=2^47.01 [0.9x PQB, $2.7 est] r=2 t=(8, 8) n=268 K=16 m=4 w=160/160 ops=80 spk=9994B ss~1355B wt~5756 p95=2^48.09 p99=2^48.50
+  Qeff>=72: Qeff=78.86 (nom 84.18) E=2^47.43 [1.2x PQB, $3.6 est] r=3 t=(7, 7, 8) n=253 K=16 m=12 w=160/160 ops=121 spk=9996B ss~1847B wt~7724 p95=2^48.39 p99=2^48.75
+  Qeff>=80: Qeff=82.33 (nom 84.18) E=2^47.43 [1.2x PQB, $3.6 est] r=3 t=(8, 8, 8) n=185 K=16 m=12 w=256/160 ops=114 spk=9989B ss~1985B wt~8276 p95=2^48.39 p99=2^48.75
+  Qeff>=96: Qeff=102.60 (nom 105.10) E=2^47.75 [1.5x PQB, $4.5 est] r=4 t=(8, 8, 9, 9) n=173 K=16 m=12 w=256/160 ops=158 spk=9993B ss~2753B wt~11348 p95=2^48.63 p99=2^48.97
+  Qeff>=112: Qeff=123.02 (nom 126.02) E=2^48.01 [1.8x PQB, $5.4 est] r=5 t=(8, 8, 8, 8, 9) n=161 K=16 m=12 w=256/160 ops=201 spk=9960B ss~3314B wt~13592 p95=2^48.83 p99=2^49.15
+  Qeff>=128: Qeff=128.53 (nom 146.94) E=2^67.32 [1145139.6x PQB, $3500322.0 est] r=6 t=(5, 6, 6, 7, 7, 7) n=154 K=16 m=12 w=256/160 ops=201 spk=9989B ss~3185B wt~13076 p95: n/a (restart prob too high for MC)
+  envelope   1x baseline: max Qeff=64.85 (nom 64.85) E=2^47.01 [0.9x PQB, $2.7 est] r=2 t=(8, 8) n=268 K=16 m=4 w=160/160 ops=80 spk=9994B ss~1355B wt~5756
+  envelope   2x baseline: max Qeff=125.41 (nom 126.02) E=2^48.19 [2.0x PQB, $6.1 est] r=5 t=(8, 8, 8, 8, 9) n=136 K=16 m=12 w=256/256 ops=201 spk=9987B ss~3314B wt~13592
+  envelope   5x baseline: max Qeff=125.76 (nom 129.99) E=2^49.10 [3.7x PQB, $11.4 est] r=5 t=(7, 7, 8, 8, 8) n=162 K=16 m=4 w=256/160 ops=199 spk=9957B ss~3107B wt~12764
+  envelope  10x baseline: max Qeff=125.76 (nom 129.99) E=2^49.10 [3.7x PQB, $11.4 est] r=5 t=(7, 7, 8, 8, 8) n=162 K=16 m=4 w=256/160 ops=199 spk=9957B ss~3107B wt~12764
+  envelope 100x baseline: max Qeff=126.65 (nom 129.99) E=2^53.82 [98.5x PQB, $301.0 est] r=5 t=(7, 7, 8, 8, 8) n=137 K=16 m=4 w=256/256 ops=199 spk=9984B ss~3107B wt~12764
+  Pareto (Qeff vs owner E), w=160: Q134.0@2^125.5; Q133.7@2^120.2; Q129.3@2^115.9; Q128.9@2^110.7; Q128.6@2^105.5; Q128.3@2^100.4; Q127.9@2^95.6; Q127.6@2^94.1; Q112.6@2^94.0; Q112.2@2^88.8; Q112.2@2^88.6; Q111.9@2^83.4; Q111.5@2^79.0; Q111.5@2^78.5
+  Pareto (Qeff vs owner E), w=256: Q154.5@2^167.4; Q154.2@2^163.3; Q153.8@2^159.7; Q153.5@2^155.9; Q148.6@2^152.2; Q148.3@2^148.6; Q148.0@2^144.5; Q147.8@2^140.5; Q147.6@2^136.9; Q147.3@2^133.2; Q147.0@2^130.3; Q147.0@2^130.0; Q132.8@2^127.7; Q132.6@2^123.4
+
+=== scenario hyp_s4_c6 (HYPOTHETICAL-IDEAL s,c) ===
+  Qeff>=64: Qeff=64.85 (nom 64.85) E=2^47.01 [0.9x PQB, $2.7 est] r=2 t=(8, 8) n=268 K=16 m=4 w=160/160 ops=96 spk=9994B ss~1355B wt~5756 p95=2^48.09 p99=2^48.50
+  Qeff>=72: Qeff=78.86 (nom 84.18) E=2^47.43 [1.2x PQB, $3.6 est] r=3 t=(7, 7, 8) n=253 K=16 m=12 w=160/160 ops=143 spk=9996B ss~1847B wt~7724 p95=2^48.39 p99=2^48.75
+  Qeff>=80: Qeff=82.33 (nom 84.18) E=2^47.43 [1.2x PQB, $3.6 est] r=3 t=(8, 8, 8) n=185 K=16 m=12 w=256/160 ops=138 spk=9989B ss~1985B wt~8276 p95=2^48.39 p99=2^48.75
+  Qeff>=96: Qeff=102.60 (nom 105.10) E=2^47.75 [1.5x PQB, $4.5 est] r=4 t=(8, 8, 9, 9) n=173 K=16 m=12 w=256/160 ops=192 spk=9993B ss~2753B wt~11348 p95=2^48.63 p99=2^48.97
+  Qeff>=112: Qeff=123.02 (nom 126.02) E=2^58.13 [1953.1x PQB, $5970.1 est] r=5 t=(6, 6, 6, 7, 7) n=165 K=16 m=12 w=256/160 ops=198 spk=9997B ss~2693B wt~11108 p95: n/a (restart prob too high for MC)
+  Qeff>=128: Qeff=128.84 (nom 146.94) E=2^97.30 [1208864366374738.2x PQB, $3695107919455762.0 est] r=6 t=(4, 4, 4, 5, 7, 7) n=156 K=16 m=12 w=256/160 ops=201 spk=9964B ss~2702B wt~11144 p95: n/a (restart prob too high for MC)
+  envelope   1x baseline: max Qeff=64.85 (nom 64.85) E=2^47.01 [0.9x PQB, $2.7 est] r=2 t=(8, 8) n=268 K=16 m=4 w=160/160 ops=96 spk=9994B ss~1355B wt~5756
+  envelope   2x baseline: max Qeff=108.27 (nom 108.27) E=2^47.75 [1.5x PQB, $4.5 est] r=4 t=(8, 8, 9, 9) n=151 K=16 m=4 w=256/256 ops=200 spk=9963B ss~2753B wt~11348
+  envelope   5x baseline: max Qeff=108.27 (nom 108.27) E=2^47.75 [1.5x PQB, $4.5 est] r=4 t=(8, 8, 9, 9) n=151 K=16 m=4 w=256/256 ops=200 spk=9963B ss~2753B wt~11348
+  envelope  10x baseline: max Qeff=108.27 (nom 108.27) E=2^47.75 [1.5x PQB, $4.5 est] r=4 t=(8, 8, 9, 9) n=151 K=16 m=4 w=256/256 ops=200 spk=9963B ss~2753B wt~11348
+  envelope 100x baseline: max Qeff=108.27 (nom 108.27) E=2^47.75 [1.5x PQB, $4.5 est] r=4 t=(8, 8, 9, 9) n=151 K=16 m=4 w=256/256 ops=200 spk=9963B ss~2753B wt~11348
+  Pareto (Qeff vs owner E), w=160: Q113.7@2^153.7; Q113.7@2^109.8; Q113.2@2^104.5; Q112.9@2^99.3; Q112.9@2^99.2; Q112.6@2^94.0; Q112.2@2^88.6; Q111.8@2^84.2; Q108.3@2^80.9; Q108.3@2^80.7; Q107.9@2^75.6; Q107.6@2^70.8; Q107.2@2^69.9; Q91.4@2^68.7
+  Pareto (Qeff vs owner E), w=256: Q134.1@2^144.5; Q133.8@2^140.4; Q133.4@2^136.1; Q133.1@2^131.7; Q132.8@2^128.0; Q129.8@2^126.6; Q129.7@2^122.2; Q129.6@2^118.2; Q129.5@2^113.9; Q129.5@2^109.9; Q129.4@2^107.4; Q126.8@2^107.0; Q126.8@2^106.7; Q126.8@2^106.4
+
+=== scenario hyp_s2_c8 (HYPOTHETICAL-IDEAL s,c) ===
+  Qeff>=64: Qeff=64.85 (nom 64.85) E=2^47.01 [0.9x PQB, $2.7 est] r=2 t=(8, 8) n=268 K=16 m=4 w=160/160 ops=68 spk=9994B ss~1355B wt~5756 p95=2^48.09 p99=2^48.50
+  Qeff>=72: Qeff=78.86 (nom 84.18) E=2^47.43 [1.2x PQB, $3.6 est] r=3 t=(7, 7, 8) n=253 K=16 m=12 w=160/160 ops=105 spk=9996B ss~1847B wt~7724 p95=2^48.39 p99=2^48.75
+  Qeff>=80: Qeff=82.33 (nom 84.18) E=2^47.43 [1.2x PQB, $3.6 est] r=3 t=(8, 8, 8) n=185 K=16 m=12 w=256/160 ops=96 spk=9989B ss~1985B wt~8276 p95=2^48.39 p99=2^48.75
+  Qeff>=96: Qeff=102.60 (nom 105.10) E=2^47.75 [1.5x PQB, $4.5 est] r=4 t=(8, 8, 9, 9) n=173 K=16 m=12 w=256/160 ops=132 spk=9993B ss~2753B wt~11348 p95=2^48.63 p99=2^48.97
+  Qeff>=112: Qeff=123.02 (nom 126.02) E=2^48.01 [1.8x PQB, $5.4 est] r=5 t=(8, 9, 9, 9, 9) n=160 K=16 m=12 w=256/160 ops=178 spk=9962B ss~3521B wt~14420 p95=2^48.83 p99=2^49.15
+  Qeff>=128: Qeff=128.39 (nom 146.94) E=2^48.81 [3.1x PQB, $9.4 est] r=6 t=(7, 7, 8, 8, 8, 8) n=151 K=16 m=12 w=256/160 ops=200 spk=9983B ss~3737B wt~15284 p95=2^50.02 p99=2^50.58
+  envelope   1x baseline: max Qeff=64.85 (nom 64.85) E=2^47.01 [0.9x PQB, $2.7 est] r=2 t=(8, 8) n=268 K=16 m=4 w=160/160 ops=68 spk=9994B ss~1355B wt~5756
+  envelope   2x baseline: max Qeff=126.62 (nom 129.99) E=2^48.17 [2.0x PQB, $6.0 est] r=5 t=(9, 9, 9, 9, 9) n=134 K=16 m=4 w=256/256 ops=192 spk=9961B ss~3590B wt~14696
+  envelope   5x baseline: max Qeff=128.40 (nom 146.94) E=2^49.50 [4.9x PQB, $15.1 est] r=6 t=(7, 7, 7, 8, 8, 8) n=151 K=16 m=12 w=256/160 ops=197 spk=9967B ss~3668B wt~15008
+  envelope  10x baseline: max Qeff=128.40 (nom 146.94) E=2^49.50 [4.9x PQB, $15.1 est] r=6 t=(7, 7, 7, 8, 8, 8) n=151 K=16 m=12 w=256/160 ops=197 spk=9967B ss~3668B wt~15008
+  envelope 100x baseline: max Qeff=128.43 (nom 146.94) E=2^52.45 [38.1x PQB, $116.3 est] r=6 t=(7, 7, 7, 7, 7, 8) n=152 K=16 m=12 w=256/160 ops=192 spk=9981B ss~3530B wt~14456
+  Pareto (Qeff vs owner E), w=160: Q134.0@2^125.5; Q133.7@2^120.2; Q133.4@2^115.0; Q133.0@2^109.9; Q132.7@2^104.9; Q132.4@2^100.0; Q132.1@2^96.8; Q127.9@2^95.4; Q127.7@2^90.2; Q127.4@2^85.2; Q127.1@2^80.5; Q126.8@2^78.8; Q126.8@2^76.4; Q111.2@2^73.7
+  Pareto (Qeff vs owner E), w=256: Q168.7@2^180.8; Q168.4@2^177.1; Q168.2@2^173.6; Q168.2@2^173.4; Q168.0@2^170.6; Q167.9@2^170.3; Q167.8@2^167.2; Q167.7@2^166.9; Q154.2@2^163.3; Q153.8@2^159.7; Q153.6@2^155.6; Q153.4@2^151.6; Q153.1@2^148.0; Q152.9@2^144.1
+
+setup work (all configs): n*r SHA-256 + (r+1)*K EC mults  <= 2^13 operations (negligible) [MATHEMATICALLY DERIVED]
+
+== QRES literature checks (WebSearch, 2 queries) ==
+arXiv:1706.06752 / ePrint 2017/598 confirmed: <=9n+2ceil(log2 n)+10 qubits, <=448n^3 log2 n+4090n^3 Toffoli
+arXiv:1603.09383 / ePrint 2016/992 confirmed: SHA-256 preimage ~2^153.8 cycles deep, ~2^12.6 logical qubits, ~2^166.4 logical-qubit-cycles
+arXiv:2001.09580 title confirmed (figures not retrieved)

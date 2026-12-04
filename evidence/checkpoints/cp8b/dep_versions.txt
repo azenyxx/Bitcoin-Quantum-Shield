@@ -1,0 +1,13 @@
+binutils 2.42-4ubuntu2.10
+cmake 3.28.3-1build7
+g++ 4:13.2.0-7ubuntu1
+libsqlite3-dev 3.45.1-1ubuntu2.9
+pkg-config 1.8.1-2build1
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+GNU ld (GNU Binutils for Ubuntu) 2.42
+rustc 1.97.0 (2d8144b78 2026-07-07)
+cargo 1.97.0 (c980f4866 2026-06-30)
+100b8396593d3bf0a579ecb8ea89f6dd0856ddd7303526b82b8bbf20daff1114  Cargo.lock
+dpkg-query: no packages found matching libevent-dev
+dpkg-query: no packages found matching libboost-dev
+dpkg-query: no packages found matching libboost1.83-dev

@@ -1,0 +1,6 @@
+B-1 source verification (CP8E-R2, 2026-12-04)
+Repository: https://github.com/usnistgov/ACVP-Server ; fetched commit: c719d09ba78c58c8a2083f0967c23fafb2e088bc (2026-12-01T14:56:53-05:00)
+Upstream README.md at that commit: sha256 46e2f346d7ba4755427bd34dac35b091567ebc6778838ab839565d5724525e39; License section = lines 290-296 (verbatim copy: acvp_license_section_verbatim.txt)
+Upstream source gen-val/json-files/SLH-DSA-sigVer-FIPS205/internalProjection.json: sha256 fc63f0985992bad1e68d24a74b3eec2b82199b4a94b06ba7195b61c44ec092d0 (recorded: fc63f0985992bad1e68d24a74b3eec2b82199b4a94b06ba7195b61c44ec092d0)
+BQS subset tests/native/acvp/sigver_sha2_128s_256s.json: sha256 d496422a89d15674b08be279dd7b89a732310f272412cdcaa33dad444d27656e (supervisor: d496422a89d15674b08be279dd7b89a732310f272412cdcaa33dad444d27656e); first added in commit 037fb13 2026-12-03
+No LICENSE file exists at the repository root at that commit; the license terms are the README 'License' section.

@@ -1,0 +1,1 @@
+0db9fef479729ce047c7b4d0836a0cea04bceba66f3ae08f57fb7015767111cb  scripts/l4/bitcoin-core-v32.1-bqs-cp8b.patch

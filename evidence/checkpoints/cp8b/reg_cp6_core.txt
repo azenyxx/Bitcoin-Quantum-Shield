@@ -1,0 +1,38 @@
+IN REF256-valid expect=VALID core_experimental=VALID[No error rc=0 detail=0] hook_calls=1 rust=VALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=602479 (reps 3) MATCH
+TX REF256-tx1 expect=VALID core_experimental_all_inputs=VALID [0:ok ] stock_core=VALID rust_native_inputs=VALID MATCH
+IN REF256-badsig expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=603608 (reps 0) MATCH
+IN REF256-amount expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=626883 (reps 0) MATCH
+IN H320-valid expect=VALID core_experimental=VALID[No error rc=0 detail=0] hook_calls=1 rust=VALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=642814 (reps 3) MATCH
+TX H320-tx1 expect=VALID core_experimental_all_inputs=VALID [0:ok ] stock_core=VALID rust_native_inputs=VALID MATCH
+IN H320-badsig expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=602533 (reps 0) MATCH
+IN H320-recipient expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=593263 (reps 0) MATCH
+IN H320-amount expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=607000 (reps 0) MATCH
+IN H320-spent-amount expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=652026 (reps 0) MATCH
+IN H320-path-tampered expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=11] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=11944 (reps 0) MATCH
+IN H320-width32-proof expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=8] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=9747 (reps 0) MATCH
+IN H320-missing-item expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=6] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=1465 (reps 0) MATCH
+IN H320-extra-item expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=6] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=9464 (reps 0) MATCH
+IN H320-program39 expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=19] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=9442 (reps 0) MATCH
+IN H320-unknown-leafver expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=9] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=9305 (reps 0) MATCH
+IN H320-unknown-alg expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=13] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=9220 (reps 0) MATCH
+IN H320-valid-128s-forbidden expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=17] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=3490 (reps 0) MATCH
+IN XPROFILE-320sig-in-256tree expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=825427 (reps 0) MATCH
+IN XPROFILE-256sig-in-320tree expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=640562 (reps 0) MATCH
+TX H320-tx2-both-native expect=VALID core_experimental_all_inputs=VALID [0:ok 1:ok ] stock_core=VALID rust_native_inputs=VALID MATCH
+IN H320-tx2-input1 expect=VALID core_experimental=VALID[No error rc=0 detail=0] hook_calls=1 rust=VALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=721712 (reps 3) MATCH
+IN H320-cross-input-replay expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=668973 (reps 0) MATCH
+TX H320-tx2-second-input-bad expect=INVALID core_experimental_all_inputs=INVALID [0:ok 1:FAIL ] stock_core=VALID rust_native_inputs=INVALID MATCH
+IN H320-tx2-first-input-still-ok expect=VALID core_experimental=VALID[No error rc=0 detail=0] hook_calls=1 rust=VALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=813259 (reps 3) MATCH
+IN H320-other-spent-amount expect=INVALID core_experimental=INVALID[unknown error rc=1 detail=15] hook_calls=1 rust=INVALID stock_core=VALID stock_policy=INVALID[Witness version reserved for soft-fork upgrades] core_ns_med=671982 (reps 0) MATCH
+TX H320-mixed-native+p2wsh expect=VALID core_experimental_all_inputs=VALID [0:ok 1:ok ] stock_core=VALID rust_native_inputs=VALID MATCH
+TX H320-mixed-conventional-bad expect=INVALID core_experimental_all_inputs=INVALID [0:ok 1:FAIL ] stock_core=INVALID rust_native_inputs=VALID MATCH
+PARSE P-valid-segwit core=OK rust=OK differential=AGREE expected=YES
+PARSE P-valid-nowitness core=OK rust=OK differential=AGREE expected=YES
+PARSE P-noncanonical-outcount core=ERR(non-canonical ReadCompactSize(): iostream error) rust=ERR differential=AGREE expected=YES
+PARSE P-truncated core=ERR(DataStream::read(): end of data: iostream error) rust=ERR differential=AGREE expected=YES
+PARSE P-trailing core=ERR(trailing bytes) rust=ERR differential=AGREE expected=YES
+PARSE P-oversized-script-len core=ERR(ReadCompactSize(): size too large: iostream error) rust=ERR differential=AGREE expected=YES
+PARSE P-superfluous-witness core=ERR(Superfluous witness record: iostream error) rust=ERR differential=AGREE expected=YES
+PARSE P-unknown-flag core=ERR(Unknown transaction optional data: iostream error) rust=ERR differential=AGREE expected=YES
+PARSE P-witness-overflow core=ERR(DataStream::read(): end of data: iostream error) rust=ERR differential=AGREE expected=YES
+SUMMARY total=37 match=37

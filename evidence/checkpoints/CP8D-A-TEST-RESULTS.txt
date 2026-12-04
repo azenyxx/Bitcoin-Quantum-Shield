@@ -1,0 +1,28 @@
+BQS-001 CP8D-A TEST RESULTS
+
+Mathematical model regression (python3 -I research/mathematics/bqs_qsec_models.py): exit=0 {"passed": 14, "total": 14}
+- PASS FIPS205 SLH-DSA-SHA2-256s sig bytes = 29,792 from (1+k(1+a)+h+d*len)*n
+- PASS pk bytes = 2n = 64; m = 47; h' = h/d = 8; WOTS len = 67
+- PASS BQSAM v2 message = 138 bytes
+- PASS CP6 H320 table reproduced (160,155,150,145,140)
+- PASS CP4 PQB conditional reproduced: QSEC = SEC/2 (128.108 -> 64.054 ~ 64.05)
+- PASS monotonic: preimage exponent strictly decreasing in T
+- PASS monotonic: FORS exposure exponent non-increasing in signing count
+- PASS log2 exactness: log2(2^40) via bit_length
+- PASS aggregation: log2(2^-10 + 2^-10) = -9
+- PASS boundary: q = 0 signatures -> FORS term absent (-inf)
+- PASS unknown security term -> INCOMPLETE, no numeric guarantee
+- PASS bound direction: attack-estimate minimum kept separate from guarantees
+- PASS Grover convention: success-1/2 is exactly 1 bit below success~1
+- PASS no underflow: FORS log2 p finite for q = 2^64
+
+Frozen implementation regression (fresh cargo build; implementation unchanged):
+  workspace build exit=0
+  CP5 (incl. 56 ACVP vectors): SUMMARY pass=118 fail=0
+  CP6: SUMMARY pass=64 fail=0
+  CP6 fixtures (BQSAM v2 signed bytes) byte-identical
+  CP8A: SUMMARY pass=24 fail=0, jobs byte-identical
+  CP8B F-71/F-72: SUMMARY pass=10 fail=0
+  Shield: exit=101 (historical c03 deviation by design; F-86): test result: FAILED. 35 passed; 1 failed; 0 ignored; 0 measu;test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured;;
+  frozen-scope diff lines (crates, native_harness, l4, tests/native): 0
+  Not executed: CP6/CP8A C++ Core harnesses (not rebuilt in this checkpoint); Bitcoin Core (prohibited).

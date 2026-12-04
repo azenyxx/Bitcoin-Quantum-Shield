@@ -1,0 +1,6 @@
+source: base bf31da8156797f2514283756e3c3bb6299a57d36 + CP8D-B working tree (see CP8D-B-MANIFEST)
+d786729a4a1dedf4b261d55bd1444982dab86cf797f4fefcaeee8e35b25c35e5  target/release/bqs-shield
+dd96530ca970fc9ca08eaf3bb0b7fb5c926082cdd825304c671d724f94dad586  target/release/bqs-native
+d87db5d2393dba959a3db84f6b31aa4174ae91f315a3e17c16a10c78b1d5693a  Cargo.lock
+rustc 1.97.0 (2d8144b78 2026-07-07)
+Python 3.13.18

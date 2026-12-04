@@ -1,0 +1,59 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libboost-iostreams1.83.0 libboost-locale1.83.0 libboost-thread1.83.0
+  libboost1.83-dev libevent-2.1-7t64 libevent-core-2.1-7t64
+  libevent-extra-2.1-7t64 libevent-openssl-2.1-7t64 libevent-pthreads-2.1-7t64
+Suggested packages:
+  libboost-doc libboost1.83-doc libboost-atomic1.83-dev
+  libboost-chrono1.83-dev libboost-container1.83-dev libboost-context1.83-dev
+  libboost-contract1.83-dev libboost-coroutine1.83-dev
+  libboost-date-time1.83-dev libboost-exception1.83-dev libboost-fiber1.83-dev
+  libboost-filesystem1.83-dev libboost-graph-parallel1.83-dev
+  libboost-graph1.83-dev libboost-iostreams1.83-dev libboost-json1.83-dev
+  libboost-locale1.83-dev libboost-log1.83-dev libboost-math1.83-dev
+  libboost-mpi-python1.83-dev libboost-mpi1.83-dev libboost-nowide1.83-dev
+  libboost-numpy1.83-dev libboost-program-options1.83-dev
+  libboost-python1.83-dev libboost-random1.83-dev libboost-regex1.83-dev
+  libboost-serialization1.83-dev libboost-stacktrace1.83-dev
+  libboost-system1.83-dev libboost-test1.83-dev libboost-thread1.83-dev
+  libboost-timer1.83-dev libboost-type-erasure1.83-dev libboost-url1.83-dev
+  libboost-wave1.83-dev libboost1.83-tools-dev libmpfrc++-dev libntl-dev
+The following NEW packages will be installed:
+  libboost-dev libboost1.83-dev libevent-dev libevent-extra-2.1-7t64
+  libevent-openssl-2.1-7t64 libevent-pthreads-2.1-7t64
+The following packages will be upgraded:
+  libboost-iostreams1.83.0 libboost-locale1.83.0 libboost-thread1.83.0
+  libevent-2.1-7t64 libevent-core-2.1-7t64
+5 upgraded, 6 newly installed, 0 to remove and 84 not upgraded.
+Need to get 12.3 MB of archives.
+After this operation, 163 MB of additional disk space will be used.
+Ign:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libboost1.83-dev amd64 1.83.0-2.1ubuntu3.3
+Ign:2 http://archive.ubuntu.com/ubuntu noble/main amd64 libboost-dev amd64 1.83.0.1ubuntu2
+Ign:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libboost-iostreams1.83.0 amd64 1.83.0-2.1ubuntu3.3
+Ign:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libboost-thread1.83.0 amd64 1.83.0-2.1ubuntu3.3
+Ign:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libboost-locale1.83.0 amd64 1.83.0-2.1ubuntu3.3
+Ign:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libevent-2.1-7t64 amd64 2.1.12-stable-9ubuntu2.3
+Ign:7 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libevent-core-2.1-7t64 amd64 2.1.12-stable-9ubuntu2.3
+Ign:8 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libevent-extra-2.1-7t64 amd64 2.1.12-stable-9ubuntu2.3
+Ign:9 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libevent-pthreads-2.1-7t64 amd64 2.1.12-stable-9ubuntu2.3
+Ign:10 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libevent-openssl-2.1-7t64 amd64 2.1.12-stable-9ubuntu2.3
+Ign:11 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libevent-dev amd64 2.1.12-stable-9ubuntu2.3
+Ign:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libboost1.83-dev amd64 1.83.0-2.1ubuntu3.3
+Ign:2 http://archive.ubuntu.com/ubuntu noble/main amd64 libboost-dev amd64 1.83.0.1ubuntu2
+Ign:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libboost-iostreams1.83.0 amd64 1.83.0-2.1ubuntu3.3
+Ign:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libboost-thread1.83.0 amd64 1.83.0-2.1ubuntu3.3
+Ign:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libboost-locale1.83.0 amd64 1.83.0-2.1ubuntu3.3
+Ign:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libevent-2.1-7t64 amd64 2.1.12-stable-9ubuntu2.3
+Ign:7 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libevent-core-2.1-7t64 amd64 2.1.12-stable-9ubuntu2.3
+Ign:8 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libevent-extra-2.1-7t64 amd64 2.1.12-stable-9ubuntu2.3
+Ign:9 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libevent-pthreads-2.1-7t64 amd64 2.1.12-stable-9ubuntu2.3
+Ign:10 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libevent-openssl-2.1-7t64 amd64 2.1.12-stable-9ubuntu2.3
+Ign:11 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libevent-dev amd64 2.1.12-stable-9ubuntu2.3
+Ign:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libboost1.83-dev amd64 1.83.0-2.1ubuntu3.3
+Ign:2 http://archive.ubuntu.com/ubuntu noble/main amd64 libboost-dev amd64 1.83.0.1ubuntu2
+Ign:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libboost-iostreams1.83.0 amd64 1.83.0-2.1ubuntu3.3
+Ign:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libboost-thread1.83.0 amd64 1.83.0-2.1ubuntu3.3
+Ign:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libboost-locale1.83.0 amd64 1.83.0-2.1ubuntu3.3
+Ign:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libevent-2.1-7t64 amd64 2.1.12-stable-9ubuntu2.3

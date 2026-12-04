@@ -1,0 +1,13 @@
+# BQS-320-HIGH specification (experimental)
+- **H320(tag, data)** = first 40 bytes of SHA-512( u8(len(tag)) ‖ tag ‖ data ). The tag is length-prefixed, so domains are prefix-free.
+- **Tags:** "BQS-320/leaf/v1", "BQS-320/branch/v1", "BQS-320/txctx/v1" (the last uses the full 64-byte SHA-512, not truncated).
+- **leaf** = H320(leaf tag, 0xb3 ‖ CompactSize(len) ‖ leaf_script). **branch** = H320(branch tag, min(a,b) ‖ max(a,b)): lexicographic, canonical.
+- **All commitment fields are 40 bytes:** output root, leaf hash, branch hash, proof elements, and the executed-leaf binding in the message. No 32-byte internal commitment remains.
+- **Output** `OP_3 0x28 <root40>` (witness program 40 B, inside the BIP-141 2–40 B envelope; F-38).
+- **Witness** = exactly `[sig(29,792 B), leaf_script(68 B), control(1 + 40·k B, k ≤ 32)]`. Total ≤ 33,000 B; scriptSig empty.
+- **Leaf template:** `0x01 0x02 0x40 <pk 64 B> 0xbb`. alg 0x01 ⇒ ProfileAlgorithmForbidden; other alg ⇒ UnknownAlgorithm.
+- **BQSAM v2 (138 B):** "BQSAM" ‖ 0x02 ‖ u8(21) ‖ "bqs-native-x/320-high" ‖ alg ‖ 0x00 ‖ SHA512-ctx(64) ‖ u32 input_index ‖ leaf_hash(40).
+  - ctx = the BQSAM-v1 transaction-wide serialisation: version, locktime, all inputs (outpoint, prevout amount, prevout script, sequence), all outputs.
+  - v2 exists because of the leaf-hash widening and F-43 scaling. v1 is unchanged.
+- **Direct public-key authorisation** (no tree) stays a separate comparison architecture and is not implemented. The tree costs one 40 B element per level.
+- **Witness version 3 is used harness-locally only.** No BIP allocation is claimed; BIP-360 (P2MR) is a distinct proposal. BQS-P2MR-X is inspired by key-path-free outputs and is not a BIP-360 implementation. Unmodified nodes treat v3 as anyone-can-spend: stock Core accepted every v3 spend in the CP6 harness.

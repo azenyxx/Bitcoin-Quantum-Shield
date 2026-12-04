@@ -1,0 +1,961 @@
+{
+ "version": "cp8d-a-r2-v5",
+ "checks": [
+  {
+   "name": "F-112 v4 chernoff_m(2^20, -135): certified log2 tail matches supervisor -135.02395445 (+-1e-8)",
+   "ok": true,
+   "detail": "(Decimal('-135.02395445049147664465644936034262197368647463456995322900472281625817049594529'), 1062617)"
+  },
+  {
+   "name": "F-112 v4 chernoff_m(2^30, -135): certified log2 tail matches supervisor -135.00107209 (+-1e-8)",
+   "ok": true,
+   "detail": "(Decimal('-135.00107209112556580999512281677999994804759316997347684775172112205459333786557'), 1074190132)"
+  },
+  {
+   "name": "F-112 v4 chernoff_m(2^40, -135): certified log2 tail matches supervisor -134.99986584 (+-1e-8)",
+   "ok": true,
+   "detail": "(Decimal('-134.99986584491225829927069324173706560548770212955833702212694864737537511234836'), 1099525972601)"
+  },
+  {
+   "name": "F-112 v4 chernoff_m(2^48, -135): certified log2 tail matches supervisor -133.86633925 (+-1e-8)",
+   "ok": true,
+   "detail": "(Decimal('-133.86633925119478668611285407871993324560022587006556995959703399520479388413785'), 281475205261788)"
+  },
+  {
+   "name": "F-112 supervisor pattern: 2^20, 2^30 meet; 2^40, 2^48, 2^60 certified to FAIL -135",
+   "ok": true,
+   "detail": "{'2^20': '-135.0239544', '2^30': '-135.0010720', '2^40': '-134.9998658', '2^48': '-133.8663392', '2^60': '-2.626810358'}"
+  },
+  {
+   "name": "F-112 v4 q=2^64: certified-failing uncapped Chernoff selections reproduced (found 11; supervisor reported 11)",
+   "ok": true,
+   "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]"
+  },
+  {
+   "name": "FORS q=1: every Chernoff threshold re-verified with outward rounding; total failure <= 2^-128 (exact); prec 120 identical selection",
+   "ok": true,
+   "detail": "(2, '-372', None)"
+  },
+  {
+   "name": "FORS q=2^16: every Chernoff threshold re-verified with outward rounding; total failure <= 2^-128 (exact); prec 120 identical selection",
+   "ok": true,
+   "detail": "(4, '-336.13063', -129.41503749927884)"
+  },
+  {
+   "name": "FORS q=2^24: every Chernoff threshold re-verified with outward rounding; total failure <= 2^-128 (exact); prec 120 identical selection",
+   "ok": true,
+   "detail": "(5, '-326.99871', -129.41491227076952)"
+  },
+  {
+   "name": "FORS q=2^32: every Chernoff threshold re-verified with outward rounding; total failure <= 2^-128 (exact); prec 120 identical selection",
+   "ok": true,
+   "detail": "(6, '-319.91756', -129.316927413829)"
+  },
+  {
+   "name": "FORS q=2^48: every Chernoff threshold re-verified with outward rounding; total failure <= 2^-128 (exact); prec 120 identical selection",
+   "ok": true,
+   "detail": "(11, '-297.91728', -129.14674903157413)"
+  },
+  {
+   "name": "FORS q=2^56: every Chernoff threshold re-verified with outward rounding; total failure <= 2^-128 (exact); prec 120 identical selection",
+   "ok": true,
+   "detail": "(18, '-281.07546', -128.95861010737863)"
+  },
+  {
+   "name": "FORS q=2^60: every Chernoff threshold re-verified with outward rounding; total failure <= 2^-128 (exact); prec 120 identical selection",
+   "ok": true,
+   "detail": "(27, '-267.59004', -129.0512627689964)"
+  },
+  {
+   "name": "FORS q=2^64: every Chernoff threshold re-verified with outward rounding; total failure <= 2^-128 (exact); prec 120 identical selection",
+   "ok": true,
+   "detail": "(47, '-249.44242', -128.99271236968193)"
+  },
+  {
+   "name": "FORS q=1: certified bound encloses exact -372",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FORS certified bounds monotone in q",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Candidate B n=256, U=1: 119.415 (matches supervisor 2^119.415)",
+   "ok": true,
+   "detail": "119.41503749927884"
+  },
+  {
+   "name": "FIPS 205 Alg. 20 size formula reproduces SHA2-256s signature 29,792 B",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "historical v4 rerun 26/26, byte-identical JSON+markdown (v3, v2, v1 re-verified inside)",
+   "ok": true,
+   "detail": "{\"passed\": 26, \"total\": 26}\nFORS q=1     G=  2 bound= -372.0"
+  }
+ ],
+ "v4_chernoff_reproduction": {
+  "2^20": {
+   "m_v4": 1062617,
+   "log2_tail_lo": "-135.02395445049147664",
+   "log2_tail_hi": "-135.02395445049147664",
+   "certified_fails": false,
+   "certified_meets": true
+  },
+  "2^30": {
+   "m_v4": 1074190132,
+   "log2_tail_lo": "-135.00107209112556580",
+   "log2_tail_hi": "-135.00107209112556580",
+   "certified_fails": false,
+   "certified_meets": true
+  },
+  "2^40": {
+   "m_v4": 1099525972601,
+   "log2_tail_lo": "-134.99986584491225829",
+   "log2_tail_hi": "-134.99986584491225829",
+   "certified_fails": true,
+   "certified_meets": false
+  },
+  "2^48": {
+   "m_v4": 281475205261788,
+   "log2_tail_lo": "-133.86633925119478668",
+   "log2_tail_hi": "-133.86633925119478668",
+   "certified_fails": true,
+   "certified_meets": false
+  },
+  "2^60": {
+   "m_v4": 1152921504606849025,
+   "log2_tail_lo": "-2.6268103587974699727",
+   "log2_tail_hi": "-2.6268103587974699727",
+   "certified_fails": true,
+   "certified_meets": false
+  }
+ },
+ "v4_q2^64_failing_uncapped_selections": {
+  "count": 11,
+  "supervisor_count": 11,
+  "items": [
+   {
+    "g": 1,
+    "m": 11660566172440676353,
+    "log2_tail_lo": -7.441168734552217e-13,
+    "target": -134.52356195605702
+   },
+   {
+    "g": 2,
+    "m": 4874388271171810305,
+    "log2_tail_lo": -3.7090289545633164e-11,
+    "target": -134.52356195605702
+   },
+   {
+    "g": 3,
+    "m": 1481299320537340929,
+    "log2_tail_lo": -2.1124813717468782e-11,
+    "target": -134.52356195605702
+   },
+   {
+    "g": 4,
+    "m": 350269670325858177,
+    "log2_tail_lo": -6.843828745434423e-12,
+    "target": -134.52356195605702
+   },
+   {
+    "g": 5,
+    "m": 67512257772988545,
+    "log2_tail_lo": -7.153356611255309e-13,
+    "target": -134.52356195605702
+   },
+   {
+    "g": 6,
+    "m": 10960776200487179,
+    "log2_tail_lo": -57.913189075228146,
+    "target": -134.52356195605702
+   },
+   {
+    "g": 7,
+    "m": 1535528697411311,
+    "log2_tail_lo": -127.07200545407727,
+    "target": -134.52356195605702
+   },
+   {
+    "g": 8,
+    "m": 189064495590020,
+    "log2_tail_lo": -134.23627528652017,
+    "target": -134.52356195605702
+   },
+   {
+    "g": 9,
+    "m": 20756386559003,
+    "log2_tail_lo": -134.4680295870149,
+    "target": -134.52356195605702
+   },
+   {
+    "g": 10,
+    "m": 2055456860261,
+    "log2_tail_lo": -134.5172766919586,
+    "target": -134.52356195605702
+   },
+   {
+    "g": 11,
+    "m": 185354454115,
+    "log2_tail_lo": -134.52330876737204,
+    "target": -134.52356195605702
+   }
+  ]
+ },
+ "fors_certified": {
+  "1": {
+   "G": 2,
+   "log2_success_bound_upper": "-372",
+   "log2_success_bound_lower_enclosure": "-372",
+   "idealized_grover_log2_iterations_from_bound": 184.65149612947232,
+   "failure_le_2pow_minus128": true,
+   "failure_log2_upper": null,
+   "m_selection": [
+    {
+     "g": 1,
+     "m": 1,
+     "method": "deterministic cap floor(q/g)"
+    }
+   ],
+   "prec120_same_selection": true,
+   "prec120_bound_diff": 0.0,
+   "log2_mean_v2": -372.0,
+   "status": "CERTIFIED (numerics); CONDITIONAL (model: ROM, negative association)"
+  },
+  "2^16": {
+   "G": 4,
+   "log2_success_bound_upper": "-336.1306306643024766604",
+   "log2_success_bound_lower_enclosure": "-336.1306306643024766604",
+   "idealized_grover_log2_iterations_from_bound": 166.71681146162356,
+   "failure_le_2pow_minus128": true,
+   "failure_log2_upper": -129.41503749927884,
+   "m_selection": [
+    {
+     "g": 1,
+     "m": 65536,
+     "method": "deterministic cap floor(q/g)"
+    },
+    {
+     "g": 2,
+     "m": 4,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 3,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    }
+   ],
+   "prec120_same_selection": true,
+   "prec120_bound_diff": 1.1110788367347846e-77,
+   "log2_mean_v2": -355.99999998925847,
+   "status": "CERTIFIED (numerics); CONDITIONAL (model: ROM, negative association)"
+  },
+  "2^24": {
+   "G": 5,
+   "log2_success_bound_upper": "-326.9987122824702320374",
+   "log2_success_bound_lower_enclosure": "-326.9987122824702320374",
+   "idealized_grover_log2_iterations_from_bound": 162.15085227070745,
+   "failure_le_2pow_minus128": true,
+   "failure_log2_upper": -129.41491227076952,
+   "m_selection": [
+    {
+     "g": 1,
+     "m": 16777216,
+     "method": "deterministic cap floor(q/g)"
+    },
+    {
+     "g": 2,
+     "m": 8,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 3,
+     "m": 3,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 4,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    }
+   ],
+   "prec120_same_selection": true,
+   "prec120_bound_diff": 4.84064874353416e-78,
+   "log2_mean_v2": -347.99999725012856,
+   "status": "CERTIFIED (numerics); CONDITIONAL (model: ROM, negative association)"
+  },
+  "2^32": {
+   "G": 6,
+   "log2_success_bound_upper": "-319.9175615911648398543",
+   "log2_success_bound_lower_enclosure": "-319.9175615911648398543",
+   "idealized_grover_log2_iterations_from_bound": 158.61027692505473,
+   "failure_le_2pow_minus128": true,
+   "failure_log2_upper": -129.316927413829,
+   "m_selection": [
+    {
+     "g": 1,
+     "m": 4294967296,
+     "method": "deterministic cap floor(q/g)"
+    },
+    {
+     "g": 2,
+     "m": 30,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 3,
+     "m": 4,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 4,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 5,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    }
+   ],
+   "prec120_same_selection": true,
+   "prec120_bound_diff": 7.256334958281079e-78,
+   "log2_mean_v2": -339.9992962034866,
+   "status": "CERTIFIED (numerics); CONDITIONAL (model: ROM, negative association)"
+  },
+  "2^48": {
+   "G": 11,
+   "log2_success_bound_upper": "-297.9172893550314834022",
+   "log2_success_bound_lower_enclosure": "-297.9172893550314834022",
+   "idealized_grover_log2_iterations_from_bound": 147.61014080698806,
+   "failure_le_2pow_minus128": true,
+   "failure_log2_upper": -129.14674903157413,
+   "m_selection": [
+    {
+     "g": 1,
+     "m": 281474976710656,
+     "method": "deterministic cap floor(q/g)"
+    },
+    {
+     "g": 2,
+     "m": 2148111316,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 3,
+     "m": 12369,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 4,
+     "m": 19,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 5,
+     "m": 6,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 6,
+     "m": 4,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 7,
+     "m": 3,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 8,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 9,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 10,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    }
+   ],
+   "prec120_same_selection": true,
+   "prec120_bound_diff": 1.166432650050653e-77,
+   "log2_mean_v2": -318.90421428729945,
+   "status": "CERTIFIED (numerics); CONDITIONAL (model: ROM, negative association)"
+  },
+  "2^56": {
+   "G": 18,
+   "log2_success_bound_upper": "-281.0754655284126567343",
+   "log2_success_bound_lower_enclosure": "-281.0754655284126567343",
+   "idealized_grover_log2_iterations_from_bound": 139.18922889367866,
+   "failure_le_2pow_minus128": true,
+   "failure_log2_upper": -128.95861010737863,
+   "m_selection": [
+    {
+     "g": 1,
+     "m": 72057594037927936,
+     "method": "deterministic cap floor(q/g)"
+    },
+    {
+     "g": 2,
+     "m": 140737649494558,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 3,
+     "m": 183257752604,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 4,
+     "m": 179138708,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 5,
+     "m": 144920,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 6,
+     "m": 249,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 7,
+     "m": 19,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 8,
+     "m": 8,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 9,
+     "m": 5,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 10,
+     "m": 4,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 11,
+     "m": 3,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 12,
+     "m": 3,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 13,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 14,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 15,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 16,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 17,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    }
+   ],
+   "prec120_same_selection": true,
+   "prec120_bound_diff": 7.669383940605372e-78,
+   "log2_mean_v2": -298.94951302737263,
+   "status": "CERTIFIED (numerics); CONDITIONAL (model: ROM, negative association)"
+  },
+  "2^60": {
+   "G": 27,
+   "log2_success_bound_upper": "-267.5900424400072631407",
+   "log2_success_bound_lower_enclosure": "-267.5900424400072631407",
+   "idealized_grover_log2_iterations_from_bound": 132.44651734947595,
+   "failure_le_2pow_minus128": true,
+   "failure_log2_upper": -129.0512627689964,
+   "m_selection": [
+    {
+     "g": 1,
+     "m": 1152921504606846976,
+     "method": "deterministic cap floor(q/g)"
+    },
+    {
+     "g": 2,
+     "m": 36028799603121781,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 3,
+     "m": 750600310886162,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 4,
+     "m": 11728170653523,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 5,
+     "m": 146606763110,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 6,
+     "m": 1527631534,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 7,
+     "m": 13685119,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 8,
+     "m": 110997,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 9,
+     "m": 1140,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 10,
+     "m": 58,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 11,
+     "m": 17,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 12,
+     "m": 10,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 13,
+     "m": 7,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 14,
+     "m": 5,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 15,
+     "m": 4,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 16,
+     "m": 4,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 17,
+     "m": 3,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 18,
+     "m": 3,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 19,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 20,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 21,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 22,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 23,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 24,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 25,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 26,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    }
+   ],
+   "prec120_same_selection": true,
+   "prec120_bound_diff": 7.919185126884778e-78,
+   "log2_mean_v2": -282.6493272339683,
+   "status": "CERTIFIED (numerics); CONDITIONAL (model: ROM, negative association)"
+  },
+  "2^64": {
+   "G": 47,
+   "log2_success_bound_upper": "-249.4424258341410552767",
+   "log2_success_bound_lower_enclosure": "-249.4424258341410552767",
+   "idealized_grover_log2_iterations_from_bound": 123.37270904654285,
+   "failure_le_2pow_minus128": true,
+   "failure_log2_upper": -128.99271236968193,
+   "m_selection": [
+    {
+     "g": 1,
+     "m": 18446744073709551616,
+     "method": "deterministic cap floor(q/g)"
+    },
+    {
+     "g": 2,
+     "m": 9223372036854775808,
+     "method": "deterministic cap floor(q/g)"
+    },
+    {
+     "g": 3,
+     "m": 3074457369563054751,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 4,
+     "m": 768614348376962741,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 5,
+     "m": 153722872635132144,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 6,
+     "m": 25620480066003015,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 7,
+     "m": 3660069094767153,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 8,
+     "m": 457508825670781,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 9,
+     "m": 50834378873804,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 10,
+     "m": 5083458940541,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 11,
+     "m": 462139115364,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 12,
+     "m": 38513499254,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 13,
+     "m": 2963114019,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 14,
+     "m": 211796587,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 15,
+     "m": 14157849,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 16,
+     "m": 894512,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 17,
+     "m": 55004,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 18,
+     "m": 3645,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 19,
+     "m": 349,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 20,
+     "m": 71,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 21,
+     "m": 28,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 22,
+     "m": 16,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 23,
+     "m": 11,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 24,
+     "m": 9,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 25,
+     "m": 7,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 26,
+     "m": 6,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 27,
+     "m": 5,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 28,
+     "m": 4,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 29,
+     "m": 4,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 30,
+     "m": 4,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 31,
+     "m": 3,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 32,
+     "m": 3,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 33,
+     "m": 3,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 34,
+     "m": 3,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 35,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 36,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 37,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 38,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 39,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 40,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 41,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 42,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 43,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 44,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 45,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    },
+    {
+     "g": 46,
+     "m": 2,
+     "method": "Chernoff (certified)"
+    }
+   ],
+   "prec120_same_selection": true,
+   "prec120_bound_diff": 2.682821031742208e-78,
+   "log2_mean_v2": -256.00752170004876,
+   "status": "CERTIFIED (numerics); CONDITIONAL (model: ROM, negative association)"
+  }
+ },
+ "candidate_B_isolated_sm_ud_log2_q_threshold": {
+  "256": {
+   "U=2^0": 119.41503749927884,
+   "U=2^10": 109.41503749927884,
+   "U=2^20": 99.41503749927884,
+   "U=2^30": 89.41503749927884,
+   "U=2^40": 79.41503749927884
+  },
+  "288": {
+   "U=2^0": 135.41503749927884,
+   "U=2^10": 125.41503749927884,
+   "U=2^20": 115.41503749927884,
+   "U=2^30": 105.41503749927884,
+   "U=2^40": 95.41503749927884
+  },
+  "320": {
+   "U=2^0": 151.41503749927884,
+   "U=2^10": 141.41503749927884,
+   "U=2^20": 131.41503749927884,
+   "U=2^30": 121.41503749927884,
+   "U=2^40": 111.41503749927884
+  },
+  "384": {
+   "U=2^0": 183.41503749927884,
+   "U=2^10": 173.41503749927884,
+   "U=2^20": 163.41503749927884,
+   "U=2^30": 153.41503749927884,
+   "U=2^40": 143.41503749927884
+  },
+  "512": {
+   "U=2^0": 247.41503749927884,
+   "U=2^10": 237.41503749927884,
+   "U=2^20": 227.41503749927884,
+   "U=2^30": 217.41503749927884,
+   "U=2^40": 207.41503749927884
+  }
+ },
+ "candidate_B_hypothetical_sizes": {
+  "256": {
+   "n_bytes": 32,
+   "k": 22,
+   "len": 67,
+   "sig": 29792,
+   "pk": 64
+  },
+  "288": {
+   "n_bytes": 36,
+   "k": 25,
+   "len": 75,
+   "sig": 37440,
+   "pk": 72
+  },
+  "320": {
+   "n_bytes": 40,
+   "k": 28,
+   "len": 83,
+   "sig": 45960,
+   "pk": 80
+  },
+  "384": {
+   "n_bytes": 48,
+   "k": 33,
+   "len": 99,
+   "sig": 64896,
+   "pk": 96
+  },
+  "512": {
+   "n_bytes": 64,
+   "k": 44,
+   "len": 131,
+   "sig": 113472,
+   "pk": 128
+  }
+ },
+ "summary": {
+  "passed": 19,
+  "total": 19
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "evidence": {
+    "known_scripts": [
+      "210250795818cf74876b9757d3e51ff1e49a09a51337832282d86317d39d2432c99bac"
+    ],
+    "source": "synthetic-cp8c"
+  },
+  "format": "bqs-shield-fixture/v1",
+  "synthetic": true,
+  "utxos": [
+    {
+      "amount_sat": 100000,
+      "history": "complete",
+      "script_pubkey": "00207a357b08b7f54b4de6e00e89ba4a9db657b17d8dfc35e2ffc0ebb07620dda8e7",
+      "txid": "190183583013125d742ab006470b90e88d6a53b31af4daa5a6fb36bc3f75ee7a",
+      "vout": 0
+    },
+    {
+      "amount_sat": 100000,
+      "history": "complete",
+      "script_pubkey": "00141820d0d1a460d26ce8001b418c0bf135a24f3250",
+      "txid": "38d2758faeba8d03e2fc511621e1820c34000a592b39b7b3521e1242732ce327",
+      "vout": 0
+    }
+  ]
+}

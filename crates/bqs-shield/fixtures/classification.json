@@ -1,0 +1,139 @@
+{
+  "descriptors": [
+    "wpkh(02d14053ccdaf6e3d4bfb3ba1d8452fadf4fa312b566a3b0ed62f7b6ba2484ea28)",
+    "tr(9f3db9cf40f6aa57fb14be49ad984eb628883330f4e7676524994e7083324ceb)",
+    "wpkh([deadbeef/84h/0h/0h]xpub-SYNTHETIC/0/*)"
+  ],
+  "destination": {
+    "script_pubkey": "00143b190f8ffcfc099e668f3535164d726ffc37748f"
+  },
+  "evidence": {
+    "known_scripts": [
+      "522102656b72338ad259fc1cb18d87f1741778a66ef50cce0b2d5f2d0f3dd56965228b2102dc40f8ef93b689c90fe70f7cd8220de75bac73a6eb71097327929f48f48bdea321025dc6a8d3bea2428f188c3ff286bdc9eb668361119945ec1d768bc5194427cb4b53ae",
+      "210243a2d47cba8f6f15ec70d09eeb6afec338d2e9c750aeb3e1dd92b24dbd0f964dac",
+      "00146e090d42aff150ad2ccb75156e9cf5516e84c222"
+    ],
+    "revealed_pubkeys": [
+      "025ab490437193ae583014c84c3c635ef75a9d80d9603048fa861f05fcdf5cf19c",
+      "02656b72338ad259fc1cb18d87f1741778a66ef50cce0b2d5f2d0f3dd56965228b"
+    ],
+    "revealed_scripts": [],
+    "source": "synthetic-cp7-example"
+  },
+  "format": "bqs-shield-fixture/v1",
+  "synthetic": true,
+  "utxos": [
+    {
+      "amount_sat": 100000,
+      "history": "none",
+      "script_pubkey": "2102d454e6f3efce0b633bcb1705a40020426604528543325bece743c441b0fde73cac",
+      "txid": "20b162c067a7d7001717bec363de04c198cd63c6030316feb0197536b8d0941f",
+      "vout": 0
+    },
+    {
+      "amount_sat": 200000,
+      "history": "complete",
+      "script_pubkey": "76a9141d62c353ca6019684b0ca8284d06bd3e0bc1d26c88ac",
+      "txid": "789324fc966095d43ea7ad6494cc63d42deaa57e138a25342fec021152d924c8",
+      "vout": 0
+    },
+    {
+      "amount_sat": 150000,
+      "history": "incomplete",
+      "script_pubkey": "76a9145254720c133aab52b666ac369010c9153259471d88ac",
+      "txid": "d3945df756ff1f4428cd06eb37848c88297a052ef51d76f98b316bf319805c98",
+      "vout": 0
+    },
+    {
+      "amount_sat": 120000,
+      "history": "complete",
+      "script_pubkey": "001409ef28f79832853412a6fffa60da7c53657bb7d1",
+      "txid": "7818ba4cf8cf33f35cf8cd603638fc3d5c6a2ae6cd7c43da3fccbaf5fa7d4e2a",
+      "vout": 0
+    },
+    {
+      "amount_sat": 300000,
+      "history": "complete",
+      "script_pubkey": "0014447d4a0fe5861ce3c3b0eef11fc1c20d5d7f6123",
+      "txid": "e5849ecc277333629a65db6f52db0d57f9806a3e9f6e55ae5288e13bc9eb9c20",
+      "vout": 0
+    },
+    {
+      "amount_sat": 90000,
+      "history": "complete",
+      "script_pubkey": "a914b873e1b5629d5a29cd7399095ead9dd544c0ff4887",
+      "txid": "6b7c9b855fa9a474adce3460a95b05044194f2e84aa36db54ad39e5d27237b3e",
+      "vout": 0
+    },
+    {
+      "amount_sat": 80000,
+      "history": "complete",
+      "script_pubkey": "a91449151813372ea1a9b93c64f4baf7c7ac345f178587",
+      "txid": "88242231b9f74c7c5f339779a73b29edb7cf74b9cb69b88918aacdc27ea7a14a",
+      "vout": 0
+    },
+    {
+      "amount_sat": 70000,
+      "history": "complete",
+      "script_pubkey": "a914f3293bed1f61b72c172d80eb95ecd7e2ec82d1e987",
+      "txid": "c789e5e45d56caf7ed8913837d9f08e242a8e3156e306021dbe9bc3e948fff76",
+      "vout": 0
+    },
+    {
+      "amount_sat": 500000,
+      "history": "complete",
+      "script_pubkey": "00207ac311ece684a5ae38100d04eab49261148d7ec0e81a7668cd375d1d0e8e8ee5",
+      "txid": "3e3a733ebc642d509e5fb74f2b8972d1a05c5b95a9e49c6133a713917899ec3a",
+      "vout": 0
+    },
+    {
+      "amount_sat": 60000,
+      "history": "incomplete",
+      "script_pubkey": "00204128fef6dee5153aae2ad8aa0874a4ebd44fc29778a5682bcf74705b6f11b35d",
+      "txid": "1b70f1228c1fdf53195ce198cc7c31c9800f6e88443b3eda105c05cd6afef932",
+      "vout": 0
+    },
+    {
+      "amount_sat": 400000,
+      "history": "complete",
+      "script_pubkey": "51207817bb812e82168bd48fe1ea6783078d42be37e8db9bdaafdac5c45804aca64f",
+      "txid": "b8a60931a74de08af9e3bf4e674de4ddf5498e78d4cdfe9b7898439235511002",
+      "vout": 0
+    },
+    {
+      "amount_sat": 10000,
+      "history": "none",
+      "script_pubkey": "52200101010101010101010101010101010101010101010101010101010101010101",
+      "txid": "bbab6856c94a074cffa8a9c0df7efbd179d85e465accae954552895568155cc5",
+      "vout": 0
+    },
+    {
+      "amount_sat": 10000,
+      "history": "none",
+      "script_pubkey": "53200202020202020202020202020202020202020202020202020202020202020202",
+      "txid": "8327c6f3dc4b1ca720cd8dfbfaada10d80374e83f2bac84857b6f9a4d210b307",
+      "vout": 0
+    },
+    {
+      "amount_sat": 10000,
+      "history": "none",
+      "script_pubkey": "532803030303030303030303030303030303030303030303030303030303030303030303030303030303",
+      "txid": "1dac731ead2751a3acf9efed788160713430aa23ea67a5411dcd1eec3def7b94",
+      "vout": 0
+    },
+    {
+      "amount_sat": 0,
+      "history": "none",
+      "script_pubkey": "6a0100",
+      "txid": "1ce3500dcf99760afe883829deb1de635701effe705ae133c7709511e8aba0dc",
+      "vout": 0
+    },
+    {
+      "amount_sat": 5000,
+      "history": "none",
+      "script_pubkey": "ff01",
+      "txid": "736c39278e020792d1e7bb08414694c6fa7edadcc577f82ae40c4ce044d71c6a",
+      "vout": 0
+    }
+  ]
+}

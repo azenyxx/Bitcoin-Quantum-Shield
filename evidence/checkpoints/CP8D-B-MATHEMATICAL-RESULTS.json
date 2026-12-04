@@ -1,0 +1,424 @@
+{
+ "version": "cp8d-b-v2",
+ "checks": [
+  {
+   "name": "F-89 log2(pi/8) = -1.3485038705",
+   "ok": true,
+   "detail": "-1.3485038705276813"
+  },
+  {
+   "name": "H320 success-1/2 iterations 158.6515/153.6515/148.6515/143.6515/138.6515",
+   "ok": true,
+   "detail": "[158.6515, 153.6515, 148.6515, 143.6515, 138.6515]"
+  },
+  {
+   "name": "historical nominal H320 table retained (160..140)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "units distinct: forward evaluations = iterations + 1 (compute+uncompute)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "exact vs asymptotic Grover agree at the switch (2^-60)",
+   "ok": true,
+   "detail": "28.65149612856113"
+  },
+  {
+   "name": "FORS mean reproduces CP8D-A v1 (log2 p = -256.01)",
+   "ok": true,
+   "detail": "-256.00752170004876"
+  },
+  {
+   "name": "FORS typical-history estimate <= mean",
+   "ok": true,
+   "detail": "-256.0075220208056"
+  },
+  {
+   "name": "FORS classified as idealized estimate, not a qualified attack",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-91: exponent loss = log2U/alpha (alpha=2 loses 20 bits at U=2^40, not 40)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-93 compatible advantages aggregate (2^-10 + 2^-10 = 2^-9)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-93 incompatible metric (attack-cost exponent) rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-93 missing SIGNATURE -> INCOMPLETE",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-94 missing OTHER -> INCOMPLETE",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-93 inconsistent budgets rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-93 incompatible units rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-93 probability boundary: log2 adv > 0 rejected; total capped at 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "log-domain stability: 1000 terms of 2^-300 = 2^-290.034",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S1 composition INCOMPLETE with no numeric guarantee",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "historical CP8D-A v1 outputs reproduce byte-identically (unchanged)",
+   "ok": true,
+   "detail": "b9d26ed4e9b3e2fb"
+  }
+ ],
+ "commitment_units": {
+  "256": {
+   "T=2^0": {
+    "nominal_exponent": 128.0,
+    "grover_iterations": 126.65149612947232,
+    "phase_oracle_invocations": 126.65149612947232,
+    "forward_evaluations_compute_uncompute": 127.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^10": {
+    "nominal_exponent": 123.0,
+    "grover_iterations": 121.65149612947232,
+    "phase_oracle_invocations": 121.65149612947232,
+    "forward_evaluations_compute_uncompute": 122.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^20": {
+    "nominal_exponent": 118.0,
+    "grover_iterations": 116.65149612947232,
+    "phase_oracle_invocations": 116.65149612947232,
+    "forward_evaluations_compute_uncompute": 117.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^30": {
+    "nominal_exponent": 113.0,
+    "grover_iterations": 111.65149612947232,
+    "phase_oracle_invocations": 111.65149612947232,
+    "forward_evaluations_compute_uncompute": 112.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^40": {
+    "nominal_exponent": 108.0,
+    "grover_iterations": 106.65149612947232,
+    "phase_oracle_invocations": 106.65149612947232,
+    "forward_evaluations_compute_uncompute": 107.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   }
+  },
+  "288": {
+   "T=2^0": {
+    "nominal_exponent": 144.0,
+    "grover_iterations": 142.65149612947232,
+    "phase_oracle_invocations": 142.65149612947232,
+    "forward_evaluations_compute_uncompute": 143.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^10": {
+    "nominal_exponent": 139.0,
+    "grover_iterations": 137.65149612947232,
+    "phase_oracle_invocations": 137.65149612947232,
+    "forward_evaluations_compute_uncompute": 138.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^20": {
+    "nominal_exponent": 134.0,
+    "grover_iterations": 132.65149612947232,
+    "phase_oracle_invocations": 132.65149612947232,
+    "forward_evaluations_compute_uncompute": 133.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^30": {
+    "nominal_exponent": 129.0,
+    "grover_iterations": 127.65149612947232,
+    "phase_oracle_invocations": 127.65149612947232,
+    "forward_evaluations_compute_uncompute": 128.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^40": {
+    "nominal_exponent": 124.0,
+    "grover_iterations": 122.65149612947232,
+    "phase_oracle_invocations": 122.65149612947232,
+    "forward_evaluations_compute_uncompute": 123.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   }
+  },
+  "320": {
+   "T=2^0": {
+    "nominal_exponent": 160.0,
+    "grover_iterations": 158.65149612947232,
+    "phase_oracle_invocations": 158.65149612947232,
+    "forward_evaluations_compute_uncompute": 159.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^10": {
+    "nominal_exponent": 155.0,
+    "grover_iterations": 153.65149612947232,
+    "phase_oracle_invocations": 153.65149612947232,
+    "forward_evaluations_compute_uncompute": 154.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^20": {
+    "nominal_exponent": 150.0,
+    "grover_iterations": 148.65149612947232,
+    "phase_oracle_invocations": 148.65149612947232,
+    "forward_evaluations_compute_uncompute": 149.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^30": {
+    "nominal_exponent": 145.0,
+    "grover_iterations": 143.65149612947232,
+    "phase_oracle_invocations": 143.65149612947232,
+    "forward_evaluations_compute_uncompute": 144.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^40": {
+    "nominal_exponent": 140.0,
+    "grover_iterations": 138.65149612947232,
+    "phase_oracle_invocations": 138.65149612947232,
+    "forward_evaluations_compute_uncompute": 139.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   }
+  },
+  "384": {
+   "T=2^0": {
+    "nominal_exponent": 192.0,
+    "grover_iterations": 190.65149612947232,
+    "phase_oracle_invocations": 190.65149612947232,
+    "forward_evaluations_compute_uncompute": 191.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^10": {
+    "nominal_exponent": 187.0,
+    "grover_iterations": 185.65149612947232,
+    "phase_oracle_invocations": 185.65149612947232,
+    "forward_evaluations_compute_uncompute": 186.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^20": {
+    "nominal_exponent": 182.0,
+    "grover_iterations": 180.65149612947232,
+    "phase_oracle_invocations": 180.65149612947232,
+    "forward_evaluations_compute_uncompute": 181.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^30": {
+    "nominal_exponent": 177.0,
+    "grover_iterations": 175.65149612947232,
+    "phase_oracle_invocations": 175.65149612947232,
+    "forward_evaluations_compute_uncompute": 176.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^40": {
+    "nominal_exponent": 172.0,
+    "grover_iterations": 170.65149612947232,
+    "phase_oracle_invocations": 170.65149612947232,
+    "forward_evaluations_compute_uncompute": 171.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   }
+  },
+  "512": {
+   "T=2^0": {
+    "nominal_exponent": 256.0,
+    "grover_iterations": 254.65149612947232,
+    "phase_oracle_invocations": 254.65149612947232,
+    "forward_evaluations_compute_uncompute": 255.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^10": {
+    "nominal_exponent": 251.0,
+    "grover_iterations": 249.65149612947232,
+    "phase_oracle_invocations": 249.65149612947232,
+    "forward_evaluations_compute_uncompute": 250.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^20": {
+    "nominal_exponent": 246.0,
+    "grover_iterations": 244.65149612947232,
+    "phase_oracle_invocations": 244.65149612947232,
+    "forward_evaluations_compute_uncompute": 245.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^30": {
+    "nominal_exponent": 241.0,
+    "grover_iterations": 239.65149612947232,
+    "phase_oracle_invocations": 239.65149612947232,
+    "forward_evaluations_compute_uncompute": 240.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "T=2^40": {
+    "nominal_exponent": 236.0,
+    "grover_iterations": 234.65149612947232,
+    "phase_oracle_invocations": 234.65149612947232,
+    "forward_evaluations_compute_uncompute": 235.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   }
+  }
+ },
+ "sha512_second_preimage": {
+  "nominal_exponent": 256.0,
+  "grover_iterations": 254.65149612947232,
+  "phase_oracle_invocations": 254.65149612947232,
+  "forward_evaluations_compute_uncompute": 255.65149612947232,
+  "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+ },
+ "n256_preimage": {
+  "nominal_exponent": 128.0,
+  "grover_iterations": 126.65149612947232,
+  "phase_oracle_invocations": 126.65149612947232,
+  "forward_evaluations_compute_uncompute": 127.65149612947232,
+  "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+ },
+ "fors": {
+  "2^16": {
+   "log2_p_mean": -355.99999998925847,
+   "log2_p_typical_history": -356.0,
+   "tail_fraction_log2": -27.00099064574573,
+   "units_mean": {
+    "nominal_exponent": 177.99999999462923,
+    "grover_iterations": 176.65149612410156,
+    "phase_oracle_invocations": 176.65149612410156,
+    "forward_evaluations_compute_uncompute": 177.65149612410156,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "units_typical": {
+    "nominal_exponent": 178.0,
+    "grover_iterations": 176.65149612947232,
+    "phase_oracle_invocations": 176.65149612947232,
+    "forward_evaluations_compute_uncompute": 177.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "transcript_signatures_log2": 16.0,
+   "revealed_leaf_records_log2": 20.459431618637296,
+   "qram_required": "membership over ~q*k revealed FORS leaves (quantum-accessible), cost NOT ESTABLISHED",
+   "classification": "IDEALIZED ESTIMATE - NOT A QUALIFIED BQS ATTACK"
+  },
+  "2^32": {
+   "log2_p_mean": -339.9992962034866,
+   "log2_p_typical_history": -340.0000000003359,
+   "tail_fraction_log2": -11.001671581093092,
+   "units_mean": {
+    "nominal_exponent": 169.9996481017433,
+    "grover_iterations": 168.65114423121562,
+    "phase_oracle_invocations": 168.65114423121562,
+    "forward_evaluations_compute_uncompute": 169.65114423121562,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "units_typical": {
+    "nominal_exponent": 170.00000000016794,
+    "grover_iterations": 168.65149612964026,
+    "phase_oracle_invocations": 168.65149612964026,
+    "forward_evaluations_compute_uncompute": 169.65149612964026,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "transcript_signatures_log2": 32.0,
+   "revealed_leaf_records_log2": 36.459431618637296,
+   "qram_required": "membership over ~q*k revealed FORS leaves (quantum-accessible), cost NOT ESTABLISHED",
+   "classification": "IDEALIZED ESTIMATE - NOT A QUALIFIED BQS ATTACK"
+  },
+  "2^60": {
+   "log2_p_mean": -282.6493272339683,
+   "log2_p_typical_history": -282.64933101365216,
+   "tail_fraction_log2": -18.542071232922524,
+   "units_mean": {
+    "nominal_exponent": 141.32466361698414,
+    "grover_iterations": 139.97615974645646,
+    "phase_oracle_invocations": 139.97615974645646,
+    "forward_evaluations_compute_uncompute": 140.97615974645646,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "units_typical": {
+    "nominal_exponent": 141.32466550682608,
+    "grover_iterations": 139.9761616362984,
+    "phase_oracle_invocations": 139.9761616362984,
+    "forward_evaluations_compute_uncompute": 140.9761616362984,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "transcript_signatures_log2": 60.0,
+   "revealed_leaf_records_log2": 64.4594316186373,
+   "qram_required": "membership over ~q*k revealed FORS leaves (quantum-accessible), cost NOT ESTABLISHED",
+   "classification": "IDEALIZED ESTIMATE - NOT A QUALIFIED BQS ATTACK"
+  },
+  "2^64": {
+   "log2_p_mean": -256.00752170004876,
+   "log2_p_typical_history": -256.0075220208056,
+   "tail_fraction_log2": -22.100783045079368,
+   "units_mean": {
+    "nominal_exponent": 128.00376085002438,
+    "grover_iterations": 126.6552569794967,
+    "phase_oracle_invocations": 126.6552569794967,
+    "forward_evaluations_compute_uncompute": 127.6552569794967,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "units_typical": {
+    "nominal_exponent": 128.0037610104028,
+    "grover_iterations": 126.65525713987512,
+    "phase_oracle_invocations": 126.65525713987512,
+    "forward_evaluations_compute_uncompute": 127.65525713987512,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "transcript_signatures_log2": 64.0,
+   "revealed_leaf_records_log2": 68.4594316186373,
+   "qram_required": "membership over ~q*k revealed FORS leaves (quantum-accessible), cost NOT ESTABLISHED",
+   "classification": "IDEALIZED ESTIMATE - NOT A QUALIFIED BQS ATTACK"
+  }
+ },
+ "multi_user_illustrative_HYPOTHETICAL": {
+  "alpha=1": {
+   "U=2^0": 255.0,
+   "U=2^10": 245.0,
+   "U=2^20": 235.0,
+   "U=2^30": 225.0,
+   "U=2^40": 215.0
+  },
+  "alpha=2": {
+   "U=2^0": 127.5,
+   "U=2^10": 122.5,
+   "U=2^20": 117.5,
+   "U=2^30": 112.5,
+   "U=2^40": 107.5
+  }
+ },
+ "composition_S1": {
+  "status": "INCOMPLETE",
+  "missing": [],
+  "unknown": [
+   "SIGNATURE",
+   "OTHER"
+  ],
+  "log2_adv_total": null
+ },
+ "summary": {
+  "passed": 19,
+  "total": 19
+ }
+}

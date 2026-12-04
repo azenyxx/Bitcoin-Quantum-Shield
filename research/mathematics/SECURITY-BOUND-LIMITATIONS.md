@@ -1,0 +1,8 @@
+# Security-bound limitations (F-21, F-22, F-23, F-24)
+- **F-21. v3 / CP4 envelopes are restricted computational searches**, not exhaustive bounds. They cover r ≤ 6 (≤ 8 idealised); t_k ∈ 2..10 (4..10 idealised); two orderings; uniform m ∈ {12,4}; K ∈ {16,64} (+256 idealised); n maximised; calibrated (±3%) byte model; assumed s and c.
+- **F-22. QSEC_eff is the minimum over a modelled attack family.** That family is: ≤ 16 extra table preimages with greedy gain Σ log2 C(t+e, t) (assumes distinct selections give independent digests); ≤ r+1 menu preimages at 1 bit each; single-vault multi-target; Grover with no structure beyond A2.
+  - **Not covered:** structural attacks on the composite oracle; correlated digests; better allocation than greedy; multi-vault amortisation (−½·log2 V); adaptive strategies beyond the min; quantum collision search over digest variants (no claim depends on collisions, unproven).
+  - **QSEC_eff is the cost of the best modelled attack, never a lower bound.**
+- **F-23. The CP3 synthetic components exclude the DER-puzzle and menu stages.** Full-protocol security of the new mechanisms is not demonstrated. N10 (forger accepted with puzzles elided) stays in the evidence: transaction binding is puzzle-only.
+- **F-24. The key-gather lemma holds only for layout L.** Its premises: table on the stack, dummies sourced from the scriptPubKey, keys from the scriptSig. It does not generalise without proof. CP4 shows a non-executed-branch table removes the stack premise but not the gating cost.
+- **A2 (stage independence)** remains HEURISTIC. Reduced-parameter probes (CP3) exclude only large correlations.

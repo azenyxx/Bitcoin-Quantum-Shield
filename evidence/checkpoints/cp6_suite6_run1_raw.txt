@@ -1,0 +1,70 @@
+PASS A1      ACVP subset file SHA-256 matches pinned value                          d496422a89d15674
+PASS A2      ACVP complete: groups 19/23/31/33, 4x14 = 56 vectors, 8 accept / 48 reject Ok((8, 48))
+PASS A3      ACVP missing group fails qualification                                 
+PASS A4      ACVP empty group fails qualification                                   
+PASS A5      ACVP malformed JSON fails qualification                                
+PASS A6      ACVP flipped expectation fails qualification                           
+PASS J       Rust IN REF256-valid expect=true                                       Ok(())
+PASS J       Rust TX REF256-tx1 expect=true                                         Ok(1)
+PASS J       Rust IN REF256-badsig expect=false                                     Err(Crypto(VerificationFailed))
+PASS J       Rust IN REF256-amount expect=false                                     Err(Crypto(VerificationFailed))
+PASS J       Rust IN H320-valid expect=true                                         Ok(())
+PASS J       Rust TX H320-tx1 expect=true                                           Ok(1)
+PASS J       Rust IN H320-badsig expect=false                                       Err(Crypto(VerificationFailed))
+PASS J       Rust IN H320-recipient expect=false                                    Err(Crypto(VerificationFailed))
+PASS J       Rust IN H320-amount expect=false                                       Err(Crypto(VerificationFailed))
+PASS J       Rust IN H320-spent-amount expect=false                                 Err(Crypto(VerificationFailed))
+PASS J       Rust IN H320-path-tampered expect=false                                Err(CommitmentMismatch)
+PASS J       Rust IN H320-width32-proof expect=false                                Err(ControlBlockMalformed)
+PASS J       Rust IN H320-missing-item expect=false                                 Err(WitnessItemCount(2))
+PASS J       Rust IN H320-extra-item expect=false                                   Err(WitnessItemCount(4))
+PASS J       Rust IN H320-program39 expect=false                                    Err(ProgramLength(39))
+PASS J       Rust IN H320-unknown-leafver expect=false                              Err(UnknownLeafVersion(180))
+PASS J       Rust IN H320-unknown-alg expect=false                                  Err(Crypto(UnknownAlgorithm(9)))
+PASS J       Rust IN H320-valid-128s-forbidden expect=false                         Err(ProfileAlgorithmForbidden(1))
+PASS J       Rust IN XPROFILE-320sig-in-256tree expect=false                        Err(Crypto(VerificationFailed))
+PASS J       Rust IN XPROFILE-256sig-in-320tree expect=false                        Err(Crypto(VerificationFailed))
+PASS J       Rust TX H320-tx2-both-native expect=true                               Ok(2)
+PASS J       Rust IN H320-tx2-input1 expect=true                                    Ok(())
+PASS J       Rust IN H320-cross-input-replay expect=false                           Err(Crypto(VerificationFailed))
+PASS J       Rust TX H320-tx2-second-input-bad expect=false                         Err((1, Crypto(VerificationFailed)))
+PASS J       Rust IN H320-tx2-first-input-still-ok expect=true                      Ok(())
+PASS J       Rust IN H320-other-spent-amount expect=false                           Err(Crypto(VerificationFailed))
+PASS J       Rust TX H320-mixed-native+p2wsh expect=true                            Ok(1)
+FAIL J       Rust TX H320-mixed-conventional-bad expect=false                       Ok(1)
+PASS P       Rust parse P-valid-segwit expect_ok=true                               None
+PASS P       Rust parse P-valid-nowitness expect_ok=true                            None
+PASS P       Rust parse P-noncanonical-outcount expect_ok=false                     Some(Parse("non-canonical compactsize"))
+PASS P       Rust parse P-truncated expect_ok=false                                 Some(Parse("truncated"))
+PASS P       Rust parse P-trailing expect_ok=false                                  Some(Parse("trailing bytes"))
+PASS P       Rust parse P-oversized-script-len expect_ok=false                      Some(Parse("count exceeds remaining bytes"))
+PASS P       Rust parse P-superfluous-witness expect_ok=false                       Some(Parse("superfluous witness record"))
+PASS P       Rust parse P-unknown-flag expect_ok=false                              Some(Parse("unknown optional data or empty vin"))
+PASS P       Rust parse P-witness-overflow expect_ok=false                          Some(Parse("truncated"))
+PASS K1      non-minimal CompactSize fd.. rejected                                  
+PASS K2      non-minimal CompactSize fe.. rejected                                  
+PASS K3      non-minimal CompactSize ff.. rejected                                  
+PASS K4      canonical CompactSize accepted                                         
+PASS W1      BQS-320 widths: program 40 B, proof element 40 B, leaf hash 40 B       
+PASS W2      BQSAM v2 length = 5+1+1+21+1+1+64+4+40 = 138                           138
+PASS W3      BQS-320 disabled by default                                            
+PASS W4      the 128s signature IS cryptographically valid ...                      
+PASS W5      ... yet BQS-320-HIGH rejects it (no weaker path)                       
+PASS F1      FFI valid authorization -> 0                                           
+PASS F2      FFI null tx pointer -> -1                                              
+PASS F3      FFI null spent pointer -> -1                                           
+PASS F4      FFI zero / oversized length -> -2 (no read)                            
+PASS F5      FFI garbage tx -> -3                                                   
+PASS F6      FFI garbage spent -> -4                                                
+PASS F7      FFI invalid signature -> 1, detail 15                                  15
+PASS F8      FFI null detail pointer tolerated                                      
+PASS F9      FFI input index out of range -> 1, detail 3                            
+PASS H1      CP5 historical vector SLH-DSA-SHA2-128s still VALID under frozen BQS-256-REFERENCE (v1) 
+PASS H1      CP5 historical vector SLH-DSA-SHA2-256s still VALID under frozen BQS-256-REFERENCE (v1) 
+PASS M1      Q_commitment(320, T=2^0..2^40) = 160,155,150,145,140                   [160.0, 155.0, 150.0, 145.0, 140.0]
+  MODEL n=256 Q(T=1,2^10,2^20,2^30,2^40) = [128.0, 123.0, 118.0, 113.0, 108.0]
+  MODEL n=288 Q(T=1,2^10,2^20,2^30,2^40) = [144.0, 139.0, 134.0, 129.0, 124.0]
+  MODEL n=320 Q(T=1,2^10,2^20,2^30,2^40) = [160.0, 155.0, 150.0, 145.0, 140.0]
+  MODEL n=384 Q(T=1,2^10,2^20,2^30,2^40) = [192.0, 187.0, 182.0, 177.0, 172.0]
+  MODEL n=512 Q(T=1,2^10,2^20,2^30,2^40) = [256.0, 251.0, 246.0, 241.0, 236.0]
+SUMMARY pass=63 fail=1

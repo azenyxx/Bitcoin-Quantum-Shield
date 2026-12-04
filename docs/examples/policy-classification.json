@@ -1,0 +1,85 @@
+{
+  "format": "bqs-shield-policy/v1",
+  "warning": "RESEARCH PROTOTYPE - not a wallet. Risk categories are evidence-based classifications, not attack probabilities. Hash-hidden outputs reduce long-exposure risk only; spending any classical output reveals quantum-vulnerable authorization data before confirmation. No complete post-quantum protection is provided.",
+  "input_sha256": "72d33ac3c0f4b0ac1aaae86ce3657a5d2ee35661331151f73aabeb40af280c30",
+  "findings": [
+    {
+      "code": "EXPOSED_CLASSICAL_KEY",
+      "severity": "CRITICAL",
+      "subject": "20b162c067a7d7001717bec363de04c198cd63c6030316feb0197536b8d0941f:0",
+      "detail": "public key is in the locking script"
+    },
+    {
+      "code": "EXPOSED_CLASSICAL_KEY",
+      "severity": "CRITICAL",
+      "subject": "789324fc966095d43ea7ad6494cc63d42deaa57e138a25342fec021152d924c8:0",
+      "detail": "public key with this HASH160 appears in revealed_pubkeys"
+    },
+    {
+      "code": "EXPOSED_CLASSICAL_KEY",
+      "severity": "CRITICAL",
+      "subject": "7818ba4cf8cf33f35cf8cd603638fc3d5c6a2ae6cd7c43da3fccbaf5fa7d4e2a:0",
+      "detail": "CROSS_TYPE_REUSE: same key is exposed by a P2PK output in this dataset"
+    },
+    {
+      "code": "EXPOSED_CLASSICAL_KEY",
+      "severity": "CRITICAL",
+      "subject": "3e3a733ebc642d509e5fb74f2b8972d1a05c5b95a9e49c6133a713917899ec3a:0",
+      "detail": "2-of-3 multisig; 1 key(s) exposed"
+    },
+    {
+      "code": "TAPROOT_OUTPUT_KEY_EXPOSED",
+      "severity": "CRITICAL",
+      "subject": "b8a60931a74de08af9e3bf4e674de4ddf5498e78d4cdfe9b7898439235511002:0",
+      "detail": "output key exposed by construction"
+    },
+    {
+      "code": "UNKNOWN_SCRIPT_SEMANTICS",
+      "severity": "REVIEW",
+      "subject": "bbab6856c94a074cffa8a9c0df7efbd179d85e465accae954552895568155cc5:0",
+      "detail": "WitnessUnknown"
+    },
+    {
+      "code": "UNKNOWN_SCRIPT_SEMANTICS",
+      "severity": "REVIEW",
+      "subject": "8327c6f3dc4b1ca720cd8dfbfaada10d80374e83f2bac84857b6f9a4d210b307:0",
+      "detail": "BqsNativeExperimental"
+    },
+    {
+      "code": "UNKNOWN_SCRIPT_SEMANTICS",
+      "severity": "REVIEW",
+      "subject": "1dac731ead2751a3acf9efed788160713430aa23ea67a5411dcd1eec3def7b94:0",
+      "detail": "BqsNativeExperimental"
+    },
+    {
+      "code": "UNKNOWN_SCRIPT_SEMANTICS",
+      "severity": "REVIEW",
+      "subject": "1ce3500dcf99760afe883829deb1de635701effe705ae133c7709511e8aba0dc:0",
+      "detail": "OpReturn"
+    },
+    {
+      "code": "UNKNOWN_SCRIPT_SEMANTICS",
+      "severity": "REVIEW",
+      "subject": "736c39278e020792d1e7bb08414694c6fa7edadcc577f82ae40c4ce044d71c6a:0",
+      "detail": "Nonstandard"
+    },
+    {
+      "code": "TAPROOT_OUTPUT_KEY_EXPOSED",
+      "severity": "CRITICAL",
+      "subject": "descriptor[1]",
+      "detail": "key exposed in output script by construction"
+    },
+    {
+      "code": "XPUB_OR_DERIVATION_NOT_ACCEPTED",
+      "severity": "REVIEW",
+      "subject": "descriptor[2]",
+      "detail": "not processed (content not echoed)"
+    }
+  ],
+  "limitations": [
+    "A descriptor cannot prove that a key was never exposed elsewhere",
+    "Wallet metadata is not blockchain history",
+    "xpubs, derivation paths and private material are not accepted in CP7",
+    "Descriptor checksums are not verified"
+  ]
+}

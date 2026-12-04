@@ -1,0 +1,49 @@
+calibration PQB (t=8,9; n=109; mK=192,64): owner ~2^47.45 tests
+
+[measured(s=9,c=14)] configs=2324
+  QSEC>=64: min owner 2^47.0 tests (QSEC=64.85, ops=183, rounds=2, K=16, m=4, t=(7, 8), n=283)
+  QSEC>=72: min owner 2^59.2 tests (QSEC=84.18, ops=193, rounds=3, K=16, m=12, t=(5, 5, 5), n=272)
+  QSEC>=80: min owner 2^59.2 tests (QSEC=84.18, ops=193, rounds=3, K=16, m=12, t=(5, 5, 5), n=272)
+  QSEC>=96: min owner 2^99.3 tests (QSEC=105.10, ops=198, rounds=4, K=16, m=12, t=(3, 3, 4, 4), n=261)
+  QSEC>=112: min owner 2^147.5 tests (QSEC=126.02, ops=194, rounds=5, K=16, m=12, t=(2, 2, 2, 3, 3), n=251)
+  QSEC>=128: min owner 2^161.8 tests (QSEC=129.99, ops=195, rounds=5, K=16, m=4, t=(2, 2, 2, 2, 3), n=251)
+  owner<=2^47.5: max QSEC 64.85
+  owner<=2^50: max QSEC 64.85
+  owner<=2^55: max QSEC 64.85
+  owner<=2^60: max QSEC 84.18
+
+[no_key_roll(s=8,c=13)] configs=3732
+  QSEC>=64: min owner 2^47.0 tests (QSEC=64.85, ops=166, rounds=2, K=16, m=4, t=(7, 8), n=283)
+  QSEC>=72: min owner 2^48.1 tests (QSEC=84.18, ops=199, rounds=3, K=16, m=12, t=(6, 6, 6), n=272)
+  QSEC>=80: min owner 2^48.1 tests (QSEC=84.18, ops=199, rounds=3, K=16, m=12, t=(6, 6, 6), n=272)
+  QSEC>=96: min owner 2^87.4 tests (QSEC=105.10, ops=196, rounds=4, K=16, m=12, t=(4, 4, 4, 4), n=261)
+  QSEC>=112: min owner 2^128.6 tests (QSEC=126.02, ops=201, rounds=5, K=16, m=12, t=(3, 3, 3, 3, 3), n=251)
+  QSEC>=128: min owner 2^149.1 tests (QSEC=129.99, ops=195, rounds=5, K=16, m=4, t=(2, 2, 3, 3, 3), n=251)
+  owner<=2^47.5: max QSEC 64.85
+  owner<=2^50: max QSEC 84.18
+  owner<=2^55: max QSEC 86.56
+  owner<=2^60: max QSEC 86.56
+
+[compact(s=4,c=8)] configs=48772
+  QSEC>=64: min owner 2^47.0 tests (QSEC=64.85, ops=96, rounds=2, K=16, m=4, t=(7, 8), n=283)
+  QSEC>=72: min owner 2^47.4 tests (QSEC=84.18, ops=124, rounds=3, K=16, m=12, t=(7, 7, 7), n=272)
+  QSEC>=80: min owner 2^47.4 tests (QSEC=84.18, ops=124, rounds=3, K=16, m=12, t=(7, 7, 7), n=272)
+  QSEC>=96: min owner 2^47.7 tests (QSEC=105.10, ops=160, rounds=4, K=16, m=12, t=(7, 7, 7, 7), n=261)
+  QSEC>=112: min owner 2^48.0 tests (QSEC=126.02, ops=200, rounds=5, K=16, m=12, t=(7, 7, 7, 7, 8), n=251)
+  QSEC>=128: min owner 2^50.8 tests (QSEC=129.99, ops=198, rounds=5, K=16, m=4, t=(6, 6, 7, 7, 7), n=251)
+  owner<=2^47.5: max QSEC 86.56
+  owner<=2^50: max QSEC 126.02
+  owner<=2^55: max QSEC 129.99
+  owner<=2^60: max QSEC 129.99
+
+[hypothetical(s=2,c=6)] configs=98813
+  QSEC>=64: min owner 2^47.0 tests (QSEC=64.85, ops=62, rounds=2, K=16, m=4, t=(7, 8), n=283)
+  QSEC>=72: min owner 2^47.4 tests (QSEC=84.18, ops=76, rounds=3, K=16, m=12, t=(7, 7, 7), n=272)
+  QSEC>=80: min owner 2^47.4 tests (QSEC=84.18, ops=76, rounds=3, K=16, m=12, t=(7, 7, 7), n=272)
+  QSEC>=96: min owner 2^47.7 tests (QSEC=105.10, ops=96, rounds=4, K=16, m=12, t=(7, 7, 7, 7), n=261)
+  QSEC>=112: min owner 2^48.0 tests (QSEC=126.02, ops=122, rounds=5, K=16, m=12, t=(7, 7, 8, 8, 8), n=251)
+  QSEC>=128: min owner 2^48.0 tests (QSEC=129.99, ops=136, rounds=5, K=16, m=4, t=(8, 8, 8, 8, 8), n=251)
+  owner<=2^47.5: max QSEC 86.56
+  owner<=2^50: max QSEC 151.70
+  owner<=2^55: max QSEC 151.70
+  owner<=2^60: max QSEC 151.70

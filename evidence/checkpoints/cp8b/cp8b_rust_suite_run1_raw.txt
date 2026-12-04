@@ -1,0 +1,11 @@
+PASS F71-01 bound verification accepts both correctly identified inputs 
+PASS F71-02 consensus-mode mismatch rejected 
+PASS F71-03 spent value mismatch rejected 
+PASS F71-04 spent scriptPubKey mismatch rejected 
+PASS F72-01 wrong input association (input-0 spent output presented for index 1) rejected 
+PASS F71-05 negative spent value rejected 
+PASS F71-06 foreign/stale wtxid rejected 
+PASS F71-07 input index out of range rejected 
+PASS F71-08 v2 FFI contract (valid 0, null spk -1, spk>10000 -2, mode mismatch 1/108) rc=0 ok=0 null=-1 big=-2 mode=1/108
+PASS F71-09 binding adds no per-input whole-context hashing (parse=1 txctx=1 sigv=2) [1, 59970, 0, 1, 2, 1, 0, 1]
+SUMMARY pass=10 fail=0

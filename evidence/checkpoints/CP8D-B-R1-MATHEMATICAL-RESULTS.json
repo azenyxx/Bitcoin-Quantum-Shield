@@ -1,0 +1,668 @@
+{
+ "version": "cp8d-b-r1-v3",
+ "checks": [
+  {
+   "name": "F-100 NaN log2_adv rejected (was COMPLETE in v2)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-101 NaN term budget rejected (was COMPLETE in v2)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-101 NaN global budget rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "+inf log2_adv rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "+inf / -inf budgets rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "non-numeric and boolean values rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "-inf accepted as exact zero probability (other terms still summed)",
+   "ok": true,
+   "detail": "{'status': 'COMPLETE', 'log2_adv_total': -48.415037499278846, 'zero_probability': False, 'budget_log2': 64.0, 'budget_unit': 'q'}"
+  },
+  {
+   "name": "all-zero composition: COMPLETE, zero_probability, total null",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "duplicate term name rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "empty term name rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "unknown term carrying a value rejected (ambiguous)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "v2 behaviour kept: 2^-10 + 2^-10 = 2^-9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "v2 behaviour kept: missing SIGNATURE / OTHER -> INCOMPLETE",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "v2 behaviour kept: unit / metric / budget / >0 errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S1 INCOMPLETE, no numeric guarantee",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-102 p=1, success 1/2 -> k=0 (EXACT_VERIFIED)",
+   "ok": true,
+   "detail": "{'status': 'EXACT_VERIFIED', 'k': 0, 'achieved': 1.0, 'log2_k': None, 'note': 'initial success already meets threshold; zero iterations'}"
+  },
+  {
+   "name": "F-102 p=1/2, success 0.99 -> UNREACHABLE_PROVEN (sup 1/2)",
+   "ok": true,
+   "detail": "{'status': 'UNREACHABLE_PROVEN', 'k': None, 'achieved': None, 'log2_k': None, 'sup_success': 0.5000000000000002, 'note': 'theta = pi*1/4: success values periodic in k (period 4); sup < threshold'}"
+  },
+  {
+   "name": "F-102 p=1/2, success 1/2 -> k=0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-102 p=1/4, success 0.9 -> k=1, achieved 1",
+   "ok": true,
+   "detail": "{'status': 'EXACT_VERIFIED', 'k': 1, 'achieved': 1.0, 'log2_k': 0.0, 'note': 'smallest k: k < k0 excluded analytically, k0..k-1 evaluated below threshold'}"
+  },
+  {
+   "name": "F-102 bounded search inconclusive -> NOT_FOUND_WITHIN_BOUNDS",
+   "ok": true,
+   "detail": "{'status': 'NOT_FOUND_WITHIN_BOUNDS', 'k': None, 'achieved': None, 'log2_k': None, 'searched': [1, 2], 'note': 'inconclusive; no claim of unreachability'}"
+  },
+  {
+   "name": "F-102 p=0.3, success 0.99 resolved by bounded search with verified probability",
+   "ok": true,
+   "detail": "{'status': 'EXACT_VERIFIED', 'k': 9, 'achieved': 0.999690948040537, 'log2_k': 3.169925001442312, 'note': 'smallest k: k < k0 excluded analytically, k0..k-1 evaluated below threshold'}"
+  },
+  {
+   "name": "F-102 sweep p=2^-1..2^-30 x success {0.1,0.5,0.9,0.99}: every result EXACT_VERIFIED (achieved >= s, k minimal) or UNREACHABLE_PROVEN with sup < s (p=1/2 only)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "F-102 invalid p rejected (0, -0.1, 1.5, NaN, inf, bool)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-102 invalid success rejected (0, 1.5, NaN, -inf)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-102 negative / NaN log2_inv_p rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-102 p=2^-40 exact and verified, close to asymptotic",
+   "ok": true,
+   "detail": "18.651496717056627"
+  },
+  {
+   "name": "F-102 p<2^-60 labelled ASYMPTOTIC_UNVERIFIED",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "H320 success-1/2 = 158.6515/153.6515/148.6515/143.6515/138.6515",
+   "ok": true,
+   "detail": "[158.6515, 153.6515, 148.6515, 143.6515, 138.6515]"
+  },
+  {
+   "name": "H320 values bit-identical to v2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "multi-user valid inputs reproduce v2 table",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid U rejected (0, -1, 1.5, True, 2.0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid alpha rejected (0, -1, NaN, inf)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid c rejected (0, -1, NaN, inf)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid success / n rejected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-103 FORS reclassified: heuristic, not concentration, not a qualified attack",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-103 FORS numbers unchanged from v2 (2^64 mean -256.008)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "strict JSON: NaN/+inf refused by serializer guard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "historical v2 rerun: 19/19 and byte-identical JSON and markdown (v1 also re-verified inside v2)",
+   "ok": true,
+   "detail": "{\"passed\": 19, \"total\": 19}"
+  }
+ ],
+ "composition_S1": {
+  "status": "INCOMPLETE",
+  "missing": [],
+  "unknown": [
+   "OTHER",
+   "SIGNATURE"
+  ],
+  "log2_adv_total": null
+ },
+ "grover_example_p0.3_s0.99": {
+  "status": "EXACT_VERIFIED",
+  "k": 9,
+  "achieved": 0.999690948040537,
+  "log2_k": 3.169925001442312,
+  "note": "smallest k: k < k0 excluded analytically, k0..k-1 evaluated below threshold"
+ },
+ "h320_success_half_log2_iterations": {
+  "T=2^0": 158.65149612947232,
+  "T=2^10": 153.65149612947232,
+  "T=2^20": 148.65149612947232,
+  "T=2^30": 143.65149612947232,
+  "T=2^40": 138.65149612947232
+ },
+ "commitment_units": {
+  "256": {
+   "T=2^0": {
+    "nominal_exponent": 128.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 126.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 126.65149612947232,
+    "forward_evaluations_log2": 127.65149612947232
+   },
+   "T=2^10": {
+    "nominal_exponent": 123.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 121.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 121.65149612947232,
+    "forward_evaluations_log2": 122.65149612947232
+   },
+   "T=2^20": {
+    "nominal_exponent": 118.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 116.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 116.65149612947232,
+    "forward_evaluations_log2": 117.65149612947232
+   },
+   "T=2^30": {
+    "nominal_exponent": 113.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 111.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 111.65149612947232,
+    "forward_evaluations_log2": 112.65149612947232
+   },
+   "T=2^40": {
+    "nominal_exponent": 108.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 106.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 106.65149612947232,
+    "forward_evaluations_log2": 107.65149612947232
+   }
+  },
+  "288": {
+   "T=2^0": {
+    "nominal_exponent": 144.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 142.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 142.65149612947232,
+    "forward_evaluations_log2": 143.65149612947232
+   },
+   "T=2^10": {
+    "nominal_exponent": 139.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 137.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 137.65149612947232,
+    "forward_evaluations_log2": 138.65149612947232
+   },
+   "T=2^20": {
+    "nominal_exponent": 134.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 132.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 132.65149612947232,
+    "forward_evaluations_log2": 133.65149612947232
+   },
+   "T=2^30": {
+    "nominal_exponent": 129.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 127.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 127.65149612947232,
+    "forward_evaluations_log2": 128.65149612947232
+   },
+   "T=2^40": {
+    "nominal_exponent": 124.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 122.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 122.65149612947232,
+    "forward_evaluations_log2": 123.65149612947232
+   }
+  },
+  "320": {
+   "T=2^0": {
+    "nominal_exponent": 160.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 158.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 158.65149612947232,
+    "forward_evaluations_log2": 159.65149612947232
+   },
+   "T=2^10": {
+    "nominal_exponent": 155.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 153.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 153.65149612947232,
+    "forward_evaluations_log2": 154.65149612947232
+   },
+   "T=2^20": {
+    "nominal_exponent": 150.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 148.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 148.65149612947232,
+    "forward_evaluations_log2": 149.65149612947232
+   },
+   "T=2^30": {
+    "nominal_exponent": 145.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 143.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 143.65149612947232,
+    "forward_evaluations_log2": 144.65149612947232
+   },
+   "T=2^40": {
+    "nominal_exponent": 140.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 138.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 138.65149612947232,
+    "forward_evaluations_log2": 139.65149612947232
+   }
+  },
+  "384": {
+   "T=2^0": {
+    "nominal_exponent": 192.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 190.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 190.65149612947232,
+    "forward_evaluations_log2": 191.65149612947232
+   },
+   "T=2^10": {
+    "nominal_exponent": 187.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 185.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 185.65149612947232,
+    "forward_evaluations_log2": 186.65149612947232
+   },
+   "T=2^20": {
+    "nominal_exponent": 182.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 180.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 180.65149612947232,
+    "forward_evaluations_log2": 181.65149612947232
+   },
+   "T=2^30": {
+    "nominal_exponent": 177.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 175.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 175.65149612947232,
+    "forward_evaluations_log2": 176.65149612947232
+   },
+   "T=2^40": {
+    "nominal_exponent": 172.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 170.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 170.65149612947232,
+    "forward_evaluations_log2": 171.65149612947232
+   }
+  },
+  "512": {
+   "T=2^0": {
+    "nominal_exponent": 256.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 254.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 254.65149612947232,
+    "forward_evaluations_log2": 255.65149612947232
+   },
+   "T=2^10": {
+    "nominal_exponent": 251.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 249.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 249.65149612947232,
+    "forward_evaluations_log2": 250.65149612947232
+   },
+   "T=2^20": {
+    "nominal_exponent": 246.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 244.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 244.65149612947232,
+    "forward_evaluations_log2": 245.65149612947232
+   },
+   "T=2^30": {
+    "nominal_exponent": 241.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 239.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 239.65149612947232,
+    "forward_evaluations_log2": 240.65149612947232
+   },
+   "T=2^40": {
+    "nominal_exponent": 236.0,
+    "grover": {
+     "status": "ASYMPTOTIC_UNVERIFIED",
+     "k": null,
+     "achieved": null,
+     "log2_k": 234.65149612947232,
+     "note": "p < 2^-60: k ~ asin(sqrt s)/(2 theta), relative error O(sqrt p); achieved probability not evaluated"
+    },
+    "phase_oracle_invocations_log2": 234.65149612947232,
+    "forward_evaluations_log2": 235.65149612947232
+   }
+  }
+ },
+ "multi_user_illustrative_HYPOTHETICAL": {
+  "alpha=1": {
+   "U=2^0": 255.0,
+   "U=2^10": 245.0,
+   "U=2^20": 235.0,
+   "U=2^30": 225.0,
+   "U=2^40": 215.0
+  },
+  "alpha=2": {
+   "U=2^0": 127.5,
+   "U=2^10": 122.5,
+   "U=2^20": 117.5,
+   "U=2^30": 112.5,
+   "U=2^40": 107.5
+  }
+ },
+ "fors": {
+  "2^16": {
+   "log2_p_mean": -355.99999998925847,
+   "log2_p_typical_history": -356.0,
+   "tail_fraction_log2": -27.00099064574573,
+   "units_mean": {
+    "nominal_exponent": 177.99999999462923,
+    "grover_iterations": 176.65149612410156,
+    "phase_oracle_invocations": 176.65149612410156,
+    "forward_evaluations_compute_uncompute": 177.65149612410156,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "units_typical": {
+    "nominal_exponent": 178.0,
+    "grover_iterations": 176.65149612947232,
+    "phase_oracle_invocations": 176.65149612947232,
+    "forward_evaluations_compute_uncompute": 177.65149612947232,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "transcript_signatures_log2": 16.0,
+   "revealed_leaf_records_log2": 20.459431618637296,
+   "qram_required": "membership over ~q*k revealed FORS leaves (quantum-accessible), cost NOT ESTABLISHED",
+   "classification": "IDEALIZED HEURISTIC ESTIMATE - NOT A QUALIFIED ATTACK, NOT A SECURITY GUARANTEE",
+   "typical_history_method": "EXPECTED-OCCUPANCY HEURISTIC: sums gamma-classes whose EXPECTED instance count is >= 1. This is an expectation statement, NOT a concentration bound on the success probability conditioned on a fixed signing history (formal bound: CP8D-A-R1)",
+   "model_assumptions": [
+    "gamma (signatures landing in one FORS instance) truncated at 400; omitted terms are not bounded in this model",
+    "instance and FORS-index selection modelled as independent uniform (random-oracle idealization)",
+    "transcript acquisition (q honest signatures under one key) and quantum-accessible membership over ~q*k revealed leaves are NOT costed"
+   ]
+  },
+  "2^32": {
+   "log2_p_mean": -339.9992962034866,
+   "log2_p_typical_history": -340.0000000003359,
+   "tail_fraction_log2": -11.001671581093092,
+   "units_mean": {
+    "nominal_exponent": 169.9996481017433,
+    "grover_iterations": 168.65114423121562,
+    "phase_oracle_invocations": 168.65114423121562,
+    "forward_evaluations_compute_uncompute": 169.65114423121562,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "units_typical": {
+    "nominal_exponent": 170.00000000016794,
+    "grover_iterations": 168.65149612964026,
+    "phase_oracle_invocations": 168.65149612964026,
+    "forward_evaluations_compute_uncompute": 169.65149612964026,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "transcript_signatures_log2": 32.0,
+   "revealed_leaf_records_log2": 36.459431618637296,
+   "qram_required": "membership over ~q*k revealed FORS leaves (quantum-accessible), cost NOT ESTABLISHED",
+   "classification": "IDEALIZED HEURISTIC ESTIMATE - NOT A QUALIFIED ATTACK, NOT A SECURITY GUARANTEE",
+   "typical_history_method": "EXPECTED-OCCUPANCY HEURISTIC: sums gamma-classes whose EXPECTED instance count is >= 1. This is an expectation statement, NOT a concentration bound on the success probability conditioned on a fixed signing history (formal bound: CP8D-A-R1)",
+   "model_assumptions": [
+    "gamma (signatures landing in one FORS instance) truncated at 400; omitted terms are not bounded in this model",
+    "instance and FORS-index selection modelled as independent uniform (random-oracle idealization)",
+    "transcript acquisition (q honest signatures under one key) and quantum-accessible membership over ~q*k revealed leaves are NOT costed"
+   ]
+  },
+  "2^60": {
+   "log2_p_mean": -282.6493272339683,
+   "log2_p_typical_history": -282.64933101365216,
+   "tail_fraction_log2": -18.542071232922524,
+   "units_mean": {
+    "nominal_exponent": 141.32466361698414,
+    "grover_iterations": 139.97615974645646,
+    "phase_oracle_invocations": 139.97615974645646,
+    "forward_evaluations_compute_uncompute": 140.97615974645646,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "units_typical": {
+    "nominal_exponent": 141.32466550682608,
+    "grover_iterations": 139.9761616362984,
+    "phase_oracle_invocations": 139.9761616362984,
+    "forward_evaluations_compute_uncompute": 140.9761616362984,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "transcript_signatures_log2": 60.0,
+   "revealed_leaf_records_log2": 64.4594316186373,
+   "qram_required": "membership over ~q*k revealed FORS leaves (quantum-accessible), cost NOT ESTABLISHED",
+   "classification": "IDEALIZED HEURISTIC ESTIMATE - NOT A QUALIFIED ATTACK, NOT A SECURITY GUARANTEE",
+   "typical_history_method": "EXPECTED-OCCUPANCY HEURISTIC: sums gamma-classes whose EXPECTED instance count is >= 1. This is an expectation statement, NOT a concentration bound on the success probability conditioned on a fixed signing history (formal bound: CP8D-A-R1)",
+   "model_assumptions": [
+    "gamma (signatures landing in one FORS instance) truncated at 400; omitted terms are not bounded in this model",
+    "instance and FORS-index selection modelled as independent uniform (random-oracle idealization)",
+    "transcript acquisition (q honest signatures under one key) and quantum-accessible membership over ~q*k revealed leaves are NOT costed"
+   ]
+  },
+  "2^64": {
+   "log2_p_mean": -256.00752170004876,
+   "log2_p_typical_history": -256.0075220208056,
+   "tail_fraction_log2": -22.100783045079368,
+   "units_mean": {
+    "nominal_exponent": 128.00376085002438,
+    "grover_iterations": 126.6552569794967,
+    "phase_oracle_invocations": 126.6552569794967,
+    "forward_evaluations_compute_uncompute": 127.6552569794967,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "units_typical": {
+    "nominal_exponent": 128.0037610104028,
+    "grover_iterations": 126.65525713987512,
+    "phase_oracle_invocations": 126.65525713987512,
+    "forward_evaluations_compute_uncompute": 127.65525713987512,
+    "note": "forward evaluations assume a phase oracle = compute f, compare, uncompute f; gates/depth/memory NOT ESTABLISHED"
+   },
+   "transcript_signatures_log2": 64.0,
+   "revealed_leaf_records_log2": 68.4594316186373,
+   "qram_required": "membership over ~q*k revealed FORS leaves (quantum-accessible), cost NOT ESTABLISHED",
+   "classification": "IDEALIZED HEURISTIC ESTIMATE - NOT A QUALIFIED ATTACK, NOT A SECURITY GUARANTEE",
+   "typical_history_method": "EXPECTED-OCCUPANCY HEURISTIC: sums gamma-classes whose EXPECTED instance count is >= 1. This is an expectation statement, NOT a concentration bound on the success probability conditioned on a fixed signing history (formal bound: CP8D-A-R1)",
+   "model_assumptions": [
+    "gamma (signatures landing in one FORS instance) truncated at 400; omitted terms are not bounded in this model",
+    "instance and FORS-index selection modelled as independent uniform (random-oracle idealization)",
+    "transcript acquisition (q honest signatures under one key) and quantum-accessible membership over ~q*k revealed leaves are NOT costed"
+   ]
+  }
+ },
+ "summary": {
+  "passed": 38,
+  "total": 38
+ }
+}

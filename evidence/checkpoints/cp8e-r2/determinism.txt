@@ -1,0 +1,4 @@
+Determinism check from an extracted archive of eb09bd6 (.git present: no)
+run1 == run2 (JSON and MD)
+identical to committed V3 JSON and MD
+archive hashes: 15

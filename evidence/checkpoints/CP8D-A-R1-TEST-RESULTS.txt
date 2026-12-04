@@ -1,0 +1,11 @@
+BQS-001 CP8D-A-R1 TEST RESULTS
+
+Model v4: {"passed": 26, "total": 26} (MODEL-OUTPUT-V4.md; run log cp8d-a-r1/model_v4_run.txt).
+  First run 22/26 (cp8d-a-r1/model_v4_run1_failed.txt). Defects were in the test harness, not the analysis:
+   (a) v4 passed its own V2.Term instance to V3.compose, so the isinstance check failed (3 checks); fixed by using V3.Term;
+   (b) the sweep check did not accept the correct k=0 EXACT_ANALYTIC case at p=1/8, s=0.1.
+  Historical v3 rerun inside v4: 38/38, byte-identical (v2 and v1 re-verified transitively).
+Strict JSON parse of CP8D-A-R1-MATHEMATICAL-RESULTS.json: OK.
+Frozen sources vs c801e51 (crates, scripts, tests, models v1-v3, MODEL-OUTPUT v1-v3): 0 diff lines.
+Not executed this checkpoint (Priority C; source unchanged): Native and Shield cargo suites; Core harnesses; EasyCrypt make check (no EasyCrypt; Docker prohibited).
+Reproduce: python3 -I research/mathematics/bqs_qsec_models_v4.py <out.json> <out.md> evidence/checkpoints research/mathematics

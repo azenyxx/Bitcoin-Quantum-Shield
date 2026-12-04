@@ -1,0 +1,16 @@
+# Mathematical Remediation Register (CP8D-B)
+
+CP8D-A outputs (bqs_qsec_models.py, MODEL-OUTPUT.md, CP8D-A-MATHEMATICAL-RESULTS.json) are **unchanged**; v2 reruns v1 and checks the bytes match. Corrections live in `bqs_qsec_models_v2.py` and MODEL-OUTPUT-V2.md.
+
+| ID | Finding | Correction | Status / class |
+|---|---|---|---|
+| F-89 | Oracle units conflated | v2 reports the nominal exponent, Grover iterations at the stated success probability (exact below 2^60, asymptotic above), phase-oracle invocations, and forward evaluations (compute + uncompute = iterations + 1). log2(π/8) = −1.3485038705 reproduced. Gates, depth and memory NOT ESTABLISHED | CORRECTED (MATHEMATICALLY DERIVED) |
+| F-90 | FORS covering estimate presented as BELOW-TARGET | Mean and typical-history estimates now both computed: −256.008 vs −256.008 at 2^64; the tail is negligible. Transcript cost (2^64 honest signatures), quantum-accessible membership over 2^68.46 revealed leaves, and oracle costs are all unaccounted. **Reclassified: IDEALIZED ESTIMATE, NOT A QUALIFIED BQS ATTACK.** S3 verdict changes from BELOW-TARGET to OPEN | CORRECTED (HEURISTIC) |
+| F-91 | Adv_MU ≤ U·Adv_SU presented as an exponent loss of log2 U | Illustrative Adv ≤ c·U·q^α/2^n gives a threshold loss of log2 U / α. α = 1 loses 40 bits at U = 2^40; α = 2 loses 20. Marked HYPOTHETICAL, not an SLH-DSA theorem | CORRECTED |
+| F-92 | "Independent public seeds remove every generic multi-user advantage" | Scoped to idealized Grover search where each query is bound to one user's PK.seed/PK.root. Batch, multi-target key-recovery and superposition-over-users strategies are **OPEN** | CORRECTED (scope) |
+| F-93 | The composition helper aggregated attack-cost exponents as probabilities | Typed `Term` / `compose`: only advantage terms at one budget and unit are aggregated (union bound, capped at 1). Attack-cost terms, unit or budget mismatches and invalid probabilities are rejected with ERROR | CORRECTED (8 regression checks) |
+| F-94 | OTHER term not required | SIGNATURE, COMMITMENT, BINDING and OTHER are all mandatory; any missing or unknown term gives INCOMPLETE. S1 is INCOMPLETE | CORRECTED |
+| F-95 | Injectivity stated for "the transaction" | Injectivity holds **only for the canonical projection of bound fields** (version, locktime, outpoints, sequences, spent values and scripts, output values and scripts). Witnesses and scriptSigs are excluded, so distinct complete transactions can share an authorization message: authorization semantics, not transaction identity | CORRECTED (MATHEMATICALLY DERIVED) |
+| F-96 | No chain domain | Cross-chain replay is possible on forks that share UTXO history. **BQSAM v3 requirement (conceptual, not implemented):** bind a chain identifier (for example the genesis block hash) and an activation-domain string into the message | REGISTERED |
+| F-97 | txid generic bound treated as a system bound | ≈ 126.65 (success 1/2) is a **generic estimate** for a 256-bit fixed-target second preimage. A reduction from txid weakness to an unauthorized BQS spend is **OPEN**. 256-bit components are not automatic full-system attack bounds | CORRECTED (OPEN) |
+| F-98 | Key lifecycle | PQ-KEY-LIFECYCLE-POLICY.md: provisional q ≤ 2^16 per key (operational, not enforced, not proven) | REGISTERED |

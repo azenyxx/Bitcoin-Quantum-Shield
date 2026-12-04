@@ -1,0 +1,9 @@
+seed: nLockTime=0..59999 (deterministic), predicate SHA256(recovered key)[0]<0x20 (p=1/8), 3 digests: z_pinlike, z_1, z_2 on config B
+marginal0 0.12275 (sd 0.00135) z=-1.67
+marginal1 0.12617 (sd 0.00135) z=0.86
+marginal2 0.12537 (sd 0.00135) z=0.27
+pair(0,1) obs=904 exp=937.5 z=-1.10
+pair(0,2) obs=893 exp=937.5 z=-1.46
+pair(1,2) obs=955 exp=937.5 z=0.58
+triple obs=119 exp=117.2 z=0.17 ratio95=[0.83,1.20]
+power: a joint-rate deviation smaller than ~±18% (triple) / ±6% (pairs) is not detectable at 95%

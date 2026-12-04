@@ -1,0 +1,15 @@
+BQS-001 CP8C BENCHMARKS (single thread, release, 2 vCPU VM; synthetic in-memory; HEURISTIC timings; not a blockchain scan)
+BENCH env: bqs-shield v0.2, single thread, release, synthetic in-memory datasets; offline fixture benchmark (NOT a blockchain scan)
+BENCH n=   10 json_parse_ms=0.01 validate+exposure_index_ms=0.14 scan(risk)_ms=0.05 plan_ms=0.08 report_json_ms=0.02 report_bytes=14743 deterministic=true plan=READY 8 in / 3434 WU
+BENCH n=  100 json_parse_ms=0.05 validate+exposure_index_ms=1.26 scan(risk)_ms=0.43 plan_ms=0.44 report_json_ms=0.11 report_bytes=133078 deterministic=true plan=READY 72 in / 31374 WU
+BENCH n= 1000 json_parse_ms=0.33 validate+exposure_index_ms=11.88 scan(risk)_ms=4.43 plan_ms=4.59 report_json_ms=1.18 report_bytes=1318153 deterministic=true plan=READY 715 in / 310055 WU
+BENCH n=10000 json_parse_ms=2.94 validate+exposure_index_ms=126.36 scan(risk)_ms=68.52 plan_ms=71.20 report_json_ms=16.89 report_bytes=13166877 deterministic=true plan=REJECTED PLAN_OVERWEIGHT 3096356 WU > 400000 WU
+BENCH historical_retrieval: NOT APPLICABLE (offline fixtures only; no chain/RPC retrieval implemented)
+BENCH VmHWM:    73120 kB
+
+Comparison with CP7 (CP7-BENCHMARKS.txt):
+  n=10,000: CP7 parse+validate 17.13 ms, scan 34.92 ms, plan 66.78 ms (plan GENERATED, 3,096,356 WU, overweight).
+            CP8C json_parse 2.94 ms + validate/exposure-index 126.36 ms (secp256k1 point validation and 4-encoding hashing), scan 68.52 ms; plan 71.20 ms = full estimate then REJECTED (PLAN_OVERWEIGHT).
+            The rejected plan latency is NOT comparable to a generated plan: v0.2 computes the same estimate, then refuses it.
+  n=1,000: plan READY 715 inputs / 310,055 WU in both CP7 and CP8C (F-70 corrected interpretation: below 400,000 WU).
+  Peak RSS: CP7 66.2 MiB, CP8C 73120 kB.

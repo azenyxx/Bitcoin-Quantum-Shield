@@ -1,0 +1,53 @@
+BQS-001 CP7 TEST RESULTS
+Shield suite: crates/bqs-shield/tests/cp7.rs (36 tests: A=11 classification, B=7 evidence, C=12 migration, D=6 security)
+Run 1: 35/36 — FAIL c10_change_below_dust_dropped_to_fee (TEST-SPEC DEFECT: with dest 249,000 @1 sat/vB the change is 686 sat >= P2WPKH dust 294, so change is correctly kept). Raw: cp7_tests_run1_raw.txt (preserved).
+Between run 1 and 2: c10 amount -> 249,500 (change 186 < 294 -> dropped; asserted drop = 217 sat); planner segwit empty-witness count fixed (P2SH-P2WPKH was over-counted by 1 WU).
+Run 2: 36/36 PASS (cp7_tests_run2_raw.txt)
+Between run 2 and 3: test D05 public BIP-32 test-vector xprv replaced by synthetic string 'xprvSYNTHETICxNOTxAxKEY...' (secret-scan hygiene).
+Run 3 (FINAL, committed code): test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+Test list:
+a01_p2pk
+a02_p2pkh_previously_exposed
+a03_p2pkh_incomplete_history
+a04_p2wpkh_previously_exposed
+a05_p2wpkh_fresh_bounded
+a06_p2sh_known_and_unknown
+a07_p2wsh_known_and_unknown
+a08_p2tr
+a09_unknown_witness
+a10_bqs_native_experimental
+a11_malformed_and_unsupported
+b01_missing_history_never_safe
+b02_explicit_exposure_overrides
+b03_cross_type_reuse
+b04_key_reuse_without_reveal_is_high
+b05_contradiction_reported
+b06_unsupported_never_low
+b07_rejects_non_synthetic_and_duplicates
+c01_valid_sweep_and_conservation
+c02_known_weight_p2wpkh
+c03_partial_with_change
+c04_insufficient_funds
+c05_fee_exceeds_value
+c06_overflow
+c07_invalid_destinations
+c08_dust_output
+c09_invalid_change
+c10_change_below_dust_dropped_to_fee
+c11_empty_selection_and_unsupported_input
+c12_conservation_property
+d01_no_network_or_broadcast_code
+d02_cli_has_no_broadcast_or_key_options
+d03_no_full_protection_claim
+d04_deterministic_reports
+d05_policy_check_refuses_private_material_and_xpubs
+d06_policy_check_dataset_findings
+
+E. Historical regression (Native frozen, 0-line diff vs e7c9add):
+  CP6 manifest: 296/296 OK
+  bqs-native suite6: SUMMARY pass=64 fail=0
+  bqs-native CP5 suite: SUMMARY pass=118 fail=0
+  Core harness (patched interpreter, CP6 jobs): SUMMARY total=37 match=37
+CLI checks: 'broadcast'/'sign'/--privkey/--rpc -> exit 2; scan --json deterministic (identical SHA-256 across runs)
+Regtest: NOT EXECUTED (no bitcoind binary in environment; RPC adapter not implemented)

@@ -1,0 +1,1256 @@
+[
+ {
+  "id": "F-01",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-02",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-03",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-04",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-05",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-06",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-07",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-08",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-09",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-10",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-11",
+  "original": "- F-11 reproduced exactly: 2^59.20 \u2192 2^68.44; 2^48.15 \u2192 2^54.93; 2^50.83 \u2192 2^65.11; n_256 = 178 / 154.",
+  "first_source": "evidence/checkpoints/CP3-REPORT.md (CP3)",
+  "latest_source": "evidence/checkpoints/CP3-TEST-RESULTS.txt (CP3)",
+  "disposition": "OPEN",
+  "basis": "== F-11 reproduction ==",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-12",
+  "original": "- F-12: s=4 / c=8 are HYPOTHETICAL.",
+  "first_source": "evidence/checkpoints/CP3-REPORT.md (CP3)",
+  "latest_source": "evidence/checkpoints/CP3-REPORT.md (CP3)",
+  "disposition": "OPEN",
+  "basis": "- F-12: s=4 / c=8 are HYPOTHETICAL.",
+  "confirm": true,
+  "mentions": 1
+ },
+ {
+  "id": "F-13",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-14",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-15",
+  "original": "- F-15: chain lifecycle analysed and tested for r=2 and 3.",
+  "first_source": "evidence/checkpoints/CP3-REPORT.md (CP3)",
+  "latest_source": "evidence/checkpoints/CP3-REPORT.md (CP3)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "- F-15: chain lifecycle analysed and tested for r=2 and 3.",
+  "confirm": true,
+  "mentions": 1
+ },
+ {
+  "id": "F-16",
+  "original": "- F-16: renewal model derived.",
+  "first_source": "evidence/checkpoints/CP3-REPORT.md (CP3)",
+  "latest_source": "research/mathematics/OWNER-COST-MODEL-V0.3.md (CP3)",
+  "disposition": "OPEN",
+  "basis": "# Owner cost model v0.3: sequential renewal (corrects F-16)",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-17",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-18",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-19",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-20",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-21",
+  "original": "3. **CP3 findings F-21\u2013F-25:** recorded in SECURITY-BOUND-LIMITATIONS and ASYMMETRY-ANALYSIS.",
+  "first_source": "evidence/checkpoints/CP4-REPORT.md (CP4)",
+  "latest_source": "research/mathematics/SECURITY-BOUND-LIMITATIONS.md (CP4)",
+  "disposition": "OPEN",
+  "basis": "- **F-21. v3 / CP4 envelopes are restricted computational searches**, not exhaustive bounds. They cover r \u2264 6 (\u2264 8 idealised); t_k \u2208 2..10 (4..10 idealised); two orderings; uniform m \u2208 {12,4}; K \u2208 {16,64} (+256 idealised); n maximised; calibrated (\u00b13%) byte model; assumed s and c.",
+  "confirm": true,
+  "mentions": 3
+ },
+ {
+  "id": "F-22",
+  "original": "# Security-bound limitations (F-21, F-22, F-23, F-24)",
+  "first_source": "research/mathematics/SECURITY-BOUND-LIMITATIONS.md (CP4)",
+  "latest_source": "research/mathematics/SECURITY-BOUND-LIMITATIONS.md (CP4)",
+  "disposition": "OPEN",
+  "basis": "- **F-22. QSEC_eff is the minimum over a modelled attack family.** That family is: \u2264 16 extra table preimages with greedy gain \u03a3 log2 C(t+e, t) (assumes distinct selections give independent digests); \u2264 r+1 menu preimages at 1 bit each; single-vault multi-target; Grover with no structure beyond A2.",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-23",
+  "original": "# Security-bound limitations (F-21, F-22, F-23, F-24)",
+  "first_source": "research/mathematics/SECURITY-BOUND-LIMITATIONS.md (CP4)",
+  "latest_source": "research/mathematics/SECURITY-BOUND-LIMITATIONS.md (CP4)",
+  "disposition": "OPEN",
+  "basis": "- **F-23. The CP3 synthetic components exclude the DER-puzzle and menu stages.** Full-protocol security of the new mechanisms is not demonstrated. N10 (forger accepted with puzzles elided) stays in the evidence: transaction binding is puzzle-only.",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-24",
+  "original": "# Security-bound limitations (F-21, F-22, F-23, F-24)",
+  "first_source": "research/mathematics/SECURITY-BOUND-LIMITATIONS.md (CP4)",
+  "latest_source": "research/mathematics/SECURITY-BOUND-LIMITATIONS.md (CP4)",
+  "disposition": "OPEN",
+  "basis": "- **F-24. The key-gather lemma holds only for layout L.** Its premises: table on the stack, dummies sourced from the scriptPubKey, keys from the scriptSig. It does not generalise without proof. CP4 shows a non-executed-branch table removes the stack premise but not the gating cost.",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-25",
+  "original": "3. **CP3 findings F-21\u2013F-25:** recorded in SECURITY-BOUND-LIMITATIONS and ASYMMETRY-ANALYSIS.",
+  "first_source": "evidence/checkpoints/CP4-REPORT.md (CP4)",
+  "latest_source": "research/mathematics/ASYMMETRY-ANALYSIS.md (CP4)",
+  "disposition": "OPEN",
+  "basis": "## CPU micro-benchmark (F-25; 1 core Xeon 2.3 GHz, -O1; relative only, NOT GPU) [EXPERIMENTALLY VERIFIED, CPU]",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-26",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-27",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-28",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-29",
+  "original": "3. **F-29\u2013F-35:** corrected in NATIVE-SECURITY-ANALYSIS and MULTI-TARGET-ANALYSIS. F-35 reconciled: 44.94 = level, 19 = loss.",
+  "first_source": "evidence/checkpoints/CP5-REPORT.md (CP5)",
+  "latest_source": "research/mathematics/NATIVE-SECURITY-ANALYSIS.md (CP5)",
+  "disposition": "OPEN",
+  "basis": "**F-29 correction (scoped):** in current Bitcoin Script, transaction data reaches scripts through",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-30",
+  "original": "- **F-30:** s \u2272 2 applies only to the CP4 puzzle-family model and parameters (an engineering constraint within that scope).",
+  "first_source": "research/mathematics/NATIVE-SECURITY-ANALYSIS.md (CP5)",
+  "latest_source": "research/mathematics/NATIVE-SECURITY-ANALYSIS.md (CP5)",
+  "disposition": "OPEN",
+  "basis": "- **F-30:** s \u2272 2 applies only to the CP4 puzzle-family model and parameters (an engineering constraint within that scope).",
+  "confirm": true,
+  "mentions": 1
+ },
+ {
+  "id": "F-31",
+  "original": "- **F-31:** the CP4 QSEC_eff 128.32 configuration used 256-bit table + **160-bit menu** commitments, a restricted attack model and **hypothetical** selection costs. **Not qualified security.**",
+  "first_source": "research/mathematics/NATIVE-SECURITY-ANALYSIS.md (CP5)",
+  "latest_source": "research/mathematics/NATIVE-SECURITY-ANALYSIS.md (CP5)",
+  "disposition": "OPEN",
+  "basis": "- **F-31:** the CP4 QSEC_eff 128.32 configuration used 256-bit table + **160-bit menu** commitments, a restricted attack model and **hypothetical** selection costs. **Not qualified security.**",
+  "confirm": true,
+  "mentions": 1
+ },
+ {
+  "id": "F-32",
+  "original": "- **F-32:** OP_CAT alone neither introspects nor authorises. Any WOTS/Lamport design must put a transaction-bound message on the stack (requires TXHASH/CTV/CSFS-class introspection). BQS Native instead has consensus compute BQSAM (explicit binding).",
+  "first_source": "research/mathematics/NATIVE-SECURITY-ANALYSIS.md (CP5)",
+  "latest_source": "research/native/PQ-ALGORITHM-COMPARISON.md (CP5)",
+  "disposition": "OPEN",
+  "basis": "| SHRINCS / WOTS+ | research / one-time | \u2014 | **not executed** | \u2014 | stateful or one-time. Over a transaction this needs the message on stack \u21d2 introspection (F-32). Primary sources not pinned in CP5 [UNVERIFIED] |",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-33",
+  "original": "3. **Witness items (F-33):** the signature item is consumed directly by the rule and never pushed on a script stack. It is therefore **exempt from MAX_SCRIPT_ELEMENT_SIZE (520 B)**, and its length must equal the algorithm's size exactly (7,856 or 29,792 B). Stack-element (1,000) limits do not apply because no script runs.",
+  "first_source": "research/native/CONSENSUS-DELTA-V0.1.md (CP5)",
+  "latest_source": "research/native/CONSENSUS-DELTA-V0.1.md (CP5)",
+  "disposition": "OPEN",
+  "basis": "3. **Witness items (F-33):** the signature item is consumed directly by the rule and never pushed on a script stack. It is therefore **exempt from MAX_SCRIPT_ELEMENT_SIZE (520 B)**, and its length must equal the algorithm's size exactly (7,856 or 29,792 B). Stack-element (1,000) limits do not apply because no script runs.",
+  "confirm": true,
+  "mentions": 1
+ },
+ {
+  "id": "F-34",
+  "original": "# Multi-target analysis (F-34)",
+  "first_source": "research/mathematics/MULTI-TARGET-ANALYSIS.md (CP5)",
+  "latest_source": "research/mathematics/MULTI-TARGET-ANALYSIS.md (CP5)",
+  "disposition": "OPEN",
+  "basis": "# Multi-target analysis (F-34)",
+  "confirm": true,
+  "mentions": 1
+ },
+ {
+  "id": "F-35",
+  "original": "3. **F-29\u2013F-35:** corrected in NATIVE-SECURITY-ANALYSIS and MULTI-TARGET-ANALYSIS. F-35 reconciled: 44.94 = level, 19 = loss.",
+  "first_source": "evidence/checkpoints/CP5-REPORT.md (CP5)",
+  "latest_source": "research/mathematics/NATIVE-SECURITY-ANALYSIS.md (CP5)",
+  "disposition": "OPEN",
+  "basis": "- **F-35:** PQB whitepaper Table \"two different witnesses\" = **44.94 Grover bits (resulting QSEC)**; \"a second witness costs about 19\" = 64.05 \u2212 44.94 = **19.11 bits lost**. Same metric, consistent. Both are UPSTREAM CLAIMs.",
+  "confirm": true,
+  "mentions": 3
+ },
+ {
+  "id": "F-36",
+  "original": "UNAVAILABLE (no text for this identifier in repository documents)",
+  "first_source": null,
+  "latest_source": null,
+  "disposition": "UNAVAILABLE",
+  "basis": "\u2014",
+  "confirm": true
+ },
+ {
+  "id": "F-37",
+  "original": "3. **F-37\u2013F-47:**",
+  "first_source": "evidence/checkpoints/CP6-REPORT.md (CP6)",
+  "latest_source": "research/mathematics/MULTI-TARGET-ANALYSIS-V0.2.md (CP6)",
+  "disposition": "OPEN",
+  "basis": "# Multi-target analysis v0.2 (F-37)",
+  "confirm": true,
+  "mentions": 3
+ },
+ {
+  "id": "F-38",
+  "original": "| F-38 | 40-byte program |",
+  "first_source": "evidence/checkpoints/CP6-REPORT.md (CP6)",
+  "latest_source": "research/native/BQS-320-SPECIFICATION.md (CP6)",
+  "disposition": "OPEN",
+  "basis": "- **Output** `OP_3 0x28 <root40>` (witness program 40 B, inside the BIP-141 2\u201340 B envelope; F-38).",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-39",
+  "original": "| F-39 | separate profiles, 128s forbidden in high |",
+  "first_source": "evidence/checkpoints/CP6-REPORT.md (CP6)",
+  "latest_source": "research/native/NATIVE-ARCHITECTURE-V0.2.md (CP6)",
+  "disposition": "OPEN",
+  "basis": "## Profiles (F-39)",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-40",
+  "original": "| F-40 | SIGNATURE-SECURITY-ANALYSIS |",
+  "first_source": "evidence/checkpoints/CP6-REPORT.md (CP6)",
+  "latest_source": "research/mathematics/SIGNATURE-SECURITY-ANALYSIS.md (CP6)",
+  "disposition": "OPEN",
+  "basis": "# Signature-layer security (F-40) \u2014 SLH-DSA-SHA2-256s",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-41",
+  "original": "| F-41 | canonical parser + Core differential 9/9 |",
+  "first_source": "evidence/checkpoints/CP6-REPORT.md (CP6)",
+  "latest_source": "research/native/CORE-INTEGRATION-REPORT.md (CP6)",
+  "disposition": "OPEN",
+  "basis": "- **Why Rust re-parses** Core's canonical bytes: it avoids duplicating BQSAM in C++. The parser is canonical (F-41) and differential-tested against Core on 9 cases, all agreeing: non-canonical CompactSize, truncation, trailing bytes, oversized length, superfluous witness, unknown flag, witness overflow, 2 valid.",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-42",
+  "original": "| F-42 | full-transaction tests (1-in, 2-native, mixed) |",
+  "first_source": "evidence/checkpoints/CP6-REPORT.md (CP6)",
+  "latest_source": "evidence/checkpoints/CP6-REPORT.md (CP6)",
+  "disposition": "OPEN",
+  "basis": "| F-42 | full-transaction tests (1-in, 2-native, mixed) |",
+  "confirm": true,
+  "mentions": 1
+ },
+ {
+  "id": "F-43",
+  "original": "| F-43 | BQSAM v2 with a shared, cacheable context; v1 frozen; scaling measured |",
+  "first_source": "evidence/checkpoints/CP6-REPORT.md (CP6)",
+  "latest_source": "research/native/BQS-320-SPECIFICATION.md (CP6)",
+  "disposition": "OPEN",
+  "basis": "- v2 exists because of the leaf-hash widening and F-43 scaling. v1 is unchanged.",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-44",
+  "original": "| F-44 | ACVP completeness guard + file SHA-256 pin + 4 negative cases |",
+  "first_source": "evidence/checkpoints/CP6-REPORT.md (CP6)",
+  "latest_source": "evidence/checkpoints/CP6-REPORT.md (CP6)",
+  "disposition": "OPEN",
+  "basis": "| F-44 | ACVP completeness guard + file SHA-256 pin + 4 negative cases |",
+  "confirm": true,
+  "mentions": 1
+ },
+ {
+  "id": "F-45",
+  "original": "| F-45 | varied-message, invalid, malformed and multi-input benchmarks |",
+  "first_source": "evidence/checkpoints/CP6-REPORT.md (CP6)",
+  "latest_source": "evidence/checkpoints/CP6-REPORT.md (CP6)",
+  "disposition": "OPEN",
+  "basis": "| F-45 | varied-message, invalid, malformed and multi-input benchmarks |",
+  "confirm": true,
+  "mentions": 1
+ },
+ {
+  "id": "F-46",
+  "original": "| F-46 | dependency record (slh-dsa unaudited per its README; pre-release pin; no FIPS validation claim) |",
+  "first_source": "evidence/checkpoints/CP6-REPORT.md (CP6)",
+  "latest_source": "research/mathematics/SIGNATURE-SECURITY-ANALYSIS.md (CP6)",
+  "disposition": "OPEN",
+  "basis": "**Implementation (F-46):**",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-47",
+  "original": "3. **F-37\u2013F-47:**",
+  "first_source": "evidence/checkpoints/CP6-REPORT.md (CP6)",
+  "latest_source": "research/native/NATIVE-ARCHITECTURE-V0.2.md (CP6)",
+  "disposition": "OPEN",
+  "basis": "## Key lifecycle (F-47; requirements only, no wallet)",
+  "confirm": true,
+  "mentions": 3
+ },
+ {
+  "id": "F-48",
+  "original": "- **Gap:** the F-48\u2026F-56 text is not present in the repository and was not reconstructed. The owner must transcribe it.",
+  "first_source": "evidence/checkpoints/CP7-REPORT.md (CP7)",
+  "latest_source": "research/native/PENDING-REMEDIATION-REGISTER-V0.4.md (CP8C)",
+  "disposition": "OPEN",
+  "basis": "| F-48 to F-56, F-71 to F-78 | as in register v0.3 | unchanged |",
+  "confirm": true,
+  "mentions": 12
+ },
+ {
+  "id": "F-49",
+  "original": "4. **F-48\u2026F-58.** F-48, F-49 and F-50 are REMEDIATED-IN-HARNESS. F-51 PARTIAL. F-52 SPECIFIED. F-53 PARTIAL. F-54, F-55 and F-56 OPEN. F-57 RESOLVED. F-58 RESOLVED at prototype level. None is closed at node level.",
+  "first_source": "evidence/checkpoints/CP8A-REPORT.md (CP8A)",
+  "latest_source": "research/native/PENDING-REMEDIATION-REGISTER-V0.3.md (CP8B)",
+  "disposition": "OPEN",
+  "basis": "| F-49 one-time serialization/parse on node path | IMPLEMENTED IN SOURCE; not built | STATIC |",
+  "confirm": true,
+  "mentions": 5
+ },
+ {
+  "id": "F-50",
+  "original": "4. **F-48\u2026F-58.** F-48, F-49 and F-50 are REMEDIATED-IN-HARNESS. F-51 PARTIAL. F-52 SPECIFIED. F-53 PARTIAL. F-54, F-55 and F-56 OPEN. F-57 RESOLVED. F-58 RESOLVED at prototype level. None is closed at node level.",
+  "first_source": "evidence/checkpoints/CP8A-REPORT.md (CP8A)",
+  "latest_source": "research/native/PENDING-REMEDIATION-REGISTER-V0.3.md (CP8B)",
+  "disposition": "OPEN",
+  "basis": "| F-50 deterministic thread-safe node integration | IMPLEMENTED IN SOURCE (no global state; context in txdata); not built | STATIC; interpreter compile-verified |",
+  "confirm": true,
+  "mentions": 5
+ },
+ {
+  "id": "F-51",
+  "original": "4. **F-48\u2026F-58.** F-48, F-49 and F-50 are REMEDIATED-IN-HARNESS. F-51 PARTIAL. F-52 SPECIFIED. F-53 PARTIAL. F-54, F-55 and F-56 OPEN. F-57 RESOLVED. F-58 RESOLVED at prototype level. None is closed at node level.",
+  "first_source": "evidence/checkpoints/CP8A-REPORT.md (CP8A)",
+  "latest_source": "research/native/PENDING-REMEDIATION-REGISTER-V0.3.md (CP8B)",
+  "disposition": "OPEN",
+  "basis": "| F-51 UTXO-backed spent outputs | IMPLEMENTED IN SOURCE (txdata.m_spent_outputs from CCoinsViewCache); not executed | STATIC |",
+  "confirm": true,
+  "mentions": 7
+ },
+ {
+  "id": "F-52",
+  "original": "4. **F-48\u2026F-58.** F-48, F-49 and F-50 are REMEDIATED-IN-HARNESS. F-51 PARTIAL. F-52 SPECIFIED. F-53 PARTIAL. F-54, F-55 and F-56 OPEN. F-57 RESOLVED. F-58 RESOLVED at prototype level. None is closed at node level.",
+  "first_source": "evidence/checkpoints/CP8A-REPORT.md (CP8A)",
+  "latest_source": "research/native/PENDING-REMEDIATION-REGISTER-V0.3.md (CP8B)",
+  "disposition": "OPEN",
+  "basis": "| F-52 witness scope | SPECIFIED + enforced in hook (`!is_p2sh`) | compile-verified; CP8A harness W01/W02 |",
+  "confirm": true,
+  "mentions": 4
+ },
+ {
+  "id": "F-53",
+  "original": "4. **F-48\u2026F-58.** F-48, F-49 and F-50 are REMEDIATED-IN-HARNESS. F-51 PARTIAL. F-52 SPECIFIED. F-53 PARTIAL. F-54, F-55 and F-56 OPEN. F-57 RESOLVED. F-58 RESOLVED at prototype level. None is closed at node level.",
+  "first_source": "evidence/checkpoints/CP8A-REPORT.md (CP8A)",
+  "latest_source": "research/native/PENDING-REMEDIATION-REGISTER-V0.3.md (CP8B)",
+  "disposition": "PARTIAL",
+  "basis": "| F-53 FFI and node resources | PARTIAL (v2 FFI bounds; F-76 analysis) | EXPERIMENTALLY VERIFIED (Rust) + MATHEMATICALLY DERIVED |",
+  "confirm": false,
+  "mentions": 5
+ },
+ {
+  "id": "F-54",
+  "original": "4. **F-48\u2026F-58.** F-48, F-49 and F-50 are REMEDIATED-IN-HARNESS. F-51 PARTIAL. F-52 SPECIFIED. F-53 PARTIAL. F-54, F-55 and F-56 OPEN. F-57 RESOLVED. F-58 RESOLVED at prototype level. None is closed at node level.",
+  "first_source": "evidence/checkpoints/CP8A-REPORT.md (CP8A)",
+  "latest_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.4.md (CP8D-A-R2)",
+  "disposition": "OPEN",
+  "basis": "| F-54 / F-108 / F-109 / F-110 | | Unchanged (OPEN). The supervisor verified Lemma 3's q as quantum queries and the HK22 Thm 3 multiplicity w |",
+  "confirm": false,
+  "mentions": 19
+ },
+ {
+  "id": "F-55",
+  "original": "4. **F-48\u2026F-58.** F-48, F-49 and F-50 are REMEDIATED-IN-HARNESS. F-51 PARTIAL. F-52 SPECIFIED. F-53 PARTIAL. F-54, F-55 and F-56 OPEN. F-57 RESOLVED. F-58 RESOLVED at prototype level. None is closed at node level.",
+  "first_source": "evidence/checkpoints/CP8A-REPORT.md (CP8A)",
+  "latest_source": "research/native/PENDING-REMEDIATION-REGISTER-V0.3.md (CP8B)",
+  "disposition": "BLOCKED",
+  "basis": "| F-55 transaction/block/chainstate qualification | OPEN (Level 4 blocked) | \u2014 |",
+  "confirm": false,
+  "mentions": 4
+ },
+ {
+  "id": "F-56",
+  "original": "- **Gap:** the F-48\u2026F-56 text is not present in the repository and was not reconstructed. The owner must transcribe it.",
+  "first_source": "evidence/checkpoints/CP7-REPORT.md (CP7)",
+  "latest_source": "research/native/PENDING-REMEDIATION-REGISTER-V0.4.md (CP8C)",
+  "disposition": "OPEN",
+  "basis": "| F-48 to F-56, F-71 to F-78 | as in register v0.3 | unchanged |",
+  "confirm": true,
+  "mentions": 12
+ },
+ {
+  "id": "F-57",
+  "original": "- F-57 explanation recorded; the CP6 report is unchanged.",
+  "first_source": "evidence/checkpoints/CP7-REPORT.md (CP7)",
+  "latest_source": "research/native/PENDING-REMEDIATION-REGISTER-V0.3.md (CP8B)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-57 | RESOLVED (accounting) | \u2014 |",
+  "confirm": true,
+  "mentions": 6
+ },
+ {
+  "id": "F-58",
+  "original": "3. **Register restoration.** research/native/PENDING-REMEDIATION-REGISTER-V0.2.md holds individual F-48\u2026F-58 records. The CP7 register is preserved unchanged.",
+  "first_source": "evidence/checkpoints/CP8A-REPORT.md (CP8A)",
+  "latest_source": "research/native/PENDING-REMEDIATION-REGISTER-V0.3.md (CP8B)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-58 | RESOLVED at prototype level; F-59\u2026F-70 pending CP8C | \u2014 |",
+  "confirm": true,
+  "mentions": 6
+ },
+ {
+  "id": "F-59",
+  "original": "14. **Shield.** Frozen (0-line diff); 36/36. F-59\u2026F-70 recorded for CP8B, with the F-70 correction.",
+  "first_source": "evidence/checkpoints/CP8A-REPORT.md (CP8A)",
+  "latest_source": "research/shield/SHIELD-REMEDIATION-REGISTER-V0.2.md (CP8C)",
+  "disposition": "CLOSED IN TESTED SCOPE",
+  "basis": "| F-59 | Key in a revealed script reused as P2WPKH \u2192 v0.1 CONDITIONAL (D s01); compressed vs uncompressed \u2192 CONDITIONAL (D s02); x-only/negation \u2192 CONDITIONAL (D s03); private known script reuse not seen (D s05) | Provenance-tagged exposure index; x-identity; 4-encoding hashes; private metadata \u2260 exposure | T f59_* (4 tests); D s01\u2013s03, s05 \u2192 CRITICAL/HIGH | RESOLVED \u2014 EXPERIMENTALLY VERIFIED |",
+  "confirm": false,
+  "mentions": 14
+ },
+ {
+  "id": "F-60",
+  "original": "| F-60 | P2SH/P2WSH destinations accepted without sufficient inner authorization-policy verification | PENDING CP8B |",
+  "first_source": "research/shield/PENDING-SHIELD-REMEDIATION.md (CP8A)",
+  "latest_source": "research/shield/ACTIVE-REGRESSION-COVERAGE-V0.3.1.md (CP8D-B-R1)",
+  "disposition": "PARTIAL",
+  "basis": "| **c03_partial_with_change** | **c03_partial_with_change_v3** (also cp8d_b::f86) | **Intentional replacement** (F-60 behaviour). Asserts: (1) missing witnessScript \u2192 InvalidChange; (2) wrong commitment \u2192 SCRIPT_COMMITMENT_MISMATCH; (3) valid witnessScript accepted, 2 outputs, change > 0; (4) dest + change + fee = inputs = 250,000 |",
+  "confirm": false,
+  "mentions": 10
+ },
+ {
+  "id": "F-61",
+  "original": "| F-61 | Destination/change reuse of the same key across distinct script types | PENDING CP8B |",
+  "first_source": "research/shield/PENDING-SHIELD-REMEDIATION.md (CP8A)",
+  "latest_source": "research/shield/SHIELD-REMEDIATION-REGISTER-V0.2.md (CP8C)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-61 | Destination and change sharing a key across types planned (D s09) | Identity-based reuse checks (dataset, exposure, destination\u2194change, cross-encoding) | T f61 (5 cases) | RESOLVED |",
+  "confirm": true,
+  "mentions": 4
+ },
+ {
+  "id": "F-62",
+  "original": "| F-62 | P2PKH weight estimate is not a true upper bound for uncompressed public keys | PENDING CP8B |",
+  "first_source": "research/shield/PENDING-SHIELD-REMEDIATION.md (CP8A)",
+  "latest_source": "research/shield/SHIELD-REMEDIATION-REGISTER-V0.2.md (CP8C)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-62 | Unknown-key P2PKH weight 760 WU vs 888 WU true upper bound (D s10) | Template table; unknown P2PKH key = 65 B; CompactSize, marker and empty-witness terms | T f62 (exact values) | RESOLVED |",
+  "confirm": true,
+  "mentions": 4
+ },
+ {
+  "id": "F-63",
+  "original": "| F-63 | Public-key shape checks do not establish secp256k1 point validity | PENDING CP8B |",
+  "first_source": "research/shield/PENDING-SHIELD-REMEDIATION.md (CP8A)",
+  "latest_source": "research/shield/SHIELD-REMEDIATION-REGISTER-V0.2.md (CP8C)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-63 | Invalid point accepted as exposure evidence (D s04); CP7 fixtures contain off-curve placeholder keys | libsecp256k1 validation everywhere; synth keys regenerated (first valid candidate); CP7 fixtures preserved and now rejected | T f63 | RESOLVED |",
+  "confirm": true,
+  "mentions": 4
+ },
+ {
+  "id": "F-64",
+  "original": "| F-64 | Overweight migration plans are warned about but not rejected or split | PENDING CP8B |",
+  "first_source": "research/shield/PENDING-SHIELD-REMEDIATION.md (CP8A)",
+  "latest_source": "research/shield/SHIELD-REMEDIATION-REGISTER-V0.2.md (CP8C)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-64 | 409,674 WU plan generated with only a warning (D s12) | `PLAN_OVERWEIGHT` rejection (safe rejection; no splitting) | T f64 boundary 1,464 / 1,465 | RESOLVED |",
+  "confirm": true,
+  "mentions": 5
+ },
+ {
+  "id": "F-65",
+  "original": "| F-65 | Heuristic private-material detection is incomplete | PENDING CP8B |",
+  "first_source": "research/shield/PENDING-SHIELD-REMEDIATION.md (CP8A)",
+  "latest_source": "research/shield/SHIELD-REMEDIATION-REGISTER-V0.2.md (CP8C)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-65 | Schema error echoed secret-shaped input (D s14); WIF-shaped descriptor not recognised (D s15) | Strict allowlist; `deny_unknown_fields`; content-free errors; recognised private formats refused | T f65 | RESOLVED (not exhaustive by design) |",
+  "confirm": true,
+  "mentions": 3
+ },
+ {
+  "id": "F-66",
+  "original": "| F-66 | The synthetic-only restriction is enforced in the fixture loader but not uniformly at public library entry points | PENDING CP8B |",
+  "first_source": "research/shield/PENDING-SHIELD-REMEDIATION.md (CP8A)",
+  "latest_source": "research/shield/SHIELD-REMEDIATION-REGISTER-V0.2.md (CP8C)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-66 | Public API accepted any `Fixture` value (static source review: pub fields, no gate in scan/plan) | Private-field `Fixture`, built only via `Fixture::validate` | T f66 (runtime gate); type-level by construction (STATIC) | RESOLVED |",
+  "confirm": true,
+  "mentions": 4
+ },
+ {
+  "id": "F-67",
+  "original": "| F-67 | Partial multisig key disclosure is not cleanly distinguished from full authorization compromise | PENDING CP8B |",
+  "first_source": "research/shield/PENDING-SHIELD-REMEDIATION.md (CP8A)",
+  "latest_source": "research/shield/SHIELD-REMEDIATION-REGISTER-V0.2.md (CP8C)",
+  "disposition": "PARTIAL",
+  "basis": "| F-67 | Partial multisig reported as EXPOSED_CLASSICAL_KEY CRITICAL (D s06) | `MultisigInfo`; slot semantics; PARTIAL vs THRESHOLD findings | T f67 (4 cases incl. duplicate keys) | RESOLVED |",
+  "confirm": false,
+  "mentions": 4
+ },
+ {
+  "id": "F-68",
+  "original": "| F-68 | Aggregate selected-input MoneyRange is not enforced | PENDING CP8B |",
+  "first_source": "research/shield/PENDING-SHIELD-REMEDIATION.md (CP8A)",
+  "latest_source": "research/shield/SHIELD-REMEDIATION-REGISTER-V0.2.md (CP8C)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-68 | Dataset of 3\u00d710^15 sat (> MAX_MONEY) planned (D s11) | MoneyRange on every amount and aggregate | T f68 | RESOLVED |",
+  "confirm": true,
+  "mentions": 4
+ },
+ {
+  "id": "F-69",
+  "original": "| F-69 | Unbounded JSON input and collection sizes | PENDING CP8B |",
+  "first_source": "research/shield/PENDING-SHIELD-REMEDIATION.md (CP8A)",
+  "latest_source": "research/shield/SHIELD-REMEDIATION-REGISTER-V0.2.md (CP8C)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-69 | 16 MiB+1 JSON accepted (D s13; file regenerable with make-scenarios) | Pre-read and pre-parse size limits; collection limits | T f69 (exact boundaries) | RESOLVED |",
+  "confirm": true,
+  "mentions": 4
+ },
+ {
+  "id": "F-70",
+  "original": "14. **Shield.** Frozen (0-line diff); 36/36. F-59\u2026F-70 recorded for CP8B, with the F-70 correction.",
+  "first_source": "evidence/checkpoints/CP8A-REPORT.md (CP8A)",
+  "latest_source": "research/shield/SHIELD-REMEDIATION-REGISTER-V0.2.md (CP8C)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-70 | CP7 statement \"plans at n \u2265 1,000 exceed 400k\" was wrong | Correction recorded; 10k plan now rejected | bench: 1k READY 310,055 WU; 10k REJECTED 3,096,356 WU | RESOLVED |",
+  "confirm": true,
+  "mentions": 15
+ },
+ {
+  "id": "F-71",
+  "original": "6. **F-71 to F-78.**",
+  "first_source": "evidence/checkpoints/CP8B-REPORT.md (CP8B)",
+  "latest_source": "evidence/checkpoints/CP8D-A-TEST-RESULTS.txt (CP8D-A)",
+  "disposition": "OPEN",
+  "basis": "CP8B F-71/F-72: SUMMARY pass=10 fail=0",
+  "confirm": true,
+  "mentions": 11
+ },
+ {
+  "id": "F-72",
+  "original": "- F-72: explicit program, spent-output, index and wtxid checks; witness correspondence is structural.",
+  "first_source": "evidence/checkpoints/CP8B-REPORT.md (CP8B)",
+  "latest_source": "research/mathematics/BQS-COMPOSITION-SECURITY.md (CP8D-A)",
+  "disposition": "OPEN",
+  "basis": "4. **Other (B4).** Encoding or parsing divergence, implementation bugs, and the Core-integration assumptions (F-72 O4; L4 unqualified). These are **not mathematical terms and are not bounded.**",
+  "confirm": true,
+  "mentions": 9
+ },
+ {
+  "id": "F-73",
+  "original": "- F-73: rule identity added to the cache key; not run.",
+  "first_source": "evidence/checkpoints/CP8B-REPORT.md (CP8B)",
+  "latest_source": "research/native/SCRIPT-CACHE-SAFETY.md (CP8B)",
+  "disposition": "OPEN",
+  "basis": "# Script-Cache Safety (F-73)",
+  "confirm": true,
+  "mentions": 4
+ },
+ {
+  "id": "F-74",
+  "original": "- F-74: guard in source; **not compiled or tested**.",
+  "first_source": "evidence/checkpoints/CP8B-REPORT.md (CP8B)",
+  "latest_source": "research/native/REGTEST-ISOLATION-REPORT.md (CP8B)",
+  "disposition": "OPEN",
+  "basis": "# Regtest Isolation Report (F-74)",
+  "confirm": true,
+  "mentions": 4
+ },
+ {
+  "id": "F-75",
+  "original": "- F-75: designed; not run.",
+  "first_source": "evidence/checkpoints/CP8B-REPORT.md (CP8B)",
+  "latest_source": "research/native/PENDING-REMEDIATION-REGISTER-V0.3.md (CP8B)",
+  "disposition": "OPEN",
+  "basis": "| F-75 independent monetary validation | OPEN: test designed, NOT EXECUTED | \u2014 |",
+  "confirm": false,
+  "mentions": 3
+ },
+ {
+  "id": "F-76",
+  "original": "- F-76: analysed. **MAX_SPENT_BYTES can reject mixed transactions that are valid under stock rules** (owner decision).",
+  "first_source": "evidence/checkpoints/CP8B-REPORT.md (CP8B)",
+  "latest_source": "research/native/VALIDATION-RESOURCE-MODEL-V0.4.md (CP8B)",
+  "disposition": "OPEN",
+  "basis": "## F-76: bounds semantics",
+  "confirm": true,
+  "mentions": 6
+ },
+ {
+  "id": "F-77",
+  "original": "- F-77: at most 133 BQS-320 inputs per block (derived).",
+  "first_source": "evidence/checkpoints/CP8B-REPORT.md (CP8B)",
+  "latest_source": "research/native/VALIDATION-RESOURCE-MODEL-V0.4.md (CP8B)",
+  "disposition": "OPEN",
+  "basis": "## F-77: conservative per-block bound (MATHEMATICALLY DERIVED)",
+  "confirm": true,
+  "mentions": 3
+ },
+ {
+  "id": "F-78",
+  "original": "6. **F-71 to F-78.**",
+  "first_source": "evidence/checkpoints/CP8B-REPORT.md (CP8B)",
+  "latest_source": "research/native/PENDING-REMEDIATION-REGISTER-V0.4.md (CP8C)",
+  "disposition": "OPEN",
+  "basis": "| F-48 to F-56, F-71 to F-78 | as in register v0.3 | unchanged |",
+  "confirm": true,
+  "mentions": 5
+ },
+ {
+  "id": "F-79",
+  "original": "13. **Native pending findings F-79 to F-82.** Recorded in PENDING-REMEDIATION-REGISTER-V0.4 together with the MAX_SPENT_BYTES policy. Not implemented.",
+  "first_source": "evidence/checkpoints/CP8C-REPORT.md (CP8C)",
+  "latest_source": "research/native/PENDING-REMEDIATION-REGISTER-V0.4.md (CP8C)",
+  "disposition": "OPEN",
+  "basis": "| F-79 | `BqsEncodeSpent` builds the full C++ spent-output buffer before MAX_SPENT_BYTES is enforced in Rust | PENDING (CP8B-R1): checked size accounting and a deterministic pre-allocation bound |",
+  "confirm": true,
+  "mentions": 3
+ },
+ {
+  "id": "F-80",
+  "original": "| F-80 | The optional `eprintln` diagnostic in `bqs_ctx_verify_input_v2` runs outside `catch_unwind` (a stderr write failure can panic across the FFI boundary) | PENDING (CP8B-R1): remove diagnostics from the consensus path |",
+  "first_source": "research/native/PENDING-REMEDIATION-REGISTER-V0.4.md (CP8C)",
+  "latest_source": "research/native/PENDING-REMEDIATION-REGISTER-V0.4.md (CP8C)",
+  "disposition": "OPEN",
+  "basis": "| F-80 | The optional `eprintln` diagnostic in `bqs_ctx_verify_input_v2` runs outside `catch_unwind` (a stderr write failure can panic across the FFI boundary) | PENDING (CP8B-R1): remove diagnostics from the consensus path |",
+  "confirm": true,
+  "mentions": 1
+ },
+ {
+  "id": "F-81",
+  "original": "| F-81 | The verifier checks wtxid, mode, index and the current spent output; other spent outputs are bound structurally (context creation and ownership) | PENDING (CP8B-R1): establish and test on the actual node |",
+  "first_source": "research/native/PENDING-REMEDIATION-REGISTER-V0.4.md (CP8C)",
+  "latest_source": "research/native/PENDING-REMEDIATION-REGISTER-V0.4.md (CP8C)",
+  "disposition": "OPEN",
+  "basis": "| F-81 | The verifier checks wtxid, mode, index and the current spent output; other spent outputs are bound structurally (context creation and ownership) | PENDING (CP8B-R1): establish and test on the actual node |",
+  "confirm": true,
+  "mentions": 1
+ },
+ {
+  "id": "F-82",
+  "original": "13. **Native pending findings F-79 to F-82.** Recorded in PENDING-REMEDIATION-REGISTER-V0.4 together with the MAX_SPENT_BYTES policy. Not implemented.",
+  "first_source": "evidence/checkpoints/CP8C-REPORT.md (CP8C)",
+  "latest_source": "research/native/PENDING-REMEDIATION-REGISTER-V0.4.md (CP8C)",
+  "disposition": "OPEN",
+  "basis": "| F-82 | The startup guard is not compiled or tested | PENDING (CP8B-R1): actual network isolation, outbound prevention and negative startup tests before node qualification |",
+  "confirm": true,
+  "mentions": 3
+ },
+ {
+  "id": "F-83",
+  "original": "4. **Pending findings.** F-83 to F-88 registered in research/shield/PENDING-RELEASE-FINDINGS.md. The Native register is unchanged.",
+  "first_source": "evidence/checkpoints/CP8D-A-REPORT.md (CP8D-A)",
+  "latest_source": "research/shield/SHIELD-RELEASE-REMEDIATION-V0.3.md (CP8D-B)",
+  "disposition": "OPEN",
+  "basis": "| F-83 | s17: a 16-of-16 P2SH destination (547-byte redeemScript, unspendable) was planned | P2SH redeemScript \u2264 520 bytes (**consensus**, stack-element limit), checked for destinations and for inputs (oversized known scripts are UNSUPPORTED and INELIGIBLE). P2WSH witnessScript \u2264 3,600 bytes (**relay policy**). P2SH multisig scriptSig \u2264 1,650 bytes (**relay policy**). Unknown spending conditions a",
+  "confirm": true,
+  "mentions": 5
+ },
+ {
+  "id": "F-84",
+  "original": "| F-84 | SegWit v0 key policy: compressed-key requirements and the consensus vs standard-relay distinction are not uniformly qualified | PENDING |",
+  "first_source": "research/shield/PENDING-RELEASE-FINDINGS.md (CP8D-A)",
+  "latest_source": "research/shield/SHIELD-RELEASE-REMEDIATION-V0.3.md (CP8D-B)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-84 | s18: P2WSH with an uncompressed key was planned | Uncompressed keys in SegWit v0 destinations (P2WPKH, P2SH-P2WPKH, P2WSH single/multisig) are rejected and labelled **relay policy WITNESS_PUBKEYTYPE, not consensus**. SegWit v0 inputs with known uncompressed keys are INELIGIBLE (non-standard spend). Legacy P2SH/P2PKH keep uncompressed keys | T f84 (7 assertions) | RESOLVED |",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-85",
+  "original": "| F-85 | Exposure indexing completeness: public keys in unsupported output-script forms (including bare multisig) may be missing from the exposure index | PENDING |",
+  "first_source": "research/shield/PENDING-RELEASE-FINDINGS.md (CP8D-A)",
+  "latest_source": "research/shield/SHIELD-RELEASE-REMEDIATION-V0.3.md (CP8D-B)",
+  "disposition": "OPEN",
+  "basis": "| F-85 | s19: a key exposed by a bare multisig output was missed (CONDITIONAL); s21: an arbitrary push in an unrecognized revealed script was over-claimed as exposure | Recognized templates only: bare CHECKMULTISIG keys are indexed (provenance `bare_multisig_output`), while the spending policy stays UNSUPPORTED. Revealed scripts expose keys only from recognized templates. Valid points in unrecogni",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-86",
+  "original": "Shield: exit=101 (historical c03 deviation by design; F-86): test result: FAILED. 35 passed; 1 failed; 0 ignored; 0 measu;test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured;;",
+  "first_source": "evidence/checkpoints/CP8D-A-TEST-RESULTS.txt (CP8D-A)",
+  "latest_source": "research/shield/SHIELD-RELEASE-REMEDIATION-V0.3.md (CP8D-B)",
+  "disposition": "CLOSED IN TESTED SCOPE",
+  "basis": "| F-86 | The combined test command exited 101 (CP8C) | `tests/cp7.rs` moved byte-identically (sha256 03aa8000\u202667e7) to `historical/cp7_tests.rs`, outside cargo test discovery. The active gate covers missing witnessScript, wrong commitment, valid witnessScript and exact conservation | `cargo test --release -p bqs-shield` exits **0**. Historical copy run separately: 35/36 (c03) | RESOLVED |",
+  "confirm": false,
+  "mentions": 4
+ },
+ {
+  "id": "F-87",
+  "original": "| F-87 | Output privacy: input-derived metadata may be reproduced in reports; privacy and non-disclosure claims must remain scoped | PENDING |",
+  "first_source": "research/shield/PENDING-RELEASE-FINDINGS.md (CP8D-A)",
+  "latest_source": "research/shield/SHIELD-RELEASE-REMEDIATION-V0.3.md (CP8D-B)",
+  "disposition": "OPEN",
+  "basis": "## Intentionally retained public metadata (F-87 scope)",
+  "confirm": true,
+  "mentions": 3
+ },
+ {
+  "id": "F-88",
+  "original": "4. **Pending findings.** F-83 to F-88 registered in research/shield/PENDING-RELEASE-FINDINGS.md. The Native register is unchanged.",
+  "first_source": "evidence/checkpoints/CP8D-A-REPORT.md (CP8D-A)",
+  "latest_source": "research/shield/SHIELD-RELEASE-REMEDIATION-V0.3.md (CP8D-B)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-88 | The typed `FixtureInput` path had no aggregate bound | `aggregate_input_bytes` (checked sum of every variable-length field) \u2264 16 MiB is enforced in `Fixture::validate`. Exact boundary accepted; +2 bytes rejected | T f88 | RESOLVED. Bounds data **after** the caller has allocated it |",
+  "confirm": true,
+  "mentions": 6
+ },
+ {
+  "id": "F-89",
+  "original": "6. **F-89 to F-98.**",
+  "first_source": "evidence/checkpoints/CP8D-B-REPORT.md (CP8D-B)",
+  "latest_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.2.md (CP8D-B-R1)",
+  "disposition": "OPEN",
+  "basis": "F-89 to F-98: status as in v0.1, with these amendments:",
+  "confirm": true,
+  "mentions": 5
+ },
+ {
+  "id": "F-90",
+  "original": "- Corrected: F-89, F-90, F-91, F-92 (scope), F-93, F-94, F-95, F-97 (reduction OPEN).",
+  "first_source": "evidence/checkpoints/CP8D-B-REPORT.md (CP8D-B)",
+  "latest_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.3.md (CP8D-A-R1)",
+  "disposition": "OPEN",
+  "basis": "| F-90 / F-103 | FORS conditional history | **Derived high-probability bound** (ROM + A-NA), replacing the heuristic for the covering attack. ITSR proof still OPEN |",
+  "confirm": false,
+  "mentions": 6
+ },
+ {
+  "id": "F-91",
+  "original": "- Corrected: F-89, F-90, F-91, F-92 (scope), F-93, F-94, F-95, F-97 (reduction OPEN).",
+  "first_source": "evidence/checkpoints/CP8D-B-REPORT.md (CP8D-B)",
+  "latest_source": "research/mathematics/MODEL-OUTPUT-V2.md (CP8D-B)",
+  "disposition": "OPEN",
+  "basis": "- PASS F-91: exponent loss = log2U/alpha (alpha=2 loses 20 bits at U=2^40, not 40)",
+  "confirm": true,
+  "mentions": 3
+ },
+ {
+  "id": "F-92",
+  "original": "- Corrected: F-89, F-90, F-91, F-92 (scope), F-93, F-94, F-95, F-97 (reduction OPEN).",
+  "first_source": "evidence/checkpoints/CP8D-B-REPORT.md (CP8D-B)",
+  "latest_source": "research/mathematics/MULTI-USER-SECURITY-V0.4.md (CP8D-B)",
+  "disposition": "OPEN",
+  "basis": "- **Generic attacks.** \"No multi-user gain\" is scoped to idealized per-user-keyed Grover search (F-92). Other strategies are OPEN.",
+  "confirm": false,
+  "mentions": 4
+ },
+ {
+  "id": "F-93",
+  "original": "- Corrected: F-89, F-90, F-91, F-92 (scope), F-93, F-94, F-95, F-97 (reduction OPEN).",
+  "first_source": "evidence/checkpoints/CP8D-B-REPORT.md (CP8D-B)",
+  "latest_source": "research/mathematics/MODEL-OUTPUT-V2.md (CP8D-B)",
+  "disposition": "OPEN",
+  "basis": "- PASS F-93 probability boundary: log2 adv > 0 rejected; total capped at 1",
+  "confirm": true,
+  "mentions": 8
+ },
+ {
+  "id": "F-94",
+  "original": "- Corrected: F-89, F-90, F-91, F-92 (scope), F-93, F-94, F-95, F-97 (reduction OPEN).",
+  "first_source": "evidence/checkpoints/CP8D-B-REPORT.md (CP8D-B)",
+  "latest_source": "research/mathematics/MODEL-OUTPUT-V2.md (CP8D-B)",
+  "disposition": "OPEN",
+  "basis": "- PASS F-94 missing OTHER -> INCOMPLETE",
+  "confirm": true,
+  "mentions": 3
+ },
+ {
+  "id": "F-95",
+  "original": "- Corrected: F-89, F-90, F-91, F-92 (scope), F-93, F-94, F-95, F-97 (reduction OPEN).",
+  "first_source": "evidence/checkpoints/CP8D-B-REPORT.md (CP8D-B)",
+  "latest_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.5.md (CP8D-A-R3)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-118 | Message-binding statement in MESSAGE-BOUND-AUTHORIZATION-ANALYSIS | **SUPERSEDED.** (i) Different transactions giving the same BQSAM message: needs equal bound fields (F-95 injectivity) or a txctx SHA-512 collision. (ii) Different BQSAM messages accepting one signature under an **honest** key: an SLH-DSA EUF-CMA question (a valid signature on a new message), **not** a SHA-512 collision. ",
+  "confirm": true,
+  "mentions": 5
+ },
+ {
+  "id": "F-96",
+  "original": "- Registered: F-96, F-98.",
+  "first_source": "evidence/checkpoints/CP8D-B-REPORT.md (CP8D-B)",
+  "latest_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.2.md (CP8D-B-R1)",
+  "disposition": "OPEN",
+  "basis": "- F-96 is refined by F-104.",
+  "confirm": true,
+  "mentions": 3
+ },
+ {
+  "id": "F-97",
+  "original": "- Corrected: F-89, F-90, F-91, F-92 (scope), F-93, F-94, F-95, F-97 (reduction OPEN).",
+  "first_source": "evidence/checkpoints/CP8D-B-REPORT.md (CP8D-B)",
+  "latest_source": "research/mathematics/BQS-COMPOSITION-SECURITY-V0.3.md (CP8D-A-R1)",
+  "disposition": "OPEN",
+  "basis": "| BINDING | BQSAM v2 is injective on the canonical bound-field projection (F-95, mathematically derived). The SHA-512 tagged txctx is length-prefixed. Binding then reduces to SIGNATURE EUF-CMA plus SHA-512 collision resistance on txctx. The txid \u2192 spend reduction is OPEN (F-97). No chain domain (F-104) | **UNKNOWN** (inherits SIGNATURE) |",
+  "confirm": false,
+  "mentions": 4
+ },
+ {
+  "id": "F-98",
+  "original": "6. **F-89 to F-98.**",
+  "first_source": "evidence/checkpoints/CP8D-B-REPORT.md (CP8D-B)",
+  "latest_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.2.md (CP8D-B-R1)",
+  "disposition": "OPEN",
+  "basis": "F-89 to F-98: status as in v0.1, with these amendments:",
+  "confirm": true,
+  "mentions": 5
+ },
+ {
+  "id": "F-99",
+  "original": "4. **F-99.** cp7_regression_v3.rs: 36 tests (34 verbatim, c03 four-part replacement, c12 non-vacuous: accepted=274 partial_with_change=79 rejected=26). Active command exits **0**, 57/57. All 36 historical IDs mapped (ACTIVE-REGRESSION-COVERAGE-V0.3.1.md). Historical CP7 bytes unchanged. No Shield implementation change was needed (src diff 0).",
+  "first_source": "evidence/checkpoints/CP8D-B-R1-REPORT.md (CP8D-B-R1)",
+  "latest_source": "research/shield/ACTIVE-REGRESSION-COVERAGE-V0.3.1.md (CP8D-B-R1)",
+  "disposition": "OPEN",
+  "basis": "# Active Regression Coverage v0.3.1 (F-99)",
+  "confirm": true,
+  "mentions": 4
+ },
+ {
+  "id": "F-100",
+  "original": "5. **F-100 / F-101.** Corrected and tested.",
+  "first_source": "evidence/checkpoints/CP8D-B-R1-REPORT.md (CP8D-B-R1)",
+  "latest_source": "research/mathematics/MODEL-OUTPUT-V3.md (CP8D-B-R1)",
+  "disposition": "OPEN",
+  "basis": "- PASS F-100 NaN log2_adv rejected (was COMPLETE in v2)",
+  "confirm": true,
+  "mentions": 3
+ },
+ {
+  "id": "F-101",
+  "original": "5. **F-100 / F-101.** Corrected and tested.",
+  "first_source": "evidence/checkpoints/CP8D-B-R1-REPORT.md (CP8D-B-R1)",
+  "latest_source": "research/mathematics/MODEL-OUTPUT-V3.md (CP8D-B-R1)",
+  "disposition": "OPEN",
+  "basis": "- PASS F-101 NaN global budget rejected",
+  "confirm": true,
+  "mentions": 4
+ },
+ {
+  "id": "F-102",
+  "original": "6. **F-102.** Explicit domain and statuses (EXACT_VERIFIED / UNREACHABLE_PROVEN / NOT_FOUND_WITHIN_BOUNDS / ASYMPTOTIC_UNVERIFIED). Search is bounded at 2^20.",
+  "first_source": "evidence/checkpoints/CP8D-B-R1-REPORT.md (CP8D-B-R1)",
+  "latest_source": "research/mathematics/MODEL-OUTPUT-V3.md (CP8D-B-R1)",
+  "disposition": "OPEN",
+  "basis": "- PASS F-102 p<2^-60 labelled ASYMPTOTIC_UNVERIFIED",
+  "confirm": true,
+  "mentions": 17
+ },
+ {
+  "id": "F-103",
+  "original": "7. **F-103 / F-104.** FORS typical-history figure reclassified as an expected-occupancy heuristic, not a concentration bound; truncation documented. Chain-domain requirement registered (conceptual only; BQSAM v2 untouched).",
+  "first_source": "evidence/checkpoints/CP8D-B-R1-REPORT.md (CP8D-B-R1)",
+  "latest_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.3.md (CP8D-A-R1)",
+  "disposition": "OPEN",
+  "basis": "| F-90 / F-103 | FORS conditional history | **Derived high-probability bound** (ROM + A-NA), replacing the heuristic for the covering attack. ITSR proof still OPEN |",
+  "confirm": false,
+  "mentions": 9
+ },
+ {
+  "id": "F-104",
+  "original": "7. **F-103 / F-104.** FORS typical-history figure reclassified as an expected-occupancy heuristic, not a concentration bound; truncation documented. Chain-domain requirement registered (conceptual only; BQSAM v2 untouched).",
+  "first_source": "evidence/checkpoints/CP8D-B-R1-REPORT.md (CP8D-B-R1)",
+  "latest_source": "research/mathematics/BQS-COMPOSITION-SECURITY-V0.3.md (CP8D-A-R1)",
+  "disposition": "OPEN",
+  "basis": "| BINDING | BQSAM v2 is injective on the canonical bound-field projection (F-95, mathematically derived). The SHA-512 tagged txctx is length-prefixed. Binding then reduces to SIGNATURE EUF-CMA plus SHA-512 collision resistance on txctx. The txid \u2192 spend reduction is OPEN (F-97). No chain domain (F-104) | **UNKNOWN** (inherits SIGNATURE) |",
+  "confirm": false,
+  "mentions": 4
+ },
+ {
+  "id": "F-105",
+  "original": "10. **F-105 / F-106.** Resolved in model v4: {\"passed\": 26, \"total\": 26}. The first run was 22/26 because of harness defects; these are disclosed in the test results.",
+  "first_source": "evidence/checkpoints/CP8D-A-R1-REPORT.md (CP8D-A-R1)",
+  "latest_source": "research/mathematics/MODEL-OUTPUT-V4.md (CP8D-A-R1)",
+  "disposition": "OPEN",
+  "basis": "- PASS F-105 p=0.3, s=0.99 agrees with v3 k and is certified",
+  "confirm": true,
+  "mentions": 13
+ },
+ {
+  "id": "F-106",
+  "original": "10. **F-105 / F-106.** Resolved in model v4: {\"passed\": 26, \"total\": 26}. The first run was 22/26 because of harness defects; these are disclosed in the test results.",
+  "first_source": "evidence/checkpoints/CP8D-A-R1-REPORT.md (CP8D-A-R1)",
+  "latest_source": "research/mathematics/MODEL-OUTPUT-V4.md (CP8D-A-R1)",
+  "disposition": "OPEN",
+  "basis": "- PASS F-106 valid multi-user inputs reproduce v3",
+  "confirm": true,
+  "mentions": 12
+ },
+ {
+  "id": "F-107",
+  "original": "- F-107 metric: a single 256-bit ideal search caps at 126.65 iterations at success \u00bd.",
+  "first_source": "evidence/checkpoints/CP8D-A-R1-REPORT.md (CP8D-A-R1)",
+  "latest_source": "research/mathematics/PQ-ALTERNATIVE-COMPARISON.md (CP8D-A-R2)",
+  "disposition": "OPEN",
+  "basis": "| QSEC-50 (query metric) | reduction term reaches \u00bd at 2^119.4 \u2192 NOT ESTABLISHED | same 2^119.4 \u2192 NOT ESTABLISHED | the query-model metric does not capture lattice attacks (not search-bounded) \u2192 **NOT EXPRESSIBLE** under the F-107 metric without a new model | \u2014 |",
+  "confirm": false,
+  "mentions": 5
+ },
+ {
+  "id": "F-108",
+  "original": "| F-108 | HK22 vs EasyCrypt bound differences (w vs w\u22122; term lists); EasyCrypt lemma transcribed only partly (first 28 lines) | OPEN: needs full-text reconciliation |",
+  "first_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.3.md (CP8D-A-R1)",
+  "latest_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.4.md (CP8D-A-R2)",
+  "disposition": "OPEN",
+  "basis": "| F-54 / F-108 / F-109 / F-110 | | Unchanged (OPEN). The supervisor verified Lemma 3's q as quantum queries and the HK22 Thm 3 multiplicity w |",
+  "confirm": false,
+  "mentions": 3
+ },
+ {
+  "id": "F-109",
+  "original": "| F-109 | Adversary model of 2024/910 not stated in the extract; quantum lifting | OPEN |",
+  "first_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.3.md (CP8D-A-R1)",
+  "latest_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.4.md (CP8D-A-R2)",
+  "disposition": "OPEN",
+  "basis": "| F-54 / F-108 / F-109 / F-110 | | Unchanged (OPEN). The supervisor verified Lemma 3's q as quantum queries and the HK22 Thm 3 multiplicity w |",
+  "confirm": false,
+  "mentions": 2
+ },
+ {
+  "id": "F-110",
+  "original": "| F-110 | Sources partly extracted, not hash-pinned; FIPS 205 not retrieved | OPEN (upgrade path in SOURCE-PROVENANCE-REGISTER-V0.2) |",
+  "first_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.3.md (CP8D-A-R1)",
+  "latest_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.4.md (CP8D-A-R2)",
+  "disposition": "OPEN",
+  "basis": "| F-54 / F-108 / F-109 / F-110 | | Unchanged (OPEN). The supervisor verified Lemma 3's q as quantum queries and the HK22 Thm 3 multiplicity w |",
+  "confirm": false,
+  "mentions": 2
+ },
+ {
+  "id": "F-111",
+  "original": "| F-111 | FORS bound relies on A-NA (cited, not retrieved) and ROM | OPEN (assumption) |",
+  "first_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.3.md (CP8D-A-R1)",
+  "latest_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.3.md (CP8D-A-R1)",
+  "disposition": "OPEN",
+  "basis": "| F-111 | FORS bound relies on A-NA (cited, not retrieved) and ROM | OPEN (assumption) |",
+  "confirm": false,
+  "mentions": 1
+ },
+ {
+  "id": "F-112",
+  "original": "4. **F-112.** RESOLVED. v4 defect and the supervisor's figures reproduced (5 values, 11 failing selections). v5 certified bounds; q = 2^64: \u2212249.44, 123.37 iterations; q = 2^16: \u2212336.13, 166.72 (CONDITIONAL model).",
+  "first_source": "evidence/checkpoints/CP8D-A-R2-REPORT.md (CP8D-A-R2)",
+  "latest_source": "research/mathematics/MODEL-OUTPUT-V5.md (CP8D-A-R2)",
+  "disposition": "OPEN",
+  "basis": "- PASS F-112 v4 q=2^64: certified-failing uncapped Chernoff selections reproduced (found 11; supervisor reported 11)",
+  "confirm": true,
+  "mentions": 9
+ },
+ {
+  "id": "F-113",
+  "original": "5. **F-113 / F-114 / F-115.** Addressed. Message-binding is not required for v0.1. The \"126.65 floor\" and the global multi-user statements are superseded with scoped wording.",
+  "first_source": "evidence/checkpoints/CP8D-A-R2-REPORT.md (CP8D-A-R2)",
+  "latest_source": "research/mathematics/MESSAGE-BOUND-AUTHORIZATION-ANALYSIS.md (CP8D-A-R2)",
+  "disposition": "OPEN",
+  "basis": "# Message-Bound Authorization Analysis (F-113)",
+  "confirm": true,
+  "mentions": 3
+ },
+ {
+  "id": "F-114",
+  "original": "5. **F-113 / F-114 / F-115.** Addressed. Message-binding is not required for v0.1. The \"126.65 floor\" and the global multi-user statements are superseded with scoped wording.",
+  "first_source": "evidence/checkpoints/CP8D-A-R2-REPORT.md (CP8D-A-R2)",
+  "latest_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.4.md (CP8D-A-R2)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-114 | \"\u2265 126.65 generic floor\" (QSEC-QUALIFICATION-REPORT-V0.2, S1 row) | **SUPERSEDED.** An idealized 256-bit search estimate is neither a lower bound on full BQS authorization security nor a constructive forgery bound. It is a component-level reference figure only |",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-115",
+  "original": "5. **F-113 / F-114 / F-115.** Addressed. Message-binding is not required for v0.1. The \"126.65 floor\" and the global multi-user statements are superseded with scoped wording.",
+  "first_source": "evidence/checkpoints/CP8D-A-R2-REPORT.md (CP8D-A-R2)",
+  "latest_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.4.md (CP8D-A-R2)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-115 | \"No multi-user theorem exists\" (MULTI-USER-SECURITY-V0.5, CP8D-A-R1 report) | **SUPERSEDED.** Scoped: no multi-user EUF-CMA theorem for SPHINCS+/SLH-DSA was found **in the sources retrieved for this program**; this does not establish absence in the literature. Unkeyed H320: multi-target search applies (\u00bd\u00b7log2 T). Keyed/tweaked domains: idealized search tests one key or tweak per query, s",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-116",
+  "original": "- New requirements: F-116 (key entropy), F-117 (QROM constant).",
+  "first_source": "evidence/checkpoints/CP8D-A-R2-REPORT.md (CP8D-A-R2)",
+  "latest_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.5.md (CP8D-A-R3)",
+  "disposition": "OPEN",
+  "basis": "| F-116 | Key-generation entropy | **ANALYSED.** Seed roles established; the joint H\u221e(SK.seed, PK.seed) requirement is specified; five policies classified (policy 1 below requirements). No production generator, so implementation is OPEN. Synthetic fixtures are not a vulnerability |",
+  "confirm": false,
+  "mentions": 5
+ },
+ {
+  "id": "F-117",
+  "original": "- New requirements: F-116 (key entropy), F-117 (QROM constant).",
+  "first_source": "evidence/checkpoints/CP8D-A-R2-REPORT.md (CP8D-A-R2)",
+  "latest_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.5.md (CP8D-A-R3)",
+  "disposition": "OPEN",
+  "basis": "| F-117 | QROM preimage constant / applicability | **OPEN.** CFHL arXiv v4 and ePrint 2020/1305 abstracts only. Gaps G1\u2013G6 recorded. The arithmetic of the assumed form is confirmed (c \u2264 2^(63 \u2212 log2 T)) |",
+  "confirm": false,
+  "mentions": 5
+ },
+ {
+  "id": "F-118",
+  "original": "7. **F-118 / F-121 / F-122.** Corrected (register v0.5). v6 exports complete intervals; 7 inward v5 lower truncations identified; certified upper values preserved.",
+  "first_source": "evidence/checkpoints/CP8D-A-R3-REPORT.md (CP8D-A-R3)",
+  "latest_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.5.md (CP8D-A-R3)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-118 | Message-binding statement in MESSAGE-BOUND-AUTHORIZATION-ANALYSIS | **SUPERSEDED.** (i) Different transactions giving the same BQSAM message: needs equal bound fields (F-95 injectivity) or a txctx SHA-512 collision. (ii) Different BQSAM messages accepting one signature under an **honest** key: an SLH-DSA EUF-CMA question (a valid signature on a new message), **not** a SHA-512 collision. ",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-119",
+  "original": "6. **F-119.** Union-bound decomposition derived; status INCOMPLETE. \u215b \u00d7 4 = \u00bd is the boundary.",
+  "first_source": "evidence/checkpoints/CP8D-A-R3-REPORT.md (CP8D-A-R3)",
+  "latest_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.5.md (CP8D-A-R3)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-119 | A1 advantage budget | **ANALYSED.** Exhaustive event lemma. INCOMPLETE. Illustrative 4 \u00d7 \u215b = \u00bd is the boundary |",
+  "confirm": true,
+  "mentions": 3
+ },
+ {
+  "id": "F-120",
+  "original": "5. **F-116 / F-120.**",
+  "first_source": "evidence/checkpoints/CP8D-A-R3-REPORT.md (CP8D-A-R3)",
+  "latest_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.5.md (CP8D-A-R3)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-120 | Multi-target entropy | **ANALYSED.** The common-domain formula applies only to a shared searchable domain. s \u2265 258.697 + log2 T_c (\u00bd) or 260.937 + log2 T_c (\u215b) |",
+  "confirm": true,
+  "mentions": 3
+ },
+ {
+  "id": "F-121",
+  "original": "7. **F-118 / F-121 / F-122.** Corrected (register v0.5). v6 exports complete intervals; 7 inward v5 lower truncations identified; certified upper values preserved.",
+  "first_source": "evidence/checkpoints/CP8D-A-R3-REPORT.md (CP8D-A-R3)",
+  "latest_source": "research/mathematics/MODEL-OUTPUT-V6.md (CP8D-A-R3)",
+  "disposition": "OPEN",
+  "basis": "- PASS F-121 malformed intervals rejected (lo>hi, NaN, +inf, non-Decimal)",
+  "confirm": true,
+  "mentions": 8
+ },
+ {
+  "id": "F-122",
+  "original": "7. **F-118 / F-121 / F-122.** Corrected (register v0.5). v6 exports complete intervals; 7 inward v5 lower truncations identified; certified upper values preserved.",
+  "first_source": "evidence/checkpoints/CP8D-A-R3-REPORT.md (CP8D-A-R3)",
+  "latest_source": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.5.md (CP8D-A-R3)",
+  "disposition": "CONDITIONALLY RESOLVED",
+  "basis": "| F-122 | Decision-matrix claim corrections | **CORRECTED.** (a) The 33,000-byte cap is an experimental BQS restriction, not a Bitcoin consensus limit. (b) ML-DSA cannot be assessed with the H320 hash-query metric, but its quantum complexity can be studied with suitable models. (c) The wider-parameter thresholds apply only to the isolated SM-UD term at the discrete widths examined. (d) A composite",
+  "confirm": true,
+  "mentions": 2
+ },
+ {
+  "id": "F-123",
+  "original": "QROM fixed-target source: CFHL (arXiv 2010.11658) Theorems 5.7, 5.17, Example 5.18, p. 17: p <= (q*sqrt(10k/M) + 1/sqrt(M))^2; k=1, M=2^320: p <= (sqrt(10) q + 1)^2/2^320. Supervisor-verified source evidence (not locally hash-pinned). Transfer to hidden-input, multi-target and dependent Merkle targets not qualified.",
+  "first_source": "CP8E specification (Owner-supplied)",
+  "latest_source": "CP8E specification",
+  "disposition": "OPEN",
+  "basis": "registered by Owner specification CP8E",
+  "confirm": true
+ },
+ {
+  "id": "F-124",
+  "original": "A1 event decomposition is not yet a complete quantitative authorization-security reduction.",
+  "first_source": "CP8E specification (Owner-supplied)",
+  "latest_source": "CP8E specification",
+  "disposition": "OPEN",
+  "basis": "registered by Owner specification CP8E",
+  "confirm": true
+ },
+ {
+  "id": "F-125",
+  "original": "Entropy assumptions: distinguish entropy-source input, joint seed entropy, conditional entropy after public commitment generation, computational unpredictability; 299-301-bit figures are illustrative idealized search requirements, not a qualified production RNG specification.",
+  "first_source": "CP8E specification (Owner-supplied)",
+  "latest_source": "CP8E specification",
+  "disposition": "OPEN",
+  "basis": "registered by Owner specification CP8E",
+  "confirm": true
+ },
+ {
+  "id": "F-126",
+  "original": "Oracle units: seed-search Grover iterations are not automatically primitive hash-oracle queries; reversible key-generation cost analysis required.",
+  "first_source": "CP8E specification (Owner-supplied)",
+  "latest_source": "CP8E specification",
+  "disposition": "OPEN",
+  "basis": "registered by Owner specification CP8E",
+  "confirm": true
+ },
+ {
+  "id": "F-127",
+  "original": "Exact finite-query bound: distinguish exact rational bounds containing q+1 from rounded logarithmic approximations.",
+  "first_source": "CP8E specification (Owner-supplied)",
+  "latest_source": "CP8E specification",
+  "disposition": "OPEN",
+  "basis": "registered by Owner specification CP8E",
+  "confirm": true
+ },
+ {
+  "id": "F-128",
+  "original": "Resource-report discrepancy: archived CP8D-A-R3 report states 8 tool calls; the delivery message states 7 (2 web + 4 shell + 1 delivery). Both preserved; the correction is the delivery-message figure.",
+  "first_source": "CP8E specification (Owner-supplied)",
+  "latest_source": "CP8E specification",
+  "disposition": "CLOSED IN TESTED SCOPE",
+  "basis": "registered by Owner specification CP8E",
+  "confirm": false
+ }
+]

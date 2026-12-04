@@ -1,0 +1,10 @@
+BQS-001 CP8D-A-R2 TEST RESULTS
+
+Model v5: {"passed": 19, "total": 19} (MODEL-OUTPUT-V5.md; run log cp8d-a-r2/model_v5_run.txt).
+  First invocation failed with a Python SyntaxError (an invalid keyword name in a dict literal; no computation ran): cp8d-a-r2/model_v5_run1_syntax_error.txt. Fixed by renaming the key; the analysis was unchanged.
+  Includes: supervisor's 5 Chernoff values reproduced (+-1e-8); 11 failing v4 q=2^64 selections reproduced; certified FORS bounds for 8 signing counts with exact failure-budget verification; precision-120 cross-check; Candidate B sensitivity; FIPS 205 size formula.
+  Historical v4 rerun inside v5: 26/26, byte-identical (v3, v2, v1 re-verified transitively).
+Frozen sources vs 0aa6078 (crates, scripts, tests, models v1-v4, MODEL-OUTPUT v1-v4): 0 diff lines.
+Measured baseline reused (not re-run): CP5 bench SLH-DSA-SHA2-256s keygen 37.94 ms, sign 594.7 ms, verify 0.666 ms (medians).
+Not executed: Native/Shield cargo suites (source unchanged), Core, EasyCrypt.
+Reproduce: python3 -I research/mathematics/bqs_qsec_models_v5.py <out.json> <out.md> evidence/checkpoints research/mathematics

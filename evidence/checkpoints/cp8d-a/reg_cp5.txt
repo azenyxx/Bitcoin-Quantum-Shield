@@ -1,0 +1,119 @@
+PASS ACVP19  NIST ACVP sigVer SLH-DSA-SHA2-128s external (expected-reject cases 12) 14/14
+PASS ACVP23  NIST ACVP sigVer SLH-DSA-SHA2-256s external (expected-reject cases 12) 14/14
+PASS ACVP31  NIST ACVP sigVer SLH-DSA-SHA2-128s internal (expected-reject cases 12) 14/14
+PASS ACVP33  NIST ACVP sigVer SLH-DSA-SHA2-256s internal (expected-reject cases 12) 14/14
+PASS C1      SLH-DSA-SHA2-128s sizes pk=32 sig=7856 (expected 32 / 7856)            
+PASS C2      SLH-DSA-SHA2-128s valid signature accepted                             
+PASS C3      SLH-DSA-SHA2-128s bit-flipped signature rejected                       
+PASS C4      SLH-DSA-SHA2-128s wrong public key rejected                            
+PASS C5      SLH-DSA-SHA2-128s modified message rejected                            
+PASS C6      SLH-DSA-SHA2-128s truncated signature rejected                         Err(BadLength { what: "signature", expected: 7856, got: 7855 })
+PASS C7      SLH-DSA-SHA2-128s oversized signature (+1 byte) rejected               
+PASS C8      invalid algorithm identifiers 0x00/0x03/0xff rejected                  
+PASS C9      SLH-DSA-SHA2-128s wrong FIPS 205 context rejected (domain separation)  
+PASS C10     SLH-DSA-SHA2-128s signature presented as SLH-DSA-SHA2-256s rejected    
+PASS C11     SLH-DSA-SHA2-128s malformed public-key length rejected                 
+PASS C12     SLH-DSA-SHA2-128s deterministic variant reproducible                   
+PASS B0      SLH-DSA-SHA2-128s honest spend VALID (integrated verifier)             
+PASS B0s     serialization round-trip                                               8100 bytes
+PASS P6      SLH-DSA-SHA2-128s experimental mode DISABLED by default                
+PASS B1      SLH-DSA-SHA2-128s recipient script changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B2      SLH-DSA-SHA2-128s output amount -1 sat -> rejected by PQ signature     Err(Crypto(VerificationFailed))
+PASS B3      SLH-DSA-SHA2-128s own input outpoint txid changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B4      SLH-DSA-SHA2-128s own input vout changed -> rejected by PQ signature   Err(Crypto(VerificationFailed))
+PASS B5      SLH-DSA-SHA2-128s prevout amount changed -> rejected by PQ signature   Err(Crypto(VerificationFailed))
+PASS B6      SLH-DSA-SHA2-128s other input's prevout script changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B7      SLH-DSA-SHA2-128s locktime changed -> rejected by PQ signature         Err(Crypto(VerificationFailed))
+PASS B8      SLH-DSA-SHA2-128s own input sequence changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B9      SLH-DSA-SHA2-128s other input sequence changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B10     SLH-DSA-SHA2-128s output added -> rejected by PQ signature             Err(Crypto(VerificationFailed))
+PASS B11     SLH-DSA-SHA2-128s output removed -> rejected by PQ signature           Err(Crypto(VerificationFailed))
+PASS B12     SLH-DSA-SHA2-128s outputs reordered -> rejected by PQ signature        Err(Crypto(VerificationFailed))
+PASS B13     SLH-DSA-SHA2-128s tx version changed -> rejected by PQ signature       Err(Crypto(VerificationFailed))
+PASS B14     SLH-DSA-SHA2-128s other input outpoint changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B15     SLH-DSA-SHA2-128s own prevout script changed -> commitment mismatch    
+PASS B16     SLH-DSA-SHA2-128s message-level: own prevout script bound by signature 
+PASS B17     SLH-DSA-SHA2-128s cross-input replay (input0 witness on input1) rejected Err(Crypto(VerificationFailed))
+PASS D1      SLH-DSA-SHA2-128s wrong FIPS 205 context rejected                      
+PASS D2      SLH-DSA-SHA2-128s empty context (plain FIPS 205) rejected              
+PASS D3      SLH-DSA-SHA2-128s altered protocol domain rejected                     
+PASS D4      SLH-DSA-SHA2-128s algorithm-id substitution in message rejected        
+PASS D5      SLH-DSA-SHA2-128s cross-protocol: raw tx bytes as message rejected     
+PASS D6      SLH-DSA-SHA2-128s truncated message rejected                           
+PASS L1      SLH-DSA-SHA2-128s signature for leaf A presented with leaf B -> rejected Err(Crypto(VerificationFailed))
+PASS L2      SLH-DSA-SHA2-128s tampered Merkle path -> commitment mismatch          
+PASS P1      missing signature rejected                                             
+PASS P2      empty witness rejected                                                 
+PASS P7      key-path-style single-item witness rejected (no key path exists)       
+PASS P8      extra (annex-like) 4th witness item rejected                           
+PASS P3      committed leaf with unknown algorithm 0x09 rejected (fail-closed)      Err(Crypto(UnknownAlgorithm(9)))
+PASS P4a     signature with appended hashtype-like byte rejected                    
+PASS P4b     committed leaf with non-minimal pk push rejected                       
+PASS P5      committed unknown leaf version 0xb2 rejected (no OP_SUCCESS semantics) 
+PASS P9      committed leaf ending OP_1 (would 'succeed' in Script) rejected        
+PASS P10     non-empty scriptSig on native input rejected                           
+PASS P11     non-native prevout not handled by experimental rule                    
+PASS R1      witness total above per-input budget rejected before verification      
+PASS R2      control path depth 33 (> 32) rejected                                  
+PASS R3      malformed control block length rejected                                
+PASS R4      truncated transaction bytes -> parse error, no panic                   
+PASS R5      declared 2^64-1 inputs -> bounded rejection, no allocation             
+PASS R6      trailing bytes rejected                                                
+PASS C1      SLH-DSA-SHA2-256s sizes pk=64 sig=29792 (expected 64 / 29792)          
+PASS C2      SLH-DSA-SHA2-256s valid signature accepted                             
+PASS C3      SLH-DSA-SHA2-256s bit-flipped signature rejected                       
+PASS C4      SLH-DSA-SHA2-256s wrong public key rejected                            
+PASS C5      SLH-DSA-SHA2-256s modified message rejected                            
+PASS C6      SLH-DSA-SHA2-256s truncated signature rejected                         Err(BadLength { what: "signature", expected: 29792, got: 29791 })
+PASS C7      SLH-DSA-SHA2-256s oversized signature (+1 byte) rejected               
+PASS C8      invalid algorithm identifiers 0x00/0x03/0xff rejected                  
+PASS C9      SLH-DSA-SHA2-256s wrong FIPS 205 context rejected (domain separation)  
+PASS C10     SLH-DSA-SHA2-256s signature presented as SLH-DSA-SHA2-128s rejected    
+PASS C11     SLH-DSA-SHA2-256s malformed public-key length rejected                 
+PASS C12     SLH-DSA-SHA2-256s deterministic variant reproducible                   
+PASS B0      SLH-DSA-SHA2-256s honest spend VALID (integrated verifier)             
+PASS B0s     serialization round-trip                                               30068 bytes
+PASS P6      SLH-DSA-SHA2-256s experimental mode DISABLED by default                
+PASS B1      SLH-DSA-SHA2-256s recipient script changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B2      SLH-DSA-SHA2-256s output amount -1 sat -> rejected by PQ signature     Err(Crypto(VerificationFailed))
+PASS B3      SLH-DSA-SHA2-256s own input outpoint txid changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B4      SLH-DSA-SHA2-256s own input vout changed -> rejected by PQ signature   Err(Crypto(VerificationFailed))
+PASS B5      SLH-DSA-SHA2-256s prevout amount changed -> rejected by PQ signature   Err(Crypto(VerificationFailed))
+PASS B6      SLH-DSA-SHA2-256s other input's prevout script changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B7      SLH-DSA-SHA2-256s locktime changed -> rejected by PQ signature         Err(Crypto(VerificationFailed))
+PASS B8      SLH-DSA-SHA2-256s own input sequence changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B9      SLH-DSA-SHA2-256s other input sequence changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B10     SLH-DSA-SHA2-256s output added -> rejected by PQ signature             Err(Crypto(VerificationFailed))
+PASS B11     SLH-DSA-SHA2-256s output removed -> rejected by PQ signature           Err(Crypto(VerificationFailed))
+PASS B12     SLH-DSA-SHA2-256s outputs reordered -> rejected by PQ signature        Err(Crypto(VerificationFailed))
+PASS B13     SLH-DSA-SHA2-256s tx version changed -> rejected by PQ signature       Err(Crypto(VerificationFailed))
+PASS B14     SLH-DSA-SHA2-256s other input outpoint changed -> rejected by PQ signature Err(Crypto(VerificationFailed))
+PASS B15     SLH-DSA-SHA2-256s own prevout script changed -> commitment mismatch    
+PASS B16     SLH-DSA-SHA2-256s message-level: own prevout script bound by signature 
+PASS B17     SLH-DSA-SHA2-256s cross-input replay (input0 witness on input1) rejected Err(Crypto(VerificationFailed))
+PASS D1      SLH-DSA-SHA2-256s wrong FIPS 205 context rejected                      
+PASS D2      SLH-DSA-SHA2-256s empty context (plain FIPS 205) rejected              
+PASS D3      SLH-DSA-SHA2-256s altered protocol domain rejected                     
+PASS D4      SLH-DSA-SHA2-256s algorithm-id substitution in message rejected        
+PASS D5      SLH-DSA-SHA2-256s cross-protocol: raw tx bytes as message rejected     
+PASS D6      SLH-DSA-SHA2-256s truncated message rejected                           
+PASS L1      SLH-DSA-SHA2-256s signature for leaf A presented with leaf B -> rejected Err(Crypto(VerificationFailed))
+PASS L2      SLH-DSA-SHA2-256s tampered Merkle path -> commitment mismatch          
+PASS P1      missing signature rejected                                             
+PASS P2      empty witness rejected                                                 
+PASS P7      key-path-style single-item witness rejected (no key path exists)       
+PASS P8      extra (annex-like) 4th witness item rejected                           
+PASS P3      committed leaf with unknown algorithm 0x09 rejected (fail-closed)      Err(Crypto(UnknownAlgorithm(9)))
+PASS P4a     signature with appended hashtype-like byte rejected                    
+PASS P4b     committed leaf with non-minimal pk push rejected                       
+PASS P5      committed unknown leaf version 0xb2 rejected (no OP_SUCCESS semantics) 
+PASS P9      committed leaf ending OP_1 (would 'succeed' in Script) rejected        
+PASS P10     non-empty scriptSig on native input rejected                           
+PASS P11     non-native prevout not handled by experimental rule                    
+PASS R1      witness total above per-input budget rejected before verification      
+PASS R2      control path depth 33 (> 32) rejected                                  
+PASS R3      malformed control block length rejected                                
+PASS R4      truncated transaction bytes -> parse error, no panic                   
+PASS R5      declared 2^64-1 inputs -> bounded rejection, no allocation             
+PASS R6      trailing bytes rejected                                                
+SUMMARY pass=118 fail=0

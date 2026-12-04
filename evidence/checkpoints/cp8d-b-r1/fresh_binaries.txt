@@ -1,0 +1,4 @@
+source: 5532321 + R1 working tree
+515e4dd63965210014cbb4abba6d6c9958da36c781d6afa58e774120a1ef0f4a  target/release/bqs-shield
+dd96530ca970fc9ca08eaf3bb0b7fb5c926082cdd825304c671d724f94dad586  target/release/bqs-native
+d87db5d2393dba959a3db84f6b31aa4174ae91f315a3e17c16a10c78b1d5693a  Cargo.lock

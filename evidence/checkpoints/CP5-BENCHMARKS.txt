@@ -1,0 +1,15 @@
+BQS-001 / CP5 — BENCHMARKS (measured cryptographic execution; fees are arithmetic, not measured)
+env: Intel(R) Xeon(R) Processor @ 2.30GHz, single thread, release build, rustc 1.97.0 (2d8144b78 2026-07-07)
+
+BENCH env: single thread, release build, synthetic keys; n small => p95 is coarse
+BENCH SLH-DSA-SHA2-128s pk=32B sig=7856B keygen_ms med=29.48 p95=34.08 (n=5) sign_ms med=261.7 p95=280.6 (n=8) verify_ms med=0.294 p95=0.335 (n=100) verify_per_s=3401
+BENCH SLH-DSA-SHA2-128s tx 1-in/1-out 1-leaf: base=82B total=7983B weight=8229WU vsize=2058vB witness_item_bytes=7893 fee_sat@1/10/50 sat/vB = 2058/20580/102900
+BENCH SLH-DSA-SHA2-128s tx 1-in/1-out 2-leaf: base=82B total=8015B weight=8261WU vsize=2066vB witness_item_bytes=7925 fee_sat@1/10/50 sat/vB = 2066/20660/103300
+BENCH SLH-DSA-SHA2-256s pk=64B sig=29792B keygen_ms med=37.94 p95=38.55 (n=5) sign_ms med=594.7 p95=738.8 (n=5) verify_ms med=0.666 p95=0.797 (n=60) verify_per_s=1502
+BENCH SLH-DSA-SHA2-256s tx 1-in/1-out 1-leaf: base=82B total=29951B weight=30197WU vsize=7550vB witness_item_bytes=29861 fee_sat@1/10/50 sat/vB = 7550/75500/377500
+BENCH SLH-DSA-SHA2-256s tx 1-in/1-out 2-leaf: base=82B total=29983B weight=30229WU vsize=7558vB witness_item_bytes=29893 fee_sat@1/10/50 sat/vB = 7558/75580/377900
+BENCH BIP340-Schnorr(k256, pure Rust) verify_ms med=0.0425 p95=0.0706 (n=500) sig=64B pk=32B
+BENCH VmPeak:     3720 kB
+BENCH VmHWM:     2808 kB
+
+PQB reference: 1,508 vB spend, ~2^47.2 owner tests (~$3 est GPU) [UPSTREAM CLAIM / CP3 model]

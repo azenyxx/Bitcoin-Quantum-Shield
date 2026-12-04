@@ -1,0 +1,61 @@
+BQS-001 CP8B BUILD LOG (summary; raw logs in evidence/checkpoints/cp8b/)
+
+binutils 2.42-4ubuntu2.10
+cmake 3.28.3-1build7
+g++ 4:13.2.0-7ubuntu1
+libsqlite3-dev 3.45.1-1ubuntu2.9
+pkg-config 1.8.1-2build1
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+GNU ld (GNU Binutils for Ubuntu) 2.42
+rustc 1.97.0 (2d8144b78 2026-07-07)
+cargo 1.97.0 (c980f4866 2026-06-30)
+100b8396593d3bf0a579ecb8ea89f6dd0856ddd7303526b82b8bbf20daff1114  Cargo.lock
+dpkg-query: no packages found matching libevent-dev
+dpkg-query: no packages found matching libboost-dev
+dpkg-query: no packages found matching libboost1.83-dev
+
+-- apt attempt 1 (timeout 400 s) tail:
+Ign:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libboost-thread1.83.0 amd64 1.83.0-2.1ubuntu3.3
+Ign:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libboost-locale1.83.0 amd64 1.83.0-2.1ubuntu3.3
+Ign:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libevent-2.1-7t64 amd64 2.1.12-stable-9ubuntu2.3
+Ign:7 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libevent-core-2.1-7t64 amd64 2.1.12-stable-9ubuntu2.3
+-- apt attempt 2 (timeout 600 s) tail:
+Ign:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libboost-iostreams1.83.0 amd64 1.83.0-2.1ubuntu3.3
+Ign:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libboost-thread1.83.0 amd64 1.83.0-2.1ubuntu3.3
+Ign:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libboost-locale1.83.0 amd64 1.83.0-2.1ubuntu3.3
+Ign:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libevent-2.1-7t64 amd64 2.1.12-stable-9ubuntu2.3
+
+-- verified CMake options:
+BUILD_BENCH BUILD_BITCOIN_BIN BUILD_CLI BUILD_DAEMON BUILD_FOR_FUZZING BUILD_FUZZ_BINARY BUILD_GUI BUILD_GUI_TESTS BUILD_KERNEL_LIB BUILD_KERNEL_TEST BUILD_TESTS BUILD_TX BUILD_UTIL BUILD_UTIL_CHAINSTATE BUILD_WALLET_TOOL CMAKE_COMPILE_WARNING_AS_ERROR ENABLE_EXTERNAL_SIGNER ENABLE_IPC ENABLE_WALLET INSTALL_MAN REDUCE_EXPORTS WITH_CCACHE WITH_DBUS WITH_EMBEDDED_ASMAP WITH_EXTERNAL_LIBMULTIPROCESS WITH_QRENCODE WITH_USDT WITH_ZMQ 
+-- configure command:
+configure opts: -DBUILD_GUI=OFF -DENABLE_WALLET=OFF -DBUILD_TESTS=OFF -DBUILD_BENCH=OFF -DENABLE_IPC=OFF -DWITH_ZMQ=OFF -DBUILD_FUZZ_BINARY=OFF -DBUILD_CLI=OFF -DBUILD_TX=OFF -DBUILD_UTIL=OFF -DBUILD_WALLET_TOOL=OFF -DBUILD_UTIL_CHAINSTATE=OFF -DBUILD_KERNEL_LIB=OFF -DWITH_USDT=OFF -DBUILD_GUI_TESTS=OFF -DBUILD_FOR_FUZZING=OFF -DENABLE_EXTERNAL_SIGNER=OFF -DWITH_QRENCODE=OFF -DWITH_DBUS=OFF -DAPPEND_CXXFLAGS=-O1 -g0
+-- configure attempt 1:
+CMake Error at cmake/module/AddBoostIfNeeded.cmake:32 (find_package):
+  Could not find a package configuration file provided by "Boost" (requested
+  version 1.74.0) with any of the following names:
+
+    BoostConfig.cmake
+-- build: NOT STARTED
+gmake: Makefile: No such file or directory
+gmake: *** No rule to make target 'Makefile'.
+gmake: Failed to remake makefile 'Makefile'.
+gmake: *** No rule to make target 'bitcoind'.
+
+-- patch:
+0db9fef479729ce047c7b4d0836a0cea04bceba66f3ae08f57fb7015767111cb  scripts/l4/bitcoin-core-v32.1-bqs-cp8b.patch
+-- compile check attempt 1 (FAILED, CP8B patch defect):
+/home/claude/btc/l4src/src/script/interpreter.h:350:117: error: 'const struct CMutableTransaction' has no member named 'GetWitnessHash'
+-- compile check attempt 2: rc=0
+-- validation.cpp: /home/claude/btc/l4src/src/txmempool.h:27:10: fatal error: boost/multi_index/hashed_index.hpp: No such file or directory
+-- bitcoind.cpp: /home/claude/btc/l4src/src/clientversion.h:14:2: error: #error Client version information missing: version is not defined by bitcoin-build-config.h or in any ot
+-- init.cpp: /home/claude/btc/l4src/src/clientversion.h:14:2: error: #error Client version information missing: version is not defined by bitcoin-build-config.h or in any ot
+
+-- fresh binaries:
+source_rev_base=966233b12bf1ca7da45761495ed70c825d5e3270 (+ uncommitted CP8B changes, see CP8B-MANIFEST)
+c24dc5d7bcf61b3ea213a9168412e4a78873d7006642da5c1e4b6284e19a52bb  target/release/bqs-native
+86d5e1c802729c222cbc84fda850597119cbb7c8eb97ef6acbf6880822a4e050  target/release/libbqs_native.a
+100b8396593d3bf0a579ecb8ea89f6dd0856ddd7303526b82b8bbf20daff1114  Cargo.lock
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+rustc 1.97.0 (2d8144b78 2026-07-07)
+7613a19c96cb7ad4f5b96346c8ab183cbb7c7a0311f2fea65ba68300d6479be8  /home/claude/btc/build/cp8a/bqs_native_harness_cp8a
+2fe5059bc95f7368ed91e35e4f4e526b32a2236730f568742de7d1e225e99e0a  /home/claude/btc/build/cp8a/bqs_native_harness_cp6_relinked

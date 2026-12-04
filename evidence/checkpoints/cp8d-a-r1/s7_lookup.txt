@@ -1,0 +1,2 @@
+research/mathematics/SECURITY-DEFINITIONS-V0.7.md:41:| S7 | quantum attacker vs conventional ECDSA/Schnorr outputs (outside BQS; BQS protects nothing there) |
+research/mathematics/QSEC-QUALIFICATION-REPORT.md:14:| S7 | conventional ECDSA/Schnorr | Shor (polynomial) | — | — | — | — | OUT-OF-SCOPE (not protected by BQS) |

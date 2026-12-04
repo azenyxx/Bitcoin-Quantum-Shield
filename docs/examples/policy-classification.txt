@@ -1,0 +1,16 @@
+  [CRITICAL] EXPOSED_CLASSICAL_KEY 20b162c067a7d7001717bec363de04c198cd63c6030316feb0197536b8d0941f:0 — public key is in the locking script
+  [CRITICAL] EXPOSED_CLASSICAL_KEY 789324fc966095d43ea7ad6494cc63d42deaa57e138a25342fec021152d924c8:0 — public key with this HASH160 appears in revealed_pubkeys
+  [CRITICAL] EXPOSED_CLASSICAL_KEY 7818ba4cf8cf33f35cf8cd603638fc3d5c6a2ae6cd7c43da3fccbaf5fa7d4e2a:0 — CROSS_TYPE_REUSE: same key is exposed by a P2PK output in this dataset
+  [CRITICAL] EXPOSED_CLASSICAL_KEY 3e3a733ebc642d509e5fb74f2b8972d1a05c5b95a9e49c6133a713917899ec3a:0 — 2-of-3 multisig; 1 key(s) exposed
+  [CRITICAL] TAPROOT_OUTPUT_KEY_EXPOSED b8a60931a74de08af9e3bf4e674de4ddf5498e78d4cdfe9b7898439235511002:0 — output key exposed by construction
+  [REVIEW] UNKNOWN_SCRIPT_SEMANTICS bbab6856c94a074cffa8a9c0df7efbd179d85e465accae954552895568155cc5:0 — WitnessUnknown
+  [REVIEW] UNKNOWN_SCRIPT_SEMANTICS 8327c6f3dc4b1ca720cd8dfbfaada10d80374e83f2bac84857b6f9a4d210b307:0 — BqsNativeExperimental
+  [REVIEW] UNKNOWN_SCRIPT_SEMANTICS 1dac731ead2751a3acf9efed788160713430aa23ea67a5411dcd1eec3def7b94:0 — BqsNativeExperimental
+  [REVIEW] UNKNOWN_SCRIPT_SEMANTICS 1ce3500dcf99760afe883829deb1de635701effe705ae133c7709511e8aba0dc:0 — OpReturn
+  [REVIEW] UNKNOWN_SCRIPT_SEMANTICS 736c39278e020792d1e7bb08414694c6fa7edadcc577f82ae40c4ce044d71c6a:0 — Nonstandard
+  [CRITICAL] TAPROOT_OUTPUT_KEY_EXPOSED descriptor[1] — key exposed in output script by construction
+  [REVIEW] XPUB_OR_DERIVATION_NOT_ACCEPTED descriptor[2] — not processed (content not echoed)
+  limitation: A descriptor cannot prove that a key was never exposed elsewhere
+  limitation: Wallet metadata is not blockchain history
+  limitation: xpubs, derivation paths and private material are not accepted in CP7
+  limitation: Descriptor checksums are not verified

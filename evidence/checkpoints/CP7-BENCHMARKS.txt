@@ -1,0 +1,10 @@
+BQS-001 CP7 BENCHMARKS — bqs-shield bench (release, single thread, synthetic in-memory; offline fixture benchmark, not a blockchain scan)
+BENCH env: single thread, release, synthetic in-memory datasets; offline fixture benchmark (NOT a blockchain scan)
+BENCH n=   10 parse+validate_ms=0.03 classify_ms=0.000 scan(classify+evidence+risk)_ms=0.03 evidence+risk_est_ms=0.03 plan_ms=0.04 json_ms=0.02 report_bytes=13921 deterministic=true plan=8 in / 3434 WU (p2tr=2)
+BENCH n=  100 parse+validate_ms=0.17 classify_ms=0.000 scan(classify+evidence+risk)_ms=0.29 evidence+risk_est_ms=0.29 plan_ms=0.43 json_ms=0.11 report_bytes=126395 deterministic=true plan=72 in / 31374 WU (p2tr=14)
+BENCH n= 1000 parse+validate_ms=1.68 classify_ms=0.003 scan(classify+evidence+risk)_ms=2.36 evidence+risk_est_ms=2.35 plan_ms=4.79 json_ms=1.10 report_bytes=1252614 deterministic=true plan=715 in / 310055 WU (p2tr=143)
+BENCH n=10000 parse+validate_ms=18.28 classify_ms=0.081 scan(classify+evidence+risk)_ms=35.43 evidence+risk_est_ms=35.35 plan_ms=68.16 json_ms=12.29 report_bytes=12513768 deterministic=true plan=7144 in / 3096356 WU (p2tr=1429)
+BENCH historical_retrieval: NOT APPLICABLE (offline fixtures only; no chain/RPC retrieval implemented)
+BENCH VmHWM:    67752 kB
+Mix per 7 UTXOs: P2PKH,P2WPKH,P2TR,P2SH(single),P2WSH(2-of-3),P2PK,witness-v2; 1/7 keys revealed; plan @5 sat/vB.
+Note: plans at n>=1000 exceed 400,000 WU standard weight (warning emitted; not split).

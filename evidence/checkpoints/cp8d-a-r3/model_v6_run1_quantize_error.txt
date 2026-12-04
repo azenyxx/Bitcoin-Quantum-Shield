@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/claude/BQS/research/mathematics/bqs_qsec_models_v6.py", line 79, in <module>
+    if __name__ == "__main__": sys.exit(main(*sys.argv[1:5]))
+                                        ~~~~^^^^^^^^^^^^^^^^
+  File "/home/claude/BQS/research/mathematics/bqs_qsec_models_v6.py", line 31, in main
+    r = V5.fors_certified(q); ex = export_interval(r["log2_bound_lo"], r["log2_bound_hi"])
+                                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/BQS/research/mathematics/bqs_qsec_models_v6.py", line 20, in export_interval
+    out_lo, out_hi = lo.quantize(qz, rounding=ROUND_FLOOR), hi.quantize(qz, rounding=ROUND_CEILING)
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+decimal.InvalidOperation: [<class 'decimal.InvalidOperation'>]

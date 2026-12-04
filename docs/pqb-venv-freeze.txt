@@ -1,0 +1,2 @@
+coincurve==21.0.0
+-e git+https://github.com/fireblocks-labs/pqb.git@e99da3d2ed5d7e248bfdadb6f935ca837214572d#egg=pqbitcoin&subdirectory=pqb

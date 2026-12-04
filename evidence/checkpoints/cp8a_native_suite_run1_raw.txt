@@ -1,0 +1,41 @@
+BUILD synthetic fixtures signed in 21.4 s
+PASS B01 cached==uncached BQSAM v2 bytes (input 0) len=138 sha256=1da671d3bbe2b8fa
+PASS B01 cached==uncached BQSAM v2 bytes (input 1) len=138 sha256=8c19994d11aac981
+PASS B02 valid authorization accepted (2 inputs, shared ctx) 
+PASS B03a modified amount rejected 
+PASS B03b modified recipient rejected 
+PASS B04a modified spent amount (other input) rejected 
+PASS B04b modified spent amount (own input) rejected 
+PASS B05 cross-input replay rejected 
+PASS B06a reference profile forbidden in Bqs320Only mode REF256-valid
+PASS B06b reference profile accepted in Research256And320 mode REF256-valid
+FAIL B06c all CP6 IN jobs: shared-context verdict == historical Rust verdict (incl. cross-profile replay cases) 22 jobs, mismatches ["H320-tx2-first-input-still-ok"]
+PASS B07 stale context rejected (ctx A, wtxid of tx B) 
+PASS B08 context isolation (distinct commitments; own ctx valid) 
+PASS B09a missing spent output -> context creation fails closed 
+PASS B09b surplus spent output -> fails closed 
+PASS C01 no mutable global hook / static mut in Native validation path 
+PASS C02a garbage witness on native input rejected (no fallback) 
+PASS C02b unsupported consensus modes rejected 
+PASS C02c invalid v3 program length rejected 
+PASS C03 parallel verification deterministic (8 threads x 32 verdicts, rotated order) bad index verdict=15
+PASS C04 FFI handle shared read-only across 4 threads during its lifetime, then destroyed rc=0 sums=[0, 0, 0, 0]
+PASS C05 failure path: out=NULL, no live context leaked rc=-3 live 5->5
+PASS C06 malformed buffers/arguments rejected within FFI contract 9 create cases; null wtxid=-1 idx16=1/105 stale=-8 live=5
+PASS C07 operation counts k=16: shared ctx parse=1 spent_parse=1 txctx=1 sigv=16; legacy per-input parse=16 txctx=16 
+   ctx: tx_parse=1 tx_parse_bytes=479242 tx_serialize=0 txctx_hash_320=1 sig_verify=16 ctx_create=1 ctx_destroy=1 spent_parse=1
+   legacy: tx_parse=16 tx_parse_bytes=7667872 tx_serialize=0 txctx_hash_320=16 sig_verify=16 ctx_create=0 ctx_destroy=0 spent_parse=16
+BENCH env: release, single thread unless stated; SLH-DSA-SHA2-256s via RustCrypto slh-dsa 0.1.0 (unaudited); synthetic txs; Rust-side path (Core-side measured by the C++ harness)
+BENCH k= 1 tx_bytes=30022 spent_bytes=58 legacy_total_ms=0.79 [parse=1 txctx=1 sigv=1 parse_bytes=30022] ctx_cold_median_ms=0.019 ctx_total_ms=0.89 per_input_ms=0.868 [parse=1 txctx=1 sigv=1 parse_bytes=30022] invalid_sig_ms=0.778 valid=true invalid_rejected=true
+BENCH k= 2 tx_bytes=59970 spent_bytes=112 legacy_total_ms=1.51 [parse=2 txctx=2 sigv=2 parse_bytes=119940] ctx_cold_median_ms=0.038 ctx_total_ms=1.59 per_input_ms=0.775 [parse=1 txctx=1 sigv=2 parse_bytes=59970] invalid_sig_ms=0.746 valid=true invalid_rejected=true
+BENCH k= 4 tx_bytes=119866 spent_bytes=220 legacy_total_ms=3.20 [parse=4 txctx=4 sigv=4 parse_bytes=479464] ctx_cold_median_ms=0.084 ctx_total_ms=3.19 per_input_ms=0.777 [parse=1 txctx=1 sigv=4 parse_bytes=119866] invalid_sig_ms=0.788 valid=true invalid_rejected=true
+BENCH k= 8 tx_bytes=239658 spent_bytes=436 legacy_total_ms=6.49 [parse=8 txctx=8 sigv=8 parse_bytes=1917264] ctx_cold_median_ms=0.166 ctx_total_ms=6.28 per_input_ms=0.764 [parse=1 txctx=1 sigv=8 parse_bytes=239658] invalid_sig_ms=0.846 valid=true invalid_rejected=true
+BENCH k=16 tx_bytes=479242 spent_bytes=868 legacy_total_ms=13.47 [parse=16 txctx=16 sigv=16 parse_bytes=7667872] ctx_cold_median_ms=0.311 ctx_total_ms=12.59 per_input_ms=0.767 [parse=1 txctx=1 sigv=16 parse_bytes=479242] invalid_sig_ms=0.748 valid=true invalid_rejected=true
+BENCH proof_depth=32 verdict_code=0 ms=0.816
+BENCH proof_depth=33 verdict_code=10 ms=0.000
+BENCH malformed_control_block verdict_code=8 ms=0.0002
+BENCH mixed_good native_input_code=0 ms=0.755 (conventional input validated by Core interpreter, see harness)
+BENCH mixed_bad_conventional native_input_code=0 ms=0.803 (conventional input validated by Core interpreter, see harness)
+BENCH VmHWM:     8920 kB
+EXPORT /home/claude/btc/build/cp8a/jobs8a.txt cp6_in_jobs=28 kinds=["IN", "TX"]
+SUMMARY pass=23 fail=1

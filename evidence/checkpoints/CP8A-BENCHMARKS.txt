@@ -1,0 +1,23 @@
+BQS-001 CP8A BENCHMARKS (2 vCPU VM; release; synthetic; HEURISTIC timings)
+Rust path:
+BENCH env: release, single thread unless stated; SLH-DSA-SHA2-256s via RustCrypto slh-dsa 0.1.0 (unaudited); synthetic txs; Rust-side path (Core-side measured by the C++ harness)
+BENCH k= 1 tx_bytes=30022 spent_bytes=58 legacy_total_ms=0.81 [parse=1 txctx=1 sigv=1 parse_bytes=30022] ctx_cold_median_ms=0.019 ctx_total_ms=0.79 per_input_ms=0.768 [parse=1 txctx=1 sigv=1 parse_bytes=30022] invalid_sig_ms=0.737 valid=true invalid_rejected=true
+BENCH k= 2 tx_bytes=59970 spent_bytes=112 legacy_total_ms=1.46 [parse=2 txctx=2 sigv=2 parse_bytes=119940] ctx_cold_median_ms=0.035 ctx_total_ms=1.54 per_input_ms=0.752 [parse=1 txctx=1 sigv=2 parse_bytes=59970] invalid_sig_ms=0.726 valid=true invalid_rejected=true
+BENCH k= 4 tx_bytes=119866 spent_bytes=220 legacy_total_ms=3.11 [parse=4 txctx=4 sigv=4 parse_bytes=479464] ctx_cold_median_ms=0.069 ctx_total_ms=3.09 per_input_ms=0.754 [parse=1 txctx=1 sigv=4 parse_bytes=119866] invalid_sig_ms=0.715 valid=true invalid_rejected=true
+BENCH k= 8 tx_bytes=239658 spent_bytes=436 legacy_total_ms=6.36 [parse=8 txctx=8 sigv=8 parse_bytes=1917264] ctx_cold_median_ms=0.156 ctx_total_ms=6.28 per_input_ms=0.766 [parse=1 txctx=1 sigv=8 parse_bytes=239658] invalid_sig_ms=0.766 valid=true invalid_rejected=true
+BENCH k=16 tx_bytes=479242 spent_bytes=868 legacy_total_ms=12.95 [parse=16 txctx=16 sigv=16 parse_bytes=7667872] ctx_cold_median_ms=0.308 ctx_total_ms=12.30 per_input_ms=0.750 [parse=1 txctx=1 sigv=16 parse_bytes=479242] invalid_sig_ms=0.792 valid=true invalid_rejected=true
+BENCH proof_depth=32 verdict_code=0 ms=0.689
+BENCH proof_depth=33 verdict_code=10 ms=0.000
+BENCH malformed_control_block verdict_code=8 ms=0.0001
+BENCH mixed_good native_input_code=0 ms=0.793 (conventional input validated by Core interpreter, see harness)
+BENCH mixed_bad_conventional native_input_code=0 ms=0.818 (conventional input validated by Core interpreter, see harness)
+BENCH VmHWM:     8856 kB
+   ctx: tx_parse=1 tx_parse_bytes=479242 tx_serialize=0 txctx_hash_320=1 sig_verify=16 ctx_create=1 ctx_destroy=1 spent_parse=1
+   legacy: tx_parse=16 tx_parse_bytes=7667872 tx_serialize=0 txctx_hash_320=16 sig_verify=16 ctx_create=0 ctx_destroy=0 spent_parse=16
+Core harness combined path (CheckTransaction + UTXO lookup + Init + 1 serialization + ctx + VerifyScript per input):
+SCALE:k1 verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=1 core_ser=1 weight=30361 ms=0.656023
+SCALE:k2 verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=2 core_ser=1 weight=60432 ms=1.32255
+SCALE:k4 verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=4 core_ser=1 weight=120574 ms=3.10261
+SCALE:k8 verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=8 core_ser=1 weight=240858 ms=7.1834
+SCALE:k16 verdict=VALID expect=VALID ctx_create=1 rust_parse=1 txctx=1 sigv=16 core_ser=1 weight=481426 ms=11.0115
+RESOURCE VmHWM:	   13860 kB

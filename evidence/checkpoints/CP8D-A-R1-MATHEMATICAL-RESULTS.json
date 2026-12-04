@@ -1,0 +1,301 @@
+{
+ "version": "cp8d-a-r1-v4",
+ "checks": [
+  {
+   "name": "F-105 v3 defect reproduced (p=1/2, s=0.5000000000000001 -> EXACT_VERIFIED k=2)",
+   "ok": true,
+   "detail": "{'status': 'EXACT_VERIFIED', 'k': 2, 'achieved': 0.5000000000000002, 'log2_k': 1.0, 'note': 'smallest k: k < k0 excluded analytically, k0..k-1 evaluated below threshold'}"
+  },
+  {
+   "name": "F-105 v4: same input -> UNREACHABLE_PROVEN (exact rational success set {1/2})",
+   "ok": true,
+   "detail": "{'status': 'UNREACHABLE_PROVEN', 'k': None, 'achieved': None, 'log2_k': None, 'sup_success': 0.5, 'note': \"theta = pi*1/4; exact success set ['1/2'], all < threshold (exact rational comparison)\"}"
+  },
+  {
+   "name": "F-105 p=1, s=1/2 -> k=0 EXACT_ANALYTIC",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-105 p=1/4, s=0.9 -> k=1 EXACT_ANALYTIC (success exactly 1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-105 p=3/4, s=0.8 -> UNREACHABLE_PROVEN (success set {3/4, 0})",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-105 p=1/2, s=0.99 -> UNREACHABLE_PROVEN",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-105 threshold equal to a computed value -> NUMERICALLY_INCONCLUSIVE, never EXACT",
+   "ok": true,
+   "detail": "(6, 'NUMERICALLY_INCONCLUSIVE')"
+  },
+  {
+   "name": "F-105 sweep p=2^-3..2^-30 x 4 thresholds: all 112 certified (achieved - error >= s) or exact k=0 (p >= s)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "F-105 bounded search preserved: p=0.3, s=0.99, bound=1 -> NOT_FOUND_WITHIN_BOUNDS",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-105 p=0.3, s=0.99 agrees with v3 k and is certified",
+   "ok": true,
+   "detail": "{'status': 'EXACT_NUMERICAL_CERTIFIED', 'k': 9, 'achieved': 0.999690948040537, 'error_bound': 8.535860066352811e-14, 'log2_k': 3.169925001442312, 'note': 'achieved - error_bound >= success; all smaller k certified below threshold (assumption A-LIBM)'}"
+  },
+  {
+   "name": "H320 success-1/2 bit-identical to v3/v2 (158.6515 ... 138.6515)",
+   "ok": true,
+   "detail": "[158.6515, 153.6515, 148.6515, 143.6515, 138.6515]"
+  },
+  {
+   "name": "F-106 v3 defect reproduced: q_threshold(256, alpha=1e-320) = inf",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-106 v3 defect reproduced: num(10**400) raises OverflowError",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-106 v4 rejects alpha=1e-320 (subnormal) and alpha=1e-300 (domain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-106 v4 num(10**400) -> InvalidInput (deterministic)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-106 v4 rejects U=10**400, n=1e308, c=1e-320, success=5e-324",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-106 compose: v3 raises OverflowError on 10**400; v4 returns ERROR",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-106 compose: subnormal budget rejected; NaN still rejected; valid still COMPLETE",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-106 valid multi-user inputs reproduce v3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FORS q=1: bound equals exact value 2^-372",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FORS bound monotone non-decreasing in q",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FORS bound >= mean estimate at every q (high-probability bound is the conservative side)",
+   "ok": true,
+   "detail": "[('1', -372.0, -372.0), ('2^16', -336.13, -356.0), ('2^24', -327.0, -348.0), ('2^32', -319.92, -340.0), ('2^48', -297.92, -318.9), ('2^56', -281.08, -298.95), ('2^60', -267.59, -282.65), ('2^64', -250.15, -256.01)]"
+  },
+  {
+   "name": "Chernoff helper sanity: mu=2^40, tail 2^-130 needs m > mu",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SM-UD term (12q/2^128) at success 1/2: 2^123.415 queries (< 2^128) for U=1",
+   "ok": true,
+   "detail": "123.41503749927884"
+  },
+  {
+   "name": "composition INCOMPLETE (all four terms unbounded at a common budget)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "historical v3 rerun 38/38, byte-identical JSON+markdown (v2, v1 re-verified inside)",
+   "ok": true,
+   "detail": "{\"passed\": 38, \"total\": 38}"
+  }
+ ],
+ "h320_success_half_log2_iterations": {
+  "T=2^0": 158.65149612947232,
+  "T=2^10": 153.65149612947232,
+  "T=2^20": 148.65149612947232,
+  "T=2^30": 143.65149612947232,
+  "T=2^40": 138.65149612947232
+ },
+ "fors_conditional": {
+  "1": {
+   "q_log2": 0.0,
+   "max_occupancy_bound_G": 2,
+   "failure_prob_log2": -128,
+   "log2_success_bound": -372.0,
+   "grover_log2_iterations_from_bound": 184.65149612947232,
+   "dominant_gamma": 1,
+   "dominant_gamma_count_bound": 1,
+   "log2_p_mean_v2": -372.0,
+   "transcript_bytes_log2": 14.862637357558794,
+   "revealed_leaf_records_log2": 4.459431618637297,
+   "revealed_leaf_bytes_log2": 9.459431618637296,
+   "status": "CONDITIONAL (random-oracle uniform selection; negative association A-NA; covering attack only; not a security guarantee)"
+  },
+  "2^16": {
+   "q_log2": 16.0,
+   "max_occupancy_bound_G": 4,
+   "failure_prob_log2": -128,
+   "log2_success_bound": -336.1306306643025,
+   "grover_log2_iterations_from_bound": 166.71681146162356,
+   "dominant_gamma": 3,
+   "dominant_gamma_count_bound": 2,
+   "log2_p_mean_v2": -355.99999998925847,
+   "transcript_bytes_log2": 30.862637357558793,
+   "revealed_leaf_records_log2": 20.459431618637296,
+   "revealed_leaf_bytes_log2": 25.459431618637296,
+   "status": "CONDITIONAL (random-oracle uniform selection; negative association A-NA; covering attack only; not a security guarantee)"
+  },
+  "2^24": {
+   "q_log2": 24.0,
+   "max_occupancy_bound_G": 5,
+   "failure_prob_log2": -128,
+   "log2_success_bound": -326.99871228247025,
+   "grover_log2_iterations_from_bound": 162.15085227070745,
+   "dominant_gamma": 4,
+   "dominant_gamma_count_bound": 2,
+   "log2_p_mean_v2": -347.99999725012856,
+   "transcript_bytes_log2": 38.862637357558796,
+   "revealed_leaf_records_log2": 28.459431618637296,
+   "revealed_leaf_bytes_log2": 33.459431618637296,
+   "status": "CONDITIONAL (random-oracle uniform selection; negative association A-NA; covering attack only; not a security guarantee)"
+  },
+  "2^32": {
+   "q_log2": 32.0,
+   "max_occupancy_bound_G": 6,
+   "failure_prob_log2": -128,
+   "log2_success_bound": -319.9175615911648,
+   "grover_log2_iterations_from_bound": 158.61027692505473,
+   "dominant_gamma": 5,
+   "dominant_gamma_count_bound": 2,
+   "log2_p_mean_v2": -339.9992962034866,
+   "transcript_bytes_log2": 46.862637357558796,
+   "revealed_leaf_records_log2": 36.459431618637296,
+   "revealed_leaf_bytes_log2": 41.459431618637296,
+   "status": "CONDITIONAL (random-oracle uniform selection; negative association A-NA; covering attack only; not a security guarantee)"
+  },
+  "2^48": {
+   "q_log2": 48.0,
+   "max_occupancy_bound_G": 11,
+   "failure_prob_log2": -128,
+   "log2_success_bound": -297.91728935503585,
+   "grover_log2_iterations_from_bound": 147.61014080699024,
+   "dominant_gamma": 10,
+   "dominant_gamma_count_bound": 2,
+   "log2_p_mean_v2": -318.90421428729945,
+   "transcript_bytes_log2": 62.862637357558796,
+   "revealed_leaf_records_log2": 52.459431618637296,
+   "revealed_leaf_bytes_log2": 57.459431618637296,
+   "status": "CONDITIONAL (random-oracle uniform selection; negative association A-NA; covering attack only; not a security guarantee)"
+  },
+  "2^56": {
+   "q_log2": 56.0,
+   "max_occupancy_bound_G": 18,
+   "failure_prob_log2": -128,
+   "log2_success_bound": -281.0754655463744,
+   "grover_log2_iterations_from_bound": 139.18922890265952,
+   "dominant_gamma": 17,
+   "dominant_gamma_count_bound": 2,
+   "log2_p_mean_v2": -298.94951302737263,
+   "transcript_bytes_log2": 70.8626373575588,
+   "revealed_leaf_records_log2": 60.459431618637296,
+   "revealed_leaf_bytes_log2": 65.4594316186373,
+   "status": "CONDITIONAL (random-oracle uniform selection; negative association A-NA; covering attack only; not a security guarantee)"
+  },
+  "2^60": {
+   "q_log2": 60.0,
+   "max_occupancy_bound_G": 27,
+   "failure_prob_log2": -128,
+   "log2_success_bound": -267.59004469996864,
+   "grover_log2_iterations_from_bound": 132.44651847945664,
+   "dominant_gamma": 26,
+   "dominant_gamma_count_bound": 2,
+   "log2_p_mean_v2": -282.6493272339683,
+   "transcript_bytes_log2": 74.8626373575588,
+   "revealed_leaf_records_log2": 64.4594316186373,
+   "revealed_leaf_bytes_log2": 69.4594316186373,
+   "status": "CONDITIONAL (random-oracle uniform selection; negative association A-NA; covering attack only; not a security guarantee)"
+  },
+  "2^64": {
+   "q_log2": 64.0,
+   "max_occupancy_bound_G": 46,
+   "failure_prob_log2": -128,
+   "log2_success_bound": -250.1523613374843,
+   "grover_log2_iterations_from_bound": 123.72767679821447,
+   "dominant_gamma": 45,
+   "dominant_gamma_count_bound": 2,
+   "log2_p_mean_v2": -256.00752170004876,
+   "transcript_bytes_log2": 78.8626373575588,
+   "revealed_leaf_records_log2": 68.4594316186373,
+   "revealed_leaf_bytes_log2": 73.4594316186373,
+   "status": "CONDITIONAL (random-oracle uniform selection; negative association A-NA; covering attack only; not a security guarantee)"
+  }
+ },
+ "reduction_sm_ud_thresholds_CONDITIONAL": {
+  "single term c=12": {
+   "U=2^0": 123.41503749927884,
+   "U=2^10": 113.41503749927884,
+   "U=2^20": 103.41503749927884,
+   "U=2^30": 93.41503749927884,
+   "U=2^40": 83.41503749927884
+  },
+  "x w=16 (HK22 Thm 3) c=192": {
+   "U=2^0": 119.41503749927884,
+   "U=2^10": 109.41503749927884,
+   "U=2^20": 99.41503749927884,
+   "U=2^30": 89.41503749927884,
+   "U=2^40": 79.41503749927884
+  },
+  "x (w-2)=14 (EasyCrypt) c=168": {
+   "U=2^0": 119.60768257722124,
+   "U=2^10": 109.60768257722124,
+   "U=2^20": 99.60768257722124,
+   "U=2^30": 89.60768257722124,
+   "U=2^40": 79.60768257722124
+  }
+ },
+ "multi_user_illustrative_quadratic_HYPOTHETICAL": {
+  "U=2^0": 127.5,
+  "U=2^10": 122.5,
+  "U=2^20": 117.5,
+  "U=2^30": 112.5,
+  "U=2^40": 107.5
+ },
+ "composition_S1": {
+  "status": "INCOMPLETE",
+  "missing": [],
+  "unknown": [
+   "BINDING",
+   "COMMITMENT",
+   "OTHER",
+   "SIGNATURE"
+  ],
+  "log2_adv_total": null
+ },
+ "summary": {
+  "passed": 26,
+  "total": 26
+ }
+}

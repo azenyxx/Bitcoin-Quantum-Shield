@@ -1,0 +1,28 @@
+BQS-001 CP8B TEST RESULTS (all runs gated on a successful current-revision build; see CP8B-BUILD-LOG fresh binaries)
+
+Level 4 node tests (lifecycle, negatives, guard, reorg/restart, cache): NOT EXECUTED - node not built (BLOCKED).
+
+CP8B Rust F-71/F-72 suite (fresh binary): SUMMARY pass=10 fail=0
+  PASS F71-01 bound verification accepts both correctly identified inputs 
+  PASS F71-02 consensus-mode mismatch rejected 
+  PASS F71-03 spent value mismatch rejected 
+  PASS F71-04 spent scriptPubKey mismatch rejected 
+  PASS F72-01 wrong input association (input-0 spent output presented for index 1) rejected 
+  PASS F71-05 negative spent value rejected 
+  PASS F71-06 foreign/stale wtxid rejected 
+  PASS F71-07 input index out of range rejected 
+  PASS F71-08 v2 FFI contract (valid 0, null spk -1, spk>10000 -2, mode mismatch 1/108) rc=0 ok=0 null=-1 big=-2 mode=1/108
+  PASS F71-09 binding adds no per-input whole-context hashing (parse=1 txctx=1 sigv=2) [1, 59970, 0, 1, 2, 1, 0, 1]
+  (run 1 in the earlier work call on a fresh build: SUMMARY pass=10 fail=0)
+
+Historical regression (fresh binaries):
+  CP5 suite (4 ACVP groups / 56 vectors): SUMMARY pass=118 fail=0 ; vectors byte-identical
+  CP6 Rust suite6: SUMMARY pass=64 fail=0
+  CP6 fixtures: byte-identical
+  CP8A Rust suite: SUMMARY pass=24 fail=0 ; CP8A signed jobs byte-identical
+  CP8A Core harness (rebuilt): SUMMARY total=84 pass=84
+  CP6 Core harness (relinked): SUMMARY total=37 match=37
+  Shield: test result: ok. 36 passed; 0 failed; 0  ; Shield source diff: 0 lines
+  Overlapping scopes, not independent security proofs.
+
+Compile verification: patched interpreter.h/.cpp attempt1 FAILED (CMutableTransaction::GetWitnessHash) -> fixed -> attempt2 rc=0; validation/bitcoind/init not compilable without Boost/configure.

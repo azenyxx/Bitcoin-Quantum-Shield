@@ -1,0 +1,8 @@
+.venv/
+third_party/pqb/
+__pycache__/
+*.pyc
+evidence/checkpoints/.*
+*.tar.gz
+evidence/checkpoints/CP2-ARCHIVE.sha256
+target/

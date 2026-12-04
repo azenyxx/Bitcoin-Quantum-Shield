@@ -1,0 +1,26 @@
+BQS-001 CP8D-B TEST RESULTS (fresh workspace build exit=0; cp8d-b/fresh_binaries.txt)
+
+ACTIVE Shield release command: cargo test --release -p bqs-shield -> exit=0
+  test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+  test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+  run 1 (first execution after the edits) also exited 0: active_tests_run1_raw.txt
+
+HISTORICAL CP7 suite (archival file crates/bqs-shield/historical/cp7_tests.rs, sha256 03aa800073a2b0b7..., byte-identical to the original tests/cp7.rs):
+  executed from a temporary registered copy (removed afterwards): exit=101, test result: FAILED. 35 passed; 1 failed; 0 ignored; 0 measu. c03 = documented F-60 behaviour change (P2WSH change without witnessScript).
+
+Shield defect reproduction (v0.2 baseline sha256 10cd5222369baaab... vs v0.3):
+s17_p2sh_16of16_over_520           plan         | v0.2 rc=0 PLAN weight=443
+                                                | v0.3 rc=4 ERROR INVALID_DESTINATION UNSPENDABLE (consensus): P2SH redeemScript exceeds the 520-b
+s18_p2wsh_uncompressed_key         plan         | v0.2 rc=0 PLAN weight=487
+                                                | v0.3 rc=4 ERROR INVALID_DESTINATION UNSUPPORTED_DESTINATION_POLICY (relay policy WITNESS_PUBKEYT
+s19_bare_multisig_key_reuse        scan         | v0.2 rc=0 risks=UNSUPPORTED,CONDITIONAL source=synthetic-cp8c
+                                                | v0.3 rc=0 risks=UNSUPPORTED,CRITICAL source=declared source (sha256:b488ad304096cd59
+s20_source_privacy                 scan         | v0.2 rc=0 risks=CONDITIONAL source=SECRETSYNTH-private-note [ECHOES INPUT]
+                                                | v0.3 rc=0 risks=CONDITIONAL source=declared source (sha256:23fc5c06d2ae18c2
+s21_unrecognized_revealed_script   policy-check | v0.2 rc=0 findings=EXPOSED_CLASSICAL_KEY
+                                                | v0.3 rc=0 findings=POSSIBLE_KEY_IN_UNRECOGNIZED_SCRIPT
+
+Mathematical models: v2 {"passed": 19, "total": 19} (MODEL-OUTPUT-V2.md); v1 historical outputs reproduced byte-identically and left unmodified.
+
+Native regression (fresh build; Native diff 0 lines): CP5 SUMMARY pass=118 fail=0 (incl. 56 ACVP) | CP6 SUMMARY pass=64 fail=0 | CP6 fixtures identical=yes | CP8A SUMMARY pass=24 fail=0, jobs identical=yes | CP8B SUMMARY pass=10 fail=0
+Not executed: C++ Core harnesses, Bitcoin Core node (prohibited).

@@ -1,0 +1,248 @@
+{
+ "version": "cp8d-a-r3-v6",
+ "checks": [
+  {
+   "name": "F-121 complete Decimal export round-trips exactly and lower <= upper for all 8 q",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-121 v5 truncated UPPER strings are outward (>= full upper) and match the full value prefix: certified v5 upper bounds preserved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F-121 v5 truncated LOWER strings that moved inward identified (7: ['2^16', '2^24', '2^32', '2^48', '2^56', '2^60', '2^64'])",
+   "ok": true,
+   "detail": "['2^16', '2^24', '2^32', '2^48', '2^56', '2^60', '2^64']"
+  },
+  {
+   "name": "F-121 malformed intervals rejected (lo>hi, NaN, +inf, non-Decimal)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A1 opening T=1: 158.6515 iterations; c_max(1/2) = 2^63; T=2^40: c_max = 2^23",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "entropy: single target s_min(1/2) = 258.697; common domain T=2^40 -> 298.697; 256-bit master at T=2^40 -> 106.65 iterations",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A1 budget: all terms unknown -> INCOMPLETE; illustrative 4 x 2^-3 sums to exactly 2^-1 (boundary, not below)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "historical v5 rerun 19/19 byte-identical JSON+markdown (v4..v1 re-verified inside)",
+   "ok": true,
+   "detail": "{\"passed\": 19, \"total\": 19}\nq=1     G=  "
+  }
+ ],
+ "F121_fors_intervals": {
+  "1": {
+   "lower_full": "-372",
+   "upper_full": "-372",
+   "lower_outward": "-372.000000000000000000000000000000",
+   "upper_outward": "-372.000000000000000000000000000000",
+   "v5_truncated_lower": "-372",
+   "v5_truncated_upper": "-372",
+   "v5_lower_truncation_inward": false
+  },
+  "2^16": {
+   "lower_full": "-336.13063066430247666049356977319129629826995794534075954002028518854064210621148",
+   "upper_full": "-336.13063066430247666049356977319129629826995794534075954002028518854064210621146",
+   "lower_outward": "-336.130630664302476660493569773192",
+   "upper_outward": "-336.130630664302476660493569773191",
+   "v5_truncated_lower": "-336.1306306643024766604",
+   "v5_truncated_upper": "-336.1306306643024766604",
+   "v5_lower_truncation_inward": true
+  },
+  "2^24": {
+   "lower_full": "-326.99871228247023203749566698977853993712495794288832877384108693145626667266211",
+   "upper_full": "-326.99871228247023203749566698977853993712495794288832877384108693145626667266210",
+   "lower_outward": "-326.998712282470232037495666989779",
+   "upper_outward": "-326.998712282470232037495666989778",
+   "v5_truncated_lower": "-326.9987122824702320374",
+   "v5_truncated_upper": "-326.9987122824702320374",
+   "v5_lower_truncation_inward": true
+  },
+  "2^32": {
+   "lower_full": "-319.91756159116483985432012742067882855761408180887386734223573761722288326316889",
+   "upper_full": "-319.91756159116483985432012742067882855761408180887386734223573761722288326316887",
+   "lower_outward": "-319.917561591164839854320127420679",
+   "upper_outward": "-319.917561591164839854320127420678",
+   "v5_truncated_lower": "-319.9175615911648398543",
+   "v5_truncated_upper": "-319.9175615911648398543",
+   "v5_lower_truncation_inward": true
+  },
+  "2^48": {
+   "lower_full": "-297.91728935503148340226477545795788116640224600332905983621237415856908217063868",
+   "upper_full": "-297.91728935503148340226477545795788116640224600332905983621237415856908217063866",
+   "lower_outward": "-297.917289355031483402264775457958",
+   "upper_outward": "-297.917289355031483402264775457957",
+   "v5_truncated_lower": "-297.9172893550314834022",
+   "v5_truncated_upper": "-297.9172893550314834022",
+   "v5_lower_truncation_inward": true
+  },
+  "2^56": {
+   "lower_full": "-281.07546552841265673439406852764143654101869212410646257567940096227459934426081",
+   "upper_full": "-281.07546552841265673439406852764143654101869212410646257567940096227459934426079",
+   "lower_outward": "-281.075465528412656734394068527642",
+   "upper_outward": "-281.075465528412656734394068527641",
+   "v5_truncated_lower": "-281.0754655284126567343",
+   "v5_truncated_upper": "-281.0754655284126567343",
+   "v5_lower_truncation_inward": true
+  },
+  "2^60": {
+   "lower_full": "-267.59004244000726314071620079856633218333004779112258427355394115446799245229366",
+   "upper_full": "-267.59004244000726314071620079856633218333004779112258427355394115446799245229364",
+   "lower_outward": "-267.590042440007263140716200798567",
+   "upper_outward": "-267.590042440007263140716200798566",
+   "v5_truncated_lower": "-267.5900424400072631407",
+   "v5_truncated_upper": "-267.5900424400072631407",
+   "v5_lower_truncation_inward": true
+  },
+  "2^64": {
+   "lower_full": "-249.44242583414105527677626317952104078423578643098857423934152825481376502383228",
+   "upper_full": "-249.44242583414105527677626317952104078423578643098857423934152825481376502383227",
+   "lower_outward": "-249.442425834141055276776263179522",
+   "upper_outward": "-249.442425834141055276776263179521",
+   "v5_truncated_lower": "-249.4424258341410552767",
+   "v5_truncated_upper": "-249.4424258341410552767",
+   "v5_lower_truncation_inward": true
+  }
+ },
+ "F121_v5_lower_truncation_inward": [
+  "2^16",
+  "2^24",
+  "2^32",
+  "2^48",
+  "2^56",
+  "2^60",
+  "2^64"
+ ],
+ "A1_opening": {
+  "T=2^0": {
+   "nominal": 160.0,
+   "grover_iterations_success_half": 158.65149612947232,
+   "log2_c_max_beta_half": 63.0,
+   "log2_c_max_beta_eighth": 61.0
+  },
+  "T=2^10": {
+   "nominal": 155.0,
+   "grover_iterations_success_half": 153.65149612947232,
+   "log2_c_max_beta_half": 53.0,
+   "log2_c_max_beta_eighth": 51.0
+  },
+  "T=2^20": {
+   "nominal": 150.0,
+   "grover_iterations_success_half": 148.65149612947232,
+   "log2_c_max_beta_half": 43.0,
+   "log2_c_max_beta_eighth": 41.0
+  },
+  "T=2^30": {
+   "nominal": 145.0,
+   "grover_iterations_success_half": 143.65149612947232,
+   "log2_c_max_beta_half": 33.0,
+   "log2_c_max_beta_eighth": 31.0
+  },
+  "T=2^40": {
+   "nominal": 140.0,
+   "grover_iterations_success_half": 138.65149612947232,
+   "log2_c_max_beta_half": 23.0,
+   "log2_c_max_beta_eighth": 21.0
+  }
+ },
+ "seed_search_iterations_success_half": {
+  "s=256": {
+   "T=2^0": 126.65149612947232,
+   "T=2^10": 121.65149612947232,
+   "T=2^20": 116.65149612947232,
+   "T=2^30": 111.65149612947232,
+   "T=2^40": 106.65149612947232
+  },
+  "s=259": {
+   "T=2^0": 128.15149612947232,
+   "T=2^10": 123.15149612947232,
+   "T=2^20": 118.15149612947232,
+   "T=2^30": 113.15149612947232,
+   "T=2^40": 108.15149612947232
+  },
+  "s=288": {
+   "T=2^0": 142.65149612947232,
+   "T=2^10": 137.65149612947232,
+   "T=2^20": 132.65149612947232,
+   "T=2^30": 127.65149612947232,
+   "T=2^40": 122.65149612947232
+  },
+  "s=320": {
+   "T=2^0": 158.65149612947232,
+   "T=2^10": 153.65149612947232,
+   "T=2^20": 148.65149612947232,
+   "T=2^30": 143.65149612947232,
+   "T=2^40": 138.65149612947232
+  },
+  "s=384": {
+   "T=2^0": 190.65149612947232,
+   "T=2^10": 185.65149612947232,
+   "T=2^20": 180.65149612947232,
+   "T=2^30": 175.65149612947232,
+   "T=2^40": 170.65149612947232
+  },
+  "s=512": {
+   "T=2^0": 254.65149612947232,
+   "T=2^10": 249.65149612947232,
+   "T=2^20": 244.65149612947232,
+   "T=2^30": 239.65149612947232,
+   "T=2^40": 234.65149612947232
+  }
+ },
+ "seed_min_entropy_required": {
+  "T=2^0": {
+   "success_half": 258.69700774105536,
+   "success_eighth": 260.93692566953473
+  },
+  "T=2^10": {
+   "success_half": 268.69700774105536,
+   "success_eighth": 270.93692566953473
+  },
+  "T=2^20": {
+   "success_half": 278.69700774105536,
+   "success_eighth": 280.93692566953473
+  },
+  "T=2^30": {
+   "success_half": 288.69700774105536,
+   "success_eighth": 290.93692566953473
+  },
+  "T=2^40": {
+   "success_half": 298.69700774105536,
+   "success_eighth": 300.93692566953473
+  }
+ },
+ "A1_budget_status": {
+  "status": "INCOMPLETE",
+  "missing": [],
+  "unknown": [
+   "KEY",
+   "LEAKAGE",
+   "OPENING",
+   "OTHER"
+  ],
+  "log2_adv_total": null
+ },
+ "A1_budget_illustrative_all_one_eighth": {
+  "status": "COMPLETE",
+  "log2_adv_total": -1.0,
+  "zero_probability": false,
+  "budget_log2": 128.0,
+  "budget_unit": "quantum_queries"
+ },
+ "summary": {
+  "passed": 8,
+  "total": 8
+ }
+}
