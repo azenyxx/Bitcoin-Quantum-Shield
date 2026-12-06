@@ -1,0 +1,8 @@
+# BQS core implementation language statistics.
+# Auxiliary mathematical models and publication tooling
+# remain public but are excluded from language statistics.
+
+analysis/**/*.py -linguist-detectable
+reference/python/**/*.py -linguist-detectable
+docs/**/*.py -linguist-detectable
+scripts/release/**/*.py -linguist-detectable
