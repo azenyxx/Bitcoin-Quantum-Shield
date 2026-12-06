@@ -88,4 +88,4 @@ pqb/src/pqb/_research/_vendor/test_framework/ is copied verbatim from Bitcoin Co
 ## 4. Other
 - **Rust crates (79 in Cargo.lock):** not redistributed. Licenses are listed in [docs/release/DEPENDENCY-INVENTORY.md](release/DEPENDENCY-INVENTORY.md).
 - **FIPS 204/205 and the cited papers:** referenced by citation only.
-- **[docs/report/](report/):** supplied by the Owner's supervisor package. It is BQS material covered by the [Owner attestation](public/OWNER-ATTESTATION-B2.md).
+- **[docs/report/](https://github.com/azenyxx/Bitcoin-Quantum-Shield/tree/f5dfa7a77b8917d72b873947d343516db4eb9e94/docs/report):** supplied by the Owner's supervisor package. It is BQS material covered by the [Owner attestation](public/OWNER-ATTESTATION-B2.md).

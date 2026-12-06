@@ -1,5 +1,7 @@
 # V0.2 extended public research snapshot — through CP4E
 
+*Historical path note: original snapshot commands and evidence references use the layout at [R1](https://github.com/azenyxx/Bitcoin-Quantum-Shield/tree/f5dfa7a77b8917d72b873947d343516db4eb9e94); see [current layout and reproduction](../../REPOSITORY-LAYOUT.md).*
+
 This snapshot overlays the previously reviewed H320 publication package and the complete CP4A–CP4E delta files on public main `526a477436e6c1b8caa73888b52addb43e4aa320`. It includes the complete tracked research source as of the pre-CP4 baseline and all delivered CP4 artifacts. CP5 is not included: no result has been delivered. The existing V0.1 sections, license, notices and Support section are preserved. No private Git history, cumulative archive, historical bytecode, credentials, or build caches belong in the public tree. This is not a release tag or a deployed consensus implementation.
 
 ## Interpretation and corrections

@@ -1,4 +1,6 @@
 # Reproduce BQS CP1+CP2
+
+*Historical path note: original snapshot commands and evidence references use the layout at [R1](https://github.com/azenyxx/Bitcoin-Quantum-Shield/tree/f5dfa7a77b8917d72b873947d343516db4eb9e94); see [current layout and reproduction](REPOSITORY-LAYOUT.md).*
 Pins:
 - fireblocks-labs/pqb `e99da3d2ed5d7e248bfdadb6f935ca837214572d`
 - bitcoin/bitcoin tag v32.1 `f0de87f040621468b956f01f526a43a010310501` (verify-tag fanquake CFB16E21C950F67FA95E558F2EEB9F5CC09526C1)

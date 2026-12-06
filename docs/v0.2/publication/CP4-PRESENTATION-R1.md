@@ -1,5 +1,7 @@
 # BQS V0.2 CP4 — Presentation revision R1
 
+*Historical path note: original snapshot commands and evidence references use the layout at [R1](https://github.com/azenyxx/Bitcoin-Quantum-Shield/tree/f5dfa7a77b8917d72b873947d343516db4eb9e94); see [current layout and reproduction](../../REPOSITORY-LAYOUT.md).*
+
 Presentation-only update. No cryptographic source, mathematical models, checkpoint evidence, numerical outputs, proof status, security assumptions, or research conclusions are changed. The original Support section is unchanged.
 
 The root README replaces rejected math macros with conventional notation, splits the aligned display into separate equations, and centers tables and figures with HTML alignment. The V0.2 technical report uses the same new figure variants. The original six V0.2 SVGs and their generators remain in `docs/v0.2/figures/` as historical artifacts; the readable presentation versions and their generator are in `docs/v0.2/figures/polished/`. The V0.1 charts remain untouched.

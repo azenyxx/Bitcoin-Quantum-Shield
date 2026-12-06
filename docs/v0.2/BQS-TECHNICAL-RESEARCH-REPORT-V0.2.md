@@ -1,5 +1,7 @@
 # Bitcoin Quantum Shield (BQS) — Technical Research Report V0.2
 
+*Historical path note: original snapshot commands and evidence references use the layout at [R1](https://github.com/azenyxx/Bitcoin-Quantum-Shield/tree/f5dfa7a77b8917d72b873947d343516db4eb9e94); see [current layout and reproduction](../REPOSITORY-LAYOUT.md).*
+
 **H320 research milestone · Cyberdyne Systems · December 2026 · EXPERIMENTAL RESEARCH — NOT FOR REAL FUNDS**
 
 > **Restricted A1-R: conditional analytical qualification.**
