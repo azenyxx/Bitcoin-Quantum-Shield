@@ -7,14 +7,21 @@
 > Machine-checked BQS cryptographic proofs: **0**. Validator acceptance does not constitute mathematical proof.
 
 ## Evidence classes used in this report
-| Class | Meaning in this report |
-|---|---|
-| Conditional analytical result | A paper proof, candidate pending independent review, valid only under the stated assumptions (for example random-oracle SHA-2 or A-SEED-IND) |
-| Numerical verification | Exact rational or conservatively enclosed evaluation of an analytical bound (V7, CP2E, CP3A scripts). It does not establish the theorem itself |
-| Empirical implementation test | Rust/Python tests of the experimental harness. Never a proof |
-| Formal proof obligation | A registry entry in the Formal Verification Architecture, with canonical status unchanged by V0.2 |
-| Machine-checked proof | **None.** No BQS cryptographic proof is machine-checked |
-| Production security assurance | **None.** BQS is research-only. There is no qualified seed source, no consensus deployment and no post-disclosure qualification |
+<div align="center">
+<table align="center">
+  <thead>
+    <tr><th align="center">Class</th><th align="center">Meaning in this report</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="left">Conditional analytical result</td><td align="left">A paper proof, candidate pending independent review, valid only under the stated assumptions (for example random-oracle SHA-2 or A-SEED-IND)</td></tr>
+    <tr><td align="left">Numerical verification</td><td align="left">Exact rational or conservatively enclosed evaluation of an analytical bound (V7, CP2E, CP3A scripts). It does not establish the theorem itself</td></tr>
+    <tr><td align="left">Empirical implementation test</td><td align="left">Rust/Python tests of the experimental harness. Never a proof</td></tr>
+    <tr><td align="left">Formal proof obligation</td><td align="left">A registry entry in the Formal Verification Architecture, with canonical status unchanged by V0.2</td></tr>
+    <tr><td align="left">Machine-checked proof</td><td align="left"><strong>None.</strong> No BQS cryptographic proof is machine-checked</td></tr>
+    <tr><td align="left">Production security assurance</td><td align="left"><strong>None.</strong> BQS is research-only. There is no qualified seed source, no consensus deployment and no post-disclosure qualification</td></tr>
+  </tbody>
+</table>
+</div>
 
 ## 1. Abstract
 V0.2 studies the commitment layer of BQS Native 320 (H320, a 320-bit truncation of domain-separated SHA-512) in the quantum random-oracle model (QROM).
@@ -83,11 +90,18 @@ The verifier's ≤ 33 queries are included, and any path topology with m ≤ 32 
 
 **Sufficient worst-case leaf min-entropy for the ⅛ budget:**
 
-| Leaves | Required s |
-|---|---|
-| L = 1 | 262 |
-| L = 2^40 | 302 |
-| L = 2^72 | 334 |
+<div align="center">
+<table align="center">
+  <thead>
+    <tr><th align="center">Leaves</th><th align="center">Required s</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="left">L = 1</td><td align="left">262</td></tr>
+    <tr><td align="left">L = 2^40</td><td align="left">302</td></tr>
+    <tr><td align="left">L = 2^72</td><td align="left">334</td></tr>
+  </tbody>
+</table>
+</div>
 
 ## 6. Domain-separation analysis (CP2D)
 - **DS1.** A uniform SHA-512 decomposes exactly into independent leaf and branch oracles, a 192-bit tail and the remainder.
@@ -122,13 +136,20 @@ Pred_avg(leaf | R) ≤ ((C+2)(2C+3)(3C+4))^{1/4}/2^384.
 
 **Pr[Win] ≤ ε_domain + ε_duplicate + ε_collision + (√ε_ref + 2Q′√π_avg)²**
 
-| Term | Value | Game hop |
-|---|---|---|
-| ε_domain | K·(2^-128 + 2^-136 + 2^-144) | Key-generation domain-overlap coupling |
-| ε_duplicate | L(L−1)/2^257 | Accidental duplicate PK.seed coupling (without-replacement sampling) |
-| ε_collision | N(N−1)/(2M) | Honest node-label collision coupling |
-| ε_ref | T·(Q′√(10/M) + 1/√M)², Q′ = Q + 34 | Fixed-target-set preimage |
-| π_avg | ≤ L·Pred_avg + 2B/M² | Averaged programmed-input predictability |
+<div align="center">
+<table align="center">
+  <thead>
+    <tr><th align="center">Term</th><th align="center">Value</th><th align="center">Game hop</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="left">ε_domain</td><td align="left">K·(2^-128 + 2^-136 + 2^-144)</td><td align="left">Key-generation domain-overlap coupling</td></tr>
+    <tr><td align="left">ε_duplicate</td><td align="left">L(L−1)/2^257</td><td align="left">Accidental duplicate PK.seed coupling (without-replacement sampling)</td></tr>
+    <tr><td align="left">ε_collision</td><td align="left">N(N−1)/(2M)</td><td align="left">Honest node-label collision coupling</td></tr>
+    <tr><td align="left">ε_ref</td><td align="left">T·(Q′√(10/M) + 1/√M)², Q′ = Q + 34</td><td align="left">Fixed-target-set preimage</td></tr>
+    <tr><td align="left">π_avg</td><td align="left">≤ L·Pred_avg + 2B/M²</td><td align="left">Averaged programmed-input predictability</td></tr>
+  </tbody>
+</table>
+</div>
 
 - Each penalty is paid exactly once, at a distinct game hop.
 - Q is one total budget over SHA-256 and SHA-512. Charging all of it to SHA-512 overcounts conservatively.
@@ -143,19 +164,32 @@ Pred_avg(leaf | R) ≤ ((C+2)(2C+3)(3C+4))^{1/4}/2^384.
 - **107/107 checks** pass.
 - Maximum values:
 
-  | C | Maximum (display) |
-  |---|---|
-  | Actual C | ≈ 5.97624543 × 10^-7 |
-  | C ≤ 2^20 | ≈ 5.98654574 × 10^-7 |
+  <div align="center">
+  <table align="center">
+    <thead><tr><th>C</th><th>Maximum (display)</th></tr></thead>
+    <tbody>
+      <tr><td>Actual C</td><td align="right">≈ 5.97624543 × 10^-7</td></tr>
+      <tr><td>C ≤ 2^20</td><td align="right">≈ 5.98654574 × 10^-7</td></tr>
+    </tbody>
+  </table>
+  </div>
 
 - CP3A certifies **≤ 6 × 10^-7** exactly.
 - The limiting term everywhere is ε_ref.
 
 **Display versus acceptance.** Displayed logarithms are for reading only; acceptance never uses them. See Figures 1–3.
 
-![Figure 1](figures/fig1-integrated-h320-bound.svg)
-![Figure 2](figures/fig2-leaf-entropy-thresholds.svg)
-![Figure 3](figures/fig3-certified-entropy-vs-threshold.svg)
+<p align="center">
+  <img src="figures/polished/fig1-integrated-h320-bound.svg" alt="Figure 1" width="820">
+</p>
+
+<p align="center">
+  <img src="figures/polished/fig2-leaf-entropy-thresholds.svg" alt="Figure 2" width="820">
+</p>
+
+<p align="center">
+  <img src="figures/polished/fig3-certified-entropy-vs-threshold.svg" alt="Figure 3" width="820">
+</p>
 
 **Units.** Entropy bits (−log2 Pred_avg), the 320-bit commitment width, 128-bit quantum-query security and physical attack cost are **distinct quantities**.
 
@@ -192,19 +226,28 @@ Pred_avg(leaf | R) ≤ ((C+2)(2C+3)(3C+4))^{1/4}/2^384.
 - key reuse and shared subtrees (T2-DUP);
 - an ambiguity in the canonical key-indexing text.
 
-![Figure 4](figures/fig4-lifecycle-qualification-matrix.svg)
+<p align="center">
+  <img src="figures/polished/fig4-lifecycle-qualification-matrix.svg" alt="Figure 4" width="820">
+</p>
 
 ## 11. Formal Verification Architecture V0.2-R1 (FV-001, FV-001-R1)
 **Validators.** The standard-library validators are in `research/formal-verification/v0.2/` and `v0.2-r1/`. The historical `tools/fvmap.py` and the V0.1 registries are unchanged.
 
-| Feature | Detail |
-|---|---|
-| Strict JSON | Duplicate keys and NaN rejected |
-| Evidence | Allowlisted types, SHA-256 digests, repository-confined paths with symlinks resolved |
-| Registries | All three V0.1 registries pinned (27 obligations, 14 assumptions, 12 TCB components) |
-| Historical records | Immutable without amendment authorization; legacy exemptions only for byte-equal historical evidence |
-| Trust policy | Operator-supplied, outside the repository, pinned |
-| Commands | No command execution |
+<div align="center">
+<table align="center">
+  <thead>
+    <tr><th align="center">Feature</th><th align="center">Detail</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="left">Strict JSON</td><td align="left">Duplicate keys and NaN rejected</td></tr>
+    <tr><td align="left">Evidence</td><td align="left">Allowlisted types, SHA-256 digests, repository-confined paths with symlinks resolved</td></tr>
+    <tr><td align="left">Registries</td><td align="left">All three V0.1 registries pinned (27 obligations, 14 assumptions, 12 TCB components)</td></tr>
+    <tr><td align="left">Historical records</td><td align="left">Immutable without amendment authorization; legacy exemptions only for byte-equal historical evidence</td></tr>
+    <tr><td align="left">Trust policy</td><td align="left">Operator-supplied, outside the repository, pinned</td></tr>
+    <tr><td align="left">Commands</td><td align="left">No command execution</td></tr>
+  </tbody>
+</table>
+</div>
 
 **Proof Context Digest (`bqs-fv-proof-context/v1`).** It binds:
 - the statement, experiment, target status and bound direction;
@@ -219,14 +262,23 @@ Pred_avg(leaf | R) ≤ ((C+2)(2C+3)(3C+4))^{1/4}/2^384.
 
 **Regression results.**
 
-| Suite | Result |
-|---|---|
-| FV-001 | 87/87 |
-| FV-001-R1 | 74/74 |
+<div align="center">
+<table align="center">
+  <thead>
+    <tr><th align="center">Suite</th><th align="center">Result</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="left">FV-001</td><td align="left">87/87</td></tr>
+    <tr><td align="left">FV-001-R1</td><td align="left">74/74</td></tr>
+  </tbody>
+</table>
+</div>
 
 **Verification Map V0.2-R1 preview.** `research/formal-verification/v0.2-r1/preview/` keeps the canonical statuses, shows the CP2F/CP3A dispositions as **proposals only**, and reports 0 machine-checked proofs.
 
-![Figure 5](figures/fig5-fv-architecture-pcd.svg)
+<p align="center">
+  <img src="figures/polished/fig5-fv-architecture-pcd.svg" alt="Figure 5" width="820">
+</p>
 
 ## 12. Reproducibility
 See [REPRODUCTION-GUIDE-V0.2.md](REPRODUCTION-GUIDE-V0.2.md). All Python runs with `-B` (no bytecode).
