@@ -1,0 +1,800 @@
+{
+ "obligations": [
+  {
+   "acceptance_criteria": [
+    "Reviewer confirms the experiment, units and composition rules are unambiguous"
+   ],
+   "assumptions": [
+    "A-QUERY-MODEL"
+   ],
+   "bound_direction": "n/a (definition)",
+   "depends_on": [],
+   "evidence": [
+    {
+     "note": "",
+     "ref": "research/v0.2/BQS-SECURITY-OBJECTIVE-V0.2.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "all",
+   "id": "PO-OBJ-001",
+   "remaining_gaps": [
+    "Independent review of the definitions"
+   ],
+   "statement": "BQS-UNAUTH-SPEND experiments, QSEC-50 and the acceptance condition Adv_BQS(2^128) < 1/2 are specified consistently (units, thresholds, composition).",
+   "status": "SPECIFIED",
+   "tcb": [],
+   "title": "Security objective"
+  },
+  {
+   "acceptance_criteria": [
+    "Hash-pinned source; statement transcribed verbatim with definitions of k, q, M"
+   ],
+   "assumptions": [
+    "A-RO-SHA512",
+    "A-TRUNC",
+    "A-QUERY-MODEL"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [],
+   "evidence": [
+    {
+     "note": "read via web reader in V0.2-CP1 (text extract, not hash-pinned); also supervisor-verified (CP8E F-123)",
+     "ref": "arXiv:2010.11658 Thm 5.7, 5.17, Ex. 5.18",
+     "type": "literature"
+    }
+   ],
+   "experiment": "Fixed-target preimage, uniform random function, empty initial database",
+   "id": "PO-H320-001",
+   "remaining_gaps": [
+    "Source not hash-pinned",
+    "Applies only to a target fixed independently of H; not the BQS honest-commitment experiment"
+   ],
+   "statement": "For H: X -> Y uniformly random, |Y| = M = 2^320, a fixed target independent of H, and a k-parallel q-round algorithm: Pr[output x with H(x) = target] <= (q*sqrt(10k/M) + 1/sqrt(M))^2 (CFHL Thm 5.7, Thm 5.17, Example 5.18).",
+   "status": "CITED-THEOREM",
+   "tcb": [],
+   "title": "Fixed-target QROM preimage bound"
+  },
+  {
+   "acceptance_criteria": [
+    "Written proof checked by an independent reviewer against the full CFHL text"
+   ],
+   "assumptions": [
+    "A-RO-SHA512",
+    "A-TRUNC",
+    "A-QUERY-MODEL"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [
+    "PO-H320-001"
+   ],
+   "evidence": [
+    {
+     "note": "derivation sketch; recognizability conditions and the final additive term not yet verified",
+     "ref": "research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "Fixed-set preimage, uniform random function",
+   "id": "PO-H320-002",
+   "remaining_gaps": [
+    "Verify the strong-recognizability conditions of Thm 5.17 for L_x",
+    "Verify the additive term (Thm 5.7 output-check term with l = 1)"
+   ],
+   "statement": "Candidate: applying Thm 5.17 with 1-local properties L_x = {D : D(x) in S}, |S| = T, fixed independently of H, gives Pr <= (q*sqrt(10kT/M) + sqrt(T/M))^2.",
+   "status": "CANDIDATE",
+   "tcb": [],
+   "title": "Fixed target set of size T"
+  },
+  {
+   "acceptance_criteria": [
+    "Complete proof with explicit delta(q, s); delta(2^128, s) evaluated for the specified s"
+   ],
+   "assumptions": [
+    "A-RO-SHA512",
+    "A-TRUNC",
+    "A-ENT",
+    "A-NO-ADVICE",
+    "A-QUERY-MODEL"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [
+    "PO-H320-001"
+   ],
+   "evidence": [
+    {
+     "note": "",
+     "ref": "research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "Honest single-leaf commitment (A1, depth 0)",
+   "id": "PO-H320-003",
+   "remaining_gaps": [
+    "The target depends on H through a hidden classical query; CFHL starts from an empty database and fixed relation",
+    "Need a compressed-oracle analysis with an initial honest database entry, or an O2H/reprogramming argument with explicit constants"
+   ],
+   "statement": "For x with H_inf(x | public) >= s, independent of H, and target y = H(x): Pr[A outputs x' with H(x') = y] <= eps_fixed(q, M) + delta(q, s), with explicit delta.",
+   "status": "OPEN",
+   "tcb": [],
+   "title": "Hidden-input single-level transfer"
+  },
+  {
+   "acceptance_criteria": [
+    "Proof with explicit dependence on d; evaluated at d = 32"
+   ],
+   "assumptions": [
+    "A-RO-SHA512",
+    "A-TRUNC",
+    "A-HONEST-TREE",
+    "A-ENT"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [
+    "PO-H320-003"
+   ],
+   "evidence": [
+    {
+     "note": "",
+     "ref": "research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "Honest multi-leaf commitment (A1)",
+   "id": "PO-H320-004",
+   "remaining_gaps": [
+    "Intermediate node values are oracle outputs, so hidden-input entropy propagates through the oracle; need an inductive or database argument with explicit per-level loss"
+   ],
+   "statement": "Extend PO-H320-003 to roots computed through d <= 32 levels of tagged branch hashing over hidden honest leaves and siblings.",
+   "status": "OPEN",
+   "tcb": [],
+   "title": "Dependent multi-level Merkle roots"
+  },
+  {
+   "acceptance_criteria": [
+    "Explicit bound at q = 2^128, T = 2^40"
+   ],
+   "assumptions": [
+    "A-RO-SHA512",
+    "A-TRUNC",
+    "A-HONEST-TREE",
+    "A-ENT"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [
+    "PO-H320-002",
+    "PO-H320-004"
+   ],
+   "evidence": [
+    {
+     "note": "",
+     "ref": "research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A1 with T targets",
+   "id": "PO-H320-005",
+   "remaining_gaps": [
+    "Targets are dependent on H and on each other only through independent hidden inputs; need a joint argument rather than a union bound, or an accepted union-bound loss"
+   ],
+   "statement": "Combine PO-H320-002 and PO-H320-004 for T <= 2^40 honest roots (any-target).",
+   "status": "OPEN",
+   "tcb": [],
+   "title": "Multi-target hidden-input roots"
+  },
+  {
+   "acceptance_criteria": [
+    "Reviewed proof; failure term included in the A1 budget"
+   ],
+   "assumptions": [
+    "A-RO-SHA512",
+    "A-ENT"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [],
+   "evidence": [
+    {
+     "note": "",
+     "ref": "research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "All profiles",
+   "id": "PO-H320-006",
+   "remaining_gaps": [
+    "Formal statement that prefix-disjoint subdomains of one random oracle are independent random oracles (standard in the ROM/QROM, to be cited or proven)",
+    "Confirm exact SLH-DSA SHA-512 input layouts against FIPS 205 text"
+   ],
+   "statement": "Candidate: H320 inputs start with a length byte and tag (0x0f 'BQS-320/leaf/v1', 0x11 'BQS-320/branch/v1'), txctx with 0x10 'BQS-320/txctx/v1'; SLH-DSA SHA-512 calls start with PK.seed. Honest computations share an oracle input class only if a PK.seed begins with one of these prefixes: probability <= 3 * 2^-128 per key (each prefix is >= 16 bytes).",
+   "status": "CANDIDATE",
+   "tcb": [],
+   "title": "Domain separation of H320 from other SHA-512 uses"
+  },
+  {
+   "acceptance_criteria": [
+    "Reviewed proof mapping every accepting witness to an event"
+   ],
+   "assumptions": [
+    "A-HONEST-TREE",
+    "A-SPEC-CONFORMANT"
+   ],
+   "bound_direction": "event inclusion",
+   "depends_on": [],
+   "evidence": [
+    {
+     "note": "",
+     "ref": "research/mathematics/A1-SECURITY-GAME-V0.1.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A1 primary game",
+   "id": "PO-A1-001",
+   "remaining_gaps": [
+    "Not yet a quantitative reduction (F-124)",
+    "Not independently reviewed"
+   ],
+   "statement": "In the primary A1 game, a win implies E_OPEN or E_KEY or E_LEAK or E_OTHER (qualitative).",
+   "status": "CANDIDATE",
+   "tcb": [],
+   "title": "A1 exhaustive event lemma"
+  },
+  {
+   "acceptance_criteria": [
+    "Bound in oracle-query units with an explicit entropy requirement"
+   ],
+   "assumptions": [
+    "A-ENT",
+    "A-RO-SHA512",
+    "A-RO-SHA256",
+    "A-QUERY-MODEL"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [],
+   "evidence": [
+    {
+     "note": "idealized search only",
+     "ref": "research/mathematics/KEY-ENTROPY-ANALYSIS-V0.1.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A1",
+   "id": "PO-KEY-001",
+   "remaining_gaps": [
+    "Grover iterations are not hash-oracle queries (F-126)",
+    "No qualified entropy source (F-116/F-125)"
+   ],
+   "statement": "Bound Pr[E_KEY] at 2^128 queries given H_inf(SK.seed, PK.seed | public) and the reversible key-generation cost per candidate.",
+   "status": "OPEN",
+   "tcb": [],
+   "title": "Seed-search / key recovery bound"
+  },
+  {
+   "acceptance_criteria": [
+    "Leakage model specified and term bounded or explicitly accepted by the Owner"
+   ],
+   "assumptions": [
+    "A-SPEC-CONFORMANT"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [],
+   "evidence": [
+    {
+     "note": "policy only",
+     "ref": "research/mathematics/PQ-KEY-LIFECYCLE-POLICY-V0.2.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A1",
+   "id": "PO-LEAK-001",
+   "remaining_gaps": [
+    "Operational; no mathematical bound possible without a leakage model"
+   ],
+   "statement": "Bound Pr[E_LEAK] under a specified lifecycle and operational model.",
+   "status": "OPEN",
+   "tcb": [],
+   "title": "Leakage term"
+  },
+  {
+   "acceptance_criteria": [
+    "Every term bounded in the same units; sum strictly below 1/2"
+   ],
+   "assumptions": [
+    "A-RO-SHA512",
+    "A-ENT",
+    "A-HONEST-TREE",
+    "A-SPEC-CONFORMANT"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [
+    "PO-A1-001",
+    "PO-H320-005",
+    "PO-H320-006",
+    "PO-KEY-001",
+    "PO-LEAK-001",
+    "PO-IMPL-001"
+   ],
+   "evidence": [
+    {
+     "note": "",
+     "ref": "research/mathematics/A1-COMPOSITION-SECURITY.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A1",
+   "id": "PO-A1-002",
+   "remaining_gaps": [
+    "All component terms open"
+   ],
+   "statement": "Adv_A1(2^128) <= Pr[E_OPEN] + Pr[E_KEY] + Pr[E_LEAK] + Pr[E_OTHER] + domain-separation failure < 1/2.",
+   "status": "OPEN",
+   "tcb": [],
+   "title": "Quantitative A1 bound"
+  },
+  {
+   "acceptance_criteria": [
+    "Proof or accepted conjecture with explicit bound"
+   ],
+   "assumptions": [
+    "A-RO-SHA512"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [],
+   "evidence": [
+    {
+     "note": "conjectured per HK22 Table 1",
+     "ref": "research/mathematics/SLH-DSA-THEOREM-MAPPING.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "SLH-DSA EUF-CMA",
+   "id": "PO-SIG-002",
+   "remaining_gaps": [
+    "Conjectured"
+   ],
+   "statement": "Interleaved target subset resilience of SHA-512 MGF1 H_msg with a quantitative quantum bound.",
+   "status": "OPEN",
+   "tcb": [],
+   "title": "ITSR of H_msg"
+  },
+  {
+   "acceptance_criteria": [
+    "Proof or accepted conjecture with explicit bound"
+   ],
+   "assumptions": [
+    "A-RO-SHA256"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [],
+   "evidence": [
+    {
+     "note": "conjectured per HK22 Table 1",
+     "ref": "research/mathematics/SLH-DSA-THEOREM-MAPPING.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "SLH-DSA EUF-CMA",
+   "id": "PO-SIG-003",
+   "remaining_gaps": [
+    "Conjectured"
+   ],
+   "statement": "Decisional second-preimage resistance of SHA-256 F.",
+   "status": "OPEN",
+   "tcb": [],
+   "title": "SM-DSPR of F"
+  },
+  {
+   "acceptance_criteria": [
+    "Accepted assumption statement with rationale, or proof in an idealized model"
+   ],
+   "assumptions": [
+    "A-TH-SHA2"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [],
+   "evidence": [
+    {
+     "note": "",
+     "ref": "research/mathematics/HISTORICAL-CRYPTANALYSIS-REVIEW-V0.2.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "SLH-DSA EUF-CMA",
+   "id": "PO-SIG-004",
+   "remaining_gaps": [
+    "Assumption; SHA-256 residual in F/PRF open"
+   ],
+   "statement": "SHA-256 (F, PRF) and SHA-512 (H, T, H_msg, PRF_msg) satisfy the properties required by the SPHINCS+ reductions.",
+   "status": "OPEN",
+   "tcb": [],
+   "title": "SHA-2 instantiation of tweakable-hash properties"
+  },
+  {
+   "acceptance_criteria": [
+    "Reproducible EasyCrypt run (for MACHINE-CHECKED)"
+   ],
+   "assumptions": [
+    "A-PRF",
+    "A-ITSR",
+    "A-DSPR"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [],
+   "evidence": [
+    {
+     "note": "machine-checked by the authors; NOT re-executed by BQS",
+     "ref": "ePrint 2024/910; github.com/MM45/FV-SPHINCSPLUS-EC @ a28e4c53",
+     "type": "literature"
+    }
+   ],
+   "experiment": "Classical EUF-CMA",
+   "id": "PO-SIG-005",
+   "remaining_gaps": [
+    "Classical adversaries only",
+    "Not re-executed by BQS",
+    "Abstract tweakable hashes"
+   ],
+   "statement": "EUF-CMA of SPHINCS+ reduces (classically) to PRF, ITSR, DSPR, TCR, UD, PRE properties (EasyCrypt Theorem 4).",
+   "status": "CITED-THEOREM",
+   "tcb": [],
+   "title": "Classical machine-checked SPHINCS+ reduction (2024/910)"
+  },
+  {
+   "acceptance_criteria": [
+    "Bound with Adv(2^128) inside the profile budget"
+   ],
+   "assumptions": [
+    "A-RO-SHA512",
+    "A-RO-SHA256",
+    "A-CLASSICAL-SIGN",
+    "A-TH-SHA2"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [
+    "PO-SIG-002",
+    "PO-SIG-003",
+    "PO-SIG-004",
+    "PO-SIG-005"
+   ],
+   "evidence": [
+    {
+     "note": "isolated SM-UD term reaches 1/2 at 2^119.415 (negative evidence for this reduction path)",
+     "ref": "research/mathematics/SLH-DSA-THEOREM-MAPPING.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A2-A4",
+   "id": "PO-SIG-001",
+   "remaining_gaps": [
+    "No known reduction path reaches the target; quantum lifting open"
+   ],
+   "statement": "Adv^EUF-CMA_SLH-DSA(2^128 quantum queries, q_s signatures) fits the A2-A4 budget.",
+   "status": "OPEN",
+   "tcb": [],
+   "title": "SLH-DSA-SHA2-256s quantum EUF-CMA within budget"
+  },
+  {
+   "acceptance_criteria": [
+    "Already met for the numerical statement"
+   ],
+   "assumptions": [
+    "A-RO-SHA512",
+    "A-PRF",
+    "A-NA"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [],
+   "evidence": [
+    {
+     "note": "outward-rounded Decimal intervals; reproduced in CP8E",
+     "ref": "research/mathematics/bqs_qsec_models_v5.py; bqs_qsec_models_v6.py",
+     "type": "model-run"
+    }
+   ],
+   "experiment": "Covering attack on FORS (A3)",
+   "id": "PO-FORS-001",
+   "remaining_gaps": [
+    "Covering attack only; not full SLH-DSA security",
+    "Model assumptions (ROM, negative association)"
+   ],
+   "statement": "For all but 2^-128 of histories, conditional covering probability <= 2^-336.13063 (q = 2^16) and <= 2^-249.44242 (q = 2^64).",
+   "status": "CERTIFIED-NUMERIC",
+   "tcb": [],
+   "title": "Conditional FORS covering bound (numerics)"
+  },
+  {
+   "acceptance_criteria": [
+    "Reviewed or machine-checked injectivity proof over the serializer specification"
+   ],
+   "assumptions": [],
+   "bound_direction": "injectivity (deterministic)",
+   "depends_on": [],
+   "evidence": [
+    {
+     "note": "F-95 paper argument",
+     "ref": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER.md",
+     "type": "document"
+    },
+    {
+     "note": "empirical only",
+     "ref": "crates/bqs-native (CP5/CP6/CP8A suites)",
+     "type": "test"
+    }
+   ],
+   "experiment": "A2-A4 binding",
+   "id": "PO-BIND-001",
+   "remaining_gaps": [
+    "Paper argument not independently reviewed or machine-checked"
+   ],
+   "statement": "The BQSAM v2 serialization of bound fields is injective (distinct bound-field tuples give distinct byte strings).",
+   "status": "CANDIDATE",
+   "tcb": [
+    "T-SER"
+   ],
+   "title": "Canonical bound-field serialization injective"
+  },
+  {
+   "acceptance_criteria": [
+    "Cited bound with constants evaluated at 2^128"
+   ],
+   "assumptions": [
+    "A-RO-SHA512"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [
+    "PO-BIND-001"
+   ],
+   "evidence": [
+    {
+     "note": "",
+     "ref": "research/mathematics/MESSAGE-BOUND-AUTHORIZATION-ANALYSIS.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A2-A4 binding",
+   "id": "PO-BIND-002",
+   "remaining_gaps": [
+    "Quantum collision bound not retrieved with constants"
+   ],
+   "statement": "Finding two distinct canonical serializations with equal SHA-512 txctx is bounded at 2^128 quantum queries.",
+   "status": "OPEN",
+   "tcb": [],
+   "title": "txctx collision resistance"
+  },
+  {
+   "acceptance_criteria": [
+    "Specified BQSAM v3 domain binding (separate authorization required)"
+   ],
+   "assumptions": [],
+   "bound_direction": "n/a",
+   "depends_on": [],
+   "evidence": [
+    {
+     "note": "F-104: future BQSAM v3",
+     "ref": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.5.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "Cross-domain replay",
+   "id": "PO-BIND-003",
+   "remaining_gaps": [
+    "BQSAM v2 has no chain domain"
+   ],
+   "statement": "Authorization messages are bound to an explicit chain / consensus domain.",
+   "status": "OPEN",
+   "tcb": [],
+   "title": "Chain-domain binding"
+  },
+  {
+   "acceptance_criteria": [
+    "Formal specification plus verified or exhaustively bounded checking of parsing and verification paths"
+   ],
+   "assumptions": [
+    "A-SPEC-CONFORMANT"
+   ],
+   "bound_direction": "n/a",
+   "depends_on": [],
+   "evidence": [
+    {
+     "note": "CP5 118 (56 ACVP), CP6 64, CP8A 24, CP8B 10",
+     "ref": "evidence/checkpoints/CP8E-TEST-RESULTS.txt",
+     "type": "test"
+    }
+   ],
+   "experiment": "All",
+   "id": "PO-IMPL-001",
+   "remaining_gaps": [
+    "Tests are not proofs; no formal specification of the verifier"
+   ],
+   "statement": "The Rust L2 verifier accepts exactly the witnesses permitted by the specification.",
+   "status": "EMPIRICAL",
+   "tcb": [
+    "T-RUST-NATIVE",
+    "T-PRIM-SLHDSA",
+    "T-PRIM-SHA2"
+   ],
+   "title": "Rust verifier conformance"
+  },
+  {
+   "acceptance_criteria": [
+    "Verified ownership/lifetime argument plus node-level tests"
+   ],
+   "assumptions": [
+    "A-SPEC-CONFORMANT"
+   ],
+   "bound_direction": "n/a",
+   "depends_on": [],
+   "evidence": [
+    {
+     "note": "historical isolated harness",
+     "ref": "evidence/checkpoints/CP8A-REPORT.md",
+     "type": "test"
+    }
+   ],
+   "experiment": "All (node)",
+   "id": "PO-IMPL-002",
+   "remaining_gaps": [
+    "Isolated harness only; not re-run in CP8E"
+   ],
+   "statement": "C ABI context handles are bound to one transaction and used read-only.",
+   "status": "EMPIRICAL",
+   "tcb": [
+    "T-FFI",
+    "T-CPP-INTERP"
+   ],
+   "title": "FFI / context identity"
+  },
+  {
+   "acceptance_criteria": [
+    "L4 acceptance gates 1-7"
+   ],
+   "assumptions": [
+    "A-SPEC-CONFORMANT"
+   ],
+   "bound_direction": "n/a",
+   "depends_on": [
+    "PO-IMPL-001",
+    "PO-IMPL-002"
+   ],
+   "evidence": [
+    {
+     "note": "",
+     "ref": "docs/release/LEVEL4-RECOVERY-HANDOFF.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "All (node)",
+   "id": "PO-IMPL-003",
+   "remaining_gaps": [
+    "No node built or executed"
+   ],
+   "statement": "BQS rules execute correctly inside a real node (mempool, blocks, caches, reorg, restart).",
+   "status": "BLOCKED",
+   "tcb": [
+    "T-CORE-VALIDATION"
+   ],
+   "title": "Level 4 node integration"
+  },
+  {
+   "acceptance_criteria": [
+    "All dependencies closed; sum < 1/2"
+   ],
+   "assumptions": [
+    "A-CLASSICAL-SIGN"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [
+    "PO-SIG-001",
+    "PO-BIND-001",
+    "PO-BIND-002",
+    "PO-IMPL-001"
+   ],
+   "evidence": [
+    {
+     "note": "",
+     "ref": "research/mathematics/NATIVE320-EXPOSURE-STAGE-SECURITY.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A2",
+   "id": "PO-A2-001",
+   "remaining_gaps": [
+    "Depends on PO-SIG-001"
+   ],
+   "statement": "Adv_A2(2^128) < 1/2.",
+   "status": "OPEN",
+   "tcb": [],
+   "title": "A2 post-disclosure authorization"
+  },
+  {
+   "acceptance_criteria": [
+    "All dependencies closed"
+   ],
+   "assumptions": [
+    "A-CLASSICAL-SIGN"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [
+    "PO-A2-001",
+    "PO-FORS-001"
+   ],
+   "evidence": [
+    {
+     "note": "",
+     "ref": "research/mathematics/NATIVE320-EXPOSURE-STAGE-SECURITY.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A3",
+   "id": "PO-A3-001",
+   "remaining_gaps": [
+    "Inherits A2"
+   ],
+   "statement": "Adv_A3(2^128) < 1/2 under q_s signatures per key.",
+   "status": "OPEN",
+   "tcb": [],
+   "title": "A3 repeated signing"
+  },
+  {
+   "acceptance_criteria": [
+    "All dependencies closed"
+   ],
+   "assumptions": [
+    "A-CLASSICAL-SIGN"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [
+    "PO-A2-001"
+   ],
+   "evidence": [
+    {
+     "note": "",
+     "ref": "research/mathematics/NATIVE320-EXPOSURE-STAGE-SECURITY.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A4",
+   "id": "PO-A4-001",
+   "remaining_gaps": [
+    "Inherits A2; reuse prohibited by policy"
+   ],
+   "statement": "Adv_A4(2^128) < 1/2 under specified reuse.",
+   "status": "OPEN",
+   "tcb": [],
+   "title": "A4 key/root reuse"
+  },
+  {
+   "acceptance_criteria": [
+    "All dependencies closed with consistent units"
+   ],
+   "assumptions": [
+    "A-SPEC-CONFORMANT"
+   ],
+   "bound_direction": "upper bound on adversary success probability",
+   "depends_on": [
+    "PO-OBJ-001",
+    "PO-A1-002",
+    "PO-A2-001",
+    "PO-A3-001",
+    "PO-A4-001",
+    "PO-IMPL-003"
+   ],
+   "evidence": [
+    {
+     "note": "",
+     "ref": "research/formal-verification/SECURITY-COMPOSITION-V0.1.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "All",
+   "id": "PO-COMP-001",
+   "remaining_gaps": [
+    "All profile bounds open"
+   ],
+   "statement": "For every supported profile P in {A1..A4}: Adv_BQS,P(2^128) < 1/2, conditional on specification-conformant execution; implementation assurance reported separately.",
+   "status": "OPEN",
+   "tcb": [],
+   "title": "System acceptance"
+  }
+ ],
+ "schema": "bqs-fv-proof-obligations/v0.1"
+}

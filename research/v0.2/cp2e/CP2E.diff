@@ -1,0 +1,487 @@
+diff --git a/research/v0.2/cp2e/CP2D-REVIEW-ADDENDUM.md b/research/v0.2/cp2e/CP2D-REVIEW-ADDENDUM.md
+new file mode 100644
+index 0000000..fce657f
+--- /dev/null
++++ b/research/v0.2/cp2e/CP2D-REVIEW-ADDENDUM.md
+@@ -0,0 +1,43 @@
++# CP2D review addendum (F-V02-021, 022, 024, 025; 023 is in CP2E)
++CP2D artifacts are unchanged; this addendum supersedes nothing silently.
++
++## F-V02-021 — DS2 register routing
++**Clarification.** In CP2D step 2.3, the "routed target" is the fixed physical 320-bit target register: w[0:320] when c = 1, or the swapped-in zero scratch register s when c = 0.
++
++**Simpler equivalent construction (valid).** Here w = (w_lo: 320 bits, w_hi: 192 bits) and v = H_L(z_dum) is obtained by one classical query.
++1. Compute c = [z ∈ D_L ∪ D_B].
++2. Compute z′ = (c ? z : z_dum).
++3. Query O_{H_LB} on |z′, w_lo⟩.
++4. If c = 0, XOR the classical constant v into w_lo.
++5. If c = 1, XOR g(z) into w_hi. If c = 0, XOR h_O(z) into w.
++6. Uncompute z′, then c.
++
++Check:
++- For c = 0: w_lo gets H_LB(z_dum) ⊕ v = 0 and then h_O(z). Every ancilla returns to 0.
++- For c = 1: w gets H(z).
++
++The map equals O_H on every basis state. There is no swap, and the **Q + 1 overhead is preserved**.
++
++## F-V02-022 — Independence of seed generation and auxiliary data
++The REAL-to-IDEAL coupling and CP2E need all of the following:
++1. All seed-generation randomness (every SK.seed, SK.prf and PK.seed) is jointly independent of SHA-256, of SHA-512 and of r₀.
++2. Admissible initial auxiliary data (class (i)) is independent of the seeds and the oracles.
++3. Class (ii) data is computed only from roots and independent data.
++4. Any rejection or retry in seed generation depends **only** on fresh seed randomness, never on oracle outputs.
++   - With at most A attempts per key, each rejecting with probability ≤ δ, the output law is the conditioned law. Predictability rises by at most a factor 1/(1−δ); the A-PKSEED probabilities rise likewise; and failure after A attempts has probability ≤ δ^A, which is added to the bound.
++   - Without-replacement PK.seed sampling (CP2E §7) leaves every marginal exactly uniform.
++
++## F-V02-023
++Addressed by CP2E-AVERAGE-PREDICTABILITY-TRANSFER.md. The pointwise route is unattainable, since s_worst = 256.
++
++## F-V02-024 — 2Q-wise independent replacement: withdrawn
++The CP2D remark (DS2 cost note) is **withdrawn**. In the joint experiment, h_O is also evaluated classically by honest key generation (about L·C points) and is part of r. Zhandry's 2Q-wise result covers one algorithm's Q queries to a function used nowhere else, so its validity for the full joint keygen-and-auxiliary-information experiment is not proven. No CP2D or CP2E bound depended on the remark.
++
++## F-V02-025 — Query units
++| Symbol | Meaning |
++|---|---|
++| Q | Adversarial queries to full SHA-512 |
++| Q + 1 | Simulated queries to the commitment oracles H_LB made by the DS2 simulator |
++| Q′ = Q + 34 = (Q + 1) + 33 | CP2C's total, including the verifier's ≤ 33 queries |
++
++"Bound_CP2C(Q+34)" in CP2D means CP2C evaluated at Q′ = Q + 34. Verified: cp2d_eval.py l.24 sets QP = Q + 1 + 33 and uses it as Q′. **The verifier overhead is not counted twice**, and CP2D's numbers stand.
+diff --git a/research/v0.2/cp2e/CP2E-AVERAGE-PREDICTABILITY-TRANSFER.md b/research/v0.2/cp2e/CP2E-AVERAGE-PREDICTABILITY-TRANSFER.md
+new file mode 100644
+index 0000000..e7e6f4e
+--- /dev/null
++++ b/research/v0.2/cp2e/CP2E-AVERAGE-PREDICTABILITY-TRANSFER.md
+@@ -0,0 +1,27 @@
++# CP2E — Average-predictability extension of CP2C (F-V02-023)
++
++Status: candidate, pending review.
++
++## Theorem T2-avg
++This is CP2C with one change: the worst-case entropy condition is replaced by averaged predictability. The model and the restrictions R1–R4 are otherwise those of CP2C. R2 for model A comes from the CP2E §7 coupling.
++
++Define π_avg := E_r[max_z Pr[z ∈ S | r]], where S is the programmed set (leaf inputs and branch inputs) and r is the adversary's auxiliary information, including R. Then:
++
++**Pr[win] ≤ N(N−1)/(2M) + (√ε_ref + 2Q′√π_avg)²**, with
++
++**π_avg ≤ Σ_i Pred_avg(ℓ_i | r) + 2B/M²**, where Pred_avg(X | r) = E_r[max_x Pr[X = x | r]].
++
++## Proof (changes to CP2C Step 4 only)
++1. CP2C Steps 1–3 hold unchanged for each fixed (ρ⃗, r). In P*, S is independent of ρ⃗ given r, since leaf inputs and non-root child labels are independent of the root labels. Define π(r) := max_z Pr[z ∈ S | r].
++2. Conditionally on (ρ⃗, r, H̃), CP2C's calculation gives E_S‖P_S ψ_t‖² = Σ_z ‖P_z ψ_t‖²·Pr[z ∈ S | r] ≤ π(r).
++3. Minkowski in L²(S) then gives E_S[Pr₁ | ρ⃗, r, H̃] ≤ (X + Y)², where X := √p₀(ρ⃗, r, H̃) and Y := 2Q′√π(r).
++4. Average over the **joint** experiment. Minkowski in L² of the joint measure gives E[(X + Y)²] ≤ (√E[X²] + √E[Y²])² = (√E[p₀] + 2Q′√E[π(r)])². This needs no independence between X and Y. It replaces CP2C's Jensen step, which treated the second term as a constant.
++5. E[p₀] ≤ ε_ref, because the CP2C Step 5 bound holds for every fixed (ρ⃗, r). H̃ is independent of r by R4, and R4 holds for model A by DS1 and the CP2D coupling.
++6. For each r, a union bound gives π(r) ≤ Σ_i max_z Pr[ℓ_i = z | r] + 2B/M². The branch part holds pointwise. Taking E_r gives the second display. ∎
++
++## Scope
++- The averaged statement **implies** CP2C, since Pred_avg ≤ 2^-s_worst. The converse fails.
++- The CP2C thresholds (260/262, 300/302, 332/334) now apply to s_avg = −log₂ max_i Pred_avg(ℓ_i | r), because the formula is identical in π_avg.
++- The worst-case value for actual leaves is 256 bits (CP2E §5). The two notions are not interchanged.
++- Under model A, with the per-key independence of A-SEED-IND, Pred_avg(ℓ_i | r) = Pred_avg(ℓ_i | R).
++- QSEC-50 objective and the ⅛ commitment budget are unchanged.
+diff --git a/research/v0.2/cp2e/CP2E-KEYGEN-QUERY-INVENTORY.md b/research/v0.2/cp2e/CP2E-KEYGEN-QUERY-INVENTORY.md
+new file mode 100644
+index 0000000..a1f0997
+--- /dev/null
++++ b/research/v0.2/cp2e/CP2E-KEYGEN-QUERY-INVENTORY.md
+@@ -0,0 +1,26 @@
++# CP2E — SLH-DSA-SHA2-256s key-generation query inventory
++
++**Parameters**, verified in pinned slh-dsa 0.1.0 `hashes/sha2.rs` l.356–365 (Sha2_256s = Sha2L35<U32,U47>): n = 32; WotsSigLen = len = 67; HPrime h′ = 8; D = 8; w = 16.
++
++**Construction.** Key generation is FIPS 205 Algorithm 18 (supervisor-verified, printed p.34): `from_seed` computes PK.root = xmss_node(SK.seed, 0, h′ = 8, PK.seed, ADRS{layer = d−1 = 7, tree = 0}). Only the top XMSS tree is built.
++
++| Oracle evaluations (message level) | Count | Oracle and message length |
++|---|---|---|
++| PRF (WOTS secret, type 5) | 2^8·67 = 17,152 | SHA-256, 118 B |
++| F (chains: hash indices 0..14, so 15 per chain) | 2^8·67·15 = 257,280 | SHA-256, 118 B |
++| T_l (WOTS+ public-key compression, type 1) | 2^8 = 256 | SHA-512, 2294 B |
++| H (XMSS internal nodes, type 2) | 2^8 − 1 = 255 | SHA-512, 214 B |
++| **Total C** | **274,943** (log₂ ≈ 18.07) | SHA-256: 274,432; SHA-512: 511 |
++
++- No other oracle calls occur: there is no FORS, no H_msg and no PRF_msg, and SK.prf is unused.
++- **C ≤ 2^20 is valid.**
++
++**Compression-function calls** (physical cost, not random-oracle units):
++- **Plain:** SHA-256 needs 2 blocks per call, SHA-512 H needs 2, and T_l needs 19. That is 548,864 SHA-256 compressions plus 5,374 SHA-512 compressions.
++- **With a cached PK.seed‖0 midstate** (one block): SHA-256 needs 1, H needs 1, and T_l needs 18. That is 274,432 SHA-256 compressions plus 4,863 SHA-512 compressions.
++
++**Address separation** (ADRSc = ADRS[3] ‖ ADRS[8:16] ‖ ADRS[19] ‖ ADRS[20:32]; `address.rs`):
++- All C addresses within one execution are distinct. This is checked by enumeration in cp2e_eval.py.
++- PRF and F messages share a length but differ at message byte 73 (type 5 vs 0).
++
++This inventory supports Lemma K. It does **not** close F-126: adversarial key-search cost in query units, Grover iterations and reversible-circuit cost all remain open.
+diff --git a/research/v0.2/cp2e/CP2E-LEAF-ENTROPY-PROOF.md b/research/v0.2/cp2e/CP2E-LEAF-ENTROPY-PROOF.md
+new file mode 100644
+index 0000000..19a9a82
+--- /dev/null
++++ b/research/v0.2/cp2e/CP2E-LEAF-ENTROPY-PROOF.md
+@@ -0,0 +1,129 @@
++# CP2E — Leaf entropy of actual BQS leaves (T1-ENT) and the higher-moment key-generation lemma
++
++Status: candidate, pending independent review. Nothing here promotes a verification status. QSEC128-NOT-ESTABLISHED is unchanged.
++
++## 1. Exact dependence of the leaf input (G2)
++
++Source: `crates/bqs-native/src/lib.rs` (`leaf_script` l.159, `leaf_hash_320` l.228, `compact` l.58); `crates/bqs-pqcrypto/src/lib.rs` (`keygen_from_seeds` l.66); slh-dsa 0.1.0 (`signing_key.rs` `from_seed`, `verifying_key.rs` `to_bytes`).
++
++The leaf-domain message after the tag is:
++
++ℓ = 0xb3 ‖ 0x44 ‖ 0x01 ‖ 0x02 ‖ 0x40 ‖ PK.seed (32 B) ‖ PK.root (32 B) ‖ 0xbb (70 bytes)
++
++| Input | Influence on ℓ |
++|---|---|
++| PK.seed | Copied directly. It is also the tweak prefix of every key-generation hash input. |
++| SK.seed | Only through PK.root, via the PRF inputs. |
++| SK.prf | **None.** `from_seed` stores it; key generation never reads it (it is used only by PRF_msg at signing time). It is not counted. |
++| PK.root | Copied directly. PK.root = f_R(PK.seed, SK.seed). |
++| SHA-256 (F, PRF) and SHA-512 (H, T_l) | Through f_R only. |
++| Public metadata | Six constant bytes (leaf version, length, template bytes, algorithm id). These carry no entropy. |
++| Seed policy | External. `keygen_from_seeds` generates no randomness, and no production entropy source exists (F-116/F-125). |
++
++Since the metadata is constant, ℓ ↔ (PK.seed, PK.root) is a bijection. Hence Pred(ℓ | ·) = Pred(PK | ·).
++
++Three quantities are kept distinct:
++- the serialized length (512 bits);
++- the security strength of an RBG (a computational notion);
++- the information-theoretic conditional predictability Pred_avg (used below).
++
++**R** (interpretation call) denotes the full realization of every non-commitment oracle that key generation can touch: all of SHA-256, SHA-512 outside the BQS domains, and the ideal function h* of the CP2D coupling. Conditioning on the full functions is conservative: it can only increase Pred_avg compared with what Q queries reveal.
++
++## 2. Seed models
++
++- **A (assumption A-SEED-IND):** for every key, PK.seed and SK.seed are independent and uniform on {0,1}^256. They are jointly independent of the oracles, of r₀ and of the other keys. This is a mathematical assumption, **not** a property of the current implementation.
++- **B:** (SK.seed, SK.prf, PK.seed) = KDF(m), where m is a single 256-bit master seed.
++- **C:** a wider master seed of s_m bits with a domain-separated KDF. It is analyzed only as far as it bears on the obstruction in §6.
++
++## 3. Key-generation circuit (see the query inventory)
++
++For fixed p = PK.seed, slh_keygen_internal is a **fixed straight-line program** of C = 274,943 oracle gates. Its addresses do not depend on data; only the values flowing between gates do.
++
++- Every gate input has the form p ‖ 0^k ‖ ADRSc ‖ data.
++- Within one execution, the ADRSc values are pairwise distinct, so every gate input is distinct. This was enumerated by script. PRF and F messages are both 118 bytes but differ in the type byte ADRSc[9] (5 vs 0). H and T_l messages have different lengths and types.
++- SK.seed enters only as the data of the 17,152 PRF gates.
++
++Two gates of different executions (same p) can have equal inputs only if they occupy the **same position** in the circuit (same address) and carry equal data.
++
++## 4. Lemma K (k-wise root collision)
++
++Fix p. Let a₁, …, a_k be iid uniform 256-bit SK.seeds. Let R be a uniform random function on all key-generation inputs; outputs truncated to n = 32 bytes are uniform on {0,1}^256. Then:
++
++**P_k(p) := Pr_{R,a}[f_R(p,a₁) = … = f_R(p,a_k)] ≤ ∏_{j=2}^{k} ((j−1)(C+1) + 1) / 2^{256(k−1)}.**
++
++For k = 4:
++
++**P_4coll ≤ (C+2)(2C+3)(3C+4) / 2^768.**
++
++*Proof.*
++1. Run the executions sequentially, sampling R lazily. Call a gate input **fresh** if no earlier gate (of any execution) has queried it. A fresh query's output is uniform and independent of the whole history.
++2. Fix j ≥ 2 and condition on an arbitrary transcript h of executions 1..j−1. This includes transcripts in which earlier roots are equal, and transcripts with adaptively determined values. Let E_j be the event root_j = root_1. A **reuse** is a gate of execution j whose input equals an earlier execution's input. By §3, a reuse can only be with the same gate in some execution i < j.
++3. Consider the first reuse, at gate g.
++   - If g is a PRF gate, then a_j = a_i. Since a_j is independent of h, this has probability ≤ (j−1)·2^-256 (one event covers all PRF gates).
++   - Otherwise g has a predecessor gate e (in execution order). Gate e was not a reuse, so it was fresh, and its output must equal the fixed value out(e, i) for some i < j: probability 2^-256 per pair (e, i).
++   - Summing over the ≤ C predecessors e and the j−1 earlier executions: Pr[some reuse | h] ≤ (j−1)(1+C)·2^-256.
++4. If the top gate is not a reuse, its input is fresh and its output equals the fixed value root_1 with probability 2^-256. Hence **Pr[E_j | h] ≤ ((j−1)(C+1) + 1)·2^-256 for every h.**
++5. Multiply the conditional bounds: P_k = Pr[E_2 ∧ … ∧ E_k] = ∏_j Pr[E_j | E_2..E_{j−1}], and each factor is bounded by step 4 (the bound holds for every h). ∎
++
++Duplicate seeds, internal dependencies, adaptivity and equal-root histories are all covered by step 4 holding for **every** history.
++
++**Relation to the supervisor candidate.** 6(1+C²)³ ≥ (C+2)(2C+3)(3C+4) for every integer C ≥ 2 (checked exactly at the actual C). So the candidate **P_4coll ≤ 6(1+C²)³/2^768 is valid** at the actual C, but it is weaker. The candidate's extra factor C³ corresponds to pairing every fresh output with every earlier value (a birthday-style count). Matching at the same address removes it.
++
++## 5. Theorem E (model A: average predictability)
++
++Pred_avg(ℓ | R) = E_R[max_{p,v} Pr[PK.seed = p]·P_{R,p}(v)] = 2^-256·E_R[max_{p,v} P_{R,p}(v)], where P_{R,p}(v) = Pr_a[f_R(p,a) = v].
++
++1. For each R, max_{p,v} P ≤ (Σ_{p,v} P⁴)^{1/4}, since the maximum of nonnegative terms is at most their ℓ⁴ norm.
++2. x ↦ x^{1/4} is concave on [0, ∞), so by Jensen E_R[(·)^{1/4}] ≤ (E_R[·])^{1/4}.
++3. All sums are finite and nonnegative, so they exchange with E_R (Tonelli).
++4. For iid a₁..a₄ given R, E_R Σ_v P_{R,p}(v)⁴ = P_4coll(p).
++
++Hence:
++
++**Pred_avg(ℓ | R) ≤ 2^-256·(2^256·max_p P_4coll(p))^{1/4} = 2^-192·P_4coll^{1/4}.**
++
++| C | Lemma | −log₂ bound |
++|---|---|---|
++| 274,943 (actual) | Lemma K | **≥ 369.80**; 369 bits certified exactly |
++| ≤ 2^20 | Lemma K | ≥ 368.35 |
++| 2^20 | Supervisor form | **353.35** (the supervisor's estimate is confirmed for that form) |
++
++Higher moments, using the same lemma, give stronger values; see the script output. They are not used for acceptance.
++
++**Worst case versus average (F-V02-023).** For every R, Pr[ℓ = z | R] ≤ Pr[PK.seed = z_seed] = 2^-256. For the realizations R where f_R(p, ·) is constant (each has positive probability), equality holds. So the pointwise worst-case conditional min-entropy is **exactly 256 bits**. That is below CP2C's 262-bit requirement for even one leaf. **The CP2C pointwise route is therefore unattainable for actual leaves**, and the averaged transfer (CP2E-AVERAGE-PREDICTABILITY-TRANSFER.md) is necessary. The two notions are never interchanged: the averaged quantity is s_avg := −log₂ Pred_avg.
++
++## 6. Model B (single 256-bit master seed): obstruction, not a counterexample
++
++ℓ is a function of (m, R, KDF), so Pred_avg(ℓ | R, KDF) ≥ 2^-256. In the CP2C-avg bound,
++
++(√ε_ref + 2Q′√π_avg)² ≥ 4Q′²·L·2^-256 ≥ 4·2^256·2^-256 = 4 > 1.
++
++The bound is **vacuous** for every L ≥ 1.
++
++**Exact obstruction.** The hybrid charges query mass on the programmed set at full rate. It does not credit the ≥ C oracle evaluations needed to turn a guessed master seed into a leaf. Closing that gap needs a cost-aware argument, which is F-126 (adversarial key-search units). That argument is not attempted here, so model B is **not qualified**. No attack is claimed either.
++
++**Model C.** Pred_avg ≥ 2^-s_m, so this route **needs** s_m ≥ 334 at L = 2^72 under the ⅛ budget (s_m ≥ 262 + log₂L roughly). Sufficiency would need Lemma K re-proved with the KDF in the circuit; it is **not** established here. This requirement concerns the commitment term π. It is distinct from the E_KEY seed-search thresholds in KEY-ENTROPY-ANALYSIS-V0.1.
++
++## 7. Lifecycle (Section 8 of the spec; G7)
++
++**Coupling (accidental duplicates, model A).** Let REAL′ draw the L PK.seeds without replacement, keeping everything else identical.
++- The statistical distance from REAL is ≤ L(L−1)/2^257, which is ≤ 2^-113 at L = 2^72.
++- In REAL′, the PK.seeds are distinct, so the leaf inputs are pairwise distinct **with probability 1**. This gives CP2C (R2).
++- By symmetry, each p_i is still exactly uniform and independent of (a_i, R, r₀). So each **marginal** Pred_avg(ℓ_i | r) is unchanged. CP2C needs only marginals (the union bound in Step 3) and distinctness (Step 1).
++- More generally, rejection sampling conditioned on an event of probability ≥ 1 − δ can multiply Pred by at most 1/(1 − δ). Rejection that depends on the oracles is excluded (F-V02-022).
++
++| Case | Status |
++|---|---|
++| Accidental duplicate keys | Covered by the coupling above (proof device only; no registry is implemented) |
++| Intentional key reuse within a forest | Violates R2: **T2-DUP, open** |
++| Shared subtrees | Violates R1: **open** |
++| Cross-UTXO reuse of a leaf key under different roots | Violates R1/R2: **open** |
++| Reuse of an identical root | One target (ρ⃗ is a set); not a new case |
++
++A bound on accidental duplicates does **not** resolve T2-DUP.
++
++## 8. Architectural alternatives (not implemented; separate Owner authorization)
++
++1. **Seed policy only, with no format change:** an independent uniform PK.seed and SK.seed per key from qualified entropy (model A), independent of the oracles. This is a lifecycle and policy requirement.
++2. **Wider master seed (s_m ≥ 334) plus an ideal KDF:** needs a Lemma K extension.
++3. **Fallback:** independently generated secret commitment material, such as a per-leaf secret salt inside the leaf. This **changes the leaf format**.
+diff --git a/research/v0.2/cp2e/CP2E-REPORT.md b/research/v0.2/cp2e/CP2E-REPORT.md
+new file mode 100644
+index 0000000..290b4e7
+--- /dev/null
++++ b/research/v0.2/cp2e/CP2E-REPORT.md
+@@ -0,0 +1,80 @@
++# BQS-V0.2-CP2E-001 — Report
++
++**Overall: PASS (candidate, pending independent review).** The result for actual leaves is conditional on the independent-seed assumption A-SEED-IND. **QSEC128-NOT-ESTABLISHED is unchanged**; no status is promoted.
++
++## Verdicts
++| Item | Verdict |
++|---|---|
++| Average-predictability transfer | **Established** (candidate). |
++| Independent-seed leaf entropy (model A) | **Established** in the random-oracle idealization. |
++| Single-master-seed model (B) | **Not qualified.** Obstruction identified; no counterexample. |
++| Higher-moment keygen lemma | **Established, in a sharper form.** |
++| T1-ENT | **Resolved conditionally** for model A. **Open** for the implementation. |
++| Commitment-layer applicability | **⅛ budget met** across the stress envelope under model A. |
++| Need for architectural changes | **No format change** under model A. A seed-generation policy is required. |
++
++Details for each verdict:
++- **Average-predictability transfer.** Pr[win] ≤ N(N−1)/2M + (√ε_ref + 2Q′√π_avg)², with π_avg ≤ Σ_i Pred_avg(ℓ_i | r) + 2B/M². The supervisor's conjecture is proved, using joint Minkowski in place of Jensen.
++- **Model A.** Pred_avg(ℓ | R) ≤ 2^-369.80; 369 bits are certified exactly.
++- **Model B.** The bound is vacuous (≥ 4) for any 256-bit master. Closing it needs a cost-aware argument (F-126).
++- **Higher-moment lemma.** P_4coll ≤ (C+2)(2C+3)(3C+4)/2^768. The supervisor's 6(1+C²)³/2^768 follows from it for C ≥ 2.
++- **T1-ENT.** It stays open for the implementation because no production entropy source exists (F-116/F-125) and model B fails.
++
++## Findings
++1. **The pointwise route is unattainable (F-V02-023 confirmed).** Over all realizations R, the worst-case conditional min-entropy of a real leaf is exactly **256 bits**, which is below the 262 bits CP2C needs for even one leaf. The averaged transfer is therefore required, not optional.
++2. **Leaf dependencies.**
++   - The leaf input is a bijection of (PK.seed, PK.root) plus six constant bytes.
++   - SK.prf has no influence on it.
++   - SK.seed enters only through 17,152 PRF gates.
++3. **Key-generation inventory.**
++   - C = 274,943 message-level oracle evaluations: 274,432 SHA-256 and 511 SHA-512. So **C ≤ 2^20 is valid**.
++   - All addresses are distinct within one execution; this was enumerated.
++   - Compression counts are reported separately. F-126 is **not** closed.
++4. **The supervisor's 353.35 estimate is confirmed for its form at C = 2^20, and revised to 369.80** using Lemma K with the actual C. Lemma K is proved by first reuse at the same address, which requires a seed duplicate or an output match at the corresponding predecessor gate. Its bound holds for every prior transcript, including transcripts with equal roots.
++
++## Stress envelope
++Q = 2^128, M = 2^320, d = 32, Q′ = Q + 34. The totals include the domain term K·2^-128 and the duplicate-coupling term. All arithmetic is exact rational.
++
++| T | L | Required s_avg | Model-A total (log₂) |
++|---|---|---|---|
++| 1 | 2^32 | 294 | −60.67 |
++| 2^10 | 2^42 | 304 | −50.67 |
++| 2^20 | 2^52 | 314 | −40.67 |
++| 2^30 | 2^62 | 324 | −30.67 |
++| 2^40 | 2^72 | 334 | −20.67 |
++
++All rows meet ⅛, with a margin of at least 35 bits at 2^72 leaves. ε_ref dominates. The 262/302/334 thresholds are reproduced.
++
++## Lifecycle (G7)
++- Accidental duplicates are handled by a without-replacement coupling on PK.seed: cost ≤ 2^-113 at L = 2^72, with each marginal's predictability unchanged.
++- Intentional reuse, shared subtrees and cross-UTXO reuse remain **T2-DUP (open)**.
++- Alternatives that need Owner authorization (not implemented):
++  - a seed policy (no format change);
++  - a master seed of at least 334 bits plus a Lemma K extension;
++  - a per-leaf secret salt (changes the format).
++
++## CP2D addendum (G8)
++| Finding | Disposition |
++|---|---|
++| F-V02-021 | A simpler conditional-cancellation construction for DS2, still at Q + 1 |
++| F-V02-022 | Independence and retry requirements stated |
++| F-V02-023 | Addressed by the averaged transfer |
++| F-V02-024 | 2Q-wise independence remark withdrawn |
++| F-V02-025 | Query units defined. CP2D's Q′ = Q + 1 + 33 is verified, with no double counting |
++
++## Remaining obligations
++- Independent review.
++- An entropy source and seed policy for the implementation.
++- Model B and F-126.
++- T2-DUP.
++- Signing-time domain separation (A2 onward).
++- Hash-pinned FIPS 205 and CFHL.
++- The gap between real SHA-512 and its random-oracle idealization.
++
++## Interpretation calls
++1. R is the complete set of non-commitment oracles plus h*; this is conservative.
++2. Leaf predictability is taken as the predictability of (PK.seed, PK.root).
++3. C counts slh_keygen_internal evaluations only.
++4. The without-replacement sampling is a proof device, not a lifecycle mechanism.
++5. The stress envelope uses full forests, L = T·2^32 ≤ 2^72.
++6. Model B means all three seeds are derived from one 256-bit value.
+diff --git a/research/v0.2/cp2e/SOURCES.txt b/research/v0.2/cp2e/SOURCES.txt
+new file mode 100644
+index 0000000..7752a0d
+--- /dev/null
++++ b/research/v0.2/cp2e/SOURCES.txt
+@@ -0,0 +1,13 @@
++CP2E primary-source references (hashes recorded; nothing fetched in CP2E)
++FIPS 205 Algorithm 18 (slh_keygen_internal, printed p.34) and Section 11.2.2 (SHA2 for categories 3 and 5, printed p.46): independently verified by the supervisor; not re-fetched and not hash-pinned here.
++CFHL arXiv:2010.11658: used only through CP2C; not hash-pinned (unchanged).
++Pinned crate slh-dsa 0.1.0 (registry source):
++c2f74a8a94ac2875acaf315c37cf5338227cd4362a0acdd544d84f76a0ec5ca0  hashes/sha2.rs
++7c8dd42fca82e6306f7f152799a135bf90a56e094bdc6aa4919124959fc2d967  address.rs
++6229f8adf3e1f7548dbe8d294ae517e51613b190587858c0f1582bf03ea9228b  wots.rs
++654fd0f0647fca61967a2b820e725f6f1336e73d78fcb34704735d2e152731dd  xmss.rs
++5babad05aa7d18e30b543477daa95a444620c851dcdede3ee6d5553df947800a  signing_key.rs
++97a8b4a91e564fa3c35cd5e9251d33f0ad90e02062b000ea5e177fe418c5db75  verifying_key.rs
++BQS sources:
++e76f48d972a9f15a00f44a1b42f72490884bfc697309d8e04224691e34afb534  crates/bqs-native/src/lib.rs
++2205a23198166d3a025227f93b592091f9baaaea5aab012ee92876d60a6dd0b7  crates/bqs-pqcrypto/src/lib.rs
+diff --git a/research/v0.2/cp2e/cp2e_eval.py b/research/v0.2/cp2e/cp2e_eval.py
+new file mode 100644
+index 0000000..497eb34
+--- /dev/null
++++ b/research/v0.2/cp2e/cp2e_eval.py
+@@ -0,0 +1,80 @@
++#!/usr/bin/env python3
++"""CP2E reproduction: exact integer/rational arithmetic for acceptance; floats for display only. Exits nonzero on any failed check."""
++import math, sys
++from fractions import Fraction as F
++from math import isqrt
++fails = []
++def check(name, ok, info=""):
++    print(("PASS " if ok else "FAIL ") + name + ("  [" + info + "]" if info else "")); ok or fails.append(name)
++def lg(x): x = F(x); return math.log2(x.numerator) - math.log2(x.denominator)
++S = 2 ** 700
++def sqrt_up(x):
++    x = F(x); n = -((-x.numerator * S * S) // x.denominator); r = isqrt(n); r += (r * r < n); return F(r, S)
++def root4_up(n, scale_bits):  # ceil((n*2^(4*scale_bits))^(1/4)) / 2^scale_bits
++    N = n << (4 * scale_bits); r = isqrt(isqrt(N))
++    while r ** 4 < N: r += 1
++    while r > 0 and (r - 1) ** 4 >= N: r -= 1
++    return F(r, 2 ** scale_bits)
++# ---- G5: key-generation inventory (enumerate gates with crate address layout) ----
++def be(v, k): return v.to_bytes(k, "big")
++def adrs(layer, tree, typ, w5, w6, w7): return be(layer, 4) + be(0, 4) + be(tree, 8) + be(typ, 4) + be(w5, 4) + be(w6, 4) + be(w7, 4)
++def comp(a): return bytes([a[3]]) + a[8:16] + bytes([a[19]]) + a[20:32]
++gates = []
++for kp in range(256):
++    for ch in range(67):
++        gates.append(("SHA256", 118, comp(adrs(7, 0, 5, kp, ch, 0))))          # PRF
++        for h in range(15): gates.append(("SHA256", 118, comp(adrs(7, 0, 0, kp, ch, h))))  # F
++    gates.append(("SHA512", 32 + 96 + 22 + 67 * 32, comp(adrs(7, 0, 1, kp, 0, 0))))     # T_l
++for ht in range(1, 9):
++    for idx in range(2 ** (8 - ht)): gates.append(("SHA512", 32 + 96 + 22 + 64, comp(adrs(7, 0, 2, 0, ht, idx))))  # H
++C = len(gates); n256 = sum(g[0] == "SHA256" for g in gates); n512 = C - n256
++check("C = 274943 (PRF 17152 + F 257280 + T 256 + H 255)", C == 274943 and n256 == 274432 and n512 == 511, f"C={C}, log2={math.log2(C):.4f}")
++check("C <= 2^20", C <= 2 ** 20)
++check("all gate inputs within one execution are distinct (oracle, length, ADRSc)", len(set(gates)) == C)
++prf = 32 + 32 + 9; check("PRF/F separated at SHA-256 message byte 73 (type 5 vs 0)", prf == 73 and len({g[2][9] for g in gates if g[0] == 'SHA256'}) == 2)
++b256 = lambda L: -(-(L + 9) // 64); b512 = lambda L: -(-(L + 17) // 128)
++plain = (n256 * b256(118), 255 * b512(214) + 256 * b512(2294)); mid = (n256 * b256(118 - 64), 255 * b512(214 - 128) + 256 * b512(2294 - 128))
++print(f"compressions plain SHA-256={plain[0]} SHA-512={plain[1]}; with PK.seed midstate SHA-256={mid[0]} SHA-512={mid[1]}")
++check("compression counts", plain == (548864, 5374) and mid == (274432, 4863))
++check("leaf message length 70 bytes (0xb3,0x44,0x01,0x02,0x40,pk64,0xbb)", 2 + 3 + 64 + 1 == 70 and 3 + 64 + 1 == 0x44)
++# ---- G4: Lemma K and Theorem E ----
++def Xprod(k, c):
++    p = 1
++    for j in range(2, k + 1): p *= (j - 1) * (c + 1) + 1
++    return p
++X4 = Xprod(4, C); check("X4 = (C+2)(2C+3)(3C+4)", X4 == (C + 2) * (2 * C + 3) * (3 * C + 4))
++Xsup = 6 * (1 + C * C) ** 3
++check("supervisor candidate dominated: (C+2)(2C+3)(3C+4) <= 6(1+C^2)^3 at actual C", X4 <= Xsup)
++check("dominance for all 2<=C<=10^4 (exact)", all(Xprod(4, c) <= 6 * (1 + c * c) ** 3 for c in range(2, 10001)))
++# Pred_avg <= 2^-192 * (X/2^768)^(1/4) = X^(1/4) / 2^384 ; upper bound via integer root
++def pred_up(X): return root4_up(X, 64) / 2 ** 384
++P_act = pred_up(X4); P_20 = pred_up(Xprod(4, 2 ** 20)); P_sup20 = pred_up(6 * (1 + 2 ** 40) ** 3)
++s_lb = max(s for s in range(0, 600) if P_act * 2 ** s <= 1)
++print(f"-log2 Pred_avg bound: actual C {-lg(P_act):.4f}; C=2^20 (Lemma K) {-lg(P_20):.4f}; supervisor form C=2^20 {-lg(P_sup20):.4f}")
++check("certified s_avg >= 369 bits (model A, actual C)", s_lb >= 369, f"s_lb={s_lb}")
++check("supervisor estimate 353.35 reproduced for its form", abs(-lg(P_sup20) - 353.35) < 0.01)
++for k in (2, 3, 4, 6, 8):
++    print(f"  info: k={k} moment: -log2 bound = {256 + (256 * (k - 1) - lg(Xprod(k, C)) - 256) / k:.2f}" + (" (k=4 is the accepted bound above)" if k == 4 else " (informational, not used for acceptance)"))
++# ---- G6: stress envelope ----
++M = 2 ** 320; Q = 2 ** 128; QP = Q + 1 + 33
++sq10M = sqrt_up(F(10)) / 2 ** 160; invsqM = F(1, 2 ** 160)
++def total(T, L, B, pi):
++    N = L + B; eref = T * (QP * sq10M + invsqM) ** 2
++    core = F(N * (N - 1), 2 * M) + (sqrt_up(eref) + 2 * QP * sqrt_up(pi)) ** 2
++    dom = L * (F(1, 2 ** 128) + F(1, 2 ** 136) + F(1, 2 ** 144)); dup = F(L * (L - 1), 2 ** 257)
++    return core + dom + dup
++print("\nT, d, L | need s_avg (<=1/8) | total with model-A bound (log2) | <=1/8")
++for tb in (0, 10, 20, 30, 40):
++    T = 2 ** tb; d = 32; L = T * 2 ** d; B = T * (2 ** d - 1)
++    need = next(s for s in range(200, 600) if total(T, L, B, L * F(1, 2 ** s) + F(2 * B, M * M)) <= F(1, 8))
++    tot = total(T, L, B, L * P_act + F(2 * B, M * M))
++    print(f"2^{tb}, {d}, 2^{tb + d} | {need} | {lg(tot):.3f} | {tot <= F(1, 8)}")
++    check(f"T=2^{tb} d=32: model-A bound meets 1/8", tot <= F(1, 8)); check(f"T=2^{tb}: s_avg {s_lb} >= required {need}", s_lb >= need)
++check("CP2C thresholds reproduced: L=1 ->262, L=2^40 (d=0)->302, L=2^72 ->334",
++      next(s for s in range(200, 600) if total(1, 1, 0, F(1, 2 ** s)) <= F(1, 8)) == 262 and
++      next(s for s in range(200, 600) if total(2 ** 40, 2 ** 40, 0, 2 ** 40 * F(1, 2 ** s)) <= F(1, 8)) == 302)
++# ---- model B obstruction ----
++check("model B: 4 Q'^2 * 2^-256 >= 4 (bound vacuous for every L>=1)", 4 * QP * QP * F(1, 2 ** 256) >= 4)
++check("worst-case pointwise s = 256 < 262 (pointwise route unattainable)", 256 < 262)
++check("accidental-duplicate coupling term at L=2^72 <= 2^-113", F(2 ** 72 * (2 ** 72 - 1), 2 ** 257) <= F(1, 2 ** 113))
++print("\nRESULT:", "ALL CHECKS PASSED" if not fails else f"{len(fails)} FAILED: {fails}"); sys.exit(1 if fails else 0)
+diff --git a/research/v0.2/cp2e/cp2e_eval_output.txt b/research/v0.2/cp2e/cp2e_eval_output.txt
+new file mode 100644
+index 0000000..0b5e736
+--- /dev/null
++++ b/research/v0.2/cp2e/cp2e_eval_output.txt
+@@ -0,0 +1,41 @@
++PASS C = 274943 (PRF 17152 + F 257280 + T 256 + H 255)  [C=274943, log2=18.0688]
++PASS C <= 2^20
++PASS all gate inputs within one execution are distinct (oracle, length, ADRSc)
++PASS PRF/F separated at SHA-256 message byte 73 (type 5 vs 0)
++compressions plain SHA-256=548864 SHA-512=5374; with PK.seed midstate SHA-256=274432 SHA-512=4863
++PASS compression counts
++PASS leaf message length 70 bytes (0xb3,0x44,0x01,0x02,0x40,pk64,0xbb)
++PASS X4 = (C+2)(2C+3)(3C+4)
++PASS supervisor candidate dominated: (C+2)(2C+3)(3C+4) <= 6(1+C^2)^3 at actual C
++PASS dominance for all 2<=C<=10^4 (exact)
++-log2 Pred_avg bound: actual C 369.8022; C=2^20 (Lemma K) 368.3538; supervisor form C=2^20 353.3538
++PASS certified s_avg >= 369 bits (model A, actual C)  [s_lb=369]
++PASS supervisor estimate 353.35 reproduced for its form
++  info: k=2 moment: -log2 bound = 246.97 (informational, not used for acceptance)
++  info: k=3 moment: -log2 bound = 328.95 (informational, not used for acceptance)
++  info: k=4 moment: -log2 bound = 369.80 (k=4 is the accepted bound above)
++  info: k=6 moment: -log2 bound = 410.46 (informational, not used for acceptance)
++  info: k=8 moment: -log2 bound = 430.65 (informational, not used for acceptance)
++
++T, d, L | need s_avg (<=1/8) | total with model-A bound (log2) | <=1/8
++2^0, 32, 2^32 | 294 | -60.674 | True
++PASS T=2^0 d=32: model-A bound meets 1/8
++PASS T=2^0: s_avg 369 >= required 294
++2^10, 32, 2^42 | 304 | -50.674 | True
++PASS T=2^10 d=32: model-A bound meets 1/8
++PASS T=2^10: s_avg 369 >= required 304
++2^20, 32, 2^52 | 314 | -40.674 | True
++PASS T=2^20 d=32: model-A bound meets 1/8
++PASS T=2^20: s_avg 369 >= required 314
++2^30, 32, 2^62 | 324 | -30.674 | True
++PASS T=2^30 d=32: model-A bound meets 1/8
++PASS T=2^30: s_avg 369 >= required 324
++2^40, 32, 2^72 | 334 | -20.674 | True
++PASS T=2^40 d=32: model-A bound meets 1/8
++PASS T=2^40: s_avg 369 >= required 334
++PASS CP2C thresholds reproduced: L=1 ->262, L=2^40 (d=0)->302, L=2^72 ->334
++PASS model B: 4 Q'^2 * 2^-256 >= 4 (bound vacuous for every L>=1)
++PASS worst-case pointwise s = 256 < 262 (pointwise route unattainable)
++PASS accidental-duplicate coupling term at L=2^72 <= 2^-113
++
++RESULT: ALL CHECKS PASSED

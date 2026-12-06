@@ -1,0 +1,8 @@
+Add BQS V0.2 H320 research milestone (experimental)
+
+Conditional integrated H320 commitment theorem, Mathematical Model V7,
+restricted A1-R qualification and Formal Verification Architecture V0.2-R1.
+
+Restricted A1-R: conditional analytical qualification.
+Full BQS: QSEC128-NOT-ESTABLISHED. Machine-checked BQS proofs: 0.
+Research-only; not for real funds.

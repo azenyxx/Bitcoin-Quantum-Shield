@@ -1,0 +1,670 @@
+diff --git a/research/v0.2/cp2f/CP2E-REVIEW-ADDENDUM.md b/research/v0.2/cp2f/CP2E-REVIEW-ADDENDUM.md
+new file mode 100644
+index 0000000..5bb77d4
+--- /dev/null
++++ b/research/v0.2/cp2f/CP2E-REVIEW-ADDENDUM.md
+@@ -0,0 +1,13 @@
++# CP2E review addendum (F-V02-026 … 031)
++CP2E artifacts are unchanged byte-for-byte.
++
++| Finding | Disposition |
++|---|---|
++| F-V02-026 | **Erratum.** cp2e_eval.py performs **25** checks, matching the 25 PASS lines the supervisor observed. The "33 checks" in the CP2E delivery message was a miscount by me. CP2E-REPORT.md does not contain the figure. V7 prints its check count explicitly. |
++| F-V02-027 | Accepted. `keygen_from_seeds` enforces nothing. Addressed by CP2F-SEED-POLICY-REQUIREMENTS: A-SEED-IND is a stated assumption, and O-ENT-SRC, O-SEED-DRBG and O-SEED-DOM are open obligations. |
++| F-V02-028 | Accepted. See the clarification below. |
++| F-V02-029 | Q is one total budget over SHA-256 and SHA-512. The proof charges only SHA-512 queries; SHA-256 is given as auxiliary information. Using Q_total is a conservative overcount (CP2F theorem §3). |
++| F-V02-030 | T2-DUP remains **open** for intentional reuse and shared subtrees. Only accidental PK.seed duplicates are coupled. |
++| F-V02-031 | The CP2F report and delivery message are kept within 600 words. |
++
++**F-V02-028 clarification.** The CP2E "enumeration" is a **static** Python reconstruction of the crate's loop structure and ADRS layout (`address.rs`, `wots.rs`, `xmss.rs`, `signing_key.rs`). **No instrumented Rust execution was performed.** No dynamic verification is claimed. The count C = 274,943 is a static derivation, consistent with FIPS 205 parameters.
+diff --git a/research/v0.2/cp2f/CP2F-A1-APPLICABILITY-BRIDGE.md b/research/v0.2/cp2f/CP2F-A1-APPLICABILITY-BRIDGE.md
+new file mode 100644
+index 0000000..61abc10
+--- /dev/null
++++ b/research/v0.2/cp2f/CP2F-A1-APPLICABILITY-BRIDGE.md
+@@ -0,0 +1,44 @@
++# CP2F — Restricted A1 applicability bridge
++
++This is a bounded bridge, not A1 qualification. PO-A1-001 and PO-A1-002 are **not** closed.
++
++## Restricted experiment A1-R
++A1-R is EXP-H320 with these additions:
++- The T honest roots are the programs of T unspent native BQS-320 outputs: `OP_3 OP_PUSH40 ρ_τ`, 42 bytes.
++- The adversary may see the funding transactions (class (ii) data) and makes ≤ Q total oracle queries.
++- **Pre-disclosure:** the honest party has never signed, broadcast a spend of, or revealed any key, leaf, path or internal node.
++- The verifier is the specification-conformant BQS-320 rule (`verify_input_320_core`, `crates/bqs-native/src/lib.rs` l.~289–312), selected by `verify_input_any` for 40-byte programs.
++- E_spend means the adversary outputs (tx, spent) in which some input spending an honest output is accepted.
++
++## Lemma A1-R-INC: E_spend ⊆ E_open
++From the code, acceptance requires all of the following, **in this order and before any signature check**:
++1. The witness has exactly 3 items (sig, leaf, ctrl) and a total size ≤ 33,000 bytes.
++2. ctrl[0] = 0xb3 and depth m = (|ctrl| − 1)/40 ≤ 32.
++3. v₀ = leaf_hash_320(0xb3, leaf), and v_j = branch_320(v_{j−1}, c_j).
++4. v_m = spk[2..42] = ρ_τ. Otherwise the result is `CommitmentMismatch`.
++
++So (τ, (0xb3, leaf, c_1..c_m)) is an opening in the CP2C language that the opening verifier accepts. The CP2C language allows any ℓ, so it is a superset.
++
++A reduction B runs the spend adversary unchanged and extracts that opening, with no oracle queries beyond the ≤ 33 of the opening verifier (already in Q′). Hence:
++
++**Pr_{A1-R}[E_spend] ≤ Pr[Win_commitment] ≤ ≈ 5.98 × 10^-7** at the stress envelope (CP2F theorem).
++
++**No separate key-recovery term is added.** Any successful spend, including one obtained after seed search, is an accepted opening. The integrated theorem already bounds every Q-query adversary, with full SHA-256 and non-commitment SHA-512 given as auxiliary information. E_KEY as a standalone event (learning SK.seed without spending) is not bounded here.
++
++## Dependencies and exclusions
++| Item | Role |
++|---|---|
++| Signature verification | **Not used.** It is an extra conjunct that only shrinks E_spend. SLH-DSA EUF-CMA is irrelevant pre-disclosure. |
++| Implementation conformance | The Rust verifier must equal the specification: PO-IMPL-001, empirical only. FFI and context identity: PO-IMPL-002. |
++| Leakage or disclosure | **Excluded.** A prior sibling spend reveals a leaf and internal nodes (violates R3). Mempool exposure of the honest spend is A2. |
++| Key and subtree reuse | **Excluded** (R1/R2, SP-6). This is T2-DUP. |
++| Transaction binding (BQSAM v2, txctx) | Not needed for inclusion in A1-R. Needed for A2+ (post-broadcast replacement). |
++| Seeds | A-SEED-IND (CP2F seed policy). Not enforced (F-V02-027). |
++
++## Cases where the inclusion fails, or the bridge does not apply
++1. Any disclosure: a published pk, leaf or path, a sibling spend, or a broadcast honest spend.
++2. Key or leaf reuse across UTXOs, or shared subtrees.
++3. A verifier that is not conformant, or any spend path other than the 40-byte BQS-320 rule. Examples: 32-byte BQS-256-REFERENCE outputs, non-native scripts, or `cfg.enabled` semantics.
++4. **Real Bitcoin consensus today.** Witness version 3 programs are not defined by consensus, and byte 0xbb is OP_SUCCESS187 on real tapscript nodes. On real nodes such an output is not protected by this rule at all. The bridge holds only for the specification harness. L4 is BLOCKED.
++5. Seed models other than A-SEED-IND, such as model B or a single DRBG instantiation.
++6. Real SHA-2 behaving differently from the random-oracle idealization.
+diff --git a/research/v0.2/cp2f/CP2F-H320-INTEGRATED-THEOREM.md b/research/v0.2/cp2f/CP2F-H320-INTEGRATED-THEOREM.md
+new file mode 100644
+index 0000000..947287f
+--- /dev/null
++++ b/research/v0.2/cp2f/CP2F-H320-INTEGRATED-THEOREM.md
+@@ -0,0 +1,91 @@
++# CP2F — Integrated conditional H320 commitment theorem
++
++Status: candidate, pending independent review. It composes the CP2A–CP2E candidates and their addenda. This is not full BQS qualification, and **QSEC128-NOT-ESTABLISHED is unchanged**.
++
++## 1. Experiment EXP-H320 (one consistent experiment)
++
++**Oracles**
++- H = SHA-512 and h₂₅₆ = SHA-256 are independent uniform random functions (A-RO-SHA512, A-RO-SHA256).
++- The actual messages are used: H320 leaf, branch and txctx domains; SLH-DSA keygen F, PRF, H and T_l.
++
++**Honest forest**
++- T disjoint trees (R1), built by `merkle_320` over L committed leaves. B = Σ(n_τ − 1) and N = L + B.
++- Each leaf is the actual serialization 0xb3 ‖ 0x44 ‖ 0x01 ‖ 0x02 ‖ 0x40 ‖ PK.seed ‖ PK.root ‖ 0xbb of an SLH-DSA-SHA2-256s key from `slh_keygen_internal`.
++- K is the number of keys generated. With one key per committed leaf, K = L; more generally L ≤ K.
++
++**Seeds**
++- A-SEED-IND, as specified in CP2F-SEED-POLICY-REQUIREMENTS.md.
++- Each key's SK.seed and PK.seed are independent and uniform, and jointly independent of (H, h₂₅₆), of the other keys and of r₀.
++
++**Adversary information**
++- **Admissible:** r₀ (class (i)), topology, the roots ρ⃗, and class (ii) data computed from roots plus independent data.
++- **Not given:** any leaf, any public key, any internal node or path (R3; pre-disclosure), and any oracle-dependent advice (A-NO-ADVICE).
++
++**Adversary**
++- Any quantum algorithm with at most **Q** queries **in total** across H and h₂₅₆, made sequentially (A-QUERY-MODEL: parallel queries are counted individually).
++- Computation other than queries is unbounded.
++
++**Win**
++- Output (τ, opening) that the H320 opening verifier (CP2C language: ver = 0xb3, any ℓ, m ≤ 32) accepts for ρ_τ.
++
++## 2. Theorem (integrated)
++
++For every such adversary:
++
++**Pr[Win_commitment] ≤ ε_domain + ε_duplicate + ε_collision + (√ε_ref + 2Q′√π_avg)²**, where:
++
++| Term | Value |
++|---|---|
++| ε_domain | K·(2^-128 + 2^-136 + 2^-144) |
++| ε_duplicate | L(L−1)/2^257 |
++| ε_collision | N(N−1)/(2M), with M = 2^320 |
++| ε_ref | T·(Q′√(10/M) + 1/√M)² |
++| Q′ | Q + 34 |
++| π_avg | ≤ L·Pred_avg + 2B/M² |
++| Pred_avg | ≤ ((C+2)(2C+3)(3C+4))^{1/4}/2^384, with C = 274,943 |
++
++The bound is an **upper bound on the success of every adversary in the model**, not a measure of particular attacks. That includes adversaries that run key search, recover genuine openings, find alternative openings, merge into internal nodes or open across trees.
++
++## 3. Proof (composition of games; each penalty is paid exactly once)
++
++| Step | Game change | Cost | Source |
++|---|---|---|---|
++| G0 → G1 | Draw the L committed PK.seeds **without replacement**. Everything else is a deterministic function of the seeds plus independent randomness. | statistical distance ≤ L(L−1)/2^257 = **ε_duplicate** | CP2E §7 |
++| G1 → G2 | Answer keygen SHA-512 calls in D_L ∪ D_B ∪ D_tx with an independent h*. The games are identical off Ov. In G1 each PK.seed marginal is still uniform, so DS3 applies per key. | **ε_domain** (union bound over K keys) | CP2D DS3 |
++| G2 → G3 | DS2 exact simulation, with the F-V02-021 variant. A's Q_512 ≤ Q SHA-512 queries become ≤ Q + 1 H_LB queries. SHA-256, g, h_O and h* become part of r. | **0** (same unitary) | CP2D DS1–DS2 |
++| G3 | CP2C P → P*: honest node-label collision coupling. | **ε_collision** | CP2C Step 2 |
++| G3 (P*) | Averaged hybrid against the reference world, with the verifier's ≤ 33 queries included, so Q′ = (Q + 1) + 33. | (√ε_ref + 2Q′√π_avg)² | CP2C Steps 4–5; CP2E T2-avg |
++| π_avg | Union bound. Then Pred_avg(ℓ_i \| r) = Pred_avg(ℓ_i \| R), because (p_i, a_i) is independent of the non-R parts of r. Theorem E (fourth moment, Lemma K) gives the value. | — | CP2E §5 |
++
++**Preconditions checked for each lemma in this one experiment**
++- **CP2C R2** (pairwise-distinct leaves, probability 1) holds in G1 onward, because the PK.seeds are distinct.
++- **R4** (leaves and r independent of H_LB) holds in G2 onward, because keygen touches only h₂₅₆, H outside the BQS domains, and h*.
++- **R1 and R3** are assumptions of the experiment.
++- **Lemma K** needs a uniform keygen oracle and a fixed p. Both hold in G2/G3, since h* is uniform.
++- **ε_ref** holds for every fixed (ρ⃗, r), because H̃ is independent of r.
++
++**Query units (F-V02-025, F-V02-029)**
++- Q is the single total budget. The proof charges only SHA-512 queries (Q_512 ≤ Q), since SHA-256 is given to the adversary entirely as auxiliary information.
++- Using Q in place of Q_512 is a conservative overcount by Q_256 ≥ 0, and every term is nondecreasing in Q′.
++- Neither the +1 dummy query nor the 33 verifier queries is counted twice.
++
++**Penalty audit**
++- ε_duplicate, ε_domain and ε_collision each appear once, at distinct game hops.
++- No penalty is conditioned on a good event.
++- **ε_domain is not double-counted with ε_duplicate:** the duplicate hop changes only the joint law of the PK.seeds, and the domain bound uses only per-key marginals.
++- The worst-case (pointwise) entropy is **not** used anywhere; it is exactly 256 bits and would fail.
++
++## 4. Numbers (bqs_qsec_models_v7.py)
++
++Q = 2^128, T ∈ {1, 2^10, 2^20, 2^30, 2^40}, d ∈ {0, 1, 8, 16, 32}, with full forests L = T·2^d. Every term is nondecreasing in (T, L, B, K), so L = T·2^d is the worst case of "L up to T·2^d".
++
++- **All 50 cells (2 C-values × 25) meet ⅛**, decided in exact rational arithmetic.
++- The maximum is at T = 2^40, d = 32: **≈ 5.976 × 10^-7 ≈ 2^-20.67**. The limiting term is ε_ref inside the hybrid term.
++- The certified predictability is s_avg ≥ **369** bits (actual C) and ≥ **368** bits (C ≤ 2^20).
++
++## 5. What is not claimed
++- Real SHA-2 security, beyond the random-oracle idealization.
++- That the implementation enforces A-SEED-IND (F-V02-027).
++- T2-DUP: intentional reuse and shared subtrees are excluded by R1/R2.
++- Any post-disclosure or signing-time security.
++- Full A1 qualification or full BQS qualification.
+diff --git a/research/v0.2/cp2f/CP2F-PROOF-OBLIGATION-DISPOSITION.md b/research/v0.2/cp2f/CP2F-PROOF-OBLIGATION-DISPOSITION.md
+new file mode 100644
+index 0000000..5fb502a
+--- /dev/null
++++ b/research/v0.2/cp2f/CP2F-PROOF-OBLIGATION-DISPOSITION.md
+@@ -0,0 +1,92 @@
++# CP2F — Proposed proof-obligation disposition overlay
++
++**PROPOSED ONLY.** This overlay is not approved and not machine-checked. The canonical registry (`research/formal-verification/*.json`) is **unmodified**. Validator remediation (CP1 integrity findings) is deferred to a separate checkpoint.
++
++| ID | Canonical status | Proposed disposition |
++|---|---|---|
++| PO-H320-001 | CITED-THEOREM | Unchanged (cited) |
++| PO-H320-002 | CANDIDATE | Superseded in the integrated route by the union-bound form |
++| PO-H320-003 | OPEN | Candidate-proved (T = 1, d = 0 instance) |
++| PO-H320-004 | OPEN | Candidate-proved under R1–R4 |
++| PO-H320-005 | OPEN | Candidate-proved for T ≤ 2^40 under R1–R4 |
++| PO-H320-006 | CANDIDATE | Resolved within the random-oracle model (A1, keygen) |
++| T1-ENT | open | Conditionally resolved (model A) |
++| T2-DUP | open | **Open** |
++| A-SEED-IND | assumption | Specified (CP2F seed policy); **not enforced** |
++| O-ENT-SRC (new, proposed) | — | **Open** |
++| F-126 | open | **Open** |
++| PO-KEY-001 | OPEN | Subsumed for spend events in A1-R only |
++| PO-A1-001 | CANDIDATE | Proposed refinement: E_spend ⊆ E_open in A1-R |
++| PO-A1-002 | OPEN | Partial proposal: Adv_{A1-R}(2^128) ≤ ≈ 5.98 × 10^-7 |
++
++## Assumptions, evidence and remaining gaps
++
++**PO-H320-001**
++- Assumptions: A-RO-SHA512.
++- Evidence: CFHL Thm 5.7, Thm 5.17, Ex 5.18.
++- Gaps: CFHL not hash-pinned.
++
++**PO-H320-002**
++- Assumptions: A-RO.
++- Evidence: CP2B Lemma P2, T·(Q′√(10/M) + 1/√M)².
++- Gaps: the tighter candidate is not needed. Review.
++
++**PO-H320-003**
++- Assumptions: A-RO; averaged predictability.
++- Evidence: CP2A T1, CP2B-R1, CP2C, CP2E T2-avg.
++- Gaps: independent review.
++
++**PO-H320-004**
++- Assumptions: R1–R4, I-DOM → DS1.
++- Evidence: CP2C T2, CP2E.
++- Gaps: T2-DUP; review.
++
++**PO-H320-005**
++- Assumptions: as for PO-H320-004.
++- Evidence: CP2C, CP2F theorem.
++- Gaps: T2-DUP; review.
++
++**PO-H320-006**
++- Assumptions: A-RO-SHA512, A-PKSEED.
++- Evidence: CP2D DS1–DS3, CP2D addendum.
++- Gaps: real SHA-512; signing-time separation (A2+); hash-pinned FIPS 205.
++
++**T1-ENT**
++- Assumptions: A-SEED-IND, A-RO.
++- Evidence: CP2E Lemma K and Theorem E (s_avg ≥ 369).
++- Gaps: production seeds (O-ENT-SRC, O-SEED-DRBG, O-SEED-DOM); model B.
++
++**T2-DUP**
++- Assumptions: —
++- Evidence: CP2E §7 covers accidental duplicates only.
++- Gaps: intentional reuse, shared subtrees, cross-UTXO reuse.
++
++**A-SEED-IND**
++- Assumptions: —
++- Evidence: CP2F-SEED-POLICY-REQUIREMENTS.
++- Gaps: implementation; F-V02-027.
++
++**O-ENT-SRC**
++- Assumptions: —
++- Evidence: —
++- Gaps: a qualified entropy source with ≥ 512 bits per key, or a computational reduction.
++
++**F-126**
++- Assumptions: —
++- Evidence: the CP2E inventory supports it (C = 274,943).
++- Gaps: key-search cost in query units; needed for model B, DRBG and standalone E_KEY.
++
++**PO-KEY-001**
++- Assumptions: A1-R preconditions.
++- Evidence: CP2F bridge.
++- Gaps: standalone E_KEY.
++
++**PO-A1-001**
++- Assumptions: specification conformance, pre-disclosure, R1–R3.
++- Evidence: CP2F bridge; verifier code.
++- Gaps: mapping to the canonical A1 game (A1-SECURITY-GAME-V0.1) not re-reviewed; PO-IMPL-001.
++
++**PO-A1-002**
++- Assumptions: all EXP-H320 assumptions.
++- Evidence: CP2F theorem and V7.
++- Gaps: E_LEAK (excluded, not bounded); conformance; seeds; real SHA-2; canonical game mapping.
+diff --git a/research/v0.2/cp2f/CP2F-REPORT.md b/research/v0.2/cp2f/CP2F-REPORT.md
+new file mode 100644
+index 0000000..5317a28
+--- /dev/null
++++ b/research/v0.2/cp2f/CP2F-REPORT.md
+@@ -0,0 +1,59 @@
++# BQS-V0.2-CP2F-001 — Report
++
++**Overall: PASS (candidate, conditional; pending independent review).** QSEC128-NOT-ESTABLISHED is unchanged. No canonical status was changed.
++
++## Verdicts
++| Item | Verdict |
++|---|---|
++| Integrated H320 theorem | **Established (candidate)** under A-RO-SHA256/512, A-SEED-IND, R1–R3, pre-disclosure, A-NO-ADVICE and A-QUERY-MODEL. It bounds **every** Q-query adversary, not particular attacks. |
++| Mathematical model V7 | **Pass.** 107/107 mandatory checks, with exact-rational decisions. |
++| Commitment budget ⅛ | **Met** in all 50 cells. The maximum is 5.976 × 10^-7 (actual C) and 5.987 × 10^-7 (C ≤ 2^20), both at T = 2^40, d = 32. |
++| Actual seed-policy applicability | **Not established.** A-SEED-IND is specified but not enforced, and the obligations O-ENT-SRC, O-SEED-DRBG and O-SEED-DOM are open. |
++| Restricted A1 bridge | **Established for A1-R** (specification harness, pre-disclosure): E_spend ⊆ E_open. **It does not apply on real Bitcoin.** |
++| T2-DUP | **Open.** |
++| Full BQS qualification | **Not established.** |
++
++## Theorem
++Pr[Win] ≤ ε_domain + ε_duplicate + ε_collision + (√ε_ref + 2Q′√π_avg)², with π_avg ≤ L·Pred_avg + 2B/M² and Pred_avg ≤ 2^-369.80 (369 bits certified).
++
++The proof is a single game sequence with each penalty paid once:
++1. G0 → G1: duplicate PK.seeds, coupled away (ε_duplicate).
++2. G1 → G2: keygen domain overlap, coupled away (ε_domain).
++3. G2 → G3: exact DS2 simulation, at no cost.
++4. Within CP2C: the node-label collision coupling (ε_collision), then the averaged hybrid.
++
++The proof also checks that each lemma's preconditions hold in the shared experiment.
++
++Q is one total budget. Charging all of it to SHA-512 overcounts conservatively. The limiting term everywhere is ε_ref; entropy has a margin of at least 35 bits.
++
++## A1 bridge
++The verifier checks the H320 opening before the signature. So any accepted unauthorized spend contains an accepted opening, and no separate key-recovery term is needed for spend events.
++
++**It fails for:**
++- disclosure or sibling spends;
++- key or subtree reuse;
++- nonconformant verifiers or other spend paths;
++- non-independent seeds;
++- the real-SHA-2 gap;
++- real consensus, where witness version 3 is undefined and 0xbb is OP_SUCCESS187.
++
++PO-A1-001 and PO-A1-002 remain **open** (proposed refinements only).
++
++## CP2E addendum
++| Finding | Disposition |
++|---|---|
++| F-V02-026 | The correct count is **25** checks; my earlier "33" was an error. |
++| F-V02-027 | Addressed by the seed-policy specification. |
++| F-V02-028 | The enumeration was static; no instrumented Rust run was performed. |
++| F-V02-029 | Q defined as one total budget; overcount explained. |
++| F-V02-030 | T2-DUP open. |
++| F-V02-031 | This report stays under 600 words. |
++
++## Proof-obligation overlay
++The overlay is proposed only and not approved; the canonical registry is untouched. Validator remediation is deferred.
++
++## Interpretation calls
++1. K = L (one key per committed leaf).
++2. A1-R is defined explicitly; its mapping to the canonical A1 game was not re-reviewed.
++3. The cumulative archive is the full tree at head: the CP1 baseline plus every V0.2 addition and addendum.
++4. "L up to T·2^d" is evaluated at full forests, which is valid by monotonicity (also checked).
+diff --git a/research/v0.2/cp2f/CP2F-SEED-POLICY-REQUIREMENTS.md b/research/v0.2/cp2f/CP2F-SEED-POLICY-REQUIREMENTS.md
+new file mode 100644
+index 0000000..c3b9f2c
+--- /dev/null
++++ b/research/v0.2/cp2f/CP2F-SEED-POLICY-REQUIREMENTS.md
+@@ -0,0 +1,32 @@
++# CP2F — Seed-policy requirements (specification only; not implemented)
++
++## Normative assumption A-SEED-IND (independent-seed model)
++| Rule | Requirement |
++|---|---|
++| SP-1 | Per key i: SK.seed_i and PK.seed_i are each uniform on {0,1}^256 and mutually independent. |
++| SP-2 | Across keys: the family {(SK.seed_i, PK.seed_i)} is mutually independent. The only permitted dependence is uniqueness rejection of PK.seed, which gives without-replacement sampling (CP2E §7, marginals unchanged). No derivation of one key's seeds from another's or from a shared master seed is allowed (model B is excluded). |
++| SP-3 | SK.prf is generated separately and is ≥ 256-bit secret under its own requirements (signing-time PRF_msg, A2+). It is **not** counted in leaf entropy and is not needed by the A1 commitment bound. |
++| SP-4 | All seed randomness is independent of SHA-256, of SHA-512 (in particular of the commitment oracles H_L and H_B) and of admissible initial auxiliary data r₀. |
++| SP-5 | Retry or rejection predicates depend only on fresh seed bits, never on oracle outputs such as roots or leaf hashes. With at most A attempts and per-attempt rejection probability ≤ δ, predictability is multiplied by ≤ 1/(1−δ) and δ^A is added (CP2D addendum, F-V02-022). |
++| SP-6 | Lifecycle profile: one key per leaf, no key in two leaves or forests, no shared subtrees, and no disclosure of seeds, public keys, leaves or paths before the spend (R1–R3; pre-disclosure). |
++
++## Four distinct levels
++These levels must not be equated.
++1. **Mathematical ideal-seed assumption.** A-SEED-IND as above. This is what CP2E and CP2F use.
++2. **Computational pseudorandomness.** A DRBG or CSPRNG output is computationally indistinguishable from uniform. That does **not** imply level 1 or level 3.
++3. **Information-theoretic conditional entropy.** A DRBG seeded with e bits of entropy yields, across all its outputs, at most e bits of conditional min-entropy. One 256-bit-strength instantiation feeding many keys is therefore model-B-like information-theoretically.
++4. **Implementation assurance.** Evidence that the deployed code, entropy source and process meet level 1, 2 or 3. None exists: `keygen_from_seeds` takes caller-supplied seeds and enforces nothing (F-V02-027, F-116, F-125).
++
++An approved RBG, or repeated operating-system RNG calls, does **not** by itself establish A-SEED-IND. OS RNG calls are outputs of one DRBG state.
++
++## Obligations if a real generator replaces ideal seeds
++- **O-SEED-DRBG (computational reduction).** Pr_real ≤ Pr_ideal + Adv^{dist}_{DRBG}(D), where D runs the **entire** EXP-H320: adversary, honest keygen, forest and verifier, with ≤ Q + L·C + 33 oracle queries. For seed state of at most 256 bits, bounding Adv^{dist} at Q = 2^128 runs into the same obstruction as model B (CP2E §6; F-126). **Open.**
++- **O-SEED-DOM (oracle separation).** If the DRBG is built on SHA-256 or SHA-512 (Hash_DRBG, HMAC_DRBG), its calls share the random oracle. A domain-separation argument (DS3-style) is required before SP-4 can hold. **Open.**
++- **O-SEED-STAT (statistical term).** If the source is only δ-close to uniform, add δ_total (summed over the 512·K output bits' joint distance). **Open.**
++- **O-ENT-SRC (production entropy source).** A qualified source with an entropy assessment of ≥ 512 bits of fresh conditional min-entropy per key, or a proven computational alternative under O-SEED-DRBG. **Open.**
++
++## Implementation proposal (for separate Owner authorization; not implemented)
++1. A wallet-layer function `generate_key_independent(src)` that takes two separate 32-byte draws from a qualified source for SK.seed and PK.seed, plus a third for SK.prf. It would call the unchanged `keygen_from_seeds`, so there is no cryptographic source or format change.
++2. Forbid deterministic or master-seed derivation in the qualified profile. Optionally keep a PK.seed uniqueness check, rejecting on duplicate (seed-only predicate).
++3. A lifecycle guard that refuses key reuse across leaves or forests and records disclosure state.
++4. An entropy-source assessment plan with health tests, and a written O-SEED-DRBG / O-SEED-DOM analysis before any production claim.
+diff --git a/research/v0.2/cp2f/SOURCES.txt b/research/v0.2/cp2f/SOURCES.txt
+new file mode 100644
+index 0000000..ee9484a
+--- /dev/null
++++ b/research/v0.2/cp2f/SOURCES.txt
+@@ -0,0 +1,11 @@
++CP2F essential source references (nothing fetched in CP2F)
++Integrated from (by manifest): CP2A-CP2E deltas under research/v0.2/; CFHL arXiv:2010.11658 (not hash-pinned); FIPS 205 Alg. 18 p.34, s11.2.2 p.46 (supervisor-verified, not pinned).
++e76f48d972a9f15a00f44a1b42f72490884bfc697309d8e04224691e34afb534  crates/bqs-native/src/lib.rs
++2205a23198166d3a025227f93b592091f9baaaea5aab012ee92876d60a6dd0b7  crates/bqs-pqcrypto/src/lib.rs
++f4669cc41cf941f844c33074df6799cf594ddf5ac764c23e4ca7d48e2b8a1c22  research/formal-verification/PROOF-OBLIGATIONS-V0.1.json
++823253a894f076abab68ac725868be01f0311de6ef418617c4b45b0d28f74002  research/v0.2/cp2c/CP2C-DEPENDENT-MERKLE-PROOF.md
++7f8348d11c26784d2bee733b4d371b05bda2513f70bc26f2072a090f33258e3b  research/v0.2/cp2d/CP2D-DOMAIN-SEPARATION-PROOF.md
++f60f22c59c027af731c22ef5634af91551083fd65daffc4dc09d07a81d4dc132  research/v0.2/cp2d/CP2D-CP2C-TRANSFER.md
++94881165a5bcf0f18a39fe939e1ab896a4a157270f61c804cf109c36b419fef5  research/v0.2/cp2e/CP2E-LEAF-ENTROPY-PROOF.md
++41a2c77d4592d32d4098e6e921a210dae2e649eb843895d64b04fb487b01e575  research/v0.2/cp2e/CP2E-AVERAGE-PREDICTABILITY-TRANSFER.md
++Verifier path used by the A1 bridge: crates/bqs-native/src/lib.rs verify_input_320_core (opening check precedes signature check).
+diff --git a/research/v0.2/cp2f/V7-OUTPUT.txt b/research/v0.2/cp2f/V7-OUTPUT.txt
+new file mode 100644
+index 0000000..c2d4a81
+--- /dev/null
++++ b/research/v0.2/cp2f/V7-OUTPUT.txt
+@@ -0,0 +1,176 @@
++BQS QSEC model V7 - integrated H320 commitment theorem (CP2F)
++Q = 2^128 total (SHA-256 + SHA-512), Q' = Q + 34, M = 2^320, budget 1/8
++Assumptions per term:
++  eps_domain: A-RO-SHA512, A-SEED-IND (=> A-PKSEED per-key marginal); CP2D DS3; K = L
++  eps_duplicate: A-SEED-IND (uniform PK.seed); without-replacement coupling, CP2E s7
++  eps_collision: A-RO-SHA512 via DS1; CP2C Step 2; R1
++  eps_ref: A-RO-SHA512, A-QUERY-MODEL, A-NO-ADVICE; CFHL Ex 5.18 (not hash-pinned) via CP2B P2; Q' = Q+34
++  hybrid/pi_avg: CP2E T2-avg + Theorem E/Lemma K; A-SEED-IND, A-RO-SHA256/512, R1-R4, pre-disclosure
++PASS C = 274943 <= 2^20 (static inventory, CP2E; not dynamic)
++PASS X4 monotone: conservative Pred bound >= actual
++certified s_avg lower bounds (exact): {'actual C=274943': 369, 'conservative C=2^20': 368}; display -log2: actual C=274943 369.802173, conservative C=2^20 368.353758
++PASS certified s_avg >= 369 (actual C)
++PASS certified s_avg >= 368 (C <= 2^20)
++
++== actual C=274943 ==  (log2 columns are DISPLAY ONLY; 'certified' column is the exact decision)
++T     d   L     | log2: eps_dom  eps_dup  eps_coll  eps_ref  pi_avg   hybrid   TOTAL   | certified<=1/8 | <1/2 | limiting term
++2^0   0   2^0   |  -127.99     -inf      -inf   -60.68  -369.80  -60.678  -60.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^0 d=0: total <= 1/8 (exact)
++2^0   1   2^1   |  -126.99  -256.00   -318.42   -60.68  -368.80  -60.678  -60.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^0 d=1: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^0 d=1: monotone in d
++2^0   8   2^8   |  -119.99  -241.01   -303.01   -60.68  -361.80  -60.678  -60.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^0 d=8: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^0 d=8: monotone in d
++2^0   16  2^16  |  -111.99  -225.00   -287.00   -60.68  -353.80  -60.678  -60.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^0 d=16: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^0 d=16: monotone in d
++2^0   32  2^32  |   -95.99  -193.00   -255.00   -60.68  -337.80  -60.674  -60.674 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^0 d=32: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^0 d=32: monotone in d
++2^10  0   2^10  |  -117.99  -237.00   -301.00   -50.68  -359.80  -50.678  -50.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^10 d=0: total <= 1/8 (exact)
++2^10  1   2^11  |  -116.99  -235.00   -297.83   -50.68  -358.80  -50.678  -50.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^10 d=1: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^10 d=1: monotone in d
++2^10  8   2^18  |  -109.99  -221.00   -283.01   -50.68  -351.80  -50.678  -50.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^10 d=8: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^10 d=8: monotone in d
++2^10  16  2^26  |  -101.99  -205.00   -267.00   -50.68  -343.80  -50.678  -50.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^10 d=16: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^10 d=16: monotone in d
++2^10  32  2^42  |   -85.99  -173.00   -235.00   -50.68  -327.80  -50.674  -50.674 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^10 d=32: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^10 d=32: monotone in d
++2^20  0   2^20  |  -107.99  -217.00   -281.00   -40.68  -349.80  -40.678  -40.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^20 d=0: total <= 1/8 (exact)
++2^20  1   2^21  |  -106.99  -215.00   -277.83   -40.68  -348.80  -40.678  -40.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^20 d=1: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^20 d=1: monotone in d
++2^20  8   2^28  |   -99.99  -201.00   -263.01   -40.68  -341.80  -40.678  -40.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^20 d=8: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^20 d=8: monotone in d
++2^20  16  2^36  |   -91.99  -185.00   -247.00   -40.68  -333.80  -40.678  -40.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^20 d=16: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^20 d=16: monotone in d
++2^20  32  2^52  |   -75.99  -153.00   -215.00   -40.68  -317.80  -40.674  -40.674 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^20 d=32: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^20 d=32: monotone in d
++2^30  0   2^30  |   -97.99  -197.00   -261.00   -30.68  -339.80  -30.678  -30.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^30 d=0: total <= 1/8 (exact)
++2^30  1   2^31  |   -96.99  -195.00   -257.83   -30.68  -338.80  -30.678  -30.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^30 d=1: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^30 d=1: monotone in d
++2^30  8   2^38  |   -89.99  -181.00   -243.01   -30.68  -331.80  -30.678  -30.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^30 d=8: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^30 d=8: monotone in d
++2^30  16  2^46  |   -81.99  -165.00   -227.00   -30.68  -323.80  -30.678  -30.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^30 d=16: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^30 d=16: monotone in d
++2^30  32  2^62  |   -65.99  -133.00   -195.00   -30.68  -307.80  -30.674  -30.674 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^30 d=32: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^30 d=32: monotone in d
++2^40  0   2^40  |   -87.99  -177.00   -241.00   -20.68  -329.80  -20.678  -20.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^40 d=0: total <= 1/8 (exact)
++2^40  1   2^41  |   -86.99  -175.00   -237.83   -20.68  -328.80  -20.678  -20.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^40 d=1: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^40 d=1: monotone in d
++2^40  8   2^48  |   -79.99  -161.00   -223.01   -20.68  -321.80  -20.678  -20.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^40 d=8: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^40 d=8: monotone in d
++2^40  16  2^56  |   -71.99  -145.00   -207.00   -20.68  -313.80  -20.678  -20.678 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^40 d=16: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^40 d=16: monotone in d
++2^40  32  2^72  |   -55.99  -113.00   -175.00   -20.68  -297.80  -20.674  -20.674 | True           | True | hybrid(eps_ref)
++PASS [actual C=274943] T=2^40 d=32: total <= 1/8 (exact)
++PASS [actual C=274943] T=2^40 d=32: monotone in d
++PASS [actual C=274943] d=0: monotone in T
++PASS [actual C=274943] d=1: monotone in T
++PASS [actual C=274943] d=8: monotone in T
++PASS [actual C=274943] d=16: monotone in T
++PASS [actual C=274943] d=32: monotone in T
++
++== conservative C=2^20 ==  (log2 columns are DISPLAY ONLY; 'certified' column is the exact decision)
++T     d   L     | log2: eps_dom  eps_dup  eps_coll  eps_ref  pi_avg   hybrid   TOTAL   | certified<=1/8 | <1/2 | limiting term
++2^0   0   2^0   |  -127.99     -inf      -inf   -60.68  -368.35  -60.678  -60.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^0 d=0: total <= 1/8 (exact)
++2^0   1   2^1   |  -126.99  -256.00   -318.42   -60.68  -367.35  -60.678  -60.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^0 d=1: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^0 d=1: monotone in d
++2^0   8   2^8   |  -119.99  -241.01   -303.01   -60.68  -360.35  -60.678  -60.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^0 d=8: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^0 d=8: monotone in d
++2^0   16  2^16  |  -111.99  -225.00   -287.00   -60.68  -352.35  -60.678  -60.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^0 d=16: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^0 d=16: monotone in d
++2^0   32  2^32  |   -95.99  -193.00   -255.00   -60.68  -336.35  -60.672  -60.672 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^0 d=32: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^0 d=32: monotone in d
++2^10  0   2^10  |  -117.99  -237.00   -301.00   -50.68  -358.35  -50.678  -50.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^10 d=0: total <= 1/8 (exact)
++2^10  1   2^11  |  -116.99  -235.00   -297.83   -50.68  -357.35  -50.678  -50.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^10 d=1: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^10 d=1: monotone in d
++2^10  8   2^18  |  -109.99  -221.00   -283.01   -50.68  -350.35  -50.678  -50.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^10 d=8: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^10 d=8: monotone in d
++2^10  16  2^26  |  -101.99  -205.00   -267.00   -50.68  -342.35  -50.678  -50.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^10 d=16: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^10 d=16: monotone in d
++2^10  32  2^42  |   -85.99  -173.00   -235.00   -50.68  -326.35  -50.672  -50.672 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^10 d=32: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^10 d=32: monotone in d
++2^20  0   2^20  |  -107.99  -217.00   -281.00   -40.68  -348.35  -40.678  -40.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^20 d=0: total <= 1/8 (exact)
++2^20  1   2^21  |  -106.99  -215.00   -277.83   -40.68  -347.35  -40.678  -40.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^20 d=1: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^20 d=1: monotone in d
++2^20  8   2^28  |   -99.99  -201.00   -263.01   -40.68  -340.35  -40.678  -40.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^20 d=8: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^20 d=8: monotone in d
++2^20  16  2^36  |   -91.99  -185.00   -247.00   -40.68  -332.35  -40.678  -40.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^20 d=16: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^20 d=16: monotone in d
++2^20  32  2^52  |   -75.99  -153.00   -215.00   -40.68  -316.35  -40.672  -40.672 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^20 d=32: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^20 d=32: monotone in d
++2^30  0   2^30  |   -97.99  -197.00   -261.00   -30.68  -338.35  -30.678  -30.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^30 d=0: total <= 1/8 (exact)
++2^30  1   2^31  |   -96.99  -195.00   -257.83   -30.68  -337.35  -30.678  -30.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^30 d=1: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^30 d=1: monotone in d
++2^30  8   2^38  |   -89.99  -181.00   -243.01   -30.68  -330.35  -30.678  -30.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^30 d=8: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^30 d=8: monotone in d
++2^30  16  2^46  |   -81.99  -165.00   -227.00   -30.68  -322.35  -30.678  -30.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^30 d=16: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^30 d=16: monotone in d
++2^30  32  2^62  |   -65.99  -133.00   -195.00   -30.68  -306.35  -30.672  -30.672 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^30 d=32: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^30 d=32: monotone in d
++2^40  0   2^40  |   -87.99  -177.00   -241.00   -20.68  -328.35  -20.678  -20.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^40 d=0: total <= 1/8 (exact)
++2^40  1   2^41  |   -86.99  -175.00   -237.83   -20.68  -327.35  -20.678  -20.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^40 d=1: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^40 d=1: monotone in d
++2^40  8   2^48  |   -79.99  -161.00   -223.01   -20.68  -320.35  -20.678  -20.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^40 d=8: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^40 d=8: monotone in d
++2^40  16  2^56  |   -71.99  -145.00   -207.00   -20.68  -312.35  -20.678  -20.678 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^40 d=16: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^40 d=16: monotone in d
++2^40  32  2^72  |   -55.99  -113.00   -175.00   -20.68  -296.35  -20.672  -20.672 | True           | True | hybrid(eps_ref)
++PASS [conservative C=2^20] T=2^40 d=32: total <= 1/8 (exact)
++PASS [conservative C=2^20] T=2^40 d=32: monotone in d
++PASS [conservative C=2^20] d=0: monotone in T
++PASS [conservative C=2^20] d=1: monotone in T
++PASS [conservative C=2^20] d=8: monotone in T
++PASS [conservative C=2^20] d=16: monotone in T
++PASS [conservative C=2^20] d=32: monotone in T
++
++maximum certified total: 5.98654574e-07 (log2 -20.6718) at conservative C=2^20, T=2^40, d=32
++PASS max (actual C, T=2^40, d=32) reproduces supervisor 5.97624543e-7 (relative 1e-6, display)  [5.97624543e-07]
++PASS required-entropy thresholds 262 / 302 / 334 reproduced (objective not lowered)  [(262, 302, 334)]
++PASS model B (256-bit master): hybrid term >= 4 Q'^2 2^-256 >= 4 (vacuous; not qualified)
++
++MANDATORY CHECKS: 107 run, 107 passed, 0 failed
+diff --git a/research/v0.2/cp2f/bqs_qsec_models_v7.py b/research/v0.2/cp2f/bqs_qsec_models_v7.py
+new file mode 100644
+index 0000000..cfbabfe
+--- /dev/null
++++ b/research/v0.2/cp2f/bqs_qsec_models_v7.py
+@@ -0,0 +1,98 @@
++#!/usr/bin/env python3
++"""BQS QSEC model V7 (CP2F): integrated conditional H320 commitment theorem.
++Standard library only. Acceptance decisions use exact rationals with upward-rounded square/fourth roots.
++Displayed log2 values are for reading only and are never used in a decision. Exit code 1 on any failed mandatory check.
++Pr[Win] <= eps_domain + eps_duplicate + eps_collision + (sqrt(eps_ref) + 2Q'sqrt(pi_avg))^2
++No empirical constants; every constant is derived in CP2A-CP2E."""
++import math, sys
++from fractions import Fraction as F
++from math import isqrt
++M = 2 ** 320; Q = 2 ** 128; QP = Q + 34; BUDGET = F(1, 8)
++C_ACT = 274943; C_CONS = 2 ** 20
++TS = [0, 10, 20, 30, 40]; DS = [0, 1, 8, 16, 32]
++ASSUME = {
++    "eps_domain": "A-RO-SHA512, A-SEED-IND (=> A-PKSEED per-key marginal); CP2D DS3; K = L",
++    "eps_duplicate": "A-SEED-IND (uniform PK.seed); without-replacement coupling, CP2E s7",
++    "eps_collision": "A-RO-SHA512 via DS1; CP2C Step 2; R1",
++    "eps_ref": "A-RO-SHA512, A-QUERY-MODEL, A-NO-ADVICE; CFHL Ex 5.18 (not hash-pinned) via CP2B P2; Q' = Q+34",
++    "hybrid/pi_avg": "CP2E T2-avg + Theorem E/Lemma K; A-SEED-IND, A-RO-SHA256/512, R1-R4, pre-disclosure",
++}
++results = []
++def check(name, ok, info=""):
++    results.append(bool(ok)); print(("PASS " if ok else "FAIL ") + name + (f"  [{info}]" if info else ""))
++def lg(x):
++    x = F(x)
++    if x == 0: return float('-inf')   # display only (e.g. eps_collision with N = 1)
++    return math.log2(x.numerator) - math.log2(x.denominator)
++S = 2 ** 700
++def sqrt_up(x):
++    x = F(x); n = -((-x.numerator * S * S) // x.denominator); r = isqrt(n); r += (r * r < n); return F(r, S)
++def root4_up(n, bits):
++    N = n << (4 * bits); r = isqrt(isqrt(N))
++    while r ** 4 < N: r += 1
++    while r > 0 and (r - 1) ** 4 >= N: r -= 1
++    return F(r, 2 ** bits)
++def X4(c): return (c + 2) * (2 * c + 3) * (3 * c + 4)
++def pred_up(c): return root4_up(X4(c), 64) / 2 ** 384      # upper bound on Pred_avg
++def cert_bits(P):  # largest integer s with P <= 2^-s (exact)
++    s = max(0, P.denominator.bit_length() - P.numerator.bit_length() - 2)
++    while P * 2 ** (s + 1) <= 1: s += 1
++    return s
++SQ10 = sqrt_up(10)
++def terms(tb, d, pred):
++    T = 2 ** tb; L = T * 2 ** d; B = T * (2 ** d - 1); N = L + B; K = L
++    t = {}
++    t["eps_domain"] = K * (F(1, 2 ** 128) + F(1, 2 ** 136) + F(1, 2 ** 144))
++    t["eps_duplicate"] = F(L * (L - 1), 2 ** 257)
++    t["eps_collision"] = F(N * (N - 1), 2 * M)
++    t["eps_ref"] = T * (QP * SQ10 / 2 ** 160 + F(1, 2 ** 160)) ** 2
++    t["pi_avg"] = L * pred + F(2 * B, M * M)
++    t["hybrid"] = (sqrt_up(t["eps_ref"]) + 2 * QP * sqrt_up(t["pi_avg"])) ** 2
++    t["total"] = t["eps_domain"] + t["eps_duplicate"] + t["eps_collision"] + t["hybrid"]
++    add = {k: t[k] for k in ("eps_domain", "eps_duplicate", "eps_collision", "hybrid")}
++    lim = max(add, key=add.get)
++    inner = "eps_ref" if t["eps_ref"] >= 4 * QP * QP * t["pi_avg"] else "4Q'^2 pi_avg"
++    return T, L, B, t, lim + ("(" + inner + ")" if lim == "hybrid" else "")
++print("BQS QSEC model V7 - integrated H320 commitment theorem (CP2F)\nQ = 2^128 total (SHA-256 + SHA-512), Q' = Q + 34, M = 2^320, budget 1/8\nAssumptions per term:")
++for k, v in ASSUME.items(): print(f"  {k}: {v}")
++check("C = 274943 <= 2^20 (static inventory, CP2E; not dynamic)", C_ACT <= C_CONS)
++P = {"actual C=274943": pred_up(C_ACT), "conservative C=2^20": pred_up(C_CONS)}
++check("X4 monotone: conservative Pred bound >= actual", P["conservative C=2^20"] >= P["actual C=274943"])
++sb = {k: cert_bits(v) for k, v in P.items()}
++print(f"certified s_avg lower bounds (exact): {sb}; display -log2: " + ", ".join(f"{k} {-lg(v):.6f}" for k, v in P.items()))
++check("certified s_avg >= 369 (actual C)", sb["actual C=274943"] >= 369)
++check("certified s_avg >= 368 (C <= 2^20)", sb["conservative C=2^20"] >= 368)
++mx = None
++for name, pred in P.items():
++    print(f"\n== {name} ==  (log2 columns are DISPLAY ONLY; 'certified' column is the exact decision)")
++    print("T     d   L     | log2: eps_dom  eps_dup  eps_coll  eps_ref  pi_avg   hybrid   TOTAL   | certified<=1/8 | <1/2 | limiting term")
++    prev_t = {}
++    for tb in TS:
++        prev = None
++        for d in DS:
++            T, L, B, t, lim = terms(tb, d, pred)
++            ok8 = t["total"] <= BUDGET; ok2 = t["total"] < F(1, 2)
++            print(f"2^{tb:<3} {d:<3} 2^{tb + d:<3} | {lg(t['eps_domain']):8.2f} {lg(t['eps_duplicate']):8.2f} {lg(t['eps_collision']):9.2f} {lg(t['eps_ref']):8.2f} {lg(t['pi_avg']):8.2f} {lg(t['hybrid']):8.3f} {lg(t['total']):8.3f} | {ok8!s:14} | {ok2!s:5}| {lim}")
++            check(f"[{name}] T=2^{tb} d={d}: total <= 1/8 (exact)", ok8)
++            if prev is not None: check(f"[{name}] T=2^{tb} d={d}: monotone in d", t["total"] >= prev)
++            prev = t["total"]
++            if mx is None or t["total"] > mx[0]: mx = (t["total"], name, tb, d)
++            prev_t[(tb, d)] = t["total"]
++    for d in DS:
++        check(f"[{name}] d={d}: monotone in T", all(prev_t[(TS[i + 1], d)] >= prev_t[(TS[i], d)] for i in range(len(TS) - 1)))
++print(f"\nmaximum certified total: {float(mx[0]):.8e} (log2 {lg(mx[0]):.4f}) at {mx[1]}, T=2^{mx[2]}, d={mx[3]}")
++act_max = terms(40, 32, P["actual C=274943"])[3]["total"]
++check("max (actual C, T=2^40, d=32) reproduces supervisor 5.97624543e-7 (relative 1e-6, display)", abs(float(act_max) / 5.97624543e-7 - 1) < 1e-6, f"{float(act_max):.8e}")
++def need_s(tb, d):
++    T = 2 ** tb; L = T * 2 ** d; B = T * (2 ** d - 1); N = L + B
++    for s in range(200, 600):
++        pi = L * F(1, 2 ** s) + F(2 * B, M * M)
++        tot = (L * (F(1, 2 ** 128) + F(1, 2 ** 136) + F(1, 2 ** 144)) + F(L * (L - 1), 2 ** 257) + F(N * (N - 1), 2 * M)
++               + (sqrt_up(T * (QP * SQ10 / 2 ** 160 + F(1, 2 ** 160)) ** 2) + 2 * QP * sqrt_up(pi)) ** 2)
++        if tot <= BUDGET: return s
++r = (need_s(0, 0), need_s(40, 0), need_s(40, 32))
++check("required-entropy thresholds 262 / 302 / 334 reproduced (objective not lowered)", r == (262, 302, 334), str(r))
++check("model B (256-bit master): hybrid term >= 4 Q'^2 2^-256 >= 4 (vacuous; not qualified)", 4 * QP * QP * F(1, 2 ** 256) >= 4)
++n = len(results); p = sum(results)
++print(f"\nMANDATORY CHECKS: {n} run, {p} passed, {n - p} failed")
++sys.exit(0 if p == n else 1)

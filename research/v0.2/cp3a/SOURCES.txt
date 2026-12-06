@@ -1,0 +1,6 @@
+CP3A essential source references
+102079baa3139def8e388b6124fa357917bee51996cff659c9793df96654ad50 research/mathematics/A1-SECURITY-GAME-V0.1.md
+bb5ecbde6caf453903b069d5d71a58c9a09c8481d8d20e9f597bfd396c2efe37 research/mathematics/SECURITY-DEFINITIONS-V0.7.md
+84c6d26fb6a5d471f3a0e61597f6451605bcfb41f8ae57c65d8e9ecaa25f3a6a research/v0.2/BQS-SECURITY-OBJECTIVE-V0.2.md
+e76f48d972a9f15a00f44a1b42f72490884bfc697309d8e04224691e34afb534 crates/bqs-native/src/lib.rs
+Frozen V7: research/v0.2/cp2f/bqs_qsec_models_v7.py (sha256 prefix 2727addd1ad1214e, matches CP2F manifest)

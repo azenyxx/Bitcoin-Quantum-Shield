@@ -1,0 +1,11 @@
+CP2F essential source references (nothing fetched in CP2F)
+Integrated from (by manifest): CP2A-CP2E deltas under research/v0.2/; CFHL arXiv:2010.11658 (not hash-pinned); FIPS 205 Alg. 18 p.34, s11.2.2 p.46 (supervisor-verified, not pinned).
+e76f48d972a9f15a00f44a1b42f72490884bfc697309d8e04224691e34afb534  crates/bqs-native/src/lib.rs
+2205a23198166d3a025227f93b592091f9baaaea5aab012ee92876d60a6dd0b7  crates/bqs-pqcrypto/src/lib.rs
+f4669cc41cf941f844c33074df6799cf594ddf5ac764c23e4ca7d48e2b8a1c22  research/formal-verification/PROOF-OBLIGATIONS-V0.1.json
+823253a894f076abab68ac725868be01f0311de6ef418617c4b45b0d28f74002  research/v0.2/cp2c/CP2C-DEPENDENT-MERKLE-PROOF.md
+7f8348d11c26784d2bee733b4d371b05bda2513f70bc26f2072a090f33258e3b  research/v0.2/cp2d/CP2D-DOMAIN-SEPARATION-PROOF.md
+f60f22c59c027af731c22ef5634af91551083fd65daffc4dc09d07a81d4dc132  research/v0.2/cp2d/CP2D-CP2C-TRANSFER.md
+94881165a5bcf0f18a39fe939e1ab896a4a157270f61c804cf109c36b419fef5  research/v0.2/cp2e/CP2E-LEAF-ENTROPY-PROOF.md
+41a2c77d4592d32d4098e6e921a210dae2e649eb843895d64b04fb487b01e575  research/v0.2/cp2e/CP2E-AVERAGE-PREDICTABILITY-TRANSFER.md
+Verifier path used by the A1 bridge: crates/bqs-native/src/lib.rs verify_input_320_core (opening check precedes signature check).

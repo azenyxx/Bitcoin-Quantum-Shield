@@ -1,0 +1,89 @@
+{
+ "assumptions": [
+  {
+   "id": "A-RO-SHA512",
+   "note": "Merkle-Damgard structure ignored",
+   "statement": "SHA-512 (and its truncations) is modelled as a quantum-accessible random oracle.",
+   "type": "cryptographic idealization"
+  },
+  {
+   "id": "A-RO-SHA256",
+   "note": "2022/1061 residual for multi-block inputs; F/PRF are single-block after a key-fixed prefix",
+   "statement": "SHA-256 (F, PRF) is modelled as a random oracle independent of SHA-512.",
+   "type": "cryptographic idealization"
+  },
+  {
+   "id": "A-TRUNC",
+   "note": "standard in the ROM",
+   "statement": "Truncation of a random oracle to 320 bits is a random oracle with M = 2^320.",
+   "type": "modeling"
+  },
+  {
+   "id": "A-ENT",
+   "note": "no production generator exists (F-116/F-125)",
+   "statement": "Honest seeds have stated conditional min-entropy given all public information.",
+   "type": "operational / entropy"
+  },
+  {
+   "id": "A-NA",
+   "note": "Dubhashi-Ranjan; supervisor-verified source",
+   "statement": "Occupancy indicators of balls-into-bins are negatively associated.",
+   "type": "mathematical (cited)"
+  },
+  {
+   "id": "A-PRF",
+   "note": "",
+   "statement": "PRF and PRF_msg behave as PRFs.",
+   "type": "cryptographic"
+  },
+  {
+   "id": "A-ITSR",
+   "note": "HK22 Table 1",
+   "statement": "H_msg is ITSR.",
+   "type": "cryptographic (conjectured)"
+  },
+  {
+   "id": "A-DSPR",
+   "note": "HK22 Table 1",
+   "statement": "F is SM-DSPR.",
+   "type": "cryptographic (conjectured)"
+  },
+  {
+   "id": "A-TH-SHA2",
+   "note": "",
+   "statement": "SHA-2 instantiations satisfy the tweakable-hash properties used by SPHINCS+ proofs.",
+   "type": "cryptographic"
+  },
+  {
+   "id": "A-HONEST-TREE",
+   "note": "S6 excluded",
+   "statement": "All commitment-tree nodes are honestly generated (no attacker-built trees).",
+   "type": "scope"
+  },
+  {
+   "id": "A-NO-ADVICE",
+   "note": "",
+   "statement": "No non-uniform quantum or classical advice; precomputation is counted in q.",
+   "type": "model"
+  },
+  {
+   "id": "A-CLASSICAL-SIGN",
+   "note": "",
+   "statement": "Signing-oracle queries are classical.",
+   "type": "model"
+  },
+  {
+   "id": "A-SPEC-CONFORMANT",
+   "note": "",
+   "statement": "Verifiers execute the specification exactly; deviations are an implementation-assurance term, not assumed negligible.",
+   "type": "implementation boundary"
+  },
+  {
+   "id": "A-QUERY-MODEL",
+   "note": "CFHL counts rounds q with k queries per round",
+   "statement": "q counts every quantum oracle query (all parallel queries counted individually, k*q total); QSEC-50 = log2 of the minimal total queries for success >= 1/2.",
+   "type": "model"
+  }
+ ],
+ "schema": "bqs-fv-assumptions/v0.1"
+}

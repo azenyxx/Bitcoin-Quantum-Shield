@@ -1,0 +1,42 @@
+  domain 'BQS-320/branch/v1': prefix = 114251532d3332302f6272616e63682f7631 (18 bytes = 144 bits)
+  domain 'BQS-320/leaf/v1': prefix = 0f4251532d3332302f6c6561662f7631 (16 bytes = 128 bits)
+  domain 'BQS-320/txctx/v1': prefix = 104251532d3332302f74786374782f7631 (17 bytes = 136 bits)
+PASS supervisor prefix lengths reproduced {'BQS-320/leaf/v1': 128, 'BQS-320/branch/v1': 144, 'BQS-320/txctx/v1': 136}
+PASS BQS domain prefixes pairwise non-prefix (disjoint message sets) 
+PASS every BQS prefix fits inside the 32-byte PK.seed that leads every keygen SHA-512 input (H, T_l) 
+  per-key overlap (leaf+branch) = 2^-128 + 2^-144; with txctx: + 2^-136
+  K=2^0  keys: log2 eps_domain(commit) <= -127.999976; with txctx <= -127.994352
+  K=2^10 keys: log2 eps_domain(commit) <= -117.999976; with txctx <= -117.994352
+  K=2^20 keys: log2 eps_domain(commit) <= -107.999976; with txctx <= -107.994352
+  K=2^30 keys: log2 eps_domain(commit) <= -97.999976; with txctx <= -97.994352
+  K=2^40 keys: log2 eps_domain(commit) <= -87.999976; with txctx <= -87.994352
+  K=2^72 keys: log2 eps_domain(commit) <= -55.999976; with txctx <= -55.994352
+Combined (CP2C bound with Q' = Q+34, plus K * (2^-128+2^-136+2^-144), K = L keys): smallest s
+  T=2^0  d=0  L=K=2^0 : s(<1/2)=260 s(<=1/8)=262
+  T=2^0  d=1  L=K=2^1 : s(<1/2)=261 s(<=1/8)=263
+  T=2^0  d=8  L=K=2^8 : s(<1/2)=268 s(<=1/8)=270
+  T=2^0  d=16 L=K=2^16: s(<1/2)=276 s(<=1/8)=278
+  T=2^0  d=32 L=K=2^32: s(<1/2)=292 s(<=1/8)=294
+  T=2^10 d=0  L=K=2^10: s(<1/2)=270 s(<=1/8)=272
+  T=2^10 d=1  L=K=2^11: s(<1/2)=271 s(<=1/8)=273
+  T=2^10 d=8  L=K=2^18: s(<1/2)=278 s(<=1/8)=280
+  T=2^10 d=16 L=K=2^26: s(<1/2)=286 s(<=1/8)=288
+  T=2^10 d=32 L=K=2^42: s(<1/2)=302 s(<=1/8)=304
+  T=2^20 d=0  L=K=2^20: s(<1/2)=280 s(<=1/8)=282
+  T=2^20 d=1  L=K=2^21: s(<1/2)=281 s(<=1/8)=283
+  T=2^20 d=8  L=K=2^28: s(<1/2)=288 s(<=1/8)=290
+  T=2^20 d=16 L=K=2^36: s(<1/2)=296 s(<=1/8)=298
+  T=2^20 d=32 L=K=2^52: s(<1/2)=312 s(<=1/8)=314
+  T=2^30 d=0  L=K=2^30: s(<1/2)=290 s(<=1/8)=292
+  T=2^30 d=1  L=K=2^31: s(<1/2)=291 s(<=1/8)=293
+  T=2^30 d=8  L=K=2^38: s(<1/2)=298 s(<=1/8)=300
+  T=2^30 d=16 L=K=2^46: s(<1/2)=306 s(<=1/8)=308
+  T=2^30 d=32 L=K=2^62: s(<1/2)=322 s(<=1/8)=324
+  T=2^40 d=0  L=K=2^40: s(<1/2)=300 s(<=1/8)=302
+  T=2^40 d=1  L=K=2^41: s(<1/2)=301 s(<=1/8)=303
+  T=2^40 d=8  L=K=2^48: s(<1/2)=308 s(<=1/8)=310
+  T=2^40 d=16 L=K=2^56: s(<1/2)=316 s(<=1/8)=318
+  T=2^40 d=32 L=K=2^72: s(<1/2)=332 s(<=1/8)=334
+PASS thresholds unchanged by domain term and +1 query: T=1,d=0 -> 260/262; T=2^40,d=0 -> 300/302; T=2^40,d=32 -> 332/334 ((260, 262), (300, 302), (332, 334))
+PASS domain term at K=2^72 leaves margin: K*eps_all <= 2^-55 (vs 1/8 budget) log2 <= -55.994352
+ALL PASS

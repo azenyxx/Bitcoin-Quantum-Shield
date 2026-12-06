@@ -1,0 +1,4 @@
+CP2D primary-source references
+- BQS source (base ae4c24a): crates/bqs-native/src/lib.rs sha256 e76f48d972a9f15a00f44a1b42f72490884bfc697309d8e04224691e34afb534 (h320 l.224-227, leaf_hash_320 l.228, branch_320 l.230-234, txctx_hash_320 l.266-271)
+- Pinned SLH-DSA implementation: RustCrypto slh-dsa 0.1.0 src/hashes/sha2.rs sha256 c2f74a8a94ac2875acaf315c37cf5338227cd4362a0acdd544d84f76a0ec5ca0; Cargo.toml sha256 9a3d34f64011426c540fa1dc99a20977bc2e6c056ea2215a452289d06c9ed8fc. Sha2_256s = Sha2L35<U32,U47> (sha2.rs l.356); keygen: signing_key.rs slh_keygen_internal -> xmss_node (xmss.rs).
+- FIPS 205 (NIST, 2024) Sec. 11.2.2 SHA2 category 3/5 layouts: supervisor-verified in CP8D-A-R2; NOT re-fetched here (budget); no hash recorded. The implementation layouts above match that recorded description (H, T_l = SHA-512(PK.seed || 0^(128-n) || ADRSc || M); F, PRF = SHA-256(PK.seed || 0^(64-n) || ADRSc || M); H_msg starts with R; PRF_msg = HMAC-SHA-512).

@@ -1,0 +1,466 @@
+{
+ "assumption_usage": {
+  "A-CLASSICAL-SIGN": [
+   "PO-A2-001",
+   "PO-A3-001",
+   "PO-A4-001",
+   "PO-SIG-001"
+  ],
+  "A-DSPR": [
+   "PO-SIG-005"
+  ],
+  "A-ENT": [
+   "PO-A1-002",
+   "PO-H320-003",
+   "PO-H320-004",
+   "PO-H320-005",
+   "PO-H320-006",
+   "PO-KEY-001"
+  ],
+  "A-HONEST-TREE": [
+   "PO-A1-001",
+   "PO-A1-002",
+   "PO-H320-004",
+   "PO-H320-005"
+  ],
+  "A-ITSR": [
+   "PO-SIG-005"
+  ],
+  "A-NA": [
+   "PO-FORS-001"
+  ],
+  "A-NO-ADVICE": [
+   "PO-H320-003"
+  ],
+  "A-PRF": [
+   "PO-FORS-001",
+   "PO-SIG-005"
+  ],
+  "A-QUERY-MODEL": [
+   "PO-H320-001",
+   "PO-H320-002",
+   "PO-H320-003",
+   "PO-KEY-001",
+   "PO-OBJ-001"
+  ],
+  "A-RO-SHA256": [
+   "PO-KEY-001",
+   "PO-SIG-001",
+   "PO-SIG-003"
+  ],
+  "A-RO-SHA512": [
+   "PO-A1-002",
+   "PO-BIND-002",
+   "PO-FORS-001",
+   "PO-H320-001",
+   "PO-H320-002",
+   "PO-H320-003",
+   "PO-H320-004",
+   "PO-H320-005",
+   "PO-H320-006",
+   "PO-KEY-001",
+   "PO-SIG-001",
+   "PO-SIG-002"
+  ],
+  "A-SPEC-CONFORMANT": [
+   "PO-A1-001",
+   "PO-A1-002",
+   "PO-COMP-001",
+   "PO-IMPL-001",
+   "PO-IMPL-002",
+   "PO-IMPL-003",
+   "PO-LEAK-001"
+  ],
+  "A-TH-SHA2": [
+   "PO-SIG-001",
+   "PO-SIG-004"
+  ],
+  "A-TRUNC": [
+   "PO-H320-001",
+   "PO-H320-002",
+   "PO-H320-003",
+   "PO-H320-004",
+   "PO-H320-005"
+  ]
+ },
+ "edges": [
+  {
+   "dst": "PO-A1-001",
+   "src": "PO-A1-002"
+  },
+  {
+   "dst": "PO-H320-005",
+   "src": "PO-A1-002"
+  },
+  {
+   "dst": "PO-H320-006",
+   "src": "PO-A1-002"
+  },
+  {
+   "dst": "PO-KEY-001",
+   "src": "PO-A1-002"
+  },
+  {
+   "dst": "PO-LEAK-001",
+   "src": "PO-A1-002"
+  },
+  {
+   "dst": "PO-IMPL-001",
+   "src": "PO-A1-002"
+  },
+  {
+   "dst": "PO-SIG-001",
+   "src": "PO-A2-001"
+  },
+  {
+   "dst": "PO-BIND-001",
+   "src": "PO-A2-001"
+  },
+  {
+   "dst": "PO-BIND-002",
+   "src": "PO-A2-001"
+  },
+  {
+   "dst": "PO-IMPL-001",
+   "src": "PO-A2-001"
+  },
+  {
+   "dst": "PO-A2-001",
+   "src": "PO-A3-001"
+  },
+  {
+   "dst": "PO-FORS-001",
+   "src": "PO-A3-001"
+  },
+  {
+   "dst": "PO-A2-001",
+   "src": "PO-A4-001"
+  },
+  {
+   "dst": "PO-BIND-001",
+   "src": "PO-BIND-002"
+  },
+  {
+   "dst": "PO-OBJ-001",
+   "src": "PO-COMP-001"
+  },
+  {
+   "dst": "PO-A1-002",
+   "src": "PO-COMP-001"
+  },
+  {
+   "dst": "PO-A2-001",
+   "src": "PO-COMP-001"
+  },
+  {
+   "dst": "PO-A3-001",
+   "src": "PO-COMP-001"
+  },
+  {
+   "dst": "PO-A4-001",
+   "src": "PO-COMP-001"
+  },
+  {
+   "dst": "PO-IMPL-003",
+   "src": "PO-COMP-001"
+  },
+  {
+   "dst": "PO-H320-001",
+   "src": "PO-H320-002"
+  },
+  {
+   "dst": "PO-H320-001",
+   "src": "PO-H320-003"
+  },
+  {
+   "dst": "PO-H320-003",
+   "src": "PO-H320-004"
+  },
+  {
+   "dst": "PO-H320-002",
+   "src": "PO-H320-005"
+  },
+  {
+   "dst": "PO-H320-004",
+   "src": "PO-H320-005"
+  },
+  {
+   "dst": "PO-IMPL-001",
+   "src": "PO-IMPL-003"
+  },
+  {
+   "dst": "PO-IMPL-002",
+   "src": "PO-IMPL-003"
+  },
+  {
+   "dst": "PO-SIG-002",
+   "src": "PO-SIG-001"
+  },
+  {
+   "dst": "PO-SIG-003",
+   "src": "PO-SIG-001"
+  },
+  {
+   "dst": "PO-SIG-004",
+   "src": "PO-SIG-001"
+  },
+  {
+   "dst": "PO-SIG-005",
+   "src": "PO-SIG-001"
+  }
+ ],
+ "generated_by": "research/formal-verification/tools/fvmap.py",
+ "nodes": [
+  {
+   "conditional_on": [
+    "A-HONEST-TREE",
+    "A-SPEC-CONFORMANT"
+   ],
+   "id": "PO-A1-001",
+   "status": "CANDIDATE",
+   "title": "A1 exhaustive event lemma"
+  },
+  {
+   "conditional_on": [
+    "A-RO-SHA512",
+    "A-ENT",
+    "A-HONEST-TREE",
+    "A-SPEC-CONFORMANT"
+   ],
+   "id": "PO-A1-002",
+   "status": "OPEN",
+   "title": "Quantitative A1 bound"
+  },
+  {
+   "conditional_on": [
+    "A-CLASSICAL-SIGN"
+   ],
+   "id": "PO-A2-001",
+   "status": "OPEN",
+   "title": "A2 post-disclosure authorization"
+  },
+  {
+   "conditional_on": [
+    "A-CLASSICAL-SIGN"
+   ],
+   "id": "PO-A3-001",
+   "status": "OPEN",
+   "title": "A3 repeated signing"
+  },
+  {
+   "conditional_on": [
+    "A-CLASSICAL-SIGN"
+   ],
+   "id": "PO-A4-001",
+   "status": "OPEN",
+   "title": "A4 key/root reuse"
+  },
+  {
+   "conditional_on": [],
+   "id": "PO-BIND-001",
+   "status": "CANDIDATE",
+   "title": "Canonical bound-field serialization injective"
+  },
+  {
+   "conditional_on": [
+    "A-RO-SHA512"
+   ],
+   "id": "PO-BIND-002",
+   "status": "OPEN",
+   "title": "txctx collision resistance"
+  },
+  {
+   "conditional_on": [],
+   "id": "PO-BIND-003",
+   "status": "OPEN",
+   "title": "Chain-domain binding"
+  },
+  {
+   "conditional_on": [
+    "A-SPEC-CONFORMANT"
+   ],
+   "id": "PO-COMP-001",
+   "status": "OPEN",
+   "title": "System acceptance"
+  },
+  {
+   "conditional_on": [
+    "A-RO-SHA512",
+    "A-PRF",
+    "A-NA"
+   ],
+   "id": "PO-FORS-001",
+   "status": "CERTIFIED-NUMERIC",
+   "title": "Conditional FORS covering bound (numerics)"
+  },
+  {
+   "conditional_on": [
+    "A-RO-SHA512",
+    "A-TRUNC",
+    "A-QUERY-MODEL"
+   ],
+   "id": "PO-H320-001",
+   "status": "CITED-THEOREM",
+   "title": "Fixed-target QROM preimage bound"
+  },
+  {
+   "conditional_on": [
+    "A-RO-SHA512",
+    "A-TRUNC",
+    "A-QUERY-MODEL"
+   ],
+   "id": "PO-H320-002",
+   "status": "CANDIDATE",
+   "title": "Fixed target set of size T"
+  },
+  {
+   "conditional_on": [
+    "A-RO-SHA512",
+    "A-TRUNC",
+    "A-ENT",
+    "A-NO-ADVICE",
+    "A-QUERY-MODEL"
+   ],
+   "id": "PO-H320-003",
+   "status": "OPEN",
+   "title": "Hidden-input single-level transfer"
+  },
+  {
+   "conditional_on": [
+    "A-RO-SHA512",
+    "A-TRUNC",
+    "A-HONEST-TREE",
+    "A-ENT"
+   ],
+   "id": "PO-H320-004",
+   "status": "OPEN",
+   "title": "Dependent multi-level Merkle roots"
+  },
+  {
+   "conditional_on": [
+    "A-RO-SHA512",
+    "A-TRUNC",
+    "A-HONEST-TREE",
+    "A-ENT"
+   ],
+   "id": "PO-H320-005",
+   "status": "OPEN",
+   "title": "Multi-target hidden-input roots"
+  },
+  {
+   "conditional_on": [
+    "A-RO-SHA512",
+    "A-ENT"
+   ],
+   "id": "PO-H320-006",
+   "status": "CANDIDATE",
+   "title": "Domain separation of H320 from other SHA-512 uses"
+  },
+  {
+   "conditional_on": [
+    "A-SPEC-CONFORMANT"
+   ],
+   "id": "PO-IMPL-001",
+   "status": "EMPIRICAL",
+   "title": "Rust verifier conformance"
+  },
+  {
+   "conditional_on": [
+    "A-SPEC-CONFORMANT"
+   ],
+   "id": "PO-IMPL-002",
+   "status": "EMPIRICAL",
+   "title": "FFI / context identity"
+  },
+  {
+   "conditional_on": [
+    "A-SPEC-CONFORMANT"
+   ],
+   "id": "PO-IMPL-003",
+   "status": "BLOCKED",
+   "title": "Level 4 node integration"
+  },
+  {
+   "conditional_on": [
+    "A-ENT",
+    "A-RO-SHA512",
+    "A-RO-SHA256",
+    "A-QUERY-MODEL"
+   ],
+   "id": "PO-KEY-001",
+   "status": "OPEN",
+   "title": "Seed-search / key recovery bound"
+  },
+  {
+   "conditional_on": [
+    "A-SPEC-CONFORMANT"
+   ],
+   "id": "PO-LEAK-001",
+   "status": "OPEN",
+   "title": "Leakage term"
+  },
+  {
+   "conditional_on": [
+    "A-QUERY-MODEL"
+   ],
+   "id": "PO-OBJ-001",
+   "status": "SPECIFIED",
+   "title": "Security objective"
+  },
+  {
+   "conditional_on": [
+    "A-RO-SHA512",
+    "A-RO-SHA256",
+    "A-CLASSICAL-SIGN",
+    "A-TH-SHA2"
+   ],
+   "id": "PO-SIG-001",
+   "status": "OPEN",
+   "title": "SLH-DSA-SHA2-256s quantum EUF-CMA within budget"
+  },
+  {
+   "conditional_on": [
+    "A-RO-SHA512"
+   ],
+   "id": "PO-SIG-002",
+   "status": "OPEN",
+   "title": "ITSR of H_msg"
+  },
+  {
+   "conditional_on": [
+    "A-RO-SHA256"
+   ],
+   "id": "PO-SIG-003",
+   "status": "OPEN",
+   "title": "SM-DSPR of F"
+  },
+  {
+   "conditional_on": [
+    "A-TH-SHA2"
+   ],
+   "id": "PO-SIG-004",
+   "status": "OPEN",
+   "title": "SHA-2 instantiation of tweakable-hash properties"
+  },
+  {
+   "conditional_on": [
+    "A-PRF",
+    "A-ITSR",
+    "A-DSPR"
+   ],
+   "id": "PO-SIG-005",
+   "status": "CITED-THEOREM",
+   "title": "Classical machine-checked SPHINCS+ reduction (2024/910)"
+  }
+ ],
+ "schema": "bqs-fv-verification-map/v0.1",
+ "status_summary": {
+  "BLOCKED": 1,
+  "CANDIDATE": 4,
+  "CERTIFIED-NUMERIC": 1,
+  "CITED-THEOREM": 2,
+  "EMPIRICAL": 2,
+  "OPEN": 16,
+  "SPECIFIED": 1
+ }
+}

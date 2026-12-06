@@ -1,0 +1,11 @@
+Term A, Q=2^128, k=1, M=2^320: log2 <= -60.67807
+Term B, Q=2^128, k=1, s=256: log2 <= 4.000001
+Term B, Q=2^128, k=1, s=259: log2 <= 1.000001
+Term B, Q=2^128, k=1, s=263: log2 <= -2.999999
+Term B, Q=2^128, k=1, s=288: log2 <= -27.999999
+Term B, Q=2^128, k=1, s=320: log2 <= -59.999999
+Term B, Q=2^128, k=1, s=384: log2 <= -123.999999
+Term B, Q=2^128, k=1, s=506: log2 <= -245.999999
+Term B, Q=2^128, k=1, s=512: log2 <= -251.999999
+Total at s=320: log2 <= -59.299559; below 1/2: True
+Smallest integer s with total < 1/2: 262; with total <= 1/8: 264

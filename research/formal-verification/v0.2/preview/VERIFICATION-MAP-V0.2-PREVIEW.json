@@ -1,0 +1,1349 @@
+{
+ "assumptions": [
+  {
+   "id": "A-CLASSICAL-SIGN",
+   "statement": "Signing-oracle queries are classical.",
+   "type": "model",
+   "used_by": [
+    "PO-A2-001",
+    "PO-A3-001",
+    "PO-A4-001",
+    "PO-SIG-001"
+   ]
+  },
+  {
+   "id": "A-DSPR",
+   "statement": "F is SM-DSPR.",
+   "type": "cryptographic (conjectured)",
+   "used_by": [
+    "PO-SIG-005"
+   ]
+  },
+  {
+   "id": "A-ENT",
+   "statement": "Honest seeds have stated conditional min-entropy given all public information.",
+   "type": "operational / entropy",
+   "used_by": [
+    "PO-A1-002",
+    "PO-H320-003",
+    "PO-H320-004",
+    "PO-H320-005",
+    "PO-H320-006",
+    "PO-KEY-001"
+   ]
+  },
+  {
+   "id": "A-HONEST-TREE",
+   "statement": "All commitment-tree nodes are honestly generated (no attacker-built trees).",
+   "type": "scope",
+   "used_by": [
+    "PO-A1-001",
+    "PO-A1-002",
+    "PO-H320-004",
+    "PO-H320-005"
+   ]
+  },
+  {
+   "id": "A-ITSR",
+   "statement": "H_msg is ITSR.",
+   "type": "cryptographic (conjectured)",
+   "used_by": [
+    "PO-SIG-005"
+   ]
+  },
+  {
+   "id": "A-NA",
+   "statement": "Occupancy indicators of balls-into-bins are negatively associated.",
+   "type": "mathematical (cited)",
+   "used_by": [
+    "PO-FORS-001"
+   ]
+  },
+  {
+   "id": "A-NO-ADVICE",
+   "statement": "No non-uniform quantum or classical advice; precomputation is counted in q.",
+   "type": "model",
+   "used_by": [
+    "PO-H320-003"
+   ]
+  },
+  {
+   "id": "A-PRF",
+   "statement": "PRF and PRF_msg behave as PRFs.",
+   "type": "cryptographic",
+   "used_by": [
+    "PO-FORS-001",
+    "PO-SIG-005"
+   ]
+  },
+  {
+   "id": "A-QUERY-MODEL",
+   "statement": "q counts every quantum oracle query (all parallel queries counted individually, k*q total); QSEC-50 = log2 of the minimal total queries for success >= 1/2.",
+   "type": "model",
+   "used_by": [
+    "PO-H320-001",
+    "PO-H320-002",
+    "PO-H320-003",
+    "PO-KEY-001",
+    "PO-OBJ-001"
+   ]
+  },
+  {
+   "id": "A-RO-SHA256",
+   "statement": "SHA-256 (F, PRF) is modelled as a random oracle independent of SHA-512.",
+   "type": "cryptographic idealization",
+   "used_by": [
+    "PO-KEY-001",
+    "PO-SIG-001",
+    "PO-SIG-003"
+   ]
+  },
+  {
+   "id": "A-RO-SHA512",
+   "statement": "SHA-512 (and its truncations) is modelled as a quantum-accessible random oracle.",
+   "type": "cryptographic idealization",
+   "used_by": [
+    "PO-A1-002",
+    "PO-BIND-002",
+    "PO-FORS-001",
+    "PO-H320-001",
+    "PO-H320-002",
+    "PO-H320-003",
+    "PO-H320-004",
+    "PO-H320-005",
+    "PO-H320-006",
+    "PO-KEY-001",
+    "PO-SIG-001",
+    "PO-SIG-002"
+   ]
+  },
+  {
+   "id": "A-SPEC-CONFORMANT",
+   "statement": "Verifiers execute the specification exactly; deviations are an implementation-assurance term, not assumed negligible.",
+   "type": "implementation boundary",
+   "used_by": [
+    "PO-A1-001",
+    "PO-A1-002",
+    "PO-COMP-001",
+    "PO-IMPL-001",
+    "PO-IMPL-002",
+    "PO-IMPL-003",
+    "PO-LEAK-001"
+   ]
+  },
+  {
+   "id": "A-TH-SHA2",
+   "statement": "SHA-2 instantiations satisfy the tweakable-hash properties used by SPHINCS+ proofs.",
+   "type": "cryptographic",
+   "used_by": [
+    "PO-SIG-001",
+    "PO-SIG-004"
+   ]
+  },
+  {
+   "id": "A-TRUNC",
+   "statement": "Truncation of a random oracle to 320 bits is a random oracle with M = 2^320.",
+   "type": "modeling",
+   "used_by": [
+    "PO-H320-001",
+    "PO-H320-002",
+    "PO-H320-003",
+    "PO-H320-004",
+    "PO-H320-005"
+   ]
+  }
+ ],
+ "baseline": {
+  "ref": "research/formal-verification/PROOF-OBLIGATIONS-V0.1.json",
+  "sha256": "f4669cc41cf941f844c33074df6799cf594ddf5ac764c23e4ca7d48e2b8a1c22"
+ },
+ "edges": [
+  {
+   "dst": "PO-A1-001",
+   "src": "PO-A1-002"
+  },
+  {
+   "dst": "PO-H320-005",
+   "src": "PO-A1-002"
+  },
+  {
+   "dst": "PO-H320-006",
+   "src": "PO-A1-002"
+  },
+  {
+   "dst": "PO-IMPL-001",
+   "src": "PO-A1-002"
+  },
+  {
+   "dst": "PO-KEY-001",
+   "src": "PO-A1-002"
+  },
+  {
+   "dst": "PO-LEAK-001",
+   "src": "PO-A1-002"
+  },
+  {
+   "dst": "PO-BIND-001",
+   "src": "PO-A2-001"
+  },
+  {
+   "dst": "PO-BIND-002",
+   "src": "PO-A2-001"
+  },
+  {
+   "dst": "PO-IMPL-001",
+   "src": "PO-A2-001"
+  },
+  {
+   "dst": "PO-SIG-001",
+   "src": "PO-A2-001"
+  },
+  {
+   "dst": "PO-A2-001",
+   "src": "PO-A3-001"
+  },
+  {
+   "dst": "PO-FORS-001",
+   "src": "PO-A3-001"
+  },
+  {
+   "dst": "PO-A2-001",
+   "src": "PO-A4-001"
+  },
+  {
+   "dst": "PO-BIND-001",
+   "src": "PO-BIND-002"
+  },
+  {
+   "dst": "PO-A1-002",
+   "src": "PO-COMP-001"
+  },
+  {
+   "dst": "PO-A2-001",
+   "src": "PO-COMP-001"
+  },
+  {
+   "dst": "PO-A3-001",
+   "src": "PO-COMP-001"
+  },
+  {
+   "dst": "PO-A4-001",
+   "src": "PO-COMP-001"
+  },
+  {
+   "dst": "PO-IMPL-003",
+   "src": "PO-COMP-001"
+  },
+  {
+   "dst": "PO-OBJ-001",
+   "src": "PO-COMP-001"
+  },
+  {
+   "dst": "PO-H320-001",
+   "src": "PO-H320-002"
+  },
+  {
+   "dst": "PO-H320-001",
+   "src": "PO-H320-003"
+  },
+  {
+   "dst": "PO-H320-003",
+   "src": "PO-H320-004"
+  },
+  {
+   "dst": "PO-H320-002",
+   "src": "PO-H320-005"
+  },
+  {
+   "dst": "PO-H320-004",
+   "src": "PO-H320-005"
+  },
+  {
+   "dst": "PO-IMPL-001",
+   "src": "PO-IMPL-003"
+  },
+  {
+   "dst": "PO-IMPL-002",
+   "src": "PO-IMPL-003"
+  },
+  {
+   "dst": "PO-SIG-002",
+   "src": "PO-SIG-001"
+  },
+  {
+   "dst": "PO-SIG-003",
+   "src": "PO-SIG-001"
+  },
+  {
+   "dst": "PO-SIG-004",
+   "src": "PO-SIG-001"
+  },
+  {
+   "dst": "PO-SIG-005",
+   "src": "PO-SIG-001"
+  }
+ ],
+ "generator": "fvmap-v0.2",
+ "headline": [
+  "Restricted A1-R: conditional analytical qualification.",
+  "Full BQS: QSEC128-NOT-ESTABLISHED."
+ ],
+ "limitations": [
+  "Validator acceptance checks evidence integrity and status governance only; it is not mathematical proof.",
+  "Canonical statuses are those of the pinned V0.1 registry; none were changed.",
+  "Legacy evidence is labelled LEGACY-UNHASHED or LEGACY-DESCRIPTIVE and is not newly verified.",
+  "CITED-THEOREM does not discharge a BQS-specific obligation; CERTIFIED-NUMERIC does not establish its underlying theorem; EMPIRICAL is not proof.",
+  "Conditional results keep every listed assumption.",
+  "Proposed CP2F and CP3A dispositions are shown as proposals only and are not merged into the canonical registry."
+ ],
+ "machine_checked_bqs_proof_count": 0,
+ "nodes": [
+  {
+   "assumptions": [
+    "A-HONEST-TREE",
+    "A-SPEC-CONFORMANT"
+   ],
+   "canonical_status": "CANDIDATE",
+   "depends_on": [],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/mathematics/A1-SECURITY-GAME-V0.1.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A1 primary game",
+   "id": "PO-A1-001",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Not yet a quantitative reduction (F-124)",
+    "Not independently reviewed"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "edc1e00599f0a3ebc326842c3bdc0d7edf65336d4a8ea76af2db51824b30f30b",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD",
+    "STATUS_EVIDENCE_MISSING"
+   ],
+   "tcb": [],
+   "title": "A1 exhaustive event lemma"
+  },
+  {
+   "assumptions": [
+    "A-ENT",
+    "A-HONEST-TREE",
+    "A-RO-SHA512",
+    "A-SPEC-CONFORMANT"
+   ],
+   "canonical_status": "OPEN",
+   "depends_on": [
+    "PO-A1-001",
+    "PO-H320-005",
+    "PO-H320-006",
+    "PO-IMPL-001",
+    "PO-KEY-001",
+    "PO-LEAK-001"
+   ],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/mathematics/A1-COMPOSITION-SECURITY.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A1",
+   "id": "PO-A1-002",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "All component terms open"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "304c2e50a871126593b5ad0c4a2015805c1b6e15eb1963cfc8c6d3a0879660ac",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD"
+   ],
+   "tcb": [],
+   "title": "Quantitative A1 bound"
+  },
+  {
+   "assumptions": [
+    "A-CLASSICAL-SIGN"
+   ],
+   "canonical_status": "OPEN",
+   "depends_on": [
+    "PO-BIND-001",
+    "PO-BIND-002",
+    "PO-IMPL-001",
+    "PO-SIG-001"
+   ],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/mathematics/NATIVE320-EXPOSURE-STAGE-SECURITY.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A2",
+   "id": "PO-A2-001",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Depends on PO-SIG-001"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "2f41046373078d51fd4f2a6bf7affdb160971b16ba4090e86fa8411828b82580",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD"
+   ],
+   "tcb": [],
+   "title": "A2 post-disclosure authorization"
+  },
+  {
+   "assumptions": [
+    "A-CLASSICAL-SIGN"
+   ],
+   "canonical_status": "OPEN",
+   "depends_on": [
+    "PO-A2-001",
+    "PO-FORS-001"
+   ],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/mathematics/NATIVE320-EXPOSURE-STAGE-SECURITY.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A3",
+   "id": "PO-A3-001",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Inherits A2"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "1aa42990951db689f29e9613efaa6522fbd3828865cee17580ca98d61aba051a",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD"
+   ],
+   "tcb": [],
+   "title": "A3 repeated signing"
+  },
+  {
+   "assumptions": [
+    "A-CLASSICAL-SIGN"
+   ],
+   "canonical_status": "OPEN",
+   "depends_on": [
+    "PO-A2-001"
+   ],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/mathematics/NATIVE320-EXPOSURE-STAGE-SECURITY.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A4",
+   "id": "PO-A4-001",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Inherits A2; reuse prohibited by policy"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "40b4c9aa1091ce05be85a5306cf54ca19ed96205ffc78762dc37e3f3738d3164",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD"
+   ],
+   "tcb": [],
+   "title": "A4 key/root reuse"
+  },
+  {
+   "assumptions": [],
+   "canonical_status": "CANDIDATE",
+   "depends_on": [],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER.md",
+     "type": "document"
+    },
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "crates/bqs-native",
+     "type": "test"
+    }
+   ],
+   "experiment": "A2-A4 binding",
+   "id": "PO-BIND-001",
+   "implementation_assurance": [
+    "T-SER: tested"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Paper argument not independently reviewed or machine-checked"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "dc3323037cf1a84de7fff8886924f0582cdc21128e1197bb2b6e095cf7b03439",
+   "strict_mode_findings": [
+    "EVIDENCE_MISSING",
+    "SCHEMA_MISSING_FIELD",
+    "STATUS_EVIDENCE_MISSING"
+   ],
+   "tcb": [
+    "T-SER"
+   ],
+   "title": "Canonical bound-field serialization injective"
+  },
+  {
+   "assumptions": [
+    "A-RO-SHA512"
+   ],
+   "canonical_status": "OPEN",
+   "depends_on": [
+    "PO-BIND-001"
+   ],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/mathematics/MESSAGE-BOUND-AUTHORIZATION-ANALYSIS.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A2-A4 binding",
+   "id": "PO-BIND-002",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Quantum collision bound not retrieved with constants"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "932953c15c6fb4339c943400b947fdd3f91bc9de807a850928f745e2af92b844",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD"
+   ],
+   "tcb": [],
+   "title": "txctx collision resistance"
+  },
+  {
+   "assumptions": [],
+   "canonical_status": "OPEN",
+   "depends_on": [],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.5.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "Cross-domain replay",
+   "id": "PO-BIND-003",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "BQSAM v2 has no chain domain"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "76a7a17204253b793229a2ad3de2b03ecac3acf0e638cba91100adfed3889280",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD"
+   ],
+   "tcb": [],
+   "title": "Chain-domain binding"
+  },
+  {
+   "assumptions": [
+    "A-SPEC-CONFORMANT"
+   ],
+   "canonical_status": "OPEN",
+   "depends_on": [
+    "PO-A1-002",
+    "PO-A2-001",
+    "PO-A3-001",
+    "PO-A4-001",
+    "PO-IMPL-003",
+    "PO-OBJ-001"
+   ],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/formal-verification/SECURITY-COMPOSITION-V0.1.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "All",
+   "id": "PO-COMP-001",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "All profile bounds open"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "21ba0012e5b9c2de7b82b019ea8554b00bcc6349e652ae240f620a8615a6e5ea",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD"
+   ],
+   "tcb": [],
+   "title": "System acceptance"
+  },
+  {
+   "assumptions": [
+    "A-NA",
+    "A-PRF",
+    "A-RO-SHA512"
+   ],
+   "canonical_status": "CERTIFIED-NUMERIC",
+   "depends_on": [],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/mathematics/bqs_qsec_models_v5.py",
+     "type": "model-run"
+    }
+   ],
+   "experiment": "Covering attack on FORS (A3)",
+   "id": "PO-FORS-001",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Covering attack only; not full SLH-DSA security",
+    "Model assumptions (ROM, negative association)"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "f1ca75b6353de8d0131dbcd68cbcf17a6f54e21833dfe8930ececac4aac5f889",
+   "strict_mode_findings": [
+    "EVIDENCE_MISSING",
+    "SCHEMA_MISSING_FIELD",
+    "STATUS_EVIDENCE_MISSING"
+   ],
+   "tcb": [],
+   "title": "Conditional FORS covering bound (numerics)"
+  },
+  {
+   "assumptions": [
+    "A-QUERY-MODEL",
+    "A-RO-SHA512",
+    "A-TRUNC"
+   ],
+   "canonical_status": "CITED-THEOREM",
+   "depends_on": [],
+   "evidence": [
+    {
+     "qualification": "LITERATURE-CITED",
+     "ref": "arXiv:2010.11658 Thm 5.7, 5.17, Ex. 5.18",
+     "type": "literature"
+    }
+   ],
+   "experiment": "Fixed-target preimage, uniform random function, empty initial database",
+   "id": "PO-H320-001",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Source not hash-pinned",
+    "Applies only to a target fixed independently of H; not the BQS honest-commitment experiment"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "996289f0a7437d619859dd786f48192c41f7f1729b90c6f18342b61a163a5fab",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD",
+    "STATUS_EVIDENCE_MISSING"
+   ],
+   "tcb": [],
+   "title": "Fixed-target QROM preimage bound"
+  },
+  {
+   "assumptions": [
+    "A-QUERY-MODEL",
+    "A-RO-SHA512",
+    "A-TRUNC"
+   ],
+   "canonical_status": "CANDIDATE",
+   "depends_on": [
+    "PO-H320-001"
+   ],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "Fixed-set preimage, uniform random function",
+   "id": "PO-H320-002",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Verify the strong-recognizability conditions of Thm 5.17 for L_x",
+    "Verify the additive term (Thm 5.7 output-check term with l = 1)"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "3210b0a0fd5aa0b91bf40eebff7c97a4a0202c6be778a13ba9814fef8bb4438d",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD",
+    "STATUS_EVIDENCE_MISSING"
+   ],
+   "tcb": [],
+   "title": "Fixed target set of size T"
+  },
+  {
+   "assumptions": [
+    "A-ENT",
+    "A-NO-ADVICE",
+    "A-QUERY-MODEL",
+    "A-RO-SHA512",
+    "A-TRUNC"
+   ],
+   "canonical_status": "OPEN",
+   "depends_on": [
+    "PO-H320-001"
+   ],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "Honest single-leaf commitment (A1, depth 0)",
+   "id": "PO-H320-003",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "The target depends on H through a hidden classical query; CFHL starts from an empty database and fixed relation",
+    "Need a compressed-oracle analysis with an initial honest database entry, or an O2H/reprogramming argument with explicit constants"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "c1de50f22a34b00eec999d202de77e8cf6eca142dd25896c524279a8e3a712b2",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD"
+   ],
+   "tcb": [],
+   "title": "Hidden-input single-level transfer"
+  },
+  {
+   "assumptions": [
+    "A-ENT",
+    "A-HONEST-TREE",
+    "A-RO-SHA512",
+    "A-TRUNC"
+   ],
+   "canonical_status": "OPEN",
+   "depends_on": [
+    "PO-H320-003"
+   ],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "Honest multi-leaf commitment (A1)",
+   "id": "PO-H320-004",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Intermediate node values are oracle outputs, so hidden-input entropy propagates through the oracle; need an inductive or database argument with explicit per-level loss"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "2cbe28f7d78d596b9287fb6f574a8a33ee02d980c035a2364dee0acf6a6c0395",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD"
+   ],
+   "tcb": [],
+   "title": "Dependent multi-level Merkle roots"
+  },
+  {
+   "assumptions": [
+    "A-ENT",
+    "A-HONEST-TREE",
+    "A-RO-SHA512",
+    "A-TRUNC"
+   ],
+   "canonical_status": "OPEN",
+   "depends_on": [
+    "PO-H320-002",
+    "PO-H320-004"
+   ],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A1 with T targets",
+   "id": "PO-H320-005",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Targets are dependent on H and on each other only through independent hidden inputs; need a joint argument rather than a union bound, or an accepted union-bound loss"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "be4b32afaecd39a3fb5a0b4e340da6bf563fa7c5896e952eed98df198f07d5d8",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD"
+   ],
+   "tcb": [],
+   "title": "Multi-target hidden-input roots"
+  },
+  {
+   "assumptions": [
+    "A-ENT",
+    "A-RO-SHA512"
+   ],
+   "canonical_status": "CANDIDATE",
+   "depends_on": [],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "All profiles",
+   "id": "PO-H320-006",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Formal statement that prefix-disjoint subdomains of one random oracle are independent random oracles (standard in the ROM/QROM, to be cited or proven)",
+    "Confirm exact SLH-DSA SHA-512 input layouts against FIPS 205 text"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "108346cf2d4a116342e3f279f99ad87af39000a9fbb8f711a324474332e21334",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD",
+    "STATUS_EVIDENCE_MISSING"
+   ],
+   "tcb": [],
+   "title": "Domain separation of H320 from other SHA-512 uses"
+  },
+  {
+   "assumptions": [
+    "A-SPEC-CONFORMANT"
+   ],
+   "canonical_status": "EMPIRICAL",
+   "depends_on": [],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "evidence/checkpoints/CP8E-TEST-RESULTS.txt",
+     "type": "test"
+    }
+   ],
+   "experiment": "All",
+   "id": "PO-IMPL-001",
+   "implementation_assurance": [
+    "EMPIRICAL (tests only; not proof)",
+    "T-RUST-NATIVE: tested",
+    "T-PRIM-SLHDSA: trusted-unverified (tested: 56 ACVP sigVer)",
+    "T-PRIM-SHA2: trusted-unverified"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Tests are not proofs; no formal specification of the verifier"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "b1062389d0f64faaaae59f43b94811b1937cbf4f0febd2bb2246394d22ccf5ef",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD",
+    "STATUS_EVIDENCE_MISSING"
+   ],
+   "tcb": [
+    "T-PRIM-SHA2",
+    "T-PRIM-SLHDSA",
+    "T-RUST-NATIVE"
+   ],
+   "title": "Rust verifier conformance"
+  },
+  {
+   "assumptions": [
+    "A-SPEC-CONFORMANT"
+   ],
+   "canonical_status": "EMPIRICAL",
+   "depends_on": [],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "evidence/checkpoints/CP8A-REPORT.md",
+     "type": "test"
+    }
+   ],
+   "experiment": "All (node)",
+   "id": "PO-IMPL-002",
+   "implementation_assurance": [
+    "EMPIRICAL (tests only; not proof)",
+    "T-FFI: tested historically (isolated)",
+    "T-CPP-INTERP: tested historically (isolated harness)"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Isolated harness only; not re-run in CP8E"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "11d03cf96808812a7e0f461966a014eb8b9056cac27ee0785e89c67833892c97",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD",
+    "STATUS_EVIDENCE_MISSING"
+   ],
+   "tcb": [
+    "T-CPP-INTERP",
+    "T-FFI"
+   ],
+   "title": "FFI / context identity"
+  },
+  {
+   "assumptions": [
+    "A-SPEC-CONFORMANT"
+   ],
+   "canonical_status": "BLOCKED",
+   "depends_on": [
+    "PO-IMPL-001",
+    "PO-IMPL-002"
+   ],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "docs/release/LEVEL4-RECOVERY-HANDOFF.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "All (node)",
+   "id": "PO-IMPL-003",
+   "implementation_assurance": [
+    "T-CORE-VALIDATION: not-present (L4 blocked)"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "No node built or executed"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "d0e2de3af6a3c979f555c7e7e368ae33b9c6ce793669001ed0d5384bd595ae1b",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD",
+    "STATUS_EVIDENCE_MISSING"
+   ],
+   "tcb": [
+    "T-CORE-VALIDATION"
+   ],
+   "title": "Level 4 node integration"
+  },
+  {
+   "assumptions": [
+    "A-ENT",
+    "A-QUERY-MODEL",
+    "A-RO-SHA256",
+    "A-RO-SHA512"
+   ],
+   "canonical_status": "OPEN",
+   "depends_on": [],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/mathematics/KEY-ENTROPY-ANALYSIS-V0.1.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A1",
+   "id": "PO-KEY-001",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Grover iterations are not hash-oracle queries (F-126)",
+    "No qualified entropy source (F-116/F-125)"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "57f09ea44c5751cdcec55109f85d6aa280118e1cccfa04a5b7a279937cf91320",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD"
+   ],
+   "tcb": [],
+   "title": "Seed-search / key recovery bound"
+  },
+  {
+   "assumptions": [
+    "A-SPEC-CONFORMANT"
+   ],
+   "canonical_status": "OPEN",
+   "depends_on": [],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/mathematics/PQ-KEY-LIFECYCLE-POLICY-V0.2.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A1",
+   "id": "PO-LEAK-001",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Operational; no mathematical bound possible without a leakage model"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "3343927cba925c15e0bf0fdab4921d5c09d0b4c1cb6ff2fdd1b42eae350d491d",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD"
+   ],
+   "tcb": [],
+   "title": "Leakage term"
+  },
+  {
+   "assumptions": [
+    "A-QUERY-MODEL"
+   ],
+   "canonical_status": "SPECIFIED",
+   "depends_on": [],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/v0.2/BQS-SECURITY-OBJECTIVE-V0.2.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "all",
+   "id": "PO-OBJ-001",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Independent review of the definitions"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "3692e1eb34974394318a61a8aa4eaa420ac87b96f5acee3afdd6b9fcddfc7bb2",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD",
+    "STATUS_EVIDENCE_MISSING"
+   ],
+   "tcb": [],
+   "title": "Security objective"
+  },
+  {
+   "assumptions": [
+    "A-CLASSICAL-SIGN",
+    "A-RO-SHA256",
+    "A-RO-SHA512",
+    "A-TH-SHA2"
+   ],
+   "canonical_status": "OPEN",
+   "depends_on": [
+    "PO-SIG-002",
+    "PO-SIG-003",
+    "PO-SIG-004",
+    "PO-SIG-005"
+   ],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/mathematics/SLH-DSA-THEOREM-MAPPING.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "A2-A4",
+   "id": "PO-SIG-001",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "No known reduction path reaches the target; quantum lifting open"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "2c9bf7b8aea03853da0b982e491593e562ebd6748ffab891d3645fe8dcbbf5ce",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD"
+   ],
+   "tcb": [],
+   "title": "SLH-DSA-SHA2-256s quantum EUF-CMA within budget"
+  },
+  {
+   "assumptions": [
+    "A-RO-SHA512"
+   ],
+   "canonical_status": "OPEN",
+   "depends_on": [],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/mathematics/SLH-DSA-THEOREM-MAPPING.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "SLH-DSA EUF-CMA",
+   "id": "PO-SIG-002",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Conjectured"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "0997c128ae59ad13ae0e68208603ea3784b3cd3acf9dea7e3b232d2e8193cf58",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD"
+   ],
+   "tcb": [],
+   "title": "ITSR of H_msg"
+  },
+  {
+   "assumptions": [
+    "A-RO-SHA256"
+   ],
+   "canonical_status": "OPEN",
+   "depends_on": [],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/mathematics/SLH-DSA-THEOREM-MAPPING.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "SLH-DSA EUF-CMA",
+   "id": "PO-SIG-003",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Conjectured"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "a1b63b05d5efaf2c15bf3eaa8dd48ce8d05dcc62b05b0fcbe50000ac77751b53",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD"
+   ],
+   "tcb": [],
+   "title": "SM-DSPR of F"
+  },
+  {
+   "assumptions": [
+    "A-TH-SHA2"
+   ],
+   "canonical_status": "OPEN",
+   "depends_on": [],
+   "evidence": [
+    {
+     "qualification": "LEGACY-UNHASHED",
+     "ref": "research/mathematics/HISTORICAL-CRYPTANALYSIS-REVIEW-V0.2.md",
+     "type": "document"
+    }
+   ],
+   "experiment": "SLH-DSA EUF-CMA",
+   "id": "PO-SIG-004",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Assumption; SHA-256 residual in F/PRF open"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "4e6ec9de406ae591d2118eebe20f00a750fc2ca1373662d58580e2345972fa37",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD"
+   ],
+   "tcb": [],
+   "title": "SHA-2 instantiation of tweakable-hash properties"
+  },
+  {
+   "assumptions": [
+    "A-DSPR",
+    "A-ITSR",
+    "A-PRF"
+   ],
+   "canonical_status": "CITED-THEOREM",
+   "depends_on": [],
+   "evidence": [
+    {
+     "qualification": "LITERATURE-CITED",
+     "ref": "ePrint 2024/910; github.com/MM45/FV-SPHINCSPLUS-EC @ a28e4c53",
+     "type": "literature"
+    }
+   ],
+   "experiment": "Classical EUF-CMA",
+   "id": "PO-SIG-005",
+   "implementation_assurance": [
+    "not assessed"
+   ],
+   "machine_check_status": "NONE",
+   "remaining_gaps": [
+    "Classical adversaries only",
+    "Not re-executed by BQS",
+    "Abstract tweakable hashes"
+   ],
+   "review_status": "NONE",
+   "statement_sha256": "07f42470d383f912525eca6b65b6bdad9f6b623ab2d5bfe2d6c4ca0851d06ca4",
+   "strict_mode_findings": [
+    "SCHEMA_MISSING_FIELD",
+    "STATUS_EVIDENCE_MISSING"
+   ],
+   "tcb": [],
+   "title": "Classical machine-checked SPHINCS+ reduction (2024/910)"
+  }
+ ],
+ "proposed_overlays": [
+  {
+   "ref": "research/v0.2/cp2f/CP2F-PROOF-OBLIGATION-DISPOSITION.md",
+   "sha256": "9337b4987745d4bccdea5a0470d47ffef1cbe17a41c00e03de07846a6ba0a547",
+   "state": "PROPOSED-NOT-MERGED"
+  },
+  {
+   "ref": "research/v0.2/cp3a/CP3A-A1-SECURITY-THEOREM.md",
+   "sha256": "4de2c58ce2ced4581530b588e2fd98b59717492dfdf458fa44ee1e420fd2b87b",
+   "state": "PROPOSED-NOT-MERGED"
+  },
+  {
+   "ref": "research/v0.2/cp3a/CP3A-PROOF-OBLIGATION-DISPOSITION.md",
+   "sha256": "4f70bc9490d831c5f592b1a5613e877056ec9839b799b201028e3614063655ee",
+   "state": "PROPOSED-NOT-MERGED"
+  }
+ ],
+ "schema": "bqs-fv-verification-map-preview/v0.2",
+ "status_summary": {
+  "BLOCKED": 1,
+  "CANDIDATE": 4,
+  "CERTIFIED-NUMERIC": 1,
+  "CITED-THEOREM": 2,
+  "EMPIRICAL": 2,
+  "OPEN": 16,
+  "SPECIFIED": 1
+ },
+ "tcb": [
+  {
+   "category": "toolchain",
+   "component": "rustc / cargo, g++ toolchains",
+   "evidence": "evidence/checkpoints/cp8e/fresh_binaries.txt",
+   "evidence_qualification": "LEGACY-DESCRIPTIVE",
+   "id": "T-COMPILER",
+   "trust_status": "trusted-unverified"
+  },
+  {
+   "category": "implementation (node)",
+   "component": "Bitcoin Core node validation, caches, mempool",
+   "evidence": "docs/release/LEVEL4-RECOVERY-HANDOFF.md",
+   "evidence_qualification": "LEGACY-DESCRIPTIVE",
+   "id": "T-CORE-VALIDATION",
+   "trust_status": "not-present (L4 blocked)"
+  },
+  {
+   "category": "implementation (C++ integration)",
+   "component": "Patched copy of Bitcoin Core v32.1 interpreter",
+   "evidence": "scripts/native_harness/*.patch",
+   "evidence_qualification": "LEGACY-DESCRIPTIVE",
+   "id": "T-CPP-INTERP",
+   "trust_status": "tested historically (isolated harness)"
+  },
+  {
+   "category": "implementation (entropy)",
+   "component": "Entropy source / key generator",
+   "evidence": "crates/bqs-pqcrypto/src/lib.rs keygen_from_seeds",
+   "evidence_qualification": "LEGACY-DESCRIPTIVE",
+   "id": "T-ENTROPY",
+   "trust_status": "not-present (caller-supplied seeds only)"
+  },
+  {
+   "category": "implementation (FFI)",
+   "component": "C ABI bqs_native_ctx.h",
+   "evidence": "scripts/native_harness/",
+   "evidence_qualification": "LEGACY-DESCRIPTIVE",
+   "id": "T-FFI",
+   "trust_status": "tested historically (isolated)"
+  },
+  {
+   "category": "implementation (cryptographic library)",
+   "component": "RustCrypto sha2 0.10.9 / 0.11.3, hmac",
+   "evidence": "Cargo.lock",
+   "evidence_qualification": "LEGACY-DESCRIPTIVE",
+   "id": "T-PRIM-SHA2",
+   "trust_status": "trusted-unverified"
+  },
+  {
+   "category": "implementation (cryptographic library)",
+   "component": "RustCrypto slh-dsa 0.1.0 (pre-release signature 2.3.0-pre.4)",
+   "evidence": "docs/release/DEPENDENCY-INVENTORY.md",
+   "evidence_qualification": "LEGACY-DESCRIPTIVE",
+   "id": "T-PRIM-SLHDSA",
+   "trust_status": "trusted-unverified (tested: 56 ACVP sigVer)"
+  },
+  {
+   "category": "toolchain (verification)",
+   "component": "Proof assistant / checker kernel",
+   "evidence": "FORMAL-VERIFICATION-TOOLCHAIN-DECISION.md",
+   "evidence_qualification": "LEGACY-DESCRIPTIVE",
+   "id": "T-PROOF-KERNEL",
+   "trust_status": "not-present (no machine-checked BQS proofs yet)"
+  },
+  {
+   "category": "toolchain (analysis)",
+   "component": "CPython and decimal module (math models)",
+   "evidence": "research/mathematics/bqs_qsec_models_v*.py",
+   "evidence_qualification": "LEGACY-DESCRIPTIVE",
+   "id": "T-PYTHON",
+   "trust_status": "trusted-unverified"
+  },
+  {
+   "category": "toolchain/runtime",
+   "component": "OS, libc, CPU",
+   "evidence": "",
+   "evidence_qualification": "LEGACY-DESCRIPTIVE",
+   "id": "T-RUNTIME",
+   "trust_status": "trusted-unverified"
+  },
+  {
+   "category": "implementation",
+   "component": "bqs-native verifier logic",
+   "evidence": "CP8E-TEST-RESULTS",
+   "evidence_qualification": "LEGACY-DESCRIPTIVE",
+   "id": "T-RUST-NATIVE",
+   "trust_status": "tested"
+  },
+  {
+   "category": "implementation (protocol serialization)",
+   "component": "BQSAM v2 / txctx serialization (Rust)",
+   "evidence": "crates/bqs-native/src/lib.rs, ctx.rs",
+   "evidence_qualification": "LEGACY-DESCRIPTIVE",
+   "id": "T-SER",
+   "trust_status": "tested"
+  }
+ ],
+ "validation_mode": "legacy"
+}

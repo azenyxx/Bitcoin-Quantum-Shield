@@ -1,0 +1,89 @@
+{
+ "components": [
+  {
+   "category": "implementation (cryptographic library)",
+   "component": "RustCrypto slh-dsa 0.1.0 (pre-release signature 2.3.0-pre.4)",
+   "evidence": "docs/release/DEPENDENCY-INVENTORY.md",
+   "id": "T-PRIM-SLHDSA",
+   "trust_status": "trusted-unverified (tested: 56 ACVP sigVer)"
+  },
+  {
+   "category": "implementation (cryptographic library)",
+   "component": "RustCrypto sha2 0.10.9 / 0.11.3, hmac",
+   "evidence": "Cargo.lock",
+   "id": "T-PRIM-SHA2",
+   "trust_status": "trusted-unverified"
+  },
+  {
+   "category": "implementation (entropy)",
+   "component": "Entropy source / key generator",
+   "evidence": "crates/bqs-pqcrypto/src/lib.rs keygen_from_seeds",
+   "id": "T-ENTROPY",
+   "trust_status": "not-present (caller-supplied seeds only)"
+  },
+  {
+   "category": "implementation (protocol serialization)",
+   "component": "BQSAM v2 / txctx serialization (Rust)",
+   "evidence": "crates/bqs-native/src/lib.rs, ctx.rs",
+   "id": "T-SER",
+   "trust_status": "tested"
+  },
+  {
+   "category": "implementation",
+   "component": "bqs-native verifier logic",
+   "evidence": "CP8E-TEST-RESULTS",
+   "id": "T-RUST-NATIVE",
+   "trust_status": "tested"
+  },
+  {
+   "category": "implementation (FFI)",
+   "component": "C ABI bqs_native_ctx.h",
+   "evidence": "scripts/native_harness/",
+   "id": "T-FFI",
+   "trust_status": "tested historically (isolated)"
+  },
+  {
+   "category": "implementation (C++ integration)",
+   "component": "Patched copy of Bitcoin Core v32.1 interpreter",
+   "evidence": "scripts/native_harness/*.patch",
+   "id": "T-CPP-INTERP",
+   "trust_status": "tested historically (isolated harness)"
+  },
+  {
+   "category": "implementation (node)",
+   "component": "Bitcoin Core node validation, caches, mempool",
+   "evidence": "docs/release/LEVEL4-RECOVERY-HANDOFF.md",
+   "id": "T-CORE-VALIDATION",
+   "trust_status": "not-present (L4 blocked)"
+  },
+  {
+   "category": "toolchain",
+   "component": "rustc / cargo, g++ toolchains",
+   "evidence": "evidence/checkpoints/cp8e/fresh_binaries.txt",
+   "id": "T-COMPILER",
+   "trust_status": "trusted-unverified"
+  },
+  {
+   "category": "toolchain/runtime",
+   "component": "OS, libc, CPU",
+   "evidence": "",
+   "id": "T-RUNTIME",
+   "trust_status": "trusted-unverified"
+  },
+  {
+   "category": "toolchain (analysis)",
+   "component": "CPython and decimal module (math models)",
+   "evidence": "research/mathematics/bqs_qsec_models_v*.py",
+   "id": "T-PYTHON",
+   "trust_status": "trusted-unverified"
+  },
+  {
+   "category": "toolchain (verification)",
+   "component": "Proof assistant / checker kernel",
+   "evidence": "FORMAL-VERIFICATION-TOOLCHAIN-DECISION.md",
+   "id": "T-PROOF-KERNEL",
+   "trust_status": "not-present (no machine-checked BQS proofs yet)"
+  }
+ ],
+ "schema": "bqs-fv-tcb/v0.1"
+}

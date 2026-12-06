@@ -1,0 +1,12 @@
+cf443febe1ba5a9703c039595d3d47f101c1f0fd262a301899af8bfd5e5b95dd  research/formal-verification/v0.2-r1/FV-R1-EVIDENCE-AND-AUTHORIZATION-POLICY.md
+f1b904b831794b7b74c19539460c821b7bbf47e18633cf81ec3ad02f3d573c11  research/formal-verification/v0.2-r1/FV-R1-PROOF-CONTEXT-DIGEST-SPEC.md
+518a0e1c971abf359041efa7d9b434e7a09a233eebb8720b93ea367b80b40e03  research/formal-verification/v0.2-r1/FV-R1-RELEASE-HYGIENE.md
+d03355392cddfadb0d4bc1d89eb6adc9c61b5078989e8e79a97af501f08f7443  research/formal-verification/v0.2-r1/README.md
+dc7777b53717ea5ada94f59766b3175e194952b8cae254cdc9cc486a50d7e215  research/formal-verification/v0.2-r1/fvmap_v02r1.py
+dd93e3a5149bede461ff6f47a94d24fd4b7317f545c05e4e007bbb2116768bc0  research/formal-verification/v0.2-r1/preview/VERIFICATION-MAP-V0.2-R1-PREVIEW.json
+b2785593383234d5c805d02acd0d91858eff6e67e21e9c893015a12e5c7c5d42  research/formal-verification/v0.2-r1/preview/VERIFICATION-MAP-V0.2-R1-PREVIEW.md
+3cef7bac4eaca453e8f2d2edd362edbccbd533878c7bf9d3a95c4056eafc47c0  research/formal-verification/v0.2-r1/test_fvmap_v02r1.py
+e732c3b7cb089c4b59a37eee7353bcd2120e2aa891164e5c29491bf7660b694b  research/v0.2/fv001-r1/FV-001-R1-FINDING-DISPOSITION.md
+93a7e6698cf9482d3f48f412ea42eadaf89fac6fb82ec5a845213ef93d2e8897  research/v0.2/fv001-r1/FV-001-R1-REPORT.md
+e67ac05041a658e31ef9d8b970bfb93a25c0ea2fa1356121f8e683e6884e7fbd  research/v0.2/fv001-r1/FV-001-R1-TEST-RESULTS.txt
+9a01ad4811f22f04088b4555df3530373067f126e1b042f4d4b90b4bedef08ec  research/v0.2/fv001-r1/FV-001-R1.diff

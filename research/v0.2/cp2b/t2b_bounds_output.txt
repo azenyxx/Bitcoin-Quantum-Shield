@@ -1,0 +1,13 @@
+Single target, improved constant (1+2Q)^2:
+  s=259: total < 1/2: False; total <= 1/8: False; log2(total) ~ -0.999999
+  s=260: total < 1/2: True; total <= 1/8: False; log2(total) ~ -1.999999
+  s=261: total < 1/2: True; total <= 1/8: False; log2(total) ~ -2.999999
+  s=262: total < 1/2: True; total <= 1/8: True; log2(total) ~ -3.999999
+  smallest s (total < 1/2) = 260; (total <= 1/8) = 262; CP2A constant (1+4Q)^2 gives 262 / 264
+Multi-target (any-target), T = 2^t:
+  t= 0: log2 eps_alt <= -60.67807; s_min(total < 1/2) = 260; s_min(total <= 1/8) = 262; log2 eps_rec at s=320 <= -61.999999
+  t=10: log2 eps_alt <= -50.67807; s_min(total < 1/2) = 270; s_min(total <= 1/8) = 272; log2 eps_rec at s=320 <= -51.999999
+  t=20: log2 eps_alt <= -40.67807; s_min(total < 1/2) = 280; s_min(total <= 1/8) = 282; log2 eps_rec at s=320 <= -41.999999
+  t=30: log2 eps_alt <= -30.67807; s_min(total < 1/2) = 290; s_min(total <= 1/8) = 292; log2 eps_rec at s=320 <= -31.999999
+  t=40: log2 eps_alt <= -20.67807; s_min(total < 1/2) = 300; s_min(total <= 1/8) = 302; log2 eps_rec at s=320 <= -21.999999
+Honest target collisions among T distinct inputs: Pr <= T(T-1)/(2M); T=2^40: log2 <= -240.999999

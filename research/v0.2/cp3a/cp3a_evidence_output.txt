@@ -1,0 +1,15 @@
+PASS V7 byte-identical to CP2F manifest entry  [2727addd1ad1214e]
+PASS frozen V7 rerun: exit 0, 107/107
+PASS frozen V7: no certified False
+PASS exact: Adv_A1-R(2^128) <= 6e-7 at worst cell (C<=2^20, T=2^40, d=32, K=L)  [5.98654574e-07 display]
+PASS exact: <= 1/8 and < 1/2
+PASS C1: dispatch (42,0x28) -> verify_input_320 from spent[idx].script
+PASS C1: verify_input_320 calls core
+PASS C2: spk = &spent[idx].script in core
+PASS C3: leaf-version and commitment check precede parse_leaf and pq::verify
+PASS C3: commitment compares path result with spk[2..]
+source 102079baa3139def8e388b6124fa357917bee51996cff659c9793df96654ad50 research/mathematics/A1-SECURITY-GAME-V0.1.md
+source bb5ecbde6caf453903b069d5d71a58c9a09c8481d8d20e9f597bfd396c2efe37 research/mathematics/SECURITY-DEFINITIONS-V0.7.md
+source 84c6d26fb6a5d471f3a0e61597f6451605bcfb41f8ae57c65d8e9ecaa25f3a6a research/v0.2/BQS-SECURITY-OBJECTIVE-V0.2.md
+source e76f48d972a9f15a00f44a1b42f72490884bfc697309d8e04224691e34afb534 crates/bqs-native/src/lib.rs
+CHECKS: 10 run, 10 passed, 0 failed

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="530" viewBox="0 0 860 530" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="80.0" y="32.0" font-size="15" text-anchor="start" font-weight="bold" fill="#222222">Figure 1. Integrated H320 success upper bound vs. number of designated roots</text>
+<line x1="80.0" y1="360.0" x2="600.0" y2="360.0" stroke="#444444" stroke-width="1"/>
+<line x1="80.0" y1="60.0" x2="80.0" y2="360.0" stroke="#444444" stroke-width="1"/>
+<line x1="80.0" y1="360.0" x2="80.0" y2="364.0" stroke="#444444" stroke-width="1"/>
+<text x="80.0" y="378.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#222222">0</text>
+<line x1="80.0" y1="60.0" x2="80.0" y2="360.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="210.0" y1="360.0" x2="210.0" y2="364.0" stroke="#444444" stroke-width="1"/>
+<text x="210.0" y="378.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#222222">10</text>
+<line x1="210.0" y1="60.0" x2="210.0" y2="360.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="340.0" y1="360.0" x2="340.0" y2="364.0" stroke="#444444" stroke-width="1"/>
+<text x="340.0" y="378.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#222222">20</text>
+<line x1="340.0" y1="60.0" x2="340.0" y2="360.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="470.0" y1="360.0" x2="470.0" y2="364.0" stroke="#444444" stroke-width="1"/>
+<text x="470.0" y="378.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#222222">30</text>
+<line x1="470.0" y1="60.0" x2="470.0" y2="360.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="600.0" y1="360.0" x2="600.0" y2="364.0" stroke="#444444" stroke-width="1"/>
+<text x="600.0" y="378.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#222222">40</text>
+<line x1="600.0" y1="60.0" x2="600.0" y2="360.0" stroke="#eeeeee" stroke-width="1"/>
+<line x1="76.0" y1="341.2" x2="80.0" y2="341.2" stroke="#444444" stroke-width="1"/>
+<text x="72.0" y="345.2" font-size="10" text-anchor="end" font-weight="normal" fill="#222222">-60</text>
+<line x1="80.0" y1="341.2" x2="600.0" y2="341.2" stroke="#eeeeee" stroke-width="1"/>
+<line x1="76.0" y1="294.4" x2="80.0" y2="294.4" stroke="#444444" stroke-width="1"/>
+<text x="72.0" y="298.4" font-size="10" text-anchor="end" font-weight="normal" fill="#222222">-50</text>
+<line x1="80.0" y1="294.4" x2="600.0" y2="294.4" stroke="#eeeeee" stroke-width="1"/>
+<line x1="76.0" y1="247.5" x2="80.0" y2="247.5" stroke="#444444" stroke-width="1"/>
+<text x="72.0" y="251.5" font-size="10" text-anchor="end" font-weight="normal" fill="#222222">-40</text>
+<line x1="80.0" y1="247.5" x2="600.0" y2="247.5" stroke="#eeeeee" stroke-width="1"/>
+<line x1="76.0" y1="200.6" x2="80.0" y2="200.6" stroke="#444444" stroke-width="1"/>
+<text x="72.0" y="204.6" font-size="10" text-anchor="end" font-weight="normal" fill="#222222">-30</text>
+<line x1="80.0" y1="200.6" x2="600.0" y2="200.6" stroke="#eeeeee" stroke-width="1"/>
+<line x1="76.0" y1="153.8" x2="80.0" y2="153.8" stroke="#444444" stroke-width="1"/>
+<text x="72.0" y="157.8" font-size="10" text-anchor="end" font-weight="normal" fill="#222222">-20</text>
+<line x1="80.0" y1="153.8" x2="600.0" y2="153.8" stroke="#eeeeee" stroke-width="1"/>
+<line x1="76.0" y1="106.9" x2="80.0" y2="106.9" stroke="#444444" stroke-width="1"/>
+<text x="72.0" y="110.9" font-size="10" text-anchor="end" font-weight="normal" fill="#222222">-10</text>
+<line x1="80.0" y1="106.9" x2="600.0" y2="106.9" stroke="#eeeeee" stroke-width="1"/>
+<line x1="76.0" y1="60.0" x2="80.0" y2="60.0" stroke="#444444" stroke-width="1"/>
+<text x="72.0" y="64.0" font-size="10" text-anchor="end" font-weight="normal" fill="#222222">0</text>
+<line x1="80.0" y1="60.0" x2="600.0" y2="60.0" stroke="#eeeeee" stroke-width="1"/>
+<text x="340.0" y="398.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222222">log2 T (designated target roots)</text>
+<text x="24.0" y="210.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#222222" transform="rotate(-90 24.0 210.0)">log2 Pr[Win] upper bound (display)</text>
+<polyline points="80.0,344.4 210.0,297.6 340.0,250.7 470.0,203.8 600.0,156.9" fill="none" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="80.0" cy="344.4" r="3.5" fill="#1f4e79"/>
+<circle cx="210.0" cy="297.6" r="3.5" fill="#1f4e79"/>
+<circle cx="340.0" cy="250.7" r="3.5" fill="#1f4e79"/>
+<circle cx="470.0" cy="203.8" r="3.5" fill="#1f4e79"/>
+<circle cx="600.0" cy="156.9" r="3.5" fill="#1f4e79"/>
+<line x1="620.0" y1="110.0" x2="645.0" y2="110.0" stroke="#1f4e79" stroke-width="2"/>
+<text x="652.0" y="114.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#222222">tree depth d = 0 (L = T·2^0)</text>
+<polyline points="80.0,344.4 210.0,297.6 340.0,250.7 470.0,203.8 600.0,156.9" fill="none" stroke="#c55a11" stroke-width="2"/>
+<circle cx="80.0" cy="344.4" r="3.5" fill="#c55a11"/>
+<circle cx="210.0" cy="297.6" r="3.5" fill="#c55a11"/>
+<circle cx="340.0" cy="250.7" r="3.5" fill="#c55a11"/>
+<circle cx="470.0" cy="203.8" r="3.5" fill="#c55a11"/>
+<circle cx="600.0" cy="156.9" r="3.5" fill="#c55a11"/>
+<line x1="620.0" y1="130.0" x2="645.0" y2="130.0" stroke="#c55a11" stroke-width="2"/>
+<text x="652.0" y="134.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#222222">tree depth d = 8 (L = T·2^8)</text>
+<polyline points="80.0,344.4 210.0,297.6 340.0,250.7 470.0,203.8 600.0,156.9" fill="none" stroke="#548235" stroke-width="2"/>
+<circle cx="80.0" cy="344.4" r="3.5" fill="#548235"/>
+<circle cx="210.0" cy="297.6" r="3.5" fill="#548235"/>
+<circle cx="340.0" cy="250.7" r="3.5" fill="#548235"/>
+<circle cx="470.0" cy="203.8" r="3.5" fill="#548235"/>
+<circle cx="600.0" cy="156.9" r="3.5" fill="#548235"/>
+<line x1="620.0" y1="150.0" x2="645.0" y2="150.0" stroke="#548235" stroke-width="2"/>
+<text x="652.0" y="154.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#222222">tree depth d = 16 (L = T·2^16)</text>
+<polyline points="80.0,344.4 210.0,297.5 340.0,250.7 470.0,203.8 600.0,156.9" fill="none" stroke="#7030a0" stroke-width="2"/>
+<circle cx="80.0" cy="344.4" r="3.5" fill="#7030a0"/>
+<circle cx="210.0" cy="297.5" r="3.5" fill="#7030a0"/>
+<circle cx="340.0" cy="250.7" r="3.5" fill="#7030a0"/>
+<circle cx="470.0" cy="203.8" r="3.5" fill="#7030a0"/>
+<circle cx="600.0" cy="156.9" r="3.5" fill="#7030a0"/>
+<line x1="620.0" y1="170.0" x2="645.0" y2="170.0" stroke="#7030a0" stroke-width="2"/>
+<text x="652.0" y="174.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#222222">tree depth d = 32 (L = T·2^32)</text>
+<line x1="80.0" y1="74.1" x2="600.0" y2="74.1" stroke="#a50021" stroke-width="1.3" stroke-dasharray="6,4"/>
+<text x="604.0" y="78.1" font-size="10" text-anchor="start" font-weight="normal" fill="#a50021">commitment budget 1/8</text>
+<line x1="80.0" y1="64.7" x2="600.0" y2="64.7" stroke="#555555" stroke-width="1.3" stroke-dasharray="6,4"/>
+<text x="604.0" y="68.7" font-size="10" text-anchor="start" font-weight="normal" fill="#555555">acceptance 1/2</text>
+<text x="620.0" y="210.0" font-size="10" text-anchor="start" font-weight="normal" fill="#222222">Curves for different d nearly coincide:</text>
+<text x="620.0" y="224.0" font-size="10" text-anchor="start" font-weight="normal" fill="#222222">the reference term ε_ref dominates.</text>
+<text x="620.0" y="244.0" font-size="10" text-anchor="start" font-weight="normal" fill="#222222">Max (T = 2^40, d = 32): ≈ 2^-20.67</text>
+<text x="620.0" y="258.0" font-size="10" text-anchor="start" font-weight="normal" fill="#222222">≈ 5.976 × 10^-7 (C = 274,943).</text>
+<text x="620.0" y="278.0" font-size="10" text-anchor="start" font-weight="bold" fill="#222222">Exact rational check: 50/50 scenarios</text>
+<text x="620.0" y="292.0" font-size="10" text-anchor="start" font-weight="bold" fill="#222222">≤ 1/8 (both C variants).</text>
+<text x="20.0" y="420.0" font-size="9.5" text-anchor="start" font-weight="normal" fill="#444444" font-style="italic">Model: Mathematical Model V7 (research/v0.2/cp2f), frozen output V7-OUTPUT.txt; integrated CP2F theorem; Q = 2^128 total queries, M = 2^320, Q′ = Q + 34,</text>
+<text x="20.0" y="434.0" font-size="9.5" text-anchor="start" font-weight="normal" fill="#444444" font-style="italic">K = L.</text>
+<text x="20.0" y="448.0" font-size="9.5" text-anchor="start" font-weight="normal" fill="#444444">Assumptions: random-oracle SHA-512/SHA-256, A-SEED-IND (independent uniform seeds, one preassigned key per leaf), R1–R3, pre-disclosure, no</text>
+<text x="20.0" y="462.0" font-size="9.5" text-anchor="start" font-weight="normal" fill="#444444">oracle-dependent advice.</text>
+<text x="20.0" y="476.0" font-size="9.5" text-anchor="start" font-weight="normal" fill="#444444">Units: log2 of a probability upper bound (displayed); acceptance decided in exact rational arithmetic, not from these logarithms.</text>
+<text x="20.0" y="490.0" font-size="9.5" text-anchor="start" font-weight="normal" fill="#444444">Limitations: theoretical stress envelope (up to 2^72 leaves), not actual Bitcoin usage; not a physical attack-cost estimate; QSEC128-NOT-ESTABLISHED for</text>
+<text x="20.0" y="504.0" font-size="9.5" text-anchor="start" font-weight="normal" fill="#444444">full BQS.</text>
+</svg>

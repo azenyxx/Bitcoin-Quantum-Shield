@@ -1,0 +1,336 @@
+diff --git a/research/v0.2/cp2c/CP2B-R1-REVIEW-ADDENDUM.md b/research/v0.2/cp2c/CP2B-R1-REVIEW-ADDENDUM.md
+new file mode 100644
+index 0000000..3c464cc
+--- /dev/null
++++ b/research/v0.2/cp2c/CP2B-R1-REVIEW-ADDENDUM.md
+@@ -0,0 +1,8 @@
++# CP2B-R1 Review Addendum v1 (CP2C)
++
++The CP2B-R1 artifacts are unchanged; this addendum corrects them.
++
++- **F-V02-011.** The statement that independence of the world-0 state from U holds "iff K is determined by r" is **withdrawn**. "K is a function of r" is a **sufficient** condition. A weaker sufficient condition also suffices: K conditionally independent of the identities U given r, since then Π_K = Π. No necessary condition is claimed.
++- **F-V02-012.** The strict counterexample inequality 1 − 1/(2M) > ½ holds for **M > 1**, not M ≥ 1. At M = 1 the two are equal (½ = ½). Verified by exact enumeration (cp2c_eval.py).
++- **F-V02-013.** CP2B-R1 regression case 7 used a hardcoded `True`. It is **replaced** by a computed check: for T = 1 distributions, exact Q = 0 enumeration gives Π_K = Π = optimal recovery, and (1+2Q)²Π_K = (1+2Q)²Pred at Q ∈ {0, 1, 5, 2^128}. PASS.
++- **F-V02-014.** For **iid uniform** hidden inputs over a support of size N (N in this addendum only), Π_K = E[|U|]/N ≤ T/N. Checked by exact enumeration at (N, T) = (3,2), (4,2), (4,3). By symmetry, Pr[u ∈ U | K] = |K|/N for every u. This is **not** extended to non-uniform BQS key distributions.
+diff --git a/research/v0.2/cp2c/CP2C-DEPENDENT-MERKLE-PROOF.md b/research/v0.2/cp2c/CP2C-DEPENDENT-MERKLE-PROOF.md
+new file mode 100644
+index 0000000..999e40f
+--- /dev/null
++++ b/research/v0.2/cp2c/CP2C-DEPENDENT-MERKLE-PROOF.md
+@@ -0,0 +1,127 @@
++# CP2C — Dependent Merkle commitment security (T2 / PO-H320-004, forest extension toward PO-H320-005)
++
++**Status:** candidate, pending independent review. No status promotion. Abstract model only.
++
++## 1. Model and restrictions (explicit; not BQS lifecycle properties)
++
++**Oracles (idealization I-DOM).** The leaf domain H_L and the branch domain H_B are **independent** uniformly random functions into Y, |Y| = M = 2^320. Transfer from the shared SHA-512 construction is PO-H320-006 and is **not** established here.
++
++**Verifier (accepted opening language, `crates/bqs-native/src/lib.rs`).** An opening is (ver, ℓ, c_1..c_m) with ver = LEAF_VERSION_320, any byte string ℓ, and 0 ≤ m ≤ 32. The verifier computes:
++- v_0 = H_L(ver ‖ compactsize(|ℓ|) ‖ ℓ);
++- v_j = H_B(sort(v_{j−1}, c_j)) for j = 1..m;
++- and accepts for target τ iff v_m = ρ_τ.
++
++It makes V := m + 1 ≤ 33 oracle queries. **Paths of any length 0..32 and any topology are allowed**; the adversary is not restricted to the honest tree shape.
++
++**Honest forest.**
++- T disjoint trees. Tree τ has n_τ ≥ 1 leaves with hidden leaf inputs ℓ_{τ,i}, and is built by `merkle_320`: pairs are combined left to right, and an odd unpaired node is promoted unchanged.
++- **L** = Σ n_τ leaf evaluations; **B** = Σ (n_τ − 1) branch evaluations; **N** = L + B node evaluations.
++- Root labels ρ_τ are published. The topology (n_τ) may be public, as part of r.
++
++**Restrictions.**
++- **(R1)** Disjoint trees.
++- **(R2)** Leaf inputs pairwise distinct across the whole forest, with probability 1.
++- **(R3)** No internal-node value is disclosed.
++- **(R4)** (leaf inputs, r) are jointly independent of (H_L, H_B).
++- **Entropy:** s := min_{τ,i} H∞(ℓ_{τ,i} | r), worst case over r.
++
++**Win.** The adversary A(ρ⃗, r) makes Q oracle queries and outputs (τ, opening). It wins if the verifier accepts for target τ.
++
++## 2. Theorem T2 (single tree is T = 1)
++
++**Pr[win] ≤ N(N−1)/(2M) + ( √ε_ref + 2(Q+33)·√π )²**
++
++where:
++- ε_ref = T·((Q+33)·√(10/M) + 1/√M)²
++- π = L·2^{-s} + 2B/M²
++
++## 3. Proof
++
++### Step 1 — Exact lazy-sampling form of the real experiment (P)
++Evaluate the forest bottom-up, sampling each oracle value lazily:
++- each leaf input (distinct by R2) receives a fresh uniform label;
++- each branch input receives a fresh uniform label unless the same branch input occurred earlier, in which case it reuses the earlier value;
++- all other points are uniform.
++
++This is exactly a uniformly random (H_L, H_B) together with honest evaluation. So **P ≡ real**, with no approximation.
++
++### Step 2 — Independent node-label experiment (P*) and coupling
++**P\*.** Sample independent uniform labels λ_{τ,i} for every leaf and μ_k for every branch node. Branch inputs are β_k := sort(labels of k's two children); promotion passes a child's label upward unchanged. Program
++- H_L*(ℓ_{τ,i}) = λ_{τ,i},
++- H_B*(β_k) = μ_k (if branch inputs repeat, the first one in canonical order wins),
++- and use independent uniform base oracles H̃ elsewhere.
++
++Publish ρ_τ, the label of each tree's top node (a leaf label λ if n_τ = 1).
++
++**Bad event.** E_coll is the event that two distinct honest nodes receive equal labels in P*.
++- Each branch node's two children are distinct nodes with exactly one parent. Hence two distinct branch inputs can coincide only if some label equality between distinct nodes occurs.
++- Off E_coll, all branch inputs are distinct, no programming conflict occurs, and P and P\* coincide **sample-wise** under the natural coupling (same labels, same oracle).
++- Therefore |Pr_real[win] − Pr_{P*}[win]| ≤ Pr[E_coll] ≤ N(N−1)/(2M).
++- No conditioning on a good event is used.
++
++### Step 3 — Predictability of the programmed set
++Let S = {ℓ_{τ,i}} ∪ {β_k} (leaf and branch domains are disjoint). Condition on (ρ⃗, r). For any point z:
++- **Leaf inputs.** These are independent of the labels, so Pr[ℓ_{τ,i} = z | ρ⃗, r] = Pr[ℓ_{τ,i} = z | r] ≤ 2^{-s}.
++- **Branch inputs.** Under (R1), **no child of a branch node is a root of any tree**: roots have no parent, and trees are disjoint. So the two child labels of β_k are independent uniform labels, independent of ρ⃗. (They are distinct label variables; equal *values* are allowed.) Hence Pr[sort(a,b) = (z₁,z₂)] ≤ Pr[(a,b) = (z₁,z₂)] + Pr[(a,b) = (z₂,z₁)] ≤ 2/M², with 1/M² if z₁ = z₂.
++- **Union bound:** max_z Pr[z ∈ S | ρ⃗, r] ≤ L·2^{-s} + 2B/M² = π.
++
++**Where the assumptions enter.** Without (R1) a root label could be reused as a child label, and the input of some other tree's branch would no longer be independent of ρ⃗. Shared subtrees and repeated leaves violate (R1)/(R2). A count of nodes alone would not bound predictability; the 2/M² bound uses the independence of the two sibling labels.
++
++### Step 4 — Quantum hybrid (programmed vs reference oracle)
++**The algorithm B.** B runs A and then the verifier on A's output. It is sequential, with Q′ := Q + 33 queries, and the win event is a projector on B's final state. The verifier's queries are included because a genuine opening is accepted only through them.
++
++**Two worlds.** World 1 uses the programmed oracle O_{H*}. World 0 uses the independent base oracle H̃, with the **same** (ρ⃗, r).
++
++**Independence.** The world-0 states ψ_t are functions of (H̃, ρ⃗, r) only. Given (ρ⃗, r), S depends only on the leaf inputs and on the non-root labels, both independent of H̃. Hence **ψ_t is independent of S given (ρ⃗, r)**.
++
++**Norm bounds.**
++- O_{H*} and O_{H̃} differ only on query states z ∈ S, so ‖(O_{H*} − O_{H̃})ψ‖ ≤ 2‖P_S ψ‖, and ‖φ_{Q′} − ψ_{Q′}‖ ≤ 2Σ_t ‖P_S ψ_t‖.
++- √Pr₁[win] ≤ √p₀ + ‖φ − ψ‖, where p₀ is the world-0 success probability (independent of S).
++- Minkowski in L²(S | ρ⃗, r), with E_S‖P_S ψ_t‖² ≤ Σ_z ‖P_z ψ_t‖²·Pr[z ∈ S] ≤ π, gives
++  E_S[Pr₁] ≤ (√p₀ + 2Q′√π)².
++- Averaging over (ρ⃗, r, H̃) and applying Jensen (E[(√p₀ + c)²] ≤ (√E[p₀] + c)²) gives
++  **Pr_{P*}[win] ≤ (√E[p₀] + 2Q′√π)²**.
++
++Amplitudes (norms) and probabilities are combined only through these inequalities.
++
++### Step 5 — Reference-world success
++In world 0 the oracle H̃ (on the disjoint union of the two domains) is uniform and independent of ρ⃗, and ρ⃗ is a set of ≤ T values.
++
++A win requires B's **final** verifier query, at the leaf input (m = 0) or at the last branch input, to output some ρ_τ. Outputting that final input therefore solves fixed-target-set preimage search. For each fixed ρ⃗, CP2B Lemma P2 (a union bound over CFHL Example 5.18; CFHL **not hash-pinned**) with Q′ sequential queries gives
++
++**E[p₀] ≤ T·(Q′√(10/M) + 1/√M)² = ε_ref.**
++
++### Step 6 — Composition
++Pr_real ≤ Pr[E_coll] + Pr_{P*} ≤ N(N−1)/(2M) + (√ε_ref + 2Q′√π)². ∎
++
++## 4. Coverage of the required cases
++1. **Genuine opening recovery:** hybrid term (verifier queries on S).
++2. **Alternative leaf or path:** reference term.
++3. **Merging into an honest internal node:** hybrid term, via query mass on the branch inputs β_k.
++4. **Cross-tree openings:** union over T roots in ε_ref.
++5. **Repeated leaves or shared subtrees:** **excluded** by (R1)/(R2). Open obligation **T2-DUP**, which needs the R_K-style conditioning of CP2B-R1 together with label sharing.
++6. **Accidental hash collisions:** E_coll.
++7. **Variable-length paths:** any m ≤ 32 is allowed, at a cost of ≤ 33 queries.
++
++## 5. Numbers (cp2c_eval.py; rational upper bounds on every square root; decisions are exact)
++Full binary forest: L = T·2^d, B = T·(2^d − 1). Q = 2^128, M = 2^320.
++
++| T | d | L | ε_ref (log2 ≤) | s for total < ½ | s for total ≤ ⅛ |
++|---|---|---|---|---|---|
++| 1 | 0 | 1 | −60.68 | 260 | 262 |
++| 1 | 32 | 2^32 | −60.68 | 292 | 294 |
++| 2^40 | 0 | 2^40 | −20.68 | 300 | 302 |
++| 2^40 | 8 | 2^48 | −20.68 | 308 | 310 |
++| 2^40 | 16 | 2^56 | −20.68 | 316 | 318 |
++| 2^40 | 32 | 2^72 | −20.68 | **332** | **334** |
++
++The full grid (T ∈ {1, 2^10, 2^20, 2^30, 2^40}, d ∈ {0, 1, 8, 16, 32}) is in cp2c_eval_output.txt.
++
++- **Limiting term:** the leaf-input predictability L·2^{-s}. The requirement is roughly s ≥ 262 + log2 L for the ⅛ budget.
++- **Negligible terms:** the collision term (≤ 2^-175 at N ≈ 2^73) and the branch term 2B/M².
++- **Qualifying envelopes at T = 2^40 under the ⅛ budget:**
++  - s = 302 → L ≤ 2^40;
++  - s = 320 → L ≤ 2^58;
++  - s = 336 → L ≤ 2^74.
++
++The full stress envelope (2^72 leaves) needs **s ≥ 334**. The objective is not lowered. These are sufficient thresholds for the abstract model, not properties of BQS leaves.
+diff --git a/research/v0.2/cp2c/CP2C-REPORT.md b/research/v0.2/cp2c/CP2C-REPORT.md
+new file mode 100644
+index 0000000..5a037d9
+--- /dev/null
++++ b/research/v0.2/cp2c/CP2C-REPORT.md
+@@ -0,0 +1,65 @@
++# BQS-V0.2-CP2C-001 — Report
++
++**Overall: PASS for the restricted abstract model (candidate pending independent review). QSEC128-NOT-ESTABLISHED (unchanged).**
++
++**G1.** Base fc40282 verified; CP2B-R1 delta sha256 c15606f8…8a5e matches; CP1, CP2A, CP2B and CP2B-R1 manifests OK. All earlier artifacts are byte-identical.
++
++## Result (CP2C-DEPENDENT-MERKLE-PROOF.md)
++Under I-DOM (independent leaf and branch random oracles) and the restrictions R1–R4 (disjoint trees, pairwise-distinct leaf inputs, no internal disclosure, joint independence):
++
++**Pr[win] ≤ N(N−1)/(2M) + (√ε_ref + 2(Q+33)√π)²**
++
++with ε_ref = T((Q+33)√(10/M) + 1/√M)², π = L·2^-s + 2B/M², and the verifier's ≤ 33 queries included.
++
++**Method:**
++- exact lazy-sampling form of the real experiment;
++- coupling to an independent-label experiment (failure ≤ N(N−1)/(2M), with no conditioning);
++- a programmed-vs-reference hybrid with explicit norm bounds, relying on the fact that no child label is a root;
++- a reduction of reference-world success to the fixed-target-set bound.
++
++## Verdicts
++| Item | Verdict |
++|---|---|
++| Single-tree dependent Merkle lemma (T = 1) | **proved** (candidate) |
++| Multi-tree extension (forest of T trees) | **proved** (candidate) |
++| Duplicate / shared-subtree coverage | **not covered**; new obligation **T2-DUP** |
++| Numerical qualification | see below |
++| Actual BQS applicability | **not established**: needs PO-H320-006 (I-DOM transfer), T1-ENT (leaf entropy), R2–R3 as lifecycle guarantees, and T2-DUP |
++
++**Numerical qualification** (exact or conservatively enclosed; full grid in output). For the ⅛ budget:
++
++| T | d | s required |
++|---|---|---|
++| 1 | 0 | 262 |
++| 1 | 32 | 294 |
++| 2^40 | 0 | 302 |
++| 2^40 | 32 (2^72 leaves) | 334 |
++
++- Limiting term: leaf predictability L·2^-s.
++- Qualifying envelopes at T = 2^40: s = 302 → L ≤ 2^40; s = 320 → L ≤ 2^58.
++
++## Addendum (CP2B-R1-REVIEW-ADDENDUM.md)
++- **F-V02-011:** the necessity claim is withdrawn.
++- **F-V02-012:** the inequality now reads M > 1.
++- **F-V02-013:** the hardcoded case is replaced by a computed check (PASS).
++- **F-V02-014:** Π_K = E|U|/N verified for iid uniform inputs.
++
++## Remaining obligations
++- Independent review.
++- **T2-DUP** (repeated leaves and shared subtrees).
++- PO-H320-006 (shared SHA-512 to I-DOM).
++- T1-ENT (s ≥ 262 + log2 L under the ⅛ budget).
++- Hash-pinned CFHL.
++- F-126 keygen query units.
++
++## Preservation
++Additions only, under `research/v0.2/cp2c/`. No source, frozen evidence or status changes.
++
++## Resources
++- Percentage consumption is unavailable.
++- About 61 s of commands.
++- 2 shell calls + 1 delivery = 3 of 8. $0 spend.
++
++## Interpretation calls
++1. Both the stress envelope and qualifying envelopes are reported. The objective is unchanged.
++2. Topology is allowed to be public (in r).
+diff --git a/research/v0.2/cp2c/cp2c_eval.py b/research/v0.2/cp2c/cp2c_eval.py
+new file mode 100644
+index 0000000..31fd2b0
+--- /dev/null
++++ b/research/v0.2/cp2c/cp2c_eval.py
+@@ -0,0 +1,67 @@
++#!/usr/bin/env python3
++"""CP2C: exact / conservatively enclosed evaluation of the dependent-Merkle bound, plus CP2B-R1 addendum checks.
++Bound (sequential worst case, d_max = 32 so the verifier adds V = 33 queries):
++  P[win] <= N(N-1)/(2M) + ( sqrt(eps_ref) + 2 (Q+V) sqrt(pi) )^2,
++  eps_ref = T ((Q+V) sqrt(10/M) + 1/sqrt(M))^2,  pi = L 2^-s + 2B/M^2,  N = L + B.
++Decisions use rationals with every square root replaced by a rational UPPER bound (conservative)."""
++import itertools, math
++from fractions import Fraction as F
++SC = 10 ** 40
++def sqrt_up(x: F) -> F:  # rational upper bound on sqrt(x)
++    n, d = x.numerator, x.denominator; r = F(math.isqrt(n * d * SC * SC) + 1, d * SC); assert r * r >= x; return r
++M = 2 ** 320; Q = 2 ** 128; V = 33
++def bound(T, L, B, s):
++    N = L + B; eref = T * (F((Q + V) ** 2 * 10) + 2 * (Q + V) * sqrt_up(F(10)) + 1) / M
++    pi = F(L, 2 ** s) + F(2 * B, M * M)
++    return F(N * (N - 1), 2 * M) + (sqrt_up(eref) + 2 * (Q + V) * sqrt_up(pi)) ** 2, eref
++def lg(x: F): n, d = x.numerator, x.denominator; return math.ceil(((n.bit_length() - d.bit_length()) + math.log2((n / 2 ** (n.bit_length() - 64)) / (d / 2 ** (d.bit_length() - 64)))) * 1e6 + 1) / 1e6
++def smin(T, L, B, budget, strict):
++    lo, hi = 200, 1200
++    while lo < hi:
++        mid = (lo + hi) // 2; v, _ = bound(T, L, B, mid)
++        if (v < budget) if strict else (v <= budget): hi = mid
++        else: lo = mid + 1
++    return lo
++print("Full binary forest: T trees, 2^d leaves each (L = T*2^d, B = T*(2^d - 1)); smallest integer s (leaf-input min-entropy) meeting each budget")
++rows = []
++for t in (0, 10, 20, 30, 40):
++    for d in (0, 1, 8, 16, 32):
++        T = 2 ** t; L = T * 2 ** d; B = T * (2 ** d - 1); _, er = bound(T, L, B, 600)
++        a, b8 = smin(T, L, B, F(1, 2), True), smin(T, L, B, F(1, 8), False); rows.append((t, d, a, b8))
++        print(f"  T=2^{t:<2} d={d:<2} L=2^{t+d:<2} B~2^{t+d:<2}: log2 eps_ref<={lg(er):10.4f}  s(<1/2)={a}  s(<=1/8)={b8}")
++v, _ = bound(2 ** 40, 2 ** 72, 2 ** 40 * (2 ** 32 - 1), 336); print(f"Stress envelope T=2^40, d=32 at s=336: log2 bound <= {lg(v)}; <=1/8: {v <= F(1, 8)}")
++for s in (302, 320, 336):
++    Lmax = max(l for l in range(0, 80) if bound(2 ** 40, 2 ** l, 2 ** l, s)[0] <= F(1, 8)); print(f"Qualifying envelope (T=2^40, B<=L) at s={s}: largest L=2^l with bound<=1/8: l={Lmax}")
++print("Collision term at full stress (N ~ 2^73): log2 <=", lg(F((2 ** 73) ** 2, 2 * M)))
++# ---- CP2B-R1 addendum checks (exact Q = 0 enumeration) ----
++def stats(Dist, X, Mm):
++    joint = {}
++    for H in itertools.product(range(Mm), repeat=len(X)):
++        h = dict(zip(X, H)); pH = F(1, Mm ** len(X))
++        for p, xv in Dist:
++            yv = tuple(h[x] for x in xv)
++            for u in X:
++                if u in xv: joint[(yv, u)] = joint.get((yv, u), 0) + p * pH
++    obs = {yv for (yv, _) in joint}; opt = sum(max(joint.get((yv, u), 0) for u in X) for yv in obs)
++    Pi = max(sum(p for p, xv in Dist if u in xv) for u in X)
++    part = lambda xv: tuple(tuple(j for j in range(len(xv)) if xv[j] == xv[i]) for i in range(len(xv)))
++    Ks = {}
++    for p, xv in Dist: Ks.setdefault(part(xv), []).append((p, xv))
++    PiK = sum(max(sum(p for p, xv in Lst if u in xv) for u in X) for Lst in Ks.values())
++    return opt, Pi, PiK
++ok = True
++def check(n, c, info=""):
++    global ok; ok &= bool(c); print(f"{'PASS' if c else 'FAIL'} {n} {info}")
++X3 = ("a", "b", "c")
++for D1 in ([(F(1, 2), ("a",)), (F(1, 3), ("b",)), (F(1, 6), ("c",))], [(F(1, 3), (x,)) for x in X3]):
++    opt, Pi, PiK = stats(D1, X3, 3)
++    check("F-V02-013 case 7 (T=1): Pi_K == Pi == optimal Q=0 recovery; bound (1+2Q)^2 Pi_K == improved T1 at Q in {0,1,5,2^128}", Pi == PiK == opt and all((1 + 2 * q) ** 2 * PiK == (1 + 2 * q) ** 2 * Pi for q in (0, 1, 5, Q)), f"Pi={Pi}")
++opt, Pi, PiK = stats([(F(1, 2), ("a", "a")), (F(1, 2), ("b", "c"))], X3, 1)
++check("F-V02-012 M=1: P_rec = 1 - 1/(2M) = 1/2 = Pi (no strict violation); strict only for M > 1", opt == F(1, 2) == Pi, f"P_rec={opt}")
++for Nn, T in ((3, 2), (4, 2), (4, 3)):
++    Xs = tuple(range(Nn)); Dist = [(F(1, Nn ** T), xv) for xv in itertools.product(Xs, repeat=T)]
++    _, Pi, PiK = stats(Dist, Xs, 1); EU = sum(p * len(set(xv)) for p, xv in Dist)
++    check(f"F-V02-014 iid uniform N={Nn}, T={T}: Pi_K == E|U|/N <= T/N", PiK == EU / Nn and PiK <= F(T, Nn), f"Pi_K={PiK}")
++D2 = [(F(1, 4), ("a", "b")), (F(1, 4), ("b", "a")), (F(1, 4), ("c", "c")), (F(1, 4), ("a", "a"))]
++_, Pi, PiK = stats(D2, X3, 1); print(f"F-V02-011 illustration (K varies, independence may still fail or hold): Pi={Pi} Pi_K={PiK}")
++print("ALL CHECKS PASS" if ok else "SOME CHECKS FAIL")
+diff --git a/research/v0.2/cp2c/cp2c_eval_output.txt b/research/v0.2/cp2c/cp2c_eval_output.txt
+new file mode 100644
+index 0000000..f652f07
+--- /dev/null
++++ b/research/v0.2/cp2c/cp2c_eval_output.txt
+@@ -0,0 +1,39 @@
++Full binary forest: T trees, 2^d leaves each (L = T*2^d, B = T*(2^d - 1)); smallest integer s (leaf-input min-entropy) meeting each budget
++  T=2^0  d=0  L=2^0  B~2^0 : log2 eps_ref<=  -60.6781  s(<1/2)=260  s(<=1/8)=262
++  T=2^0  d=1  L=2^1  B~2^1 : log2 eps_ref<=  -60.6781  s(<1/2)=261  s(<=1/8)=263
++  T=2^0  d=8  L=2^8  B~2^8 : log2 eps_ref<=  -60.6781  s(<1/2)=268  s(<=1/8)=270
++  T=2^0  d=16 L=2^16 B~2^16: log2 eps_ref<=  -60.6781  s(<1/2)=276  s(<=1/8)=278
++  T=2^0  d=32 L=2^32 B~2^32: log2 eps_ref<=  -60.6781  s(<1/2)=292  s(<=1/8)=294
++  T=2^10 d=0  L=2^10 B~2^10: log2 eps_ref<=  -50.6781  s(<1/2)=270  s(<=1/8)=272
++  T=2^10 d=1  L=2^11 B~2^11: log2 eps_ref<=  -50.6781  s(<1/2)=271  s(<=1/8)=273
++  T=2^10 d=8  L=2^18 B~2^18: log2 eps_ref<=  -50.6781  s(<1/2)=278  s(<=1/8)=280
++  T=2^10 d=16 L=2^26 B~2^26: log2 eps_ref<=  -50.6781  s(<1/2)=286  s(<=1/8)=288
++  T=2^10 d=32 L=2^42 B~2^42: log2 eps_ref<=  -50.6781  s(<1/2)=302  s(<=1/8)=304
++  T=2^20 d=0  L=2^20 B~2^20: log2 eps_ref<=  -40.6781  s(<1/2)=280  s(<=1/8)=282
++  T=2^20 d=1  L=2^21 B~2^21: log2 eps_ref<=  -40.6781  s(<1/2)=281  s(<=1/8)=283
++  T=2^20 d=8  L=2^28 B~2^28: log2 eps_ref<=  -40.6781  s(<1/2)=288  s(<=1/8)=290
++  T=2^20 d=16 L=2^36 B~2^36: log2 eps_ref<=  -40.6781  s(<1/2)=296  s(<=1/8)=298
++  T=2^20 d=32 L=2^52 B~2^52: log2 eps_ref<=  -40.6781  s(<1/2)=312  s(<=1/8)=314
++  T=2^30 d=0  L=2^30 B~2^30: log2 eps_ref<=  -30.6781  s(<1/2)=290  s(<=1/8)=292
++  T=2^30 d=1  L=2^31 B~2^31: log2 eps_ref<=  -30.6781  s(<1/2)=291  s(<=1/8)=293
++  T=2^30 d=8  L=2^38 B~2^38: log2 eps_ref<=  -30.6781  s(<1/2)=298  s(<=1/8)=300
++  T=2^30 d=16 L=2^46 B~2^46: log2 eps_ref<=  -30.6781  s(<1/2)=306  s(<=1/8)=308
++  T=2^30 d=32 L=2^62 B~2^62: log2 eps_ref<=  -30.6781  s(<1/2)=322  s(<=1/8)=324
++  T=2^40 d=0  L=2^40 B~2^40: log2 eps_ref<=  -20.6781  s(<1/2)=300  s(<=1/8)=302
++  T=2^40 d=1  L=2^41 B~2^41: log2 eps_ref<=  -20.6781  s(<1/2)=301  s(<=1/8)=303
++  T=2^40 d=8  L=2^48 B~2^48: log2 eps_ref<=  -20.6781  s(<1/2)=308  s(<=1/8)=310
++  T=2^40 d=16 L=2^56 B~2^56: log2 eps_ref<=  -20.6781  s(<1/2)=316  s(<=1/8)=318
++  T=2^40 d=32 L=2^72 B~2^72: log2 eps_ref<=  -20.6781  s(<1/2)=332  s(<=1/8)=334
++Stress envelope T=2^40, d=32 at s=336: log2 bound <= -5.982232; <=1/8: True
++Qualifying envelope (T=2^40, B<=L) at s=302: largest L=2^l with bound<=1/8: l=40
++Qualifying envelope (T=2^40, B<=L) at s=320: largest L=2^l with bound<=1/8: l=58
++Qualifying envelope (T=2^40, B<=L) at s=336: largest L=2^l with bound<=1/8: l=74
++Collision term at full stress (N ~ 2^73): log2 <= -174.999999
++PASS F-V02-013 case 7 (T=1): Pi_K == Pi == optimal Q=0 recovery; bound (1+2Q)^2 Pi_K == improved T1 at Q in {0,1,5,2^128} Pi=1/2
++PASS F-V02-013 case 7 (T=1): Pi_K == Pi == optimal Q=0 recovery; bound (1+2Q)^2 Pi_K == improved T1 at Q in {0,1,5,2^128} Pi=1/3
++PASS F-V02-012 M=1: P_rec = 1 - 1/(2M) = 1/2 = Pi (no strict violation); strict only for M > 1 P_rec=1/2
++PASS F-V02-014 iid uniform N=3, T=2: Pi_K == E|U|/N <= T/N Pi_K=5/9
++PASS F-V02-014 iid uniform N=4, T=2: Pi_K == E|U|/N <= T/N Pi_K=7/16
++PASS F-V02-014 iid uniform N=4, T=3: Pi_K == E|U|/N <= T/N Pi_K=37/64
++F-V02-011 illustration (K varies, independence may still fail or hold): Pi=3/4 Pi_K=3/4
++ALL CHECKS PASS

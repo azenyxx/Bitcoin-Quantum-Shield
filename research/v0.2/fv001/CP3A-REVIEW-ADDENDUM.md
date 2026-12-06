@@ -1,0 +1,9 @@
+# CP3A review addendum (F-V02-037 … 040)
+CP3A artifacts are unchanged byte-for-byte. CP3A is not reopened, and its mathematical model is not modified.
+
+| Finding | Disposition |
+|---|---|
+| F-V02-037 | **Clarified.** Index i in (i, tx, w) and in ρ_i is a **target-root (UTXO) index**, i ∈ {1..T}. Leaves are indexed per tree by (i, ℓ), with ℓ ∈ {1..L_i} and L = Σ L_i. Keys under K = L are indexed by (i, ℓ) as well. The canonical G_A1 text generates keys "for i = 1..T" but builds trees with L_i ≥ 1 leaves. That **ambiguity remains documented and UNRESOLVED** in the canonical text; CP3A's one-key-per-leaf reading is an interpretation call. |
+| F-V02-038 | **Clarified.** The CP3A line "Adv_{A1-R} = Adv_{G_A1[𝒜]}" is justified only where the two experiments are **identical**: same oracles, key generation, forest, public data, query accounting and acceptance predicate. Where they differ (A1-R being any superset model, or Q counted over more oracles), only the justified **inequality** Adv_{G_A1[𝒜]}(Q) ≤ Pr[Win_EXP-H320] ≤ 6 × 10^-7 is claimed. The inequality is the operative statement. |
+| F-V02-039 | **Clarified.** Two separate issues, not to be conflated. (a) **Witness version 3 is undefined** by current Bitcoin consensus: an output paying to a v3 witness program is not protected by any consensus rule (L4 BLOCKED). (b) Byte 0xbb is **OP_SUCCESS187 only within Tapscript execution** (witness v1 script-path spends), where an OP_SUCCESS opcode makes the script succeed. It matters only if the BQS leaf template were run as Tapscript; it is not the v3 issue. |
+| F-V02-040 | **Clarified.** The deployed-system composition Adv_deployed ≤ Bound(𝒜) + ε_seed + ε_leak + ε_impl + ε_RO-gap + ε_consensus is an **illustrative obligation framework, not an established theorem**. Its unresolved terms are **not assumed negligible**; ε_consensus in particular is currently unbounded. |

@@ -1,0 +1,307 @@
+diff --git a/research/v0.2/cp2d/CP2D-CP2C-TRANSFER.md b/research/v0.2/cp2d/CP2D-CP2C-TRANSFER.md
+new file mode 100644
+index 0000000..2dbd103
+--- /dev/null
++++ b/research/v0.2/cp2d/CP2D-CP2C-TRANSFER.md
+@@ -0,0 +1,58 @@
++# CP2D — Real-to-ideal transfer to the CP2C model
++
++## Experiments
++**REAL.**
++- H = SHA-512 (A-RO-SHA512) and h₂₅₆ = SHA-256 (A-RO-SHA256), independent.
++- Seeds → SLH-DSA keygen^{H, h₂₅₆} → leaf inputs. Honest forest via H320 = H on D_L / D_B truncated. Publish roots ρ⃗.
++- The adversary A gets initial auxiliary data r₀ (independent of everything else), root-derived public data, and quantum access to H and h₂₅₆, with Q queries in total to H.
++
++**IDEAL.** As REAL, except that every **keygen** SHA-512 call whose message lies in D_L ∪ D_B ∪ D_tx is answered by an independent uniform function h* instead of H.
++
++## Coupling
++Use the same randomness in both experiments. Off Ov they are identical sample-wise, so
++
++**|Pr[Win_REAL] − Pr[Win_IDEAL]| ≤ Pr[Ov] ≤ K·(2^-128 + 2^-136 + 2^-144).**
++
++- No conditioning on ¬Ov is used.
++- The marginal distribution of the leaf inputs is unchanged, since keygen sees a uniform oracle in both cases. Leaf entropy is therefore defined in IDEAL without loss.
++
++## IDEAL → CP2C
++**Auxiliary information.** Set r := (r₀, h₂₅₆, h_O, g, h*).
++- In IDEAL, the leaf inputs are a function of (seeds, h₂₅₆, h_O, h*).
++- By DS1, (leaf inputs, r) is jointly independent of H_LB = (H_L, H_B). This is CP2C (R4).
++
++**Reduction.** The CP2C adversary B gets ρ⃗ and r. It runs A, simulating full-width H with the DS2 simulator (Q + 1 queries to H_LB), and provides h₂₅₆ from r. Root-derived public data is computed by B from (ρ⃗, r) — for example, funding transactions and txids via h₂₅₆. A's accepted opening is B's.
++
++**Result (candidate).**
++
++**Pr[Win_REAL] ≤ Bound_CP2C(Q′ = Q + 1 + 33; T, L, B, s) + K·(2^-128 + 2^-136 + 2^-144)**
++
++- s = min_i H∞(ℓ_i | r) is the **T1-ENT** quantity. It is conditional on r₀, on the full SHA-256 and SHA-512-outside-commitment functions, and on g and h*. **No value is assumed.**
++- CP2C restrictions R1–R3 (disjoint trees, pairwise-distinct leaf inputs, no internal disclosure) still apply. **T2-DUP** remains open.
++
++## Admissible auxiliary data (F-V02-018)
++- **(i) Initial data independent of all oracles and seeds (r₀)** is admissible.
++- **(ii) Data generated after publication** is admissible only if computable from ρ⃗ and r (e.g. funding transactions, txids, amounts).
++- **(iii) Any other data** depending on leaf inputs, internal nodes, seeds or derivation metadata is **not** admissible (E_LEAK).
++
++## Numbers (cp2d_eval.py; exact or rationally enclosed; exits nonzero on failure)
++- Domain term: ≤ 2^-55.99 at K = 2^72 keys and ≤ 2^-87.99 at K = 2^40.
++- With Q′ = Q + 34 and K = L, the sufficient leaf-entropy thresholds are **unchanged** from CP2C:
++
++  | T | d | s for total < ½ | s for total ≤ ⅛ |
++  |---|---|---|---|
++  | 1 | 0 | 260 | 262 |
++  | 2^40 | 0 | 300 | 302 |
++  | 2^40 | 32 | 332 | 334 |
++
++The domain term leaves ample margin inside a ⅛ commitment budget. **This is not A1 or BQS qualification.**
++
++## Supervisor findings recorded
++| Finding | Disposition |
++|---|---|
++| F-V02-015 | Full-width SHA-512 access is covered by DS2 (exact, +1 query) |
++| F-V02-016 | T2-DUP open |
++| F-V02-017 | Actual leaf entropy (T1-ENT) open |
++| F-V02-018 | Auxiliary-data classes (i)–(iii) above |
++| F-V02-019 | cp2d_eval.py returns a nonzero exit code on any failed check |
++| F-V02-020 | L is the number of honest leaf evaluations used by the bound. T·2^d is only the architectural maximum for full trees of depth ≤ d; thresholds should be evaluated at the actual L |
+diff --git a/research/v0.2/cp2d/CP2D-DOMAIN-SEPARATION-PROOF.md b/research/v0.2/cp2d/CP2D-DOMAIN-SEPARATION-PROOF.md
+new file mode 100644
+index 0000000..5539d91
+--- /dev/null
++++ b/research/v0.2/cp2d/CP2D-DOMAIN-SEPARATION-PROOF.md
+@@ -0,0 +1,51 @@
++# CP2D — Domain separation of the shared SHA-512 oracle (PO-H320-006)
++
++**Status:** candidate, pending independent review. No status promotion. **Idealization A-RO-SHA512:** SHA-512 is a uniformly random function H : 𝓜 → {0,1}^512 on a finite message set 𝓜 (messages up to the maximum length). A-RO-SHA256 is an independent idealization for SHA-256.
++
++## Lemma DS1 (exact decomposition)
++Let D_L, D_B, D_O be a partition of 𝓜 (D_O = 𝓜 ∖ (D_L ∪ D_B)). Define:
++- H_L = H|_{D_L} truncated to bits [0, 320);
++- H_B = H|_{D_B} truncated to bits [0, 320);
++- g = H|_{D_L ∪ D_B} restricted to bits [320, 512);
++- h_O = H|_{D_O}.
++
++Then **H_L, H_B, g and h_O are mutually independent uniformly random functions**, and H is recovered from them bijectively.
++
++*Proof.* H is a uniform element of the product ∏_{z∈𝓜} {0,1}^512 = ∏_z ({0,1}^320 × {0,1}^192). The four functions are the images of H under the projections onto disjoint coordinate blocks of this product. Projections of a uniform element onto disjoint blocks are independent and uniform, and the map is a bijection. ∎
++
++## Lemma DS2 (exact quantum simulation of full-width access)
++Let H_LB denote the CP2C oracle pair (H_L, H_B), viewed as one function on the disjoint union D_L ⊔ D_B. A query to either domain counts as one query, consistent with CP2C's sequential count.
++
++**Claim.** For every quantum algorithm A making Q queries to O_H, |z,w⟩ ↦ |z, w ⊕ H(z)⟩ with w ∈ {0,1}^512, there is a simulator S^{H_LB} that, given g and h_O as part of its own randomness, makes **exactly Q + 1** queries to O_{H_LB} and reproduces A's final state exactly.
++
++*Construction.*
++1. Fix z_dum ∈ D_L. Make one **classical** query to obtain v = H_L(z_dum).
++2. For each query of A on |z, w⟩:
++   1. Compute the class bit c = [z ∈ D_L ∪ D_B] into an ancilla. This is a prefix test: oracle-free and reversible.
++   2. Compute z′ = z if c = 1, and z′ = z_dum otherwise, into a fresh register.
++   3. Swap w[0:320] with a zeroed scratch register s when c = 0.
++   4. Query O_{H_LB} once on (z′, the routed target).
++   5. If c = 0, XOR v into s, restoring s = 0, and undo the swap.
++   6. XOR g(z) into w[320:512] if c = 1. XOR h_O(z) into w if c = 0. These are oracle-free, since S holds g and h_O.
++   7. Uncompute z′ and c.
++
++*Check.*
++- For c = 1: w ⊕= (H_LB(z), g(z)) = H(z).
++- For c = 0: w ⊕= h_O(z) = H(z), and every ancilla returns to 0.
++
++The overall map equals O_H on every basis state, so it is the same unitary. By DS1, (H_LB, g, h_O) has the joint distribution of the decomposition of a uniform H. This holds for superposition queries across domain boundaries and for full 512-bit outputs (the 192 tail bits come from g). ∎
++
++**Cost.** +1 query in total, from the dummy-point query; no per-query overhead. If computational efficiency matters, g and h_O can be replaced by 2Q-wise independent functions (standard, Zhandry). The query bounds here do not depend on that.
++
++## Lemma DS3 (keygen overlap; per-key event)
++**Assumption A-PKSEED.** For each key, Pr[PK.seed[0:16] = p_L] ≤ 2^-128, Pr[PK.seed[0:18] = p_B] ≤ 2^-144, and Pr[PK.seed[0:17] = p_tx] ≤ 2^-136. Uniform 256-bit PK.seed gives equality in each case.
++
++Every keygen SHA-512 message begins with PK.seed (inventory), and |p| ≤ 18 < 32. So **some keygen call of that key lies in a BQS domain iff Ov_key := {PK.seed begins with p_L, p_B or p_tx}**. The three events are disjoint (different first bytes), hence:
++
++**Pr[Ov_key] ≤ 2^-128 + 2^-144 + 2^-136.** The commitment-only part is 2^-128 + 2^-144.
++
++- One event per **key** covers **all** of that key's keygen calls. It is not multiplied by the number of calls.
++- Repeated keygens with the same seed are the same event.
++- Over K distinct keys: Pr[Ov] ≤ K·(2^-128 + 2^-144 + 2^-136).
++- K counts keys. It is distinct from T (roots) and L (leaves); in a one-key-per-leaf design, K = L.
++- **Signing-time SHA-512** (H_msg and MGF1 begin with R; PRF_msg uses HMAC pads) is absent in A1. It needs a separate argument for A2+.
+diff --git a/research/v0.2/cp2d/CP2D-HASH-DOMAIN-INVENTORY.md b/research/v0.2/cp2d/CP2D-HASH-DOMAIN-INVENTORY.md
+new file mode 100644
+index 0000000..665e3e3
+--- /dev/null
++++ b/research/v0.2/cp2d/CP2D-HASH-DOMAIN-INVENTORY.md
+@@ -0,0 +1,25 @@
++# CP2D — Hash Domain Inventory (A1 experiment; mechanically checked by cp2d_eval.py)
++
++**Model.** SHA-512 is idealized as a random oracle on **messages** (byte strings). Merkle–Damgård padding and compression are internal to the primitive and outside the idealization.
++
++## BQS SHA-512 domains (crates/bqs-native/src/lib.rs)
++| Domain | Message encoding | Prefix (hex) | Prefix bits |
++|---|---|---|---|
++| Leaf | 0x0f ‖ "BQS-320/leaf/v1" ‖ ver ‖ compactsize(len) ‖ script; output truncated to 320 bits | 0f4251532d3332302f6c6561662f7631 | 128 |
++| Branch | 0x11 ‖ "BQS-320/branch/v1" ‖ min(a,b) ‖ max(a,b) (80 bytes); truncated to 320 | 114251532d3332302f6272616e63682f7631 | 144 |
++| txctx | 0x10 ‖ "BQS-320/txctx/v1" ‖ txctx_ser(tx, spent); full 512 bits; spend-time only | 104251532d3332302f74786374782f7631 | 136 |
++
++- The three prefixes are pairwise non-prefix (they differ in their first byte), so the message sets are disjoint.
++- The test-only fixture tag "BQS-CP8A/sibling" (cp8a.rs) is not part of A1.
++
++## SLH-DSA-SHA2-256s (pinned slh-dsa 0.1.0, `Sha2L35`; layouts match the FIPS 205 §11.2.2 description recorded earlier)
++| Function | Hash | Message begins with | Used in keygen? |
++|---|---|---|---|
++| PRF (prf_sk) | SHA-256 | PK.seed ‖ 0^32 | yes (separate oracle, A-RO-SHA256) |
++| F | SHA-256 | PK.seed ‖ 0^32 | yes (separate oracle) |
++| H | **SHA-512** | **PK.seed (32 B)** ‖ 0^96 ‖ ADRSc ‖ m1 ‖ m2 | **yes** (XMSS nodes) |
++| T_l | **SHA-512** | **PK.seed (32 B)** ‖ 0^96 ‖ ADRSc ‖ … | **yes** (WOTS public-key compression) |
++| H_msg, MGF1 | SHA-512 | R (randomizer) | no (signing only) |
++| PRF_msg | HMAC-SHA-512 | SK.prf ⊕ ipad / opad | no (signing only) |
++
++Keygen (`slh_keygen_internal` → `xmss_node` → `wots_pk_gen`, H) issues only H and T_l SHA-512 messages. **Every one of them begins with the 32-byte PK.seed.** Each BQS prefix (≤ 18 bytes) lies entirely within that PK.seed.
+diff --git a/research/v0.2/cp2d/CP2D-REPORT.md b/research/v0.2/cp2d/CP2D-REPORT.md
+new file mode 100644
+index 0000000..a51fe22
+--- /dev/null
++++ b/research/v0.2/cp2d/CP2D-REPORT.md
+@@ -0,0 +1,42 @@
++# BQS-V0.2-CP2D-001 — Report
++
++**Overall: PASS (candidate pending independent review). QSEC128-NOT-ESTABLISHED (unchanged).**
++
++**G1.** Base ae4c24a verified. CP2C delta sha256 7efe2e9d…77a0 matches. CP1, CP2A, CP2B, CP2B-R1 and CP2C manifests OK. All earlier artifacts are byte-identical.
++
++**G2 inventory.** Prefixes verified mechanically from source: leaf 128 bits, branch 144 bits, txctx 136 bits. They are pairwise disjoint. Every SLH-DSA-SHA2-256s keygen SHA-512 message (H, T_l) begins with the 32-byte PK.seed, while F and PRF use SHA-256 (pinned slh-dsa 0.1.0). FIPS 205 was not re-fetched; the earlier supervisor verification is relied on.
++
++## Verdicts
++| Item | Verdict |
++|---|---|
++| BQS leaf/branch domain separation | **Established**: exact decomposition (DS1) into independent H_L, H_B, 192-bit tails g, and the remainder h_O |
++| Full-width SHA-512 quantum simulation | **Established**: exact simulation with Q+1 queries (one dummy classical query), including superposition across domain boundaries and full 512-bit outputs (DS2) |
++| SLH-DSA keygen interaction | **Bounded**: one per-key event covers all keygen calls; Pr ≤ 2^-128 + 2^-144 (+2^-136 txctx, conservative) under A-PKSEED. Signing-time SHA-512 (H_msg, MGF1, PRF_msg) is outside A1 and noted for A2+ |
++| PO-H320-006 | **Resolved within the random-oracle idealization** (candidate). Status not promoted |
++| CP2C applicability | **Transfer established** (candidate): Pr[Win_REAL] ≤ Bound_CP2C(Q+34) + K·(2^-128 + 2^-136 + 2^-144). Still subject to CP2C restrictions R1–R3 and T2-DUP |
++| Remaining entropy obligation | **T1-ENT**: leaf predictability conditional on (r₀, SHA-256, SHA-512 outside the commitment domains, tails, h*). Deferred; no value assumed |
++
++**G7 numbers.** The domain term is ≤ 2^-55.99 at 2^72 keys. The sufficient thresholds are unchanged (260/262; 300/302; 332/334 at T = 2^40, d = 32). The script exits nonzero on failure.
++
++**G8.** F-V02-015 to F-V02-020 are recorded in CP2D-CP2C-TRANSFER.md.
++
++**G9.** No BQS security claim and no status promotion.
++
++## Remaining obligations
++- Independent review.
++- T1-ENT.
++- T2-DUP.
++- Signing-time domain separation (A2+).
++- Hash-pinned FIPS 205 and CFHL.
++- F-126 keygen units.
++- Real-world SHA-512 versus random-oracle idealization (not addressed).
++
++## Resources
++- Percentage consumption is unavailable.
++- About 133 s of commands.
++- 3 shell calls + 1 delivery = 4 of 8. $0 spend.
++
++## Interpretation calls
++1. Messages are the random-oracle domain; padding and compression are internal.
++2. K counts distinct keys; in a one-key-per-leaf design K = L.
++3. r includes full non-commitment functions. This is conservative for T1-ENT.
+diff --git a/research/v0.2/cp2d/SOURCES.txt b/research/v0.2/cp2d/SOURCES.txt
+new file mode 100644
+index 0000000..1e13a5f
+--- /dev/null
++++ b/research/v0.2/cp2d/SOURCES.txt
+@@ -0,0 +1,4 @@
++CP2D primary-source references
++- BQS source (base ae4c24a): crates/bqs-native/src/lib.rs sha256 e76f48d972a9f15a00f44a1b42f72490884bfc697309d8e04224691e34afb534 (h320 l.224-227, leaf_hash_320 l.228, branch_320 l.230-234, txctx_hash_320 l.266-271)
++- Pinned SLH-DSA implementation: RustCrypto slh-dsa 0.1.0 src/hashes/sha2.rs sha256 c2f74a8a94ac2875acaf315c37cf5338227cd4362a0acdd544d84f76a0ec5ca0; Cargo.toml sha256 9a3d34f64011426c540fa1dc99a20977bc2e6c056ea2215a452289d06c9ed8fc. Sha2_256s = Sha2L35<U32,U47> (sha2.rs l.356); keygen: signing_key.rs slh_keygen_internal -> xmss_node (xmss.rs).
++- FIPS 205 (NIST, 2024) Sec. 11.2.2 SHA2 category 3/5 layouts: supervisor-verified in CP8D-A-R2; NOT re-fetched here (budget); no hash recorded. The implementation layouts above match that recorded description (H, T_l = SHA-512(PK.seed || 0^(128-n) || ADRSc || M); F, PRF = SHA-256(PK.seed || 0^(64-n) || ADRSc || M); H_msg starts with R; PRF_msg = HMAC-SHA-512).
+diff --git a/research/v0.2/cp2d/cp2d_eval.py b/research/v0.2/cp2d/cp2d_eval.py
+new file mode 100644
+index 0000000..baca22b
+--- /dev/null
++++ b/research/v0.2/cp2d/cp2d_eval.py
+@@ -0,0 +1,43 @@
++#!/usr/bin/env python3
++"""CP2D: mechanical domain inventory + exact domain-overlap and combined CP2C bounds. Exits nonzero on any failed check (F-V02-019)."""
++import math, re, sys
++from fractions import Fraction as F
++src = open("crates/bqs-native/src/lib.rs", encoding="utf-8").read()
++tags = sorted(set(re.findall(r'b"(BQS-320/[A-Za-z0-9/_-]+)"', src)))
++fails = 0
++def check(n, c, info=""):
++    global fails; fails += 0 if c else 1; print(f"{'PASS' if c else 'FAIL'} {n} {info}")
++pref = {t: bytes([len(t)]) + t.encode() for t in tags}
++for t, p in pref.items(): print(f"  domain {t!r}: prefix = {p.hex()} ({len(p)} bytes = {8 * len(p)} bits)")
++exp = {"BQS-320/leaf/v1": 128, "BQS-320/branch/v1": 144, "BQS-320/txctx/v1": 136}
++check("supervisor prefix lengths reproduced", all(8 * len(pref[t]) == b for t, b in exp.items()), str({t: 8 * len(pref[t]) for t in exp}))
++P = list(pref.values()); check("BQS domain prefixes pairwise non-prefix (disjoint message sets)", all(not a.startswith(b) for a in P for b in P if a != b))
++check("every BQS prefix fits inside the 32-byte PK.seed that leads every keygen SHA-512 input (H, T_l)", all(len(p) <= 32 for p in P))
++# exact overlap probability per key for uniform PK.seed: Pr[PK.seed[:len(p)] == p] = 2^-8len(p); events for distinct prefixes are disjoint
++eps_commit = F(1, 2 ** 128) + F(1, 2 ** 144); eps_all = eps_commit + F(1, 2 ** 136)
++print(f"  per-key overlap (leaf+branch) = 2^-128 + 2^-144; with txctx: + 2^-136")
++SC = 10 ** 40
++def sqrt_up(x: F) -> F: n, d = x.numerator, x.denominator; r = F(math.isqrt(n * d * SC * SC) + 1, d * SC); assert r * r >= x; return r
++def lg(x: F):
++    n, d = x.numerator, x.denominator; return math.ceil(((n.bit_length() - d.bit_length()) + math.log2((n / 2 ** (n.bit_length() - 64)) / (d / 2 ** (d.bit_length() - 64)))) * 1e6 + 1) / 1e6
++for k in (0, 10, 20, 30, 40, 72): print(f"  K=2^{k:<2} keys: log2 eps_domain(commit) <= {lg(2 ** k * eps_commit):.6f}; with txctx <= {lg(2 ** k * eps_all):.6f}")
++M = 2 ** 320; Q = 2 ** 128; QP = Q + 1 + 33   # +1 dummy classical query of the simulation, +33 verifier queries
++def cp2c(T, L, B, s, q=QP):
++    N = L + B; eref = T * (F(q * q * 10) + 2 * q * sqrt_up(F(10)) + 1) / M; pi = F(L, 2 ** s) + F(2 * B, M * M)
++    return F(N * (N - 1), 2 * M) + (sqrt_up(eref) + 2 * q * sqrt_up(pi)) ** 2
++def smin(T, L, B, K, budget, strict):
++    lo, hi = 200, 1200
++    while lo < hi:
++        mid = (lo + hi) // 2; v = cp2c(T, L, B, mid) + K * eps_all
++        if (v < budget) if strict else (v <= budget): hi = mid
++        else: lo = mid + 1
++    return lo
++print("Combined (CP2C bound with Q' = Q+34, plus K * (2^-128+2^-136+2^-144), K = L keys): smallest s")
++res = {}
++for t in (0, 10, 20, 30, 40):
++    for d in (0, 1, 8, 16, 32):
++        T = 2 ** t; L = T * 2 ** d; B = T * (2 ** d - 1); a, b = smin(T, L, B, L, F(1, 2), True), smin(T, L, B, L, F(1, 8), False); res[(t, d)] = (a, b)
++        print(f"  T=2^{t:<2} d={d:<2} L=K=2^{t + d:<2}: s(<1/2)={a} s(<=1/8)={b}")
++check("thresholds unchanged by domain term and +1 query: T=1,d=0 -> 260/262; T=2^40,d=0 -> 300/302; T=2^40,d=32 -> 332/334", res[(0, 0)] == (260, 262) and res[(40, 0)] == (300, 302) and res[(40, 32)] == (332, 334), str((res[(0, 0)], res[(40, 0)], res[(40, 32)])))
++check("domain term at K=2^72 leaves margin: K*eps_all <= 2^-55 (vs 1/8 budget)", (2 ** 72) * eps_all <= F(1, 2 ** 55), f"log2 <= {lg((2 ** 72) * eps_all)}")
++print("ALL PASS" if not fails else f"{fails} FAILED"); sys.exit(1 if fails else 0)
+diff --git a/research/v0.2/cp2d/cp2d_eval_output.txt b/research/v0.2/cp2d/cp2d_eval_output.txt
+new file mode 100644
+index 0000000..480f695
+--- /dev/null
++++ b/research/v0.2/cp2d/cp2d_eval_output.txt
+@@ -0,0 +1,42 @@
++  domain 'BQS-320/branch/v1': prefix = 114251532d3332302f6272616e63682f7631 (18 bytes = 144 bits)
++  domain 'BQS-320/leaf/v1': prefix = 0f4251532d3332302f6c6561662f7631 (16 bytes = 128 bits)
++  domain 'BQS-320/txctx/v1': prefix = 104251532d3332302f74786374782f7631 (17 bytes = 136 bits)
++PASS supervisor prefix lengths reproduced {'BQS-320/leaf/v1': 128, 'BQS-320/branch/v1': 144, 'BQS-320/txctx/v1': 136}
++PASS BQS domain prefixes pairwise non-prefix (disjoint message sets) 
++PASS every BQS prefix fits inside the 32-byte PK.seed that leads every keygen SHA-512 input (H, T_l) 
++  per-key overlap (leaf+branch) = 2^-128 + 2^-144; with txctx: + 2^-136
++  K=2^0  keys: log2 eps_domain(commit) <= -127.999976; with txctx <= -127.994352
++  K=2^10 keys: log2 eps_domain(commit) <= -117.999976; with txctx <= -117.994352
++  K=2^20 keys: log2 eps_domain(commit) <= -107.999976; with txctx <= -107.994352
++  K=2^30 keys: log2 eps_domain(commit) <= -97.999976; with txctx <= -97.994352
++  K=2^40 keys: log2 eps_domain(commit) <= -87.999976; with txctx <= -87.994352
++  K=2^72 keys: log2 eps_domain(commit) <= -55.999976; with txctx <= -55.994352
++Combined (CP2C bound with Q' = Q+34, plus K * (2^-128+2^-136+2^-144), K = L keys): smallest s
++  T=2^0  d=0  L=K=2^0 : s(<1/2)=260 s(<=1/8)=262
++  T=2^0  d=1  L=K=2^1 : s(<1/2)=261 s(<=1/8)=263
++  T=2^0  d=8  L=K=2^8 : s(<1/2)=268 s(<=1/8)=270
++  T=2^0  d=16 L=K=2^16: s(<1/2)=276 s(<=1/8)=278
++  T=2^0  d=32 L=K=2^32: s(<1/2)=292 s(<=1/8)=294
++  T=2^10 d=0  L=K=2^10: s(<1/2)=270 s(<=1/8)=272
++  T=2^10 d=1  L=K=2^11: s(<1/2)=271 s(<=1/8)=273
++  T=2^10 d=8  L=K=2^18: s(<1/2)=278 s(<=1/8)=280
++  T=2^10 d=16 L=K=2^26: s(<1/2)=286 s(<=1/8)=288
++  T=2^10 d=32 L=K=2^42: s(<1/2)=302 s(<=1/8)=304
++  T=2^20 d=0  L=K=2^20: s(<1/2)=280 s(<=1/8)=282
++  T=2^20 d=1  L=K=2^21: s(<1/2)=281 s(<=1/8)=283
++  T=2^20 d=8  L=K=2^28: s(<1/2)=288 s(<=1/8)=290
++  T=2^20 d=16 L=K=2^36: s(<1/2)=296 s(<=1/8)=298
++  T=2^20 d=32 L=K=2^52: s(<1/2)=312 s(<=1/8)=314
++  T=2^30 d=0  L=K=2^30: s(<1/2)=290 s(<=1/8)=292
++  T=2^30 d=1  L=K=2^31: s(<1/2)=291 s(<=1/8)=293
++  T=2^30 d=8  L=K=2^38: s(<1/2)=298 s(<=1/8)=300
++  T=2^30 d=16 L=K=2^46: s(<1/2)=306 s(<=1/8)=308
++  T=2^30 d=32 L=K=2^62: s(<1/2)=322 s(<=1/8)=324
++  T=2^40 d=0  L=K=2^40: s(<1/2)=300 s(<=1/8)=302
++  T=2^40 d=1  L=K=2^41: s(<1/2)=301 s(<=1/8)=303
++  T=2^40 d=8  L=K=2^48: s(<1/2)=308 s(<=1/8)=310
++  T=2^40 d=16 L=K=2^56: s(<1/2)=316 s(<=1/8)=318
++  T=2^40 d=32 L=K=2^72: s(<1/2)=332 s(<=1/8)=334
++PASS thresholds unchanged by domain term and +1 query: T=1,d=0 -> 260/262; T=2^40,d=0 -> 300/302; T=2^40,d=32 -> 332/334 ((260, 262), (300, 302), (332, 334))
++PASS domain term at K=2^72 leaves margin: K*eps_all <= 2^-55 (vs 1/8 budget) log2 <= -55.994352
++ALL PASS
