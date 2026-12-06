@@ -1,0 +1,12 @@
+PUBLIC-RELEASE-MANIFEST-V0.2-CP4-R1.sha256
+README.md
+docs/v0.2/BQS-TECHNICAL-RESEARCH-REPORT-V0.2.md
+docs/v0.2/figures/polished/fig1-integrated-h320-bound.svg
+docs/v0.2/figures/polished/fig2-leaf-entropy-thresholds.svg
+docs/v0.2/figures/polished/fig3-certified-entropy-vs-threshold.svg
+docs/v0.2/figures/polished/fig4-lifecycle-qualification-matrix.svg
+docs/v0.2/figures/polished/fig5-fv-architecture-pcd.svg
+docs/v0.2/figures/polished/fig6-cp4-proof-thresholds.svg
+docs/v0.2/figures/polished/generate_polished_figures.py
+docs/v0.2/publication/CP4-PRESENTATION-R1-ALLOWLIST.txt
+docs/v0.2/publication/CP4-PRESENTATION-R1.md
