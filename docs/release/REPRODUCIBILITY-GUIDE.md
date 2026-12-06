@@ -1,5 +1,7 @@
 # Reproducibility Guide (research only, offline)
 
+*Historical path note: original snapshot commands and evidence references use the layout at [R1](https://github.com/azenyxx/Bitcoin-Quantum-Shield/tree/f5dfa7a77b8917d72b873947d343516db4eb9e94); see [current layout and reproduction](../REPOSITORY-LAYOUT.md).*
+
 Prerequisites: Rust toolchain (recorded in evidence/checkpoints/cp8e/fresh_binaries.txt), Python 3 (standard library only), and a vendored or offline cargo registry (no network fetch is needed when one is present).
 
 ```sh

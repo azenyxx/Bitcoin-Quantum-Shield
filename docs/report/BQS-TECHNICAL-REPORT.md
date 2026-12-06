@@ -1,5 +1,7 @@
 # Bitcoin Quantum Shield (BQS) V0.1
 
+*Historical path note: original snapshot commands and evidence references use the layout at [R1](https://github.com/azenyxx/Bitcoin-Quantum-Shield/tree/f5dfa7a77b8917d72b873947d343516db4eb9e94); see [current layout and reproduction](../REPOSITORY-LAYOUT.md).*
+
 **Cyberdyne Systems — Technical research report**  
 **Public research release v0.1.0-research | December 2026 | Publication status: see [PUBLICATION-CLEARANCE-REPORT](../public/PUBLICATION-CLEARANCE-REPORT.md)**  
 **Research objective: QSEC-50 ≥ 128 | Full-protocol proof qualification in progress.**
@@ -22,7 +24,7 @@ This ratio is not an established BQS-versus-PQB security improvement.
 
 ## 3. Threat model
 
-A quantum adversary may use Shor-type attacks against conventional elliptic-curve authorization and quantum search against hash-based constructions. The BQS mathematical model considers specified classical signing queries and quantum oracle access; assumptions differ by profile. Conventional Bitcoin outputs are not protected by BQS Native. The A1–A4 lifecycle distinguishes undisclosed authorization, disclosed authorization, repeated signing, and key/root reuse. Honest tree generation is assumed in the supported V0.1 research model; adversarial multi-party tree construction is excluded. See [`research/threat-model/`](../../research/threat-model/) and [`research/mathematics/SECURITY-DEFINITIONS-V0.7.md`](../../research/mathematics/SECURITY-DEFINITIONS-V0.7.md).
+A quantum adversary may use Shor-type attacks against conventional elliptic-curve authorization and quantum search against hash-based constructions. The BQS mathematical model considers specified classical signing queries and quantum oracle access; assumptions differ by profile. Conventional Bitcoin outputs are not protected by BQS Native. The A1–A4 lifecycle distinguishes undisclosed authorization, disclosed authorization, repeated signing, and key/root reuse. Honest tree generation is assumed in the supported V0.1 research model; adversarial multi-party tree construction is excluded. See [`analysis/threat-model/`](../../analysis/threat-model/) and [`analysis/mathematics/SECURITY-DEFINITIONS-V0.7.md`](../../analysis/mathematics/SECURITY-DEFINITIONS-V0.7.md).
 
 ## 4. Fireblocks PQB baseline and current-consensus research
 
@@ -34,7 +36,7 @@ $$SEC=3(-\log_2 p)-\log_2(6\cdot12\cdot4)\approx128.10765,$$
 
 $$QSEC_{nominal}=SEC/2\approx64.05383.$$
 
-The modeled baseline assumes independent puzzle trials and other protocol assumptions. CP3 derived a sequential-renewal owner-work estimate of $2^{47.198}$ candidate tests; the roughly USD 3.06 GPU cost is an estimate, not a reproduced GPU benchmark. CP2 accounted for 199 of 201 counted operations in the examined fixture. CP3–CP4 explored script compression, hash-chain tables, direct hash selection and alternative layouts. The bounded search identified configurations reaching approximately 64.85 modeled quantum bits within 100× baseline owner work at measured costs. These findings informed the transition to a dedicated experimental Native authorization design; the current-consensus research track remains open. The conclusions apply only to the investigated family. See [`research/baseline/BASELINE.md`](../../research/baseline/BASELINE.md), [`evidence/checkpoints/CP2-REPORT.md`](../../evidence/checkpoints/CP2-REPORT.md), `CP3-REPORT.md` and `CP4-REPORT.md` (latter two in the same directory).
+The modeled baseline assumes independent puzzle trials and other protocol assumptions. CP3 derived a sequential-renewal owner-work estimate of $2^{47.198}$ candidate tests; the roughly USD 3.06 GPU cost is an estimate, not a reproduced GPU benchmark. CP2 accounted for 199 of 201 counted operations in the examined fixture. CP3–CP4 explored script compression, hash-chain tables, direct hash selection and alternative layouts. The bounded search identified configurations reaching approximately 64.85 modeled quantum bits within 100× baseline owner work at measured costs. These findings informed the transition to a dedicated experimental Native authorization design; the current-consensus research track remains open. The conclusions apply only to the investigated family. See [`analysis/baseline/BASELINE.md`](../../analysis/baseline/BASELINE.md), [`evidence/checkpoints/CP2-REPORT.md`](../../evidence/checkpoints/CP2-REPORT.md), `CP3-REPORT.md` and `CP4-REPORT.md` (latter two in the same directory).
 
 ## 5. BQS Native 320 architecture
 
@@ -66,7 +68,7 @@ Leaves and branches use different tags; branch children are sorted lexicographic
 | Regtest node, mempool, actual chainstate and reorg qualification | Next engineering phase (L4) |
 | Production key generation | Future entropy and lifecycle qualification |
 
-See [`crates/bqs-native/src/lib.rs`](../../crates/bqs-native/src/lib.rs), [`crates/bqs-native/src/ctx.rs`](../../crates/bqs-native/src/ctx.rs), [`crates/bqs-pqcrypto/src/lib.rs`](../../crates/bqs-pqcrypto/src/lib.rs), and [`scripts/native_harness/`](../../scripts/native_harness/).
+See [`crates/bqs-native/src/lib.rs`](../../crates/bqs-native/src/lib.rs), [`crates/bqs-native/src/ctx.rs`](../../crates/bqs-native/src/ctx.rs), [`crates/bqs-pqcrypto/src/lib.rs`](../../crates/bqs-pqcrypto/src/lib.rs), and [`scripts/native_harness/`](https://github.com/azenyxx/Bitcoin-Quantum-Shield/tree/f5dfa7a77b8917d72b873947d343516db4eb9e94/scripts/native_harness).
 
 ## 6. Signature and transaction binding
 
@@ -90,7 +92,7 @@ Shield is a separate offline Rust prototype for synthetic fixtures. It classifie
 
 $$\sum_i v_i=\sum_j v'_j+fee.$$
 
-The active regression suite contains 57 tests. In the historical c12 conservation test, 274 of 300 synthetic scenarios yielded accepted plans, including 79 partial migrations with valid change. These are planning outputs, not spendable transactions or evidence of wallet readiness. The synthetic marker is not proof that input data contains no real information; only synthetic data is authorized. See [`crates/bqs-shield/`](../../crates/bqs-shield/), [`research/shield/ACTIVE-REGRESSION-COVERAGE-V0.3.1.md`](../../research/shield/ACTIVE-REGRESSION-COVERAGE-V0.3.1.md) and [`docs/release/RESEARCH-LIMITATIONS.md`](../release/RESEARCH-LIMITATIONS.md).
+The active regression suite contains 57 tests. In the historical c12 conservation test, 274 of 300 synthetic scenarios yielded accepted plans, including 79 partial migrations with valid change. These are planning outputs, not spendable transactions or evidence of wallet readiness. The synthetic marker is not proof that input data contains no real information; only synthetic data is authorized. See [`crates/bqs-shield/`](https://github.com/azenyxx/Bitcoin-Quantum-Shield/tree/f5dfa7a77b8917d72b873947d343516db4eb9e94/crates/bqs-shield), [`analysis/shield/ACTIVE-REGRESSION-COVERAGE-V0.3.1.md`](../../analysis/shield/ACTIVE-REGRESSION-COVERAGE-V0.3.1.md) and [`docs/release/RESEARCH-LIMITATIONS.md`](../release/RESEARCH-LIMITATIONS.md).
 
 ![Historical CP7 Shield performance](assets/charts/shield-scaling.svg)
 
@@ -239,7 +241,7 @@ The V0.1 research release makes the code, models and experimental results availa
 - [Breaking Category Five SPHINCS+ with SHA-256 (2022/1061)](https://eprint.iacr.org/2022/1061).
 - [Chung, Fehr, Huang and Liao, On the Compressed-Oracle Technique (arXiv:2010.11658)](https://arxiv.org/abs/2010.11658).
 - [Dubhashi and Ranjan, Balls and Bins: A Study in Negative Dependence](https://www.brics.dk/RS/96/25/).
-- RC1 source evidence: [`docs/release/`](../release/), [`docs/audit/`](../audit/), [`research/mathematics/MODEL-OUTPUT-V5.md`](../../research/mathematics/MODEL-OUTPUT-V5.md), [`research/mathematics/MODEL-OUTPUT-V6.md`](../../research/mathematics/MODEL-OUTPUT-V6.md), [`evidence/checkpoints/`](../../evidence/checkpoints/).
+- RC1 source evidence: [`docs/release/`](https://github.com/azenyxx/Bitcoin-Quantum-Shield/tree/f5dfa7a77b8917d72b873947d343516db4eb9e94/docs/release), [`docs/audit/`](https://github.com/azenyxx/Bitcoin-Quantum-Shield/tree/f5dfa7a77b8917d72b873947d343516db4eb9e94/docs/audit), [`research/mathematics/MODEL-OUTPUT-V5.md`](https://github.com/azenyxx/Bitcoin-Quantum-Shield/blob/f5dfa7a77b8917d72b873947d343516db4eb9e94/research/mathematics/MODEL-OUTPUT-V5.md), [`research/mathematics/MODEL-OUTPUT-V6.md`](https://github.com/azenyxx/Bitcoin-Quantum-Shield/blob/f5dfa7a77b8917d72b873947d343516db4eb9e94/research/mathematics/MODEL-OUTPUT-V6.md), [`evidence/checkpoints/`](https://github.com/azenyxx/Bitcoin-Quantum-Shield/tree/f5dfa7a77b8917d72b873947d343516db4eb9e94/evidence/checkpoints).
 
 **Publication note:** Based on the frozen RC1 source and historical evidence, not a fresh audit of the referenced external literature. No independent cryptographic audit has been performed. Publication status: [PUBLICATION-CLEARANCE-REPORT](../public/PUBLICATION-CLEARANCE-REPORT.md).
 
