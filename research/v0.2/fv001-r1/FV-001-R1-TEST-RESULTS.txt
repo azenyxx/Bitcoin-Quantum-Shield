@@ -1,0 +1,83 @@
+PASS [H-historical] unchanged FV-001 suite passes  (TOTAL: 87/87 passed)
+PASS [R-repro] v0.2 control: authorized synthetic CONDITIONAL-PAPER accepted
+PASS [R-repro] FV-F05: v0.2 accepts authorized review after assumption substitution
+PASS [R-repro] FV-F05: v0.2 legacy accepts modified canonical assumption statement
+PASS [R-repro] FV-F06: v0.2 accepts MACHINE-CHECKED after invocation/provenance/assumption/TCB changes
+PASS [R-repro] FV-F07: v0.2 legacy accepts removed proof dependency
+PASS [R-repro] FV-F07: v0.2 legacy accepts modified TCB trust status
+PASS [R-repro] FV-F07: v0.2 legacy accepts replaced remaining gaps
+PASS [R-repro] FV-F08: v0.2 legacy accepts replaced historical evidence 'not-a-real-file'
+PASS [R-repro] FV-F09: v0.2 accepts duplicate JSON keys
+PASS [R-repro] FV-F10: v0.2 accepts a trust policy inside the repository (outside the registry dir)
+PASS [R-repro] FV-F11: FV-001 archive contains bytecode absent from its Git diff  (research/formal-verification/v0.2/__pycache__, research/formal-verification/v0.2/__pycache__/fvmap_v02.cpython-313.pyc)
+PASS [P-positive] unchanged synthetic historical records (strict)  (no errors)
+PASS [P-positive] deterministic proof context digests (two runs)
+PASS [P-positive] PCD independent of record order and unordered-set order
+PASS [P-positive] authorized synthetic review and promotion (CONDITIONAL-PAPER)  (no errors)
+PASS [P-positive] authorized synthetic checker evidence (MACHINE-CHECKED, allow flag)  (no errors)
+PASS [P-positive] legitimate historical compatibility: canonical registry validates in legacy mode  (no errors)
+PASS [P-positive] context change followed by explicitly renewed synthetic authorization  (no errors)
+PASS [P-positive] renewed context digest differs from the original
+PASS [N-negative] 1 changed assumption content, unchanged ID  (expected ASSUMPTION_MODIFIED; got ASSUMPTION_MODIFIED)
+PASS [N-negative] 2 changed assumption type  (expected ASSUMPTION_MODIFIED; got ASSUMPTION_MODIFIED)
+PASS [N-negative] 3 authorized review after assumption substitution (amendment authorized)  (expected REVIEW_CONTEXT_STALE; got AUTH_CONTEXT_STALE,REVIEW_CONTEXT_STALE,REVIEW_NOT_AUTHORIZED,UNAUTHORIZED_PROMOTION)
+PASS [N-negative] 3b promotion authorization stale after assumption substitution  (expected UNAUTHORIZED_PROMOTION; got AUTH_CONTEXT_STALE,REVIEW_CONTEXT_STALE,REVIEW_NOT_AUTHORIZED,UNAUTHORIZED_PROMOTION)
+PASS [N-negative] 4 removed proof dependency  (expected DEPENDENCY_CHANGED; got DEPENDENCY_CHANGED)
+PASS [N-negative] 5 modified dependency qualification context invalidates dependent review  (expected REVIEW_CONTEXT_STALE; got AUTH_CONTEXT_STALE,REVIEW_CONTEXT_STALE,REVIEW_NOT_AUTHORIZED,UNAUTHORIZED_PROMOTION)
+PASS [N-negative] 6 removed TCB reference  (expected TCB_REF_CHANGED; got TCB_REF_CHANGED)
+PASS [N-negative] 7 changed TCB component contents  (expected TCB_MODIFIED; got TCB_MODIFIED)
+PASS [N-negative] 8 removed reviewed limitation  (expected REVIEWED_LIMITATION_REMOVED; got AUTH_CONTEXT_STALE,REVIEWED_LIMITATION_REMOVED,REVIEW_CONTEXT_STALE,REVIEW_NOT_AUTHORIZED,UNAUTHORIZED_PROMOTION)
+PASS [N-negative] 9 changed acceptance criteria  (expected ACCEPTANCE_CHANGED; got ACCEPTANCE_CHANGED)
+PASS [N-negative] 10 changed checker invocation  (expected MACHINE_CHECK_AUTH_STALE; got MACHINE_CHECK_AUTH_STALE,MACHINE_CHECK_UNVERIFIED)
+PASS [N-negative] 11 changed checker provenance  (expected CHECKER_UNSUPPORTED; got CHECKER_UNSUPPORTED,MACHINE_CHECK_AUTH_STALE,MACHINE_CHECK_UNVERIFIED)
+PASS [N-negative] 12 machine-check authorization after context modification  (expected MACHINE_CHECK_AUTH_STALE; got AUTH_CONTEXT_STALE,MACHINE_CHECK_AUTH_STALE,MACHINE_CHECK_UNVERIFIED,UNAUTHORIZED_PROMOTION)
+PASS [N-negative] 13 new legacy descriptive evidence (legacy mode)  (expected LEGACY_EXEMPTION_DENIED; got EVIDENCE_MISSING,LEGACY_EXEMPTION_DENIED,LEGACY_RECORD_MODIFIED,SCHEMA_MISSING_FIELD)
+PASS [N-negative] 14 modified historical legacy evidence: exemption denied  (expected LEGACY_EXEMPTION_DENIED; got EVIDENCE_MISSING,HISTORICAL_EVIDENCE_REMOVED,LEGACY_EXEMPTION_DENIED,LEGACY_RECORD_MODIFIED,SCHEMA_MISSING_FIELD,STATUS_EVIDENCE_MISSING)
+PASS [N-negative] 14b modified historical legacy evidence: historical item missing  (expected HISTORICAL_EVIDENCE_REMOVED; got EVIDENCE_MISSING,HISTORICAL_EVIDENCE_REMOVED,LEGACY_EXEMPTION_DENIED,LEGACY_RECORD_MODIFIED,SCHEMA_MISSING_FIELD,STATUS_EVIDENCE_MISSING)
+PASS [N-negative] 15a duplicate JSON key at top level of a registry  (expected DUPLICATE_JSON_KEY; got DUPLICATE_JSON_KEY,OBLIGATION_REMOVED)
+PASS [N-negative] 15b duplicate JSON key nested in an evidence item  (expected DUPLICATE_JSON_KEY; got DUPLICATE_JSON_KEY,OBLIGATION_REMOVED)
+PASS [N-negative] 15c duplicate JSON key in a review record  (expected DUPLICATE_JSON_KEY; got DUPLICATE_JSON_KEY,REVIEW_MISSING)
+PASS [N-negative] 15d duplicate JSON key in the trust policy  (expected DUPLICATE_JSON_KEY; got DUPLICATE_JSON_KEY,REVIEW_NOT_AUTHORIZED,UNAUTHORIZED_PROMOTION)
+PASS [N-negative] 15e non-standard JSON constant (NaN)  (expected NONSTANDARD_JSON; got NONSTANDARD_JSON,TCB_REMOVED,UNKNOWN_TCB)
+PASS [N-negative] 16a repository-local trust policy  (expected TRUST_IN_REPOSITORY; got REVIEW_NOT_AUTHORIZED,TRUST_IN_REPOSITORY,UNAUTHORIZED_PROMOTION)
+PASS [N-negative] 16b trust path outside repository that symlinks into it  (expected TRUST_IN_REPOSITORY; got REVIEW_NOT_AUTHORIZED,TRUST_IN_REPOSITORY,UNAUTHORIZED_PROMOTION)
+PASS [N-negative] 16c trust policy without operator pin  (expected TRUST_PIN_REQUIRED; got REVIEW_NOT_AUTHORIZED,TRUST_PIN_REQUIRED,UNAUTHORIZED_PROMOTION)
+PASS [N-negative] 16d trust policy pin mismatch  (expected TRUST_PIN_MISMATCH; got REVIEW_NOT_AUTHORIZED,TRUST_PIN_MISMATCH,UNAUTHORIZED_PROMOTION)
+PASS [N-negative] 17 registry-file symlink escape  (expected PATH_ESCAPE; got PATH_ESCAPE,TCB_REMOVED,UNKNOWN_TCB)
+PASS [N-negative] 18 stale context digest in review record  (expected REVIEW_CONTEXT_STALE; got REVIEW_CONTEXT_STALE,REVIEW_NOT_AUTHORIZED)
+PASS [N-negative] 18b stale context digest in review authorization  (expected AUTH_CONTEXT_STALE; got AUTH_CONTEXT_STALE,REVIEW_NOT_AUTHORIZED)
+PASS [N-negative] unknown authorization record type  (expected AUTH_TYPE_UNKNOWN; got AUTH_TYPE_UNKNOWN,REVIEW_NOT_AUTHORIZED,UNAUTHORIZED_PROMOTION)
+PASS [N-negative] duplicate authorization identifier  (expected AUTH_DUPLICATE_ID; got AUTH_DUPLICATE_ID,REVIEW_NOT_AUTHORIZED,UNAUTHORIZED_PROMOTION)
+PASS [N-negative] empty required semantic field in authorization  (expected SCHEMA_TYPE; got REVIEW_NOT_AUTHORIZED,SCHEMA_TYPE,UNAUTHORIZED_PROMOTION)
+PASS [N-negative] empty required semantic field in registry  (expected SCHEMA_TYPE; got OBLIGATION_REMOVED,SCHEMA_TYPE)
+PASS [N-negative] duplicate reference in an unordered set  (expected DUPLICATE_REFERENCE; got DUPLICATE_REFERENCE,OBLIGATION_REMOVED)
+PASS [N-negative] synthetic authorization cannot authorize a real BQS obligation  (expected SYNTHETIC_SCOPE_VIOLATION; got EVIDENCE_MISSING,SCHEMA_MISSING_FIELD,STATUS_EVIDENCE_MISSING,SYNTHETIC_SCOPE_VIOLATION,UNAUTHORIZED_PROMOTION)
+PASS [N-negative] real-BQS authorization is disabled  (expected BQS_AUTHORIZATION_DISABLED; got BQS_AUTHORIZATION_DISABLED,EVIDENCE_MISSING,SCHEMA_MISSING_FIELD,STATUS_EVIDENCE_MISSING,UNAUTHORIZED_PROMOTION)
+PASS [N-negative] real-BQS promotion is refused  (expected UNAUTHORIZED_PROMOTION; got BQS_AUTHORIZATION_DISABLED,EVIDENCE_MISSING,SCHEMA_MISSING_FIELD,STATUS_EVIDENCE_MISSING,UNAUTHORIZED_PROMOTION)
+PASS [N-negative] canonical removed dependency (legacy)  (expected DEPENDENCY_CHANGED; got DEPENDENCY_CHANGED,LEGACY_RECORD_MODIFIED)
+PASS [N-negative] canonical TCB trust status (legacy)  (expected TCB_MODIFIED; got TCB_MODIFIED)
+PASS [N-negative] canonical replaced gaps (legacy)  (expected GAPS_CHANGED; got GAPS_CHANGED,LEGACY_RECORD_MODIFIED)
+PASS [N-negative] canonical assumption statement (legacy)  (expected ASSUMPTION_MODIFIED; got ASSUMPTION_MODIFIED)
+PASS [N-negative] canonical assumption removed (legacy)  (expected ASSUMPTION_REMOVED; got ASSUMPTION_REMOVED,UNKNOWN_ASSUMPTION)
+PASS [N-negative] canonical baseline pin mismatch (all three registries pinned)  (expected BASELINE_PIN_MISMATCH; got BASELINE_PIN_MISMATCH,EVIDENCE_MISSING,LEGACY_EXEMPTION_DENIED,SCHEMA_MISSING_FIELD,STATUS_EVIDENCE_MISSING)
+PASS [N-negative] MACHINE-CHECKED on a real BQS obligation stays frozen even with allow flag  (expected MACHINE_CHECK_FROZEN; got EVIDENCE_MISSING,MACHINE_CHECK_FROZEN,MACHINE_CHECK_UNVERIFIED,SCHEMA_MISSING_FIELD,STATUS_EVIDENCE_MISSING,UNAUTHORIZED_PROMOTION)
+PASS [N-negative] malformed registry via CLI: exit 1, controlled diagnostic, no traceback  (rc=1)
+PASS [S-system] canonical strict mode: missing modern records remain visible  (46 findings)
+PASS [S-system] canonical PCDs computed for every obligation
+PASS [S-system] pins match the three canonical registries
+PASS [S-system] validator contains no command-execution primitives
+PASS [S-system] real-BQS authorization switch is off
+PASS [S-system] preview deterministic (two runs byte-identical)
+PASS [S-system] preview headline statements
+PASS [S-system] preview: machine-checked count 0; statuses unchanged; PCD on every node
+PASS [S-system] preview: overlays PROPOSED-NOT-MERGED; not presented as machine-verified
+PASS [S-system] committed preview equals regenerated preview
+PASS [S-system] no bytecode or cache directories in the R1 source directory
+
+SUMMARY H-historical: 1/1 passed
+SUMMARY N-negative: 44/44 passed
+SUMMARY P-positive: 8/8 passed
+SUMMARY R-repro: 11/11 passed
+SUMMARY S-system: 11/11 passed
+HISTORICAL FV-001 SUITE: 87/87 passed
+NEW R1 CHECKS: 74/74 passed, 0 failed

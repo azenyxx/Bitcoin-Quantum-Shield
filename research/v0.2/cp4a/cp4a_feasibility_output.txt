@@ -1,0 +1,35 @@
+== P1 parameter reconciliation (FIPS 205 Table 2 / Alg. 20 formulas; pinned slh-dsa 0.1.0 Sha2_256s)
+PASS h = d*h'  [8*8]
+PASS w = 16, len1 = 64
+PASS len2 = 3, len = 67
+PASS m = 47 bytes
+PASS |pk| = 2n = 64 B
+PASS |sig| = 29,792 B  [29792]
+== P2 HK22 SM-UD term: Adv <= 12*mult*q/2^(8n/2)
+PASS SM-UD single term: term(q*) = 1/2 exactly  [log2 q* = 123.415]
+PASS SM-UD single term: term(2^128) >= 1/2 (proof bound vacuous)  [value = 12]
+PASS SM-UD x w = 16 (HK22 Thm): term(q*) = 1/2 exactly  [log2 q* = 119.415]
+PASS SM-UD x w = 16 (HK22 Thm): term(2^128) >= 1/2 (proof bound vacuous)  [value = 192]
+PASS SM-UD x (w-2) = 14 (EasyCrypt Thm 4): term(q*) = 1/2 exactly  [log2 q* = 119.608]
+PASS SM-UD x (w-2) = 14 (EasyCrypt Thm 4): term(2^128) >= 1/2 (proof bound vacuous)  [value = 168]
+PASS 119.415 reproduced (display)
+== P3 generic quadratic family c*q^2/2^n at q = 2^128 (Grover-optimal order; constant c symbolic)
+     n = 256: q^2/2^n = 2^0; acceptance requires total constant c < 1/2
+     n = 288: q^2/2^n = 2^-32; acceptance requires total constant c < 2^31
+     n = 320: q^2/2^n = 2^-64; acceptance requires total constant c < 2^63
+PASS n = 256: quadratic family is Theta(1) at 2^128 (no exponent margin)
+PASS n = 288: SM-UD x w clears 1/2 at U = 1 (WIDER table, display only)  [2.930e-03]
+== P4 feasibility matrix at Q = 2^128: SM-UD x w term with U-key hybrid loss (MULTI-USER-V0.5 item 1)
+     T\q_s                        1                     2^8                    2^16                   2^64*
+     2^0        SMUD=2^7.58;VACUOUS     SMUD=2^7.58;VACUOUS     SMUD=2^7.58;VACUOUS     SMUD=2^7.58;VACUOUS
+     2^10      SMUD=2^17.58;VACUOUS    SMUD=2^17.58;VACUOUS    SMUD=2^17.58;VACUOUS    SMUD=2^17.58;VACUOUS
+     2^20      SMUD=2^27.58;VACUOUS    SMUD=2^27.58;VACUOUS    SMUD=2^27.58;VACUOUS    SMUD=2^27.58;VACUOUS
+     2^30      SMUD=2^37.58;VACUOUS    SMUD=2^37.58;VACUOUS    SMUD=2^37.58;VACUOUS    SMUD=2^37.58;VACUOUS
+     2^40      SMUD=2^47.58;VACUOUS    SMUD=2^47.58;VACUOUS    SMUD=2^47.58;VACUOUS    SMUD=2^47.58;VACUOUS
+     q_s enters only ITSR(H_msg)/FORS terms: ITSR CONJECTURED (PO-SIG-002) -> OPEN; PO-FORS-001 covering numerics
+     are CONDITIONAL (q = 2^16 and 2^64 certified; covering probability is non-decreasing in q). *2^64 = FIPS 205 design envelope.
+PASS every matrix cell: published-bound sum >= 1/2 (NOT ESTABLISHED)
+== P5 composite AND-authorization (feasibility only): forging both components implies forging each
+PASS composite bound = min(eps1, eps2), never additive in exponent
+
+SUMMARY: ALL CHECKS PASSED

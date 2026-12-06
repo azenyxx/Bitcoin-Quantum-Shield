@@ -22,6 +22,153 @@
 
 The H320 figures describe an idealized commitment-layer search model, not a full-authorization security guarantee. Native requires an experimental consensus change; Shield remains a synthetic-data research prototype.
 
+## V0.2 research milestone — H320 commitment security (experimental, December 2026)
+
+> **Restricted A1-R: conditional analytical qualification. Full BQS: QSEC128-NOT-ESTABLISHED.** Machine-checked BQS cryptographic proofs: **0**. Research-only: never use real funds, production keys or live broadcasting.
+
+**Objective.** Advance the QSEC-50 ≥ 128 quantum-query objective (Adv(2^128) < ½) for the BQS Native 320 commitment layer, without lowering it.
+
+**Main results.** These are conditional paper proofs, candidates pending independent review:
+- hidden-input and corrected multi-target (MT-K) QROM bounds;
+- dependent Merkle security (T2);
+- shared-SHA-512 domain separation (DS1–DS3);
+- an averaged-predictability hybrid;
+- a fourth-moment SLH-DSA key-generation entropy lemma (average conditional leaf min-entropy ≥ 369.80 bits, 369 certified; C = 274,943 static key-generation oracle evaluations);
+- one integrated H320 theorem.
+
+**Conditional A1-R result.** Assume random-oracle SHA-512/SHA-256, independent uniform seeds (A-SEED-IND), one preassigned key per leaf, no key or subtree reuse, pre-disclosure (no key, leaf, authentication path, signature or internal node disclosed), seed-independent initial public/auxiliary data and topology (except data derived from the published roots), no oracle-dependent advice, and the specification-conformant verifier. Then every adversary with Q = 2^128 total queries succeeds with probability **≤ 6 × 10^-7**, for T ≤ 2^40 roots, d ≤ 32 and up to 2^72 leaves. This envelope is theoretical, not network usage. A target-designated reduction applies the bound to a restricted class of the canonical A1 game.
+
+**Mathematical Model V7.** 50/50 stress scenarios fall within the ⅛ commitment budget, decided in exact rational arithmetic (displayed logarithms are for reading only), and 107/107 checks pass.
+
+**Verification Architecture V0.2-R1.** A hardened validator with:
+- Proof Context Digests;
+- pinned registries;
+- an external, pinned trust policy;
+- strict JSON parsing.
+
+Regression results are 87/87 and 74/74. Canonical proof statuses are unchanged, and validator acceptance is not proof.
+
+**Open obligations.** Independent review; post-disclosure A2–A4; T2-DUP (reuse and shared subtrees); production seed source; F-126; leakage; implementation conformance; real SHA-2 versus the random oracle; Bitcoin consensus and L4 (BLOCKED).
+
+**Reproduce.** Run `python3 -B -I research/v0.2/cp2f/bqs_qsec_models_v7.py`, then the other checks in the [reproduction guide](docs/v0.2/REPRODUCTION-GUIDE-V0.2.md). Verify files with `sha256sum -c PUBLIC-RELEASE-MANIFEST-V0.2.sha256`.
+
+**Read more:** [V0.2 technical report](docs/v0.2/BQS-TECHNICAL-RESEARCH-REPORT-V0.2.md) · [Research summary](docs/v0.2/BQS-V0.2-RESEARCH-SUMMARY.md) · [Verification Map V0.2-R1 preview](research/formal-verification/v0.2-r1/preview/VERIFICATION-MAP-V0.2-R1-PREVIEW.md) · [Research artifacts](research/v0.2/) · [Publication clearance V0.2](docs/v0.2/publication/PUBLICATION-CLEARANCE-REPORT-V0.2.md)
+
+## V0.2 extended research update — H320 and CP4A–CP4E (December 2026)
+
+> **128-bit quantum-query security milestone achieved for restricted pre-disclosure A1-R under explicit assumptions.** The H320 analytical theorem remains a candidate for independent cryptographic review. Full-system status: **QSEC128-NOT-ESTABLISHED**. Machine-checked BQS cryptographic proofs: **0**. The original V0.1 sections below are historical and retained intact.
+
+### Mathematical advances and conditional guarantees
+
+The following equations summarize the frozen V0.2 results. Their complete statements, derivations, conditions, and corrections are in the [V0.2 technical report](docs/v0.2/BQS-TECHNICAL-RESEARCH-REPORT-V0.2.md) and [checkpoint research](research/v0.2/). All probabilities refer to the stated idealized experiments, not real-world deployment guarantees.
+
+The primary objective is
+
+$$QSEC_{50}=\log_2\inf\{Q:\operatorname{Adv}(Q)\geq 1/2\}.$$
+
+A sufficient criterion for the target is $\operatorname{Adv}(2^{128})<1/2$. H320 uses $M=2^{320}$, with domain-separated truncated SHA-512 commitments and a separate full-width SHA-512 transaction-context digest.
+
+**Corrected multi-target theorem (MT-K, CP2B-R1).** The recovery term conditions on the equality partition $K$ and auxiliary information $r$; $U$ is the hidden-input set.
+
+$$\Pr[\mathrm{Win}]\le T\left((Q+T)\sqrt{10/M}+1/\sqrt M\right)^2+(1+2Q)^2\Pi_K,$$
+
+$$\Pi_K=\mathbb E_{r,K}\left[\max_u\Pr(u\in U\mid r,K)\right].$$
+
+**Dependent Merkle theorem (CP2C).** For the restricted honest forest, with $L$ leaves, $B$ branch evaluations, $N=L+B$, leaf min-entropy $s$ and the original restrictions R1–R4:
+
+$$\Pr[\mathrm{Win}]\le\frac{N(N-1)}{2M}+\left(\sqrt{\varepsilon_{ref}}+2(Q+33)\sqrt{\pi}\right)^2,$$
+
+$$\varepsilon_{ref}=T\left((Q+33)\sqrt{10/M}+1/\sqrt M\right)^2,\qquad \pi=L2^{-s}+2B/M^2.$$
+
+**Averaged predictability and key-generation entropy (CP2E).** Under A-SEED-IND, the higher-moment candidate bound is
+
+$$\operatorname{Pred}_{avg}(X\mid R)=\mathbb E_R[\max_x\Pr(X=x\mid R)],$$
+
+$$\operatorname{Pred}_{avg}(\ell\mid R)\le\frac{((C+2)(2C+3)(3C+4))^{1/4}}{2^{384}}.$$
+
+The static key-generation inventory is $C=274943$ oracle evaluations (not instrumented). The resulting average conditional leaf min-entropy is approximately 369.80 bits, with **369 bits certified numerically** under the candidate lemma. This is entropy, not a 369-bit security claim. A single 256-bit master seed is not qualified by this argument.
+
+![Certified entropy and sufficient thresholds](docs/v0.2/figures/fig3-certified-entropy-vs-threshold.svg)
+
+![Sufficient conditional leaf entropy across populations](docs/v0.2/figures/fig2-leaf-entropy-thresholds.svg)
+
+**Integrated H320 theorem (CP2F).** With $Q'=Q+34$ and the theorem's one-preassigned-key-per-leaf setup:
+
+$$\operatorname{Adv}_{H320}(Q)\le\varepsilon_{domain}+\varepsilon_{duplicate}+\varepsilon_{collision}+\left(\sqrt{\varepsilon_{ref}}+2Q'\sqrt{\pi_{avg}}\right)^2.$$
+
+$$\begin{aligned}
+\varepsilon_{domain}&=K_{gen}(2^{-128}+2^{-136}+2^{-144}),\\
+\varepsilon_{duplicate}&=L(L-1)/2^{257},\\
+\varepsilon_{collision}&=N(N-1)/(2M),\\
+\varepsilon_{ref}&=T(Q'\sqrt{10/M}+1/\sqrt M)^2,\\
+\pi_{avg}&\le L\operatorname{Pred}_{avg}(\ell\mid R)+2B/M^2.
+\end{aligned}$$
+
+Here $K_{gen}$ counts the theorem's key-generation attempts (not the equality partition $K$ above). All penalties are conditional on the precise game hops in the technical report.
+
+| V7 evaluation at Q = 2^128 | Result |
+|---|---:|
+| Theoretical target envelope | T ≤ 2^40, depth ≤ 32, L ≤ 2^72 |
+| Actual C maximum (display) | 5.97624543 × 10^-7 |
+| Conservative C ≤ 2^20 maximum (display) | 5.98654574 × 10^-7 |
+| Stress scenarios within 1/8 commitment budget | 50/50 |
+| Numerical checks | 107/107 |
+
+![Integrated H320 analytical bound](docs/v0.2/figures/fig1-integrated-h320-bound.svg)
+
+### Restricted A1-R: the 128-bit milestone
+
+$$\boxed{\operatorname{Adv}_{A1-R}(2^{128})\le 6\times10^{-7}<1/2}$$
+
+The claim applies only to the restricted target-designated pre-disclosure game, with independent SHA-256/SHA-512 random oracles, independent uniform seeds, preassigned keys, disjoint non-reused trees, distinct leaf inputs, no disclosure, restricted auxiliary information, no oracle-dependent advice and a specification-conformant verifier. The bound is a conditional analytical candidate, with conservative arithmetic reproduced; the canonical A1 game, real SHA-2, production key generation and implementation conformance remain unqualified. See [CP3A](research/v0.2/cp3a/) for the applicability bridge.
+
+### CP4 — post-disclosure research and signature-security limits
+
+CP4A–CP4E advance the formal treatment of signature security, authorization history and multi-user reuse without changing the signature implementation. CP4A's original architecture-change recommendation is superseded by the [CP4B review addendum](research/v0.2/cp4b/CP4A-REVIEW-ADDENDUM.md). Current architecture recommendation: **KEEP-CONDITIONAL**.
+
+The CP4B script evaluates selected published proof expressions, including the isolated SM-UD term
+
+$$B_{UD}(q)=\frac{12wq}{2^{128}},\qquad w=16.$$
+
+At the expression's query value $q=2^{128}$ this term equals 192 and is vacuous as a probability upper bound. The exact expression crosses 1/2 at $q=2^{128}/384$. The following numerical thresholds are **not security levels** and are not an impossibility theorem. The conversion between primitive BQS oracle queries and the proof's tweakable-hash query units, the public-parameter space and other terms remain open. Unknown terms are not zero.
+
+| Evaluated expression | log2(q) at 1/2 | log2(q) at 1/8 |
+|---|---:|---:|
+| SM-UD with w | 119.415 | 117.415 |
+| Selected explicit partial sum | 119.407 | 117.413 |
+| Hypothetical partial sum without SM-UD | 123.178 | 122.178 |
+
+![CP4 proof-route thresholds](docs/v0.2/figures/fig6-cp4-proof-thresholds.svg)
+
+The literature audit considers [HK22](https://eprint.iacr.org/2022/346), [the formal SPHINCS+ analysis](https://eprint.iacr.org/2024/910), [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final) and [ePrint 2026/632](https://eprint.iacr.org/2026/632). CP4B reports that the latter changes the DSPR-related assumption but retains the SM-UD term. The newer paper's estimate is not directly additive to BQS's threshold. Source hashes and independent verification of all quoted constants are incomplete. The evaluation does not establish a successful attack, actual signature strength or a full BQS security bound.
+
+| Checkpoint | Accepted research scope | Cryptographic qualification |
+|---|---|---|
+| [CP4A](research/v0.2/cp4a/) | Signature feasibility; 17 numerical checks | Not established |
+| [CP4B](research/v0.2/cp4b/) | Published-expression analysis; 22 checks | Negative qualification result for evaluated expressions |
+| [CP4C](research/v0.2/cp4c/) | A2 formal specification and symbolic assurance | Not established |
+| [CP4D](research/v0.2/cp4d/) | A3 adaptive-signing and typed authorization history | Not established |
+| [CP4E](research/v0.2/cp4e/) | A4 multi-user/shared-key/root population model | Not established |
+
+The CP4C–CP4E coverage lemmas are **proposed**, not established. The signature assumptions A-SIG / A-SIG-A3 / A-SIG-A4 remain unresolved. There are 22 recorded specification ambiguities; owner authorization and actual signing are distinct typed events. The canonical A4 game retains reuse even though the lifecycle policy prohibits it. See the [integrated assessment](research/v0.2/cp4e/CP4-INTEGRATED-ASSESSMENT.md) and [open obligations](research/v0.2/cp4e/CP4-INTEGRATED-OPEN-OBLIGATIONS.md).
+
+![Lifecycle qualification matrix](docs/v0.2/figures/fig4-lifecycle-qualification-matrix.svg)
+
+### Formal verification infrastructure and reproducibility
+
+![Proof-context and evidence authorization architecture](docs/v0.2/figures/fig5-fv-architecture-pcd.svg)
+
+FV-001 and FV-001-R1 contain 87 and 74 regression checks respectively. These are validator and evidence-pipeline checks, not machine-checked mathematical proofs. Strict validation of the frozen historical registry intentionally exits 1. CP4B's 22 checks include predetermined status assertions, not 22 independent proofs. The current publication reproduces the numerical and validator suites; Rust/C++ and full-node suites were not rerun for this update.
+
+- [Full V0.2 technical report and derivations](docs/v0.2/BQS-TECHNICAL-RESEARCH-REPORT-V0.2.md)
+- [Current publication and reproduction notes](docs/v0.2/publication/CP4-PUBLIC-UPDATE.md)
+- [Current complete public-tree SHA-256 manifest](PUBLIC-RELEASE-MANIFEST-V0.2-CP4.sha256)
+- [Historical H320 reproduction guide](docs/v0.2/REPRODUCTION-GUIDE-V0.2.md)
+
+### Next research milestones
+
+CP5: T2-DUP, structural dependencies, canonical A1 and entropy generalization (authorized research, no delivered result in this snapshot). CP6: transaction authorization binding; CP7: key generation and lifecycle enforcement; CP8: experimental Bitcoin Core L4; CP9: machine-checked proofs; CP10: end-to-end composition; CP11: independent audit; CP12: final qualification and research release. A2–A4 mathematical obligations remain open throughout. No architecture change, live deployment or full-system 128-bit security claim is authorized. Stock Bitcoin nodes do not enforce BQS Native witness-v3 rules. Never fund experimental outputs.
+
 ## 1. Abstract
 
 BQS investigates whether Bitcoin authorization can withstand quantum adversaries at a target of 128 bits of quantum query complexity. We reproduced a published Fireblocks PQB baseline, explored a bounded family of current-consensus alternatives, and built two research prototypes: BQS Native 320, an experimental consensus-change authorization architecture using standardized SLH-DSA-SHA2-256s, and BQS Shield V0.3.1, an offline synthetic-fixture risk assessment and migration-planning tool. Native is integrated into an isolated patched copy of the Bitcoin Core interpreter, not a running node. Six versions of numerical models support reproducible analysis. In the idealized common-domain H320 search model, the 50%-success iteration exponent is 158.65 for one target and 138.65 for 2^40 targets, providing a promising component-level margin toward the 128-bit objective. Ongoing work addresses full-authorization proof qualification and the separate current-consensus research objective. These figures are not a full-protocol security guarantee.

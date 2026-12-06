@@ -1,0 +1,13 @@
+CP2E primary-source references (hashes recorded; nothing fetched in CP2E)
+FIPS 205 Algorithm 18 (slh_keygen_internal, printed p.34) and Section 11.2.2 (SHA2 for categories 3 and 5, printed p.46): independently verified by the supervisor; not re-fetched and not hash-pinned here.
+CFHL arXiv:2010.11658: used only through CP2C; not hash-pinned (unchanged).
+Pinned crate slh-dsa 0.1.0 (registry source):
+c2f74a8a94ac2875acaf315c37cf5338227cd4362a0acdd544d84f76a0ec5ca0  hashes/sha2.rs
+7c8dd42fca82e6306f7f152799a135bf90a56e094bdc6aa4919124959fc2d967  address.rs
+6229f8adf3e1f7548dbe8d294ae517e51613b190587858c0f1582bf03ea9228b  wots.rs
+654fd0f0647fca61967a2b820e725f6f1336e73d78fcb34704735d2e152731dd  xmss.rs
+5babad05aa7d18e30b543477daa95a444620c851dcdede3ee6d5553df947800a  signing_key.rs
+97a8b4a91e564fa3c35cd5e9251d33f0ad90e02062b000ea5e177fe418c5db75  verifying_key.rs
+BQS sources:
+e76f48d972a9f15a00f44a1b42f72490884bfc697309d8e04224691e34afb534  crates/bqs-native/src/lib.rs
+2205a23198166d3a025227f93b592091f9baaaea5aab012ee92876d60a6dd0b7  crates/bqs-pqcrypto/src/lib.rs

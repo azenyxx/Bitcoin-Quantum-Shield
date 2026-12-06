@@ -1,0 +1,13 @@
+VALID
+baseline errors: 0
+PASS duplicate id -> DUPLICATE_ID
+PASS missing dependency target -> INVALID_DEPENDENCY
+PASS unknown assumption -> UNKNOWN_ASSUMPTION
+PASS machine-checked without checker run -> UNJUSTIFIED_PROMOTION
+PASS tests promote to proof -> EMPIRICAL_PROMOTION
+PASS closure over open dependency -> UNSUPPORTED_CLOSURE
+PASS missing evidence -> MISSING_EVIDENCE
+PASS dependency cycle -> DEPENDENCY_CYCLE
+PASS unknown TCB ref -> UNKNOWN_TCB
+PASS evidence file missing -> MISSING_EVIDENCE_FILE
+regeneration deterministic

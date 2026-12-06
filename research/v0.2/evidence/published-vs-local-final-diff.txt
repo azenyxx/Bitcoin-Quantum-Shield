@@ -1,0 +1,17 @@
+Only in FINAL: CHANGELOG.md
+Only in FINAL: CONTRIBUTING.md
+Files FINAL/PUBLIC-RELEASE-MANIFEST.sha256 and ./PUBLIC-RELEASE-MANIFEST.sha256 differ
+Files FINAL/README.md and ./README.md differ
+Only in FINAL: ROADMAP.md
+Only in FINAL: SECURITY.md
+Only in FINAL: THIRD_PARTY_NOTICES.md
+Only in ./docs: CHANGELOG.md
+Only in ./docs: CONTRIBUTING.md
+Only in ./docs: ROADMAP.md
+Only in ./docs: SECURITY.md
+Only in ./docs: THIRD_PARTY_NOTICES.md
+Files FINAL/docs/public/OWNER-ATTESTATION-B2.md and ./docs/public/OWNER-ATTESTATION-B2.md differ
+Files FINAL/docs/public/PUBLICATION-CLEARANCE-REPORT.md and ./docs/public/PUBLICATION-CLEARANCE-REPORT.md differ
+Files FINAL/docs/report/BQS-TECHNICAL-REPORT.md and ./docs/report/BQS-TECHNICAL-REPORT.md differ
+Only in ./research: formal-verification
+Only in ./research: v0.2

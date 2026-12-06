@@ -1,0 +1,176 @@
+BQS QSEC model V7 - integrated H320 commitment theorem (CP2F)
+Q = 2^128 total (SHA-256 + SHA-512), Q' = Q + 34, M = 2^320, budget 1/8
+Assumptions per term:
+  eps_domain: A-RO-SHA512, A-SEED-IND (=> A-PKSEED per-key marginal); CP2D DS3; K = L
+  eps_duplicate: A-SEED-IND (uniform PK.seed); without-replacement coupling, CP2E s7
+  eps_collision: A-RO-SHA512 via DS1; CP2C Step 2; R1
+  eps_ref: A-RO-SHA512, A-QUERY-MODEL, A-NO-ADVICE; CFHL Ex 5.18 (not hash-pinned) via CP2B P2; Q' = Q+34
+  hybrid/pi_avg: CP2E T2-avg + Theorem E/Lemma K; A-SEED-IND, A-RO-SHA256/512, R1-R4, pre-disclosure
+PASS C = 274943 <= 2^20 (static inventory, CP2E; not dynamic)
+PASS X4 monotone: conservative Pred bound >= actual
+certified s_avg lower bounds (exact): {'actual C=274943': 369, 'conservative C=2^20': 368}; display -log2: actual C=274943 369.802173, conservative C=2^20 368.353758
+PASS certified s_avg >= 369 (actual C)
+PASS certified s_avg >= 368 (C <= 2^20)
+
+== actual C=274943 ==  (log2 columns are DISPLAY ONLY; 'certified' column is the exact decision)
+T     d   L     | log2: eps_dom  eps_dup  eps_coll  eps_ref  pi_avg   hybrid   TOTAL   | certified<=1/8 | <1/2 | limiting term
+2^0   0   2^0   |  -127.99     -inf      -inf   -60.68  -369.80  -60.678  -60.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^0 d=0: total <= 1/8 (exact)
+2^0   1   2^1   |  -126.99  -256.00   -318.42   -60.68  -368.80  -60.678  -60.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^0 d=1: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^0 d=1: monotone in d
+2^0   8   2^8   |  -119.99  -241.01   -303.01   -60.68  -361.80  -60.678  -60.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^0 d=8: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^0 d=8: monotone in d
+2^0   16  2^16  |  -111.99  -225.00   -287.00   -60.68  -353.80  -60.678  -60.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^0 d=16: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^0 d=16: monotone in d
+2^0   32  2^32  |   -95.99  -193.00   -255.00   -60.68  -337.80  -60.674  -60.674 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^0 d=32: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^0 d=32: monotone in d
+2^10  0   2^10  |  -117.99  -237.00   -301.00   -50.68  -359.80  -50.678  -50.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^10 d=0: total <= 1/8 (exact)
+2^10  1   2^11  |  -116.99  -235.00   -297.83   -50.68  -358.80  -50.678  -50.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^10 d=1: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^10 d=1: monotone in d
+2^10  8   2^18  |  -109.99  -221.00   -283.01   -50.68  -351.80  -50.678  -50.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^10 d=8: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^10 d=8: monotone in d
+2^10  16  2^26  |  -101.99  -205.00   -267.00   -50.68  -343.80  -50.678  -50.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^10 d=16: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^10 d=16: monotone in d
+2^10  32  2^42  |   -85.99  -173.00   -235.00   -50.68  -327.80  -50.674  -50.674 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^10 d=32: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^10 d=32: monotone in d
+2^20  0   2^20  |  -107.99  -217.00   -281.00   -40.68  -349.80  -40.678  -40.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^20 d=0: total <= 1/8 (exact)
+2^20  1   2^21  |  -106.99  -215.00   -277.83   -40.68  -348.80  -40.678  -40.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^20 d=1: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^20 d=1: monotone in d
+2^20  8   2^28  |   -99.99  -201.00   -263.01   -40.68  -341.80  -40.678  -40.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^20 d=8: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^20 d=8: monotone in d
+2^20  16  2^36  |   -91.99  -185.00   -247.00   -40.68  -333.80  -40.678  -40.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^20 d=16: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^20 d=16: monotone in d
+2^20  32  2^52  |   -75.99  -153.00   -215.00   -40.68  -317.80  -40.674  -40.674 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^20 d=32: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^20 d=32: monotone in d
+2^30  0   2^30  |   -97.99  -197.00   -261.00   -30.68  -339.80  -30.678  -30.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^30 d=0: total <= 1/8 (exact)
+2^30  1   2^31  |   -96.99  -195.00   -257.83   -30.68  -338.80  -30.678  -30.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^30 d=1: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^30 d=1: monotone in d
+2^30  8   2^38  |   -89.99  -181.00   -243.01   -30.68  -331.80  -30.678  -30.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^30 d=8: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^30 d=8: monotone in d
+2^30  16  2^46  |   -81.99  -165.00   -227.00   -30.68  -323.80  -30.678  -30.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^30 d=16: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^30 d=16: monotone in d
+2^30  32  2^62  |   -65.99  -133.00   -195.00   -30.68  -307.80  -30.674  -30.674 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^30 d=32: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^30 d=32: monotone in d
+2^40  0   2^40  |   -87.99  -177.00   -241.00   -20.68  -329.80  -20.678  -20.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^40 d=0: total <= 1/8 (exact)
+2^40  1   2^41  |   -86.99  -175.00   -237.83   -20.68  -328.80  -20.678  -20.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^40 d=1: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^40 d=1: monotone in d
+2^40  8   2^48  |   -79.99  -161.00   -223.01   -20.68  -321.80  -20.678  -20.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^40 d=8: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^40 d=8: monotone in d
+2^40  16  2^56  |   -71.99  -145.00   -207.00   -20.68  -313.80  -20.678  -20.678 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^40 d=16: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^40 d=16: monotone in d
+2^40  32  2^72  |   -55.99  -113.00   -175.00   -20.68  -297.80  -20.674  -20.674 | True           | True | hybrid(eps_ref)
+PASS [actual C=274943] T=2^40 d=32: total <= 1/8 (exact)
+PASS [actual C=274943] T=2^40 d=32: monotone in d
+PASS [actual C=274943] d=0: monotone in T
+PASS [actual C=274943] d=1: monotone in T
+PASS [actual C=274943] d=8: monotone in T
+PASS [actual C=274943] d=16: monotone in T
+PASS [actual C=274943] d=32: monotone in T
+
+== conservative C=2^20 ==  (log2 columns are DISPLAY ONLY; 'certified' column is the exact decision)
+T     d   L     | log2: eps_dom  eps_dup  eps_coll  eps_ref  pi_avg   hybrid   TOTAL   | certified<=1/8 | <1/2 | limiting term
+2^0   0   2^0   |  -127.99     -inf      -inf   -60.68  -368.35  -60.678  -60.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^0 d=0: total <= 1/8 (exact)
+2^0   1   2^1   |  -126.99  -256.00   -318.42   -60.68  -367.35  -60.678  -60.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^0 d=1: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^0 d=1: monotone in d
+2^0   8   2^8   |  -119.99  -241.01   -303.01   -60.68  -360.35  -60.678  -60.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^0 d=8: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^0 d=8: monotone in d
+2^0   16  2^16  |  -111.99  -225.00   -287.00   -60.68  -352.35  -60.678  -60.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^0 d=16: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^0 d=16: monotone in d
+2^0   32  2^32  |   -95.99  -193.00   -255.00   -60.68  -336.35  -60.672  -60.672 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^0 d=32: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^0 d=32: monotone in d
+2^10  0   2^10  |  -117.99  -237.00   -301.00   -50.68  -358.35  -50.678  -50.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^10 d=0: total <= 1/8 (exact)
+2^10  1   2^11  |  -116.99  -235.00   -297.83   -50.68  -357.35  -50.678  -50.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^10 d=1: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^10 d=1: monotone in d
+2^10  8   2^18  |  -109.99  -221.00   -283.01   -50.68  -350.35  -50.678  -50.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^10 d=8: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^10 d=8: monotone in d
+2^10  16  2^26  |  -101.99  -205.00   -267.00   -50.68  -342.35  -50.678  -50.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^10 d=16: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^10 d=16: monotone in d
+2^10  32  2^42  |   -85.99  -173.00   -235.00   -50.68  -326.35  -50.672  -50.672 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^10 d=32: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^10 d=32: monotone in d
+2^20  0   2^20  |  -107.99  -217.00   -281.00   -40.68  -348.35  -40.678  -40.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^20 d=0: total <= 1/8 (exact)
+2^20  1   2^21  |  -106.99  -215.00   -277.83   -40.68  -347.35  -40.678  -40.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^20 d=1: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^20 d=1: monotone in d
+2^20  8   2^28  |   -99.99  -201.00   -263.01   -40.68  -340.35  -40.678  -40.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^20 d=8: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^20 d=8: monotone in d
+2^20  16  2^36  |   -91.99  -185.00   -247.00   -40.68  -332.35  -40.678  -40.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^20 d=16: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^20 d=16: monotone in d
+2^20  32  2^52  |   -75.99  -153.00   -215.00   -40.68  -316.35  -40.672  -40.672 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^20 d=32: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^20 d=32: monotone in d
+2^30  0   2^30  |   -97.99  -197.00   -261.00   -30.68  -338.35  -30.678  -30.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^30 d=0: total <= 1/8 (exact)
+2^30  1   2^31  |   -96.99  -195.00   -257.83   -30.68  -337.35  -30.678  -30.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^30 d=1: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^30 d=1: monotone in d
+2^30  8   2^38  |   -89.99  -181.00   -243.01   -30.68  -330.35  -30.678  -30.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^30 d=8: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^30 d=8: monotone in d
+2^30  16  2^46  |   -81.99  -165.00   -227.00   -30.68  -322.35  -30.678  -30.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^30 d=16: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^30 d=16: monotone in d
+2^30  32  2^62  |   -65.99  -133.00   -195.00   -30.68  -306.35  -30.672  -30.672 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^30 d=32: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^30 d=32: monotone in d
+2^40  0   2^40  |   -87.99  -177.00   -241.00   -20.68  -328.35  -20.678  -20.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^40 d=0: total <= 1/8 (exact)
+2^40  1   2^41  |   -86.99  -175.00   -237.83   -20.68  -327.35  -20.678  -20.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^40 d=1: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^40 d=1: monotone in d
+2^40  8   2^48  |   -79.99  -161.00   -223.01   -20.68  -320.35  -20.678  -20.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^40 d=8: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^40 d=8: monotone in d
+2^40  16  2^56  |   -71.99  -145.00   -207.00   -20.68  -312.35  -20.678  -20.678 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^40 d=16: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^40 d=16: monotone in d
+2^40  32  2^72  |   -55.99  -113.00   -175.00   -20.68  -296.35  -20.672  -20.672 | True           | True | hybrid(eps_ref)
+PASS [conservative C=2^20] T=2^40 d=32: total <= 1/8 (exact)
+PASS [conservative C=2^20] T=2^40 d=32: monotone in d
+PASS [conservative C=2^20] d=0: monotone in T
+PASS [conservative C=2^20] d=1: monotone in T
+PASS [conservative C=2^20] d=8: monotone in T
+PASS [conservative C=2^20] d=16: monotone in T
+PASS [conservative C=2^20] d=32: monotone in T
+
+maximum certified total: 5.98654574e-07 (log2 -20.6718) at conservative C=2^20, T=2^40, d=32
+PASS max (actual C, T=2^40, d=32) reproduces supervisor 5.97624543e-7 (relative 1e-6, display)  [5.97624543e-07]
+PASS required-entropy thresholds 262 / 302 / 334 reproduced (objective not lowered)  [(262, 302, 334)]
+PASS model B (256-bit master): hybrid term >= 4 Q'^2 2^-256 >= 4 (vacuous; not qualified)
+
+MANDATORY CHECKS: 107 run, 107 passed, 0 failed

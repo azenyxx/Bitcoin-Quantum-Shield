@@ -1,0 +1,303 @@
+diff --git a/research/v0.2/cp4e/CP4-INTEGRATED-ASSESSMENT.md b/research/v0.2/cp4e/CP4-INTEGRATED-ASSESSMENT.md
+new file mode 100644
+index 0000000..962b8d3
+--- /dev/null
++++ b/research/v0.2/cp4e/CP4-INTEGRATED-ASSESSMENT.md
+@@ -0,0 +1,14 @@
++# CP4 integrated assessment (CP4A–CP4E)
++| Area | Status |
++|---|---|
++| Signature feasibility (SLH-DSA-SHA2-256s) | **KEEP-CONDITIONAL** (CP4B; supersedes the CP4A change-candidate recommendation). Proof insufficiency, not a proven limitation |
++| Quantitative proof limitations | Every evaluated published bound is vacuous at 2^128. Ceilings: 2^119.407 (½) and 2^117.413 (⅛) for the published explicit terms; limiting term w·SM-UD. 2026/632 removes SM-DSPR but keeps w·SM-UD, ITSR and PRF |
++| A2 formal specification | Documented (CP4C); AMB-1…9; L-COV PROPOSED |
++| A3 formal specification | Documented (CP4D); AMB-10…16; L-COV-A3 and P-REL PROPOSED |
++| A4 formal specification | Documented (CP4E); AMB-17…22; L-COV-A4 PROPOSED; population and reuse model |
++| Unresolved cryptographic assumptions | A-SIG(-A3/-A4); ITSR; PRF/PRF_msg; DS1–3; BIND1/BIND2; HID1; RO1; T2-DUP; F-126 |
++| Unresolved canonical ambiguities | AMB-1…22; the key item is AMB-2 (W-OBJ versus W-DEF) |
++| Architecture decision | KEEP-CONDITIONAL; Owner decision pending; no change authorized |
++| Final qualification blockers | (1) No signature-term bound at 2^128 (A-SIG). (2) Post-disclosure binding and hidden-leaf theorems (BIND1/2, HID1). (3) Authorization-semantics decisions (AMB-2/10/11, CP6). (4) T2-DUP and A-ENT generality (CP5). (5) Machine-checked proofs: 0 |
++
++**Statuses:** A2–A4 cryptographic and numerical qualification **NOT ESTABLISHED**. Documentation acceptance is not qualification. **QSEC128-NOT-ESTABLISHED.**
+diff --git a/research/v0.2/cp4e/CP4-INTEGRATED-OPEN-OBLIGATIONS.md b/research/v0.2/cp4e/CP4-INTEGRATED-OPEN-OBLIGATIONS.md
+new file mode 100644
+index 0000000..6d8e41e
+--- /dev/null
++++ b/research/v0.2/cp4e/CP4-INTEGRATED-OPEN-OBLIGATIONS.md
+@@ -0,0 +1,36 @@
++# CP4 integrated obligation register (CP4A–CP4E; the canonical registry is unchanged)
++**Status key:**
++- SPEC = specification-level remediation (no mathematical closure)
++- OPEN / CANDIDATE / PROPOSED / UNRESOLVED / CITED-THEOREM / CERTIFIED-NUMERIC = historical or local status (preserved)
++
++| ID | Source | Status | Required evidence | Depends on | Roadmap |
++|---|---|---|---|---|---|
++| PO-A2-001 | Canonical | OPEN | Adv_A2(2^128) < ½ | L-COV, A-SIG, BIND1, HID1, PO-BIND | A2 |
++| PO-A3-001 | Canonical | OPEN | Adv_A3(2^128) < ½ | L-COV-A3, A-SIG-A3, DS2/DS3 | A3 |
++| PO-A4-001 | Canonical | OPEN | Adv_A4(2^128) < ½ under specified reuse | L-COV-A4, A-SIG-A4, BIND2, T2-DUP | A4 |
++| PO-H320-001 | Canonical | CITED-THEOREM | — | — | — |
++| PO-H320-002 | Canonical | CANDIDATE | Review | — | CP5 |
++| PO-H320-003/004/005 | Canonical | OPEN | Hidden-input, depth-32 and any-target theorems | A-ENT | CP5 |
++| PO-H320-006 | Canonical | CANDIDATE | Domain-separation review | — | CP5 |
++| PO-KEY-001 | Canonical | OPEN | Key-search bound in query units | F-126 | CP5 / CP7 |
++| PO-BIND-001 | Canonical | CANDIDATE | Serialization injectivity review | — | CP6 |
++| PO-BIND-002/003 | Canonical | OPEN | Digest binding; chain binding | F-V02-051 | CP6 |
++| PO-FORS-001 | Canonical | CERTIFIED-NUMERIC (conditional) | Not ITSR | — | — |
++| PO-SIG-001…004 | Canonical | OPEN | Quantum EUF-CMA; ITSR; DSPR; SHA-2 | — | — |
++| PO-SIG-005 | Canonical | CITED-THEOREM | — | — | — |
++| O-CP4A-DS1/2/3 | CP4A (DS2 restated CP4D) | OPEN | Shared-H_512 separation; PRF_msg; adaptive ITSR | O-CP4D-RO1 | A2–A4 |
++| O-CP4B-BIND1 | CP4B | OPEN | Post-disclosure binding | PO-H320-003/004 | A2–A4 |
++| O-CP4C-HID1 | CP4C | OPEN | Hidden-leaf conditions under disclosure | A-ENT, T2-DUP | CP5 / A2–A4 |
++| O-CP4D-RO1 | CP4D | OPEN | Compression-level ↔ whole-message RO relation | — | A3 |
++| O-CP4E-BIND2 | CP4E (new) | OPEN | Shared-root binding | BIND1, AMB-17/19 | A4 |
++| R-QA1–3 | CP4D | OPEN | Reduction-overhead statement and inventory | F-126 | All |
++| L-COV / L-COV-A3 / L-COV-A4 | CP4C / D / E | PROPOSED | Coverage proofs | AMB resolution, A1-INC review | A2–A4 |
++| P-REL | CP4D | PROPOSED | Conditions (i)–(v) | AMB-2/6/14 | A2–A3 |
++| A-SIG / A-SIG-A3 / A-SIG-A4 | CP4C / D / E | UNRESOLVED | Explicit-constant multi-key theorem in BQS units | PO-SIG-* | — |
++| A-AUTH-SIGN | CP4E (new) | NAMED, not adopted | Owner decision | AMB-10 | CP6 |
++| F-126 | Earlier | OPEN | Unit conversion | — | All |
++| F-V02-041…046 | CP4A review | SPEC (CP4B addendum); mathematical items carried in BIND1, P-REL, A-SIG | — | — | — |
++| F-V02-047…051 | CP4B review | OPEN (047, 049, 050); SPEC-documented, mathematically open (048, 051) | — | — | CP6 (051) |
++| F-V02-052…056 | CP4C review | SPEC (CP4D) | — | — | — |
++| F-V02-057…061 | CP4D review | SPEC (CP4E §3–4, A-SIG-A4) | — | — | — |
++| AMB-1…22 | CP4C / D / E | OPEN | Owner / CP6 decisions | — | CP6 / Owner |
+diff --git a/research/v0.2/cp4e/CP4E-A4-FORMAL-SPECIFICATION.md b/research/v0.2/cp4e/CP4E-A4-FORMAL-SPECIFICATION.md
+new file mode 100644
+index 0000000..3c0dbb3
+--- /dev/null
++++ b/research/v0.2/cp4e/CP4E-A4-FORMAL-SPECIFICATION.md
+@@ -0,0 +1,56 @@
++# CP4E — Canonical A4 (multi-user and shared-key) experiment: formal specification
++**Base:** `738afe3`. Documentation only; canonical definitions are restated, not changed. **A4 numerical qualification: NOT ESTABLISHED.**
++
++**Frozen sources:**
++- `BQS-SECURITY-OBJECTIVE-V0.2.md` (OBJ)
++- `SECURITY-DEFINITIONS-V0.7.md` (DEF)
++- `PQ-KEY-LIFECYCLE-POLICY-V0.2.md` (POL)
++- CP4C / CP4D specifications
++
++## 1. Definition
++- **OBJ 1.3, row A4:** "A2/A3 with keys or roots shared across several UTXOs".
++- **PO-A4-001:** Adv_A4(2^128) < ½ "under specified reuse".
++- **DEF:** S4 covers U = 1 … 2^40 keys, fixed- versus any-target; S5 covers UTXOs sharing keys or roots, with keys, UTXOs, roots, revealed nodes and signatures counted separately.
++- **Canonical A4 includes reuse.** POL item 11 prohibits key and root reuse **as policy**. That does not remove reuse from canonical A4. A no-reuse instance is labelled **RESTRICTED (A4-NR)**.
++
++## 2. Roles and setup
++| Element | Specification |
++|---|---|
++| Challenger | Generates keys from seeds under **A-ENT**, honest trees (A-HONEST-TREE) and T ≤ 2^40 commitments. The reuse pattern (which keys and roots are shared across which UTXOs) is part of setup: "specified reuse" (AMB-21) |
++| Joint key distribution | Product of independent key distributions **only in A4-NR**. With reuse, the distribution places the same key object in several leaves or UTXOs. A-SEED-IND = RESTRICTED (F-V02-052) |
++| Owner | Owner-authorization events (OA) and classical signing (A-CLASSICAL-SIGN); per-key budget q_s |
++| Adversary | Quantum; adaptive target and request selection; counted precomputation; A-NO-ADVICE |
++| Verifier | Specification-conformant BQS-320-HIGH (A-SPEC-CONFORMANT) |
++| Oracles | H_512, H_256: whole-message ROs shared by all parties (F-V02-055) |
++
++## 3. Public information and disclosure history
++- Roots, amounts, outpoints, algorithms.
++- Every returned signature and published transaction.
++- A2-style disclosures for chosen targets.
++- Disclosure state objects: see the population model §3.
++
++## 4. Variants
++- **Fixed-target:** the challenger designates the target UTXO.
++- **Any-target:** success against any protected UTXO (OBJ 1.5).
++- Both apply over the full reuse configuration.
++
++## 5. Query accounting
++- Q = adversary oracle queries (OBJ 2). q_s per key is counted separately.
++- Reduction and simulation overhead (R-QA1–3), including keygen and signing simulation for every key **object** (not per UTXO), is stated separately.
++
++## 6. Acceptance and win
++- Adv_A4(2^128) < ½.
++- **W-OBJ** and **W-DEF** are both preserved (AMB-2); W-DEF is stated per (tx, spent, index, leaf).
++- With shared roots, a single opening may be accepted for several UTXOs. How wins are counted across UTXOs is AMB-19.
++
++## 7. New A4 ambiguities
++| ID | Ambiguity |
++|---|---|
++| AMB-17 | "Shared root": the same tree object, versus equal root **values** from distinct trees (object identity versus value equality) |
++| AMB-18 | Game-level effect of disclosure on one UTXO for all UTXOs sharing its key or root. POL defines the stage transition; the game does not define disclosure propagation |
++| AMB-19 | Win counting when one accepted opening serves several UTXOs sharing a root (per UTXO, per input, or per tuple) |
++| AMB-20 | Repeated key references across leaves give identical leaf encodings (leaf = template ‖ pk): distinct leaf occurrences with equal encodings (T2-DUP) |
++| AMB-21 | Who fixes the reuse pattern ("specified reuse"): challenger-fixed in advance, or adaptively influenced |
++| AMB-22 | Referent of T ("honest authorization commitments"): trees, root values or UTXOs |
++
++AMB-1…16 are carried unchanged.
+diff --git a/research/v0.2/cp4e/CP4E-CONDITIONAL-ASSURANCE.md b/research/v0.2/cp4e/CP4E-CONDITIONAL-ASSURANCE.md
+new file mode 100644
+index 0000000..f49dd5b
+--- /dev/null
++++ b/research/v0.2/cp4e/CP4E-CONDITIONAL-ASSURANCE.md
+@@ -0,0 +1,37 @@
++# CP4E — Conditional assurance for A4 (abstract; no numerical values; no independence assumed)
++
++## 1. Proposed requirements (all PROPOSED)
++| Requirement | A4 formulation |
++|---|---|
++| Honest-opening coverage | **L-COV-A4:** Win_A4 ⊆ E_OPEN ∪ E_HID ∪ E_SIG ∪ E_MSG. Here an honest opening is relative to the root **object** or **value** (AMB-17) and disclosure is relative to global state |
++| Shared commitment binding | **O-CP4E-BIND2:** binding of openings for roots shared across UTXOs, under disclosure on any sharing UTXO (extends O-CP4B-BIND1) |
++| Hidden-leaf conditions | O-CP4C-HID1 relative to global K-, leaf- and node-state. Duplicate encodings (configuration 2) need T2-DUP |
++| Signature assurance | A-SIG-A4 (§2) |
++| Authorization-message consistency | Typed-set reconciliation (Auth_tx versus Signed_tuple versus Signed_msg) and the input-index/outpoint binding of BQSAM v2 across UTXOs sharing a key: PO-BIND-001…003, CP6 |
++| Shared-oracle simulation | δ_SIM including keygen and signing simulation for every key object (R-QA1–3, O-CP4D-RO1, O-CP4A-DS1–3) |
++| Implementation conformance | Separate layer (E_IMPL) |
++
++**Composition (symbolic only):** Adv_A4(Q, q_s) ≤ B_OPEN + B_HID + ε_sig,A4 + B_MSG + δ_SIM, valid only under CP4C conditions U1–U6 and L-COV-A4.
++
++**A1-R bounds do not transfer to A4.** CP2F and A1-R require R1 (disjoint trees), R2 (no reuse) and R3 (pre-disclosure).
++
++## 2. A-SIG-A4 (unresolved)
++| Field | Requirement |
++|---|---|
++| Experiment | Multi-key EUF-CMA over BQSAM v2 messages, adaptive classical signing, with a **joint** key distribution allowing reuse |
++| Key reuse | A reused key is one key object with aggregated requests S_k ≤ q_s across all its leaves and UTXOs |
++| Budgets | q_s per key object; global Q; overhead stated separately (R-QA1–3) |
++| Auxiliary information | Global disclosure state and H, including all UTXOs sharing keys or roots |
++| Shared oracle | Whole-message RO; compression-level dependence → O-CP4D-RO1 |
++| Tracking | Typed sets (F-V02-058) |
++| Frameworks | The **standard U-key guessing hybrid** (Adv_MU ≤ U·Adv_SU; MULTI-USER-V0.5) is a generic framework that requires independent keys. It does not cover reused keys and is **not** a BQS-specific result. Single-user security does not automatically give the required multi-user bound |
++| Literature (F-V02-061) | **Among the sources evaluated** (HK22 extract, 2024/910 frozen record, 2026/632 extraction), no multi-user theorem was found. Exhaustiveness is not claimed. This corrects the CP4B and CP4D wording |
++| Status | **UNRESOLVED.** CP4B negative qualification preserved; no value assigned |
++
++## 3. P-REL conditions (F-V02-059)
++P-REL remains **PROPOSED**. Required conditions:
++- (i) setup-distribution compatibility;
++- (ii) disclosure realizability by A3 queries;
++- (iii) per-key budget sufficiency: q_s ≥ the A2 signatures attributable to each key object, which under reuse may span several targets;
++- (iv) compatible query accounting;
++- (v) identical win predicate (AMB-2).
+diff --git a/research/v0.2/cp4e/CP4E-CP5-HANDOFF.md b/research/v0.2/cp4e/CP4E-CP5-HANDOFF.md
+new file mode 100644
+index 0000000..3fd3e13
+--- /dev/null
++++ b/research/v0.2/cp4e/CP4E-CP5-HANDOFF.md
+@@ -0,0 +1,31 @@
++# CP4E → CP5 handoff — remaining A1, T2-DUP and entropy-policy obligations (substantive mathematics)
++CP5 work is **pre-disclosure (A1)**. By CP2F (E_spend ⊆ E_open, verifier checks the opening first) **it does not depend on A-SIG**. All items below are independent of the unresolved signature assumption.
++
++## 1. Established conditional H320 results (inputs, not re-proved)
++| Result | Status | Scope |
++|---|---|---|
++| CP2F integrated theorem | CANDIDATE | A-RO-*, A-SEED-IND, R1 (disjoint trees), R2 (no reuse), R3 (pre-disclosure), A-NO-ADVICE |
++| CP3A A1-COND: Adv_{A1-R}(2^128) ≤ 6×10^-7 | CANDIDATE | Restricted class G_A1[𝒜] |
++| CP2B-R1 MT-K | CANDIDATE | Single-level hidden inputs. Thresholds s = 300/302 at T = 2^40 are **sufficient, not necessary**. Dependent Merkle roots (T2) not covered |
++| CP2E | CANDIDATE | Model A: Pred_avg ≤ 2^-369.80 (369 certified). Model B (256-bit master) vacuous. Worst-case pointwise min-entropy exactly 256 bits (pointwise route unattainable) |
++
++## 2. Open mathematical questions (prioritized)
++1. **T2-DUP theorem** (PO-H320-004/005, F-V02-016/030): extend the hidden-input multi-target bound to dependent Merkle roots with duplicate leaves, shared subtrees and cross-UTXO reuse, i.e. reuse configurations 2–5 under A1. Success criterion: an explicit-constant bound in BQS Q units with exact or enclosed arithmetic at T ∈ {1 … 2^40}. Failure criterion: an identified precise missing lemma.
++2. **A-ENT generalization** (PO-A1-002, F-V02-052): replace A-SEED-IND with the canonical stated-min-entropy assumption. Characterize which conditional-predictability statements (Pred_avg with Lemma K / Theorem E) survive under general A-ENT policies, including seed-correlated metadata.
++3. **Model B / cost-aware key search** (F-126, PO-KEY-001): whether a 256-bit master-seed derivation can be qualified in query units. This requires an explicit reversible-cost model distinct from Grover iteration counts.
++4. **O-SEED-DRBG computational reduction:** Pr_real ≤ Pr_ideal + Adv_DRBG for the entire EXP-H320 (CP2F seed policy).
++5. **Multi-target population accounting:** restate the CP2F/MT-K terms in CP4E notation (R_val, L_occ, L_enc, N_tree; AMB-22) without assuming U = T.
++6. **Canonical A1 beyond A1-R:** PO-A1-001 (CANDIDATE; A1-INC review) and the key-indexing ambiguity.
++
++## 3. Implementation requirements (CP7; recorded only)
++- A qualified entropy source (F-116/F-125, O-ENT-SRC).
++- `generate_key_independent` with separate draws.
++- Forbid master-seed derivation in the qualified profile unless item 3 succeeds.
++- PK.seed uniqueness check (O-SEED-DOM, O-SEED-STAT).
++
++## 4. Owner decisions
++- Whether canonical A1 includes the master-seed model (Model B) or only independent seeds.
++- Whether CP5 prioritizes T2-DUP (item 1) or A-ENT generalization (item 2).
++- Reuse remains in canonical scope regardless (CP4E §1).
++
++**CP5 readiness: READY** for substantive mathematical work on items 1–2 (A-SIG-independent). Recommended principal assignment: item 1 (T2-DUP), with item 5 as its accounting basis.
+diff --git a/research/v0.2/cp4e/CP4E-POPULATION-AND-REUSE-MODEL.md b/research/v0.2/cp4e/CP4E-POPULATION-AND-REUSE-MODEL.md
+new file mode 100644
+index 0000000..714bbfc
+--- /dev/null
++++ b/research/v0.2/cp4e/CP4E-POPULATION-AND-REUSE-MODEL.md
+@@ -0,0 +1,63 @@
++# CP4E — Population model, reuse configurations, disclosure and signing accounting (F-V02-053, F-V02-057/058/060)
++
++## 1. Population quantities (local descriptive notation; canonical T unchanged)
++| Symbol | Quantity | Identity notion |
++|---|---|---|
++| U_obj | Distinct key **objects** generated | Object identity |
++| U_val | Distinct public-key **values** | Value equality |
++| L_occ | Leaf occurrences across all trees | Occurrence |
++| L_enc | Distinct leaf encodings | Value equality |
++| N_tree | Trees | Object |
++| R_val | Distinct root values | Value equality |
++| T | Canonical commitments, T ≤ 2^40 (referent: AMB-22) | Canonical |
++| N_utxo | Protected UTXOs | Object |
++| D_tgt, D_key, D_node | Disclosed targets, keys, tree nodes | State |
++| S_tot, S_k | Total signing requests; requests per key object k | History |
++
++**Relations that hold by definition only:**
++- L_enc ≤ L_occ
++- R_val ≤ N_tree
++- U_val ≤ U_obj
++- D_key ≤ U_obj
++- S_tot = Σ_k S_k
++- S_k ≤ q_s (canonical budget)
++
++**Not assumed:** U = T, U ≤ T, one key per leaf, one root per UTXO, key independence under reuse, or L_enc = L_occ.
++
++## 2. Reuse configurations (formal categories)
++| # | Configuration | Applicable canonical assumptions | Restricted historical results | Disclosure bookkeeping | Signing scope | Counting | Unresolved obligations | Policy |
++|---|---|---|---|---|---|---|---|---|
++| 1 | Independent keys and roots | A-ENT, A-RO-*, A-HONEST-TREE | CP2F, CP2B-R1, A1-R (pre-disclosure, R1–R3, A-SEED-IND) | Per key = per UTXO | q_s per key | U_obj = N_utxo only by configuration | A-SIG-A4, O-CP4B-BIND1, O-CP4C-HID1 | Compatible (POL 1–2) |
++| 2 | Repeated key references across leaves | As 1 | **None** (CP2F R2 needs distinct leaves; L_enc < L_occ) | Key disclosure covers all its leaves | Aggregated per key | L_occ versus L_enc | T2-DUP, AMB-20 | Prohibited (POL 11) |
++| 3 | Reused key across UTXOs | As 1 | None | Key-level state spans UTXOs (AMB-18) | Aggregated across UTXOs | U_obj < N_utxo | A-SIG-A4 reuse, AMB-12/18 | Prohibited |
++| 4 | Shared root across UTXOs | As 1 | None (CP2F R1 needs disjoint trees per target) | Root-level state; "one target" per POL 2 | Per key in the shared tree | R_val < N_utxo | AMB-17/19, O-CP4E-BIND2 | Deliberate sharing = one target (POL 2); otherwise prohibited |
++| 5 | Combined key and root reuse | As 1 | None | Both | Both | Both | All of the above | Prohibited |
++
++## 3. Disclosure-state objects
++- **K-state** (per key object): undisclosed or disclosed.
++- **Leaf-state** (per occurrence).
++- **Node-state** (per tree node).
++- **Root/commitment identity:** object versus value (AMB-17).
++- **UTXO-state** (per UTXO).
++- **Global history H.**
++
++**POL defines stage transitions** (F-V02-060, policy only):
++- The transition A1 → A2 happens at first exposure of a signature, leaf/pk, path/sibling or seed/label outside the trusted boundary.
++- A disclosed key is **never relabelled A1**: not after an abandoned transaction, RBF, a failed broadcast or a reorg.
++- A replacement is a new signature (q rises).
++- A shared root moves all its UTXOs together.
++
++**These are policy labels, not game semantics.** Authorization status of replaced or abandoned transactions remains AMB-11, and disclosure propagation in the game remains AMB-18. No policy rule proves a security result.
++
++## 4. Typed history sets (F-V02-057, F-V02-058)
++- **OA events:** owner authorizations, a distinct event type in H, with source = owner. **Auth_tx(H)** = transactions with an OA event.
++- **SR events:** signing requests. **Signed_tuple(H)** = (S, spent, index, leaf) tuples signed. **Signed_msg(H)** = BQSAM v2 messages signed.
++- **No identification** between OA and SR, or between the typed sets, is assumed. The optional assumption **A-AUTH-SIGN** ("every SR is preceded by an OA for the same transaction") is named and **not adopted** (AMB-10).
++
++## 5. Multi-user signing accounting (CP7 enforcement record only)
++- q_s per key object is canonical. Shared keys aggregate requests across UTXOs. The global count S_tot is recorded.
++- **Requirements for CP7:**
++  - multiple devices or coordinators: a shared monotonic counter or a single designated signer (POL 9);
++  - counter persistence across backup and restore (POL 8);
++  - retirement after uncertain rollback (POL 10).
++- Evaluation points (1, 2^8, 2^16, 2^64) and q_policy ≤ 2^16 are **not** production restrictions.
+diff --git a/research/v0.2/cp4e/CP4E-REPORT.md b/research/v0.2/cp4e/CP4E-REPORT.md
+new file mode 100644
+index 0000000..4dce70b
+--- /dev/null
++++ b/research/v0.2/cp4e/CP4E-REPORT.md
+@@ -0,0 +1,24 @@
++# BQS-V0.2-CP4E-001 — Delivery report (formal specification scope)
++**Base:** `738afe3`. Documentation only, under `research/v0.2/cp4e/`. No source, model, frozen-artifact or registry changes. Hashes and revisions are in the delivery message.
++
++| Verdict | Result |
++|---|---|
++| A4 formal specification completeness | **COMPLETE.** Canonical A4 includes reuse; A4-NR labelled restricted; AMB-17…22 new |
++| Population-model completeness | **COMPLETE.** 12 quantities separated; only definitional relations stated |
++| Shared-key and shared-root semantics | **DOCUMENTED.** 5 configurations; disclosure-state objects; typed history sets |
++| Conditional assurance structure | **DOCUMENTED.** L-COV-A4 and O-CP4E-BIND2 PROPOSED/OPEN; A-SIG-A4 UNRESOLVED; all symbolic |
++| A4 cryptographic qualification | **NOT ESTABLISHED** |
++| A4 numerical qualification | **NOT ESTABLISHED** |
++| Integrated CP4 documentation | **COMPLETE** (register and assessment) |
++| CP5 readiness | **READY** for substantive, A-SIG-independent mathematics (T2-DUP first) |
++
++**Gates:** G1–G10 PASS.
++
++**Overall: PASS (documentation).** A2–A4 qualification NOT ESTABLISHED. Machine-checked BQS proofs: 0. QSEC128-NOT-ESTABLISHED.
++
++**Findings:** F-V02-057…061 addressed at specification level. F-V02-061 corrects the CP4B/CP4D literature wording to "among the sources evaluated". F-V02-047…056 carried where unresolved.
++
++**Interpretation calls:**
++1. Local notation (U_obj, U_val, L_occ, L_enc, R_val …) supplements and does not replace canonical T.
++2. A-AUTH-SIGN is named and not adopted.
++3. CP5 independence from A-SIG rests on CP2F's E_spend ⊆ E_open (candidate).

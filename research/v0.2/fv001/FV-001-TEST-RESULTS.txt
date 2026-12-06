@@ -1,0 +1,96 @@
+PASS [A-original] duplicate id -> DUPLICATE_ID
+PASS [A-original] missing dependency target -> INVALID_DEPENDENCY
+PASS [A-original] unknown assumption -> UNKNOWN_ASSUMPTION
+PASS [A-original] machine-checked without checker run -> UNJUSTIFIED_PROMOTION
+PASS [A-original] tests promote to proof -> EMPIRICAL_PROMOTION
+PASS [A-original] closure over open dependency -> UNSUPPORTED_CLOSURE
+PASS [A-original] missing evidence -> MISSING_EVIDENCE
+PASS [A-original] dependency cycle -> DEPENDENCY_CYCLE
+PASS [A-original] unknown TCB ref -> UNKNOWN_TCB
+PASS [A-original] evidence file missing -> MISSING_EVIDENCE_FILE
+PASS [A-original] historical selftest exit code 0 and exactly 10 cases  (rc=0, cases=10)
+PASS [B-repro] historical validator: canonical baseline has no errors  ([])
+PASS [B-repro] FV-F01 fabricated checker-run: historical validator ACCEPTS (defect reproduced)  (accepted)
+PASS [B-fixed] FV-F01 fabricated checker-run: v0.2 rejects (legacy)  (expected CHECKER_RUN_INCOMPLETE; got CHECKER_RUN_INCOMPLETE,LEGACY_STATUS_CHANGED,MACHINE_CHECK_FROZEN,MACHINE_CHECK_UNVERIFIED,SCHEMA_UNKNOWN_FIELD,STATUS_EVIDENCE_MISSING)
+PASS [B-fixed] FV-F01 fabricated checker-run: v0.2 rejects (strict)  (expected CHECKER_RUN_INCOMPLETE; got CHECKER_RUN_INCOMPLETE,EVIDENCE_MISSING,MACHINE_CHECK_FROZEN,MACHINE_CHECK_UNVERIFIED,SCHEMA_MISSING_FIELD,SCHEMA_UNKNOWN_FIELD,STATUS_EVIDENCE_MISSING,UNAUTHORIZED_PROMOTION)
+PASS [B-repro] FV-F02 CONDITIONAL-PAPER without review: historical validator ACCEPTS (defect reproduced)  (accepted)
+PASS [B-fixed] FV-F02 CONDITIONAL-PAPER without review: v0.2 rejects (legacy)  (expected REVIEW_MISSING; got LEGACY_STATUS_CHANGED,REVIEW_MISSING)
+PASS [B-fixed] FV-F02 CONDITIONAL-PAPER without review: v0.2 rejects (strict)  (expected REVIEW_MISSING; got EVIDENCE_MISSING,REVIEW_MISSING,SCHEMA_MISSING_FIELD,STATUS_EVIDENCE_MISSING,UNAUTHORIZED_PROMOTION)
+PASS [B-repro] FV-F03 unknown evidence type: historical validator ACCEPTS (defect reproduced)  (accepted)
+PASS [B-fixed] FV-F03 unknown evidence type: v0.2 rejects (legacy)  (expected EVIDENCE_TYPE_UNKNOWN; got EVIDENCE_TYPE_UNKNOWN,LEGACY_STATUS_CHANGED,REVIEW_MISSING,STATUS_EVIDENCE_MISSING)
+PASS [B-fixed] FV-F03 unknown evidence type: v0.2 rejects (strict)  (expected EVIDENCE_TYPE_UNKNOWN; got EVIDENCE_MISSING,EVIDENCE_TYPE_UNKNOWN,REVIEW_MISSING,SCHEMA_MISSING_FIELD,STATUS_EVIDENCE_MISSING,UNAUTHORIZED_PROMOTION)
+PASS [B-repro] FV-F04 absolute path outside repository: historical validator ACCEPTS (defect reproduced)  (accepted)
+PASS [B-fixed] FV-F04 absolute path outside repository: v0.2 rejects (legacy)  (expected PATH_ABSOLUTE; got PATH_ABSOLUTE,STATUS_EVIDENCE_MISSING)
+PASS [B-fixed] FV-F04 absolute path outside repository: v0.2 rejects (strict)  (expected PATH_ABSOLUTE; got EVIDENCE_MISSING,PATH_ABSOLUTE,SCHEMA_MISSING_FIELD,STATUS_EVIDENCE_MISSING)
+PASS [C-ported] duplicate id  (expected DUPLICATE_ID; got DUPLICATE_ID)
+PASS [C-ported] missing dependency target  (expected UNKNOWN_DEPENDENCY; got UNKNOWN_DEPENDENCY)
+PASS [C-ported] unknown assumption  (expected UNKNOWN_ASSUMPTION; got UNKNOWN_ASSUMPTION)
+PASS [C-ported] machine-checked without checker run  (expected MACHINE_CHECK_UNVERIFIED; got LEGACY_STATUS_CHANGED,MACHINE_CHECK_FROZEN,MACHINE_CHECK_UNVERIFIED)
+PASS [C-ported] tests promote to proof  (expected TEST_ONLY_PROMOTION; got LEGACY_STATUS_CHANGED,REVIEW_MISSING,STATUS_EVIDENCE_MISSING,TEST_ONLY_PROMOTION)
+PASS [C-ported] closure over open dependency  (expected UNSUPPORTED_CLOSURE; got LEGACY_STATUS_CHANGED,REVIEW_MISSING,UNSUPPORTED_CLOSURE)
+PASS [C-ported] missing evidence  (expected STATUS_EVIDENCE_MISSING; got STATUS_EVIDENCE_MISSING)
+PASS [C-ported] dependency cycle  (expected DEPENDENCY_CYCLE; got DEPENDENCY_CYCLE,UNSUPPORTED_CLOSURE)
+PASS [C-ported] unknown TCB ref  (expected UNKNOWN_TCB; got UNKNOWN_TCB)
+PASS [C-ported] evidence file missing  (expected EVIDENCE_MISSING; got EVIDENCE_MISSING)
+PASS [E-positive] synthetic OPEN/SPECIFIED/CANDIDATE registry with hashed evidence (strict)  (no errors)
+PASS [E-positive] CONDITIONAL-PAPER with consistent, operator-authorized review and authorized promotion  (no errors)
+PASS [E-positive] synthetic MACHINE-CHECKED with full record, trust policy and explicit allow flag  (no errors)
+PASS [E-positive] repository-internal symlink to a file inside the repository is accepted  (no errors)
+PASS [E-positive] canonical V0.1 registry validates in legacy mode  (no errors)
+PASS [D-negative] fabricated checker-run (old style)  (expected CHECKER_RUN_INCOMPLETE; got CHECKER_RUN_INCOMPLETE,SCHEMA_UNKNOWN_FIELD,STATUS_EVIDENCE_MISSING)
+PASS [D-negative] missing checker artifact  (expected EVIDENCE_MISSING; got EVIDENCE_MISSING,MACHINE_CHECK_UNVERIFIED,STATUS_EVIDENCE_MISSING)
+PASS [D-negative] unsupported checker  (expected CHECKER_UNSUPPORTED; got CHECKER_RUN_UNVERIFIED,CHECKER_UNSUPPORTED,MACHINE_CHECK_UNVERIFIED,STATUS_EVIDENCE_MISSING)
+PASS [D-negative] claimed success without trusted execution: self-reported result  (expected SELF_REPORTED_RESULT; got MACHINE_CHECK_UNVERIFIED,SELF_REPORTED_RESULT,STATUS_EVIDENCE_MISSING)
+PASS [D-negative] claimed success without trusted execution: no verification record  (expected CHECKER_RUN_UNVERIFIED; got CHECKER_RUN_UNVERIFIED,MACHINE_CHECK_UNVERIFIED,STATUS_EVIDENCE_MISSING)
+PASS [D-negative] valid MACHINE-CHECKED record still frozen without allow flag  (expected MACHINE_CHECK_FROZEN; got MACHINE_CHECK_FROZEN)
+PASS [D-negative] missing independent review  (expected REVIEW_MISSING; got REVIEW_MISSING)
+PASS [D-negative] review tied to the wrong obligation  (expected REVIEW_WRONG_OBLIGATION; got REVIEW_NOT_AUTHORIZED,REVIEW_WRONG_OBLIGATION)
+PASS [D-negative] review not authorized (no operator trust policy)  (expected REVIEW_NOT_AUTHORIZED; got REVIEW_NOT_AUTHORIZED,UNAUTHORIZED_PROMOTION)
+PASS [D-negative] review record claiming its own authorization  (expected SELF_REPORTED_RESULT; got REVIEW_MISSING,SCHEMA_UNKNOWN_FIELD,SELF_REPORTED_RESULT)
+PASS [D-negative] trust policy placed inside the registry  (expected TRUST_IN_REGISTRY; got REVIEW_NOT_AUTHORIZED,TRUST_IN_REGISTRY,UNAUTHORIZED_PROMOTION)
+PASS [D-negative] proof modified after review  (expected REVIEW_STALE_ARTIFACT; got REVIEW_NOT_AUTHORIZED,REVIEW_STALE_ARTIFACT)
+PASS [D-negative] unknown evidence type  (expected EVIDENCE_TYPE_UNKNOWN; got EVIDENCE_TYPE_UNKNOWN,STATUS_EVIDENCE_MISSING)
+PASS [D-negative] test-only promotion  (expected TEST_ONLY_PROMOTION; got TEST_ONLY_PROMOTION)
+PASS [D-negative] absolute evidence path  (expected PATH_ABSOLUTE; got PATH_ABSOLUTE,STATUS_EVIDENCE_MISSING)
+PASS [D-negative] parent-directory traversal  (expected PATH_TRAVERSAL; got PATH_TRAVERSAL,STATUS_EVIDENCE_MISSING)
+PASS [D-negative] symlink escape  (expected PATH_ESCAPE; got PATH_ESCAPE,STATUS_EVIDENCE_MISSING)
+PASS [D-negative] malformed path (empty component)  (expected PATH_MALFORMED; got PATH_MALFORMED,STATUS_EVIDENCE_MISSING)
+PASS [D-negative] nonexistent required artifact  (expected EVIDENCE_MISSING; got EVIDENCE_MISSING,STATUS_EVIDENCE_MISSING)
+PASS [D-negative] evidence hash mismatch  (expected HASH_MISMATCH; got HASH_MISMATCH,STATUS_EVIDENCE_MISSING)
+PASS [D-negative] strict mode requires sha256  (expected SCHEMA_MISSING_FIELD; got SCHEMA_MISSING_FIELD,STATUS_EVIDENCE_MISSING)
+PASS [D-negative] missing required field  (expected SCHEMA_MISSING_FIELD; got OBLIGATION_REMOVED,SCHEMA_MISSING_FIELD)
+PASS [D-negative] invalid field type  (expected SCHEMA_TYPE; got OBLIGATION_REMOVED,SCHEMA_TYPE)
+PASS [D-negative] unknown record field  (expected SCHEMA_UNKNOWN_FIELD; got OBLIGATION_REMOVED,SCHEMA_UNKNOWN_FIELD)
+PASS [D-negative] duplicate IDs  (expected DUPLICATE_ID; got DUPLICATE_ID)
+PASS [D-negative] invalid identifier  (expected INVALID_ID; got INVALID_ID,OBLIGATION_REMOVED)
+PASS [D-negative] unknown dependency  (expected UNKNOWN_DEPENDENCY; got UNKNOWN_DEPENDENCY)
+PASS [D-negative] dependency cycle  (expected DEPENDENCY_CYCLE; got DEPENDENCY_CYCLE)
+PASS [D-negative] unknown assumption  (expected UNKNOWN_ASSUMPTION; got UNKNOWN_ASSUMPTION)
+PASS [D-negative] unknown TCB reference  (expected UNKNOWN_TCB; got UNKNOWN_TCB)
+PASS [D-negative] unauthorized status promotion  (expected UNAUTHORIZED_PROMOTION; got UNAUTHORIZED_PROMOTION)
+PASS [D-negative] legacy mode refuses promotion even with authorization  (expected LEGACY_STATUS_CHANGED; got LEGACY_STATUS_CHANGED)
+PASS [D-negative] silent scope change  (expected SCOPE_CHANGED; got SCOPE_CHANGED)
+PASS [D-negative] assumption removed from a conditional obligation  (expected ASSUMPTION_REMOVED; got ASSUMPTION_REMOVED)
+PASS [D-negative] malformed JSON registry  (expected MALFORMED_JSON; got MALFORMED_JSON,OBLIGATION_REMOVED)
+PASS [D-negative] baseline pin mismatch (canonical)  (expected BASELINE_PIN_MISMATCH; got BASELINE_PIN_MISMATCH)
+PASS [D-negative] malformed JSON via CLI: exit 1, controlled diagnostic, no traceback  (rc=1)
+PASS [D-negative] no generated output when mandatory validation fails  (rc=1)
+PASS [F-canonical] canonical strict mode: missing modern qualification records are visible (findings > 0, not silently accepted)  (46 strict findings)
+PASS [F-canonical] canonical registry: machine-checked BQS proof count = 0
+PASS [F-canonical] canonical baseline matches pinned SHA-256
+PASS [F-canonical] validate is read-only and exits 0 on the canonical registry (legacy)  (rc=0)
+PASS [F-canonical] validator contains no command-execution primitives
+PASS [F-canonical] preview generation is deterministic (two runs byte-identical)
+PASS [F-canonical] preview: required headline statements present
+PASS [F-canonical] preview: machine-checked count 0 and canonical statuses unchanged
+PASS [F-canonical] preview: overlays shown as PROPOSED-NOT-MERGED only
+PASS [F-canonical] committed preview equals regenerated preview
+
+SUMMARY A-original: 11/11 passed
+SUMMARY B-fixed: 8/8 passed
+SUMMARY B-repro: 5/5 passed
+SUMMARY C-ported: 10/10 passed
+SUMMARY D-negative: 38/38 passed
+SUMMARY E-positive: 5/5 passed
+SUMMARY F-canonical: 10/10 passed
+TOTAL: 87/87 passed, 0 failed

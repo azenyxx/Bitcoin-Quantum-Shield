@@ -1,0 +1,6 @@
+Primary source for Term A: K.-M. Chung, S. Fehr, Y.-H. Huang, T.-N. Liao, "On the Compressed-Oracle Technique, and Post-Quantum Security of
+Proofs of Sequential Work", arXiv:2010.11658 (v4 dated 2021-07-09 per the arXiv abstract page read in CP8D-A-R3).
+Statements used: Theorem 5.7, Theorem 5.17, Example 5.18, as read via a web-reader text extract in V0.2-CP1 (not hash-pinned).
+SHA-256: NOT OBTAINABLE. A single shell download attempt in CP2A (curl https://arxiv.org/pdf/2010.11658) was refused by the environment
+proxy: "CONNECT tunnel failed, response 403". It was not retried. No hash is asserted.
+Term B is self-contained (proved in CP2A-T1-PROOF.md) and uses no external theorem.

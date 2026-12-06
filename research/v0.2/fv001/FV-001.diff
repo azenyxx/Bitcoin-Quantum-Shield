@@ -1,0 +1,2516 @@
+diff --git a/research/formal-verification/v0.2/FV-V0.2-EVIDENCE-SCHEMA-AND-VALIDATION-POLICY.md b/research/formal-verification/v0.2/FV-V0.2-EVIDENCE-SCHEMA-AND-VALIDATION-POLICY.md
+new file mode 100644
+index 0000000..ccb99c6
+--- /dev/null
++++ b/research/formal-verification/v0.2/FV-V0.2-EVIDENCE-SCHEMA-AND-VALIDATION-POLICY.md
+@@ -0,0 +1,81 @@
++# FV v0.2 — Evidence schema and validation policy
++
++## Registry schema (strict, fail-closed)
++The three V0.1 files keep their schema identifiers.
++
++**Obligation record**
++- Required fields and types:
++
++  | Field | Type |
++  |---|---|
++  | `id`, `title`, `statement`, `experiment`, `bound_direction`, `status` | non-empty str |
++  | `depends_on`, `assumptions`, `remaining_gaps`, `acceptance_criteria` | list of non-empty str |
++  | `evidence` | list of objects |
++
++- Optional: `tcb` (list of str).
++- Unknown fields cause `SCHEMA_UNKNOWN_FIELD`.
++
++**Assumption record:** `id`, `statement`, `type`; optional `note`.
++
++**TCB record:** `id`, `component`, `category`, `trust_status`; optional `evidence` (descriptive text, labelled LEGACY-DESCRIPTIVE).
++
++**Identifiers**
++- Formats: `PO-…`, `A-…` and `T-…`, using uppercase alphanumeric segments.
++- Identifiers must be unique across all three files.
++
++**Structural checks:** unknown dependencies, assumptions and TCB references are rejected, and dependency cycles are detected.
++
++**Malformed input:** malformed JSON, missing files and wrong types produce coded diagnostics and exit code 1. They never produce an uncaught exception.
++
++## Evidence-type allowlist
++Any other type causes `EVIDENCE_TYPE_UNKNOWN`.
++
++| Type | Required fields (strict) | Meaning and limits |
++|---|---|---|
++| document | ref, sha256 | A repository file such as a proof write-up or specification |
++| literature | ref (citation), locator (theorem or section) | A published result. Optional artifact_ref plus artifact_sha256 for a pinned copy |
++| test | ref, sha256 | Test source or result. **Never proof** |
++| model-run | ref, sha256 (optional output_ref plus output_sha256) | A numerical script run |
++| numeric-certificate | ref, sha256, output_ref, output_sha256 | A certified computation. It does not prove the underlying theorem |
++| review-record | ref, sha256 | An independent review file (schema `bqs-fv-review/v0.2`) |
++| checker-run | artifact_ref, artifact_sha256, checker, checker_version, provenance, theorem_id, invocation, log_ref, log_sha256, verification_record_id | A machine-check claim. The invocation is text only and is **never executed** |
++
++**Self-reported fields are rejected** (`SELF_REPORTED_RESULT`) in evidence, review and trust records: `authorized`, `approved`, `verified`, `success`, `exit_code`, `passed`, `result`, `status`.
++
++## Repository-confined resolution
++Every evidence path is repository-relative POSIX text.
++
++| Input | Diagnostic |
++|---|---|
++| Absolute path (`/…`, `~…`, `C:…`) | `PATH_ABSOLUTE` |
++| Any `..` component | `PATH_TRAVERSAL` |
++| Empty or `.` components, surrounding whitespace, backslashes or control characters | `PATH_MALFORMED` |
++| A path whose `realpath` leaves `realpath(root)`, including through a symlink | `PATH_ESCAPE` |
++| A missing or non-regular file | `EVIDENCE_MISSING` |
++
++- Symlinks that stay inside the repository are allowed.
++- Digests must be 64-character lowercase hexadecimal and must equal the file's SHA-256; otherwise `HASH_MISMATCH`.
++- Path diagnostics are reported even when another field of the same record is invalid.
++
++## Review records (FV-F02)
++**Required fields:** schema, po_id, statement_sha256 (SHA-256 of the exact statement text), experiment, assumptions, artifact_ref, artifact_sha256, reviewer, decision (`ACCEPT` / `ACCEPT-WITH-LIMITATIONS` / `REJECT`) and limitations.
++
++**Integrity checks:**
++
++| Check | Failure |
++|---|---|
++| Reviewed obligation | `REVIEW_WRONG_OBLIGATION` |
++| Statement digest | `REVIEW_STATEMENT_MISMATCH` |
++| Experiment and assumptions | `REVIEW_SCOPE_MISMATCH` |
++| The reviewed artifact still hashes to artifact_sha256 | `REVIEW_STALE_ARTIFACT` |
++| The artifact is one of the obligation's document evidence items | `REVIEW_ARTIFACT_NOT_EVIDENCE` |
++
++**Authorization is separate from integrity.**
++- A record is authorized only if the operator-supplied trust policy (`--trust`, schema `bqs-fv-trust/v0.2`) lists the reviewer and the exact (po_id, review SHA-256, reviewer) triple.
++- A trust policy inside the registry directory is refused (`TRUST_IN_REGISTRY`). The registry therefore cannot authorize its own review.
++- Integrity and authorization still do **not** establish reviewer competence or mathematical correctness.
++
++## Outputs
++- Validation is read-only.
++- The JSON report and preview are deterministic (sorted keys and order, no timestamps).
++- `generate-preview` writes nothing if mandatory validation fails.
+diff --git a/research/formal-verification/v0.2/FV-V0.2-HISTORICAL-COMPATIBILITY.md b/research/formal-verification/v0.2/FV-V0.2-HISTORICAL-COMPATIBILITY.md
+new file mode 100644
+index 0000000..32b8ba2
+--- /dev/null
++++ b/research/formal-verification/v0.2/FV-V0.2-HISTORICAL-COMPATIBILITY.md
+@@ -0,0 +1,19 @@
++# FV v0.2 — Historical compatibility specification
++
++**Preserved byte-identically:** `tools/fvmap.py`, `PROOF-OBLIGATIONS-V0.1.json`, `ASSUMPTION-REGISTRY-V0.1.json`, `TCB-MAP-V0.1.json`, `VERIFICATION-MAP-V0.1.json/.md`, and all CP1 and V0.1 manifests. The historical selftest still passes 10 of 10.
++
++## Two distinguishable modes
++| Mode | Purpose | Behaviour |
++|---|---|---|
++| `legacy` | Validate the historical baseline | Same structural, identifier, dependency, assumption, TCB, cycle, allowlist and path-confinement checks |
++| `strict` (default) | Qualification-grade validation of new records | All requirements, including hashes, literature locators, review authorization and machine-check policy |
++
++Legacy-mode specifics:
++- Evidence without `sha256` is accepted only as **LEGACY-UNHASHED** (path verified to exist inside the repository, contents not pinned).
++- A non-path descriptive reference is labelled **LEGACY-DESCRIPTIVE**.
++- A literature reference without a locator is recorded as a qualification gap.
++- **Every status must equal the pinned baseline.** Promotions are refused even if a trust policy is supplied, and new obligations must be OPEN.
++
++The canonical registry passes legacy mode. In strict mode it shows 46 findings: missing SHA-256 fields and locators, descriptive references, and statuses whose only evidence is legacy. These stay visible as missing modern qualification records. They are not errors in the historical record, and they are not silently accepted.
++
++**Not reinterpreted:** legacy evidence is never presented as newly verified, and no canonical status is changed. The CP2F and CP3A disposition overlays appear in the preview only as `PROPOSED-NOT-MERGED`, with their SHA-256 values.
+diff --git a/research/formal-verification/v0.2/FV-V0.2-STATUS-PROMOTION-POLICY.md b/research/formal-verification/v0.2/FV-V0.2-STATUS-PROMOTION-POLICY.md
+new file mode 100644
+index 0000000..c74de22
+--- /dev/null
++++ b/research/formal-verification/v0.2/FV-V0.2-STATUS-PROMOTION-POLICY.md
+@@ -0,0 +1,63 @@
++# FV v0.2 — Status governance, promotion and machine-check evidence policy
++
++## Separate dimensions (not a linear maturity scale)
++The preview reports each obligation along these independent dimensions:
++1. Mathematical statement (text and SHA-256).
++2. Applicable experiment.
++3. Assumptions (always retained).
++4. Evidence types, with a qualification label for each item.
++5. Review status: NONE / RECORDED-UNAUTHORIZED / AUTHORIZED-RECORD / INVALID.
++6. Machine-check status: NONE / UNVERIFIED / VERIFIED-RECORD.
++7. Remaining gaps.
++8. Implementation assurance (TCB trust status; EMPIRICAL marked "tests only; not proof").
++
++The canonical status label is a classification, not a ranking. The labels are OPEN, BLOCKED, SPECIFIED, CANDIDATE, EMPIRICAL, CITED-THEOREM, CONDITIONAL-PAPER, CERTIFIED-NUMERIC and MACHINE-CHECKED.
++
++## Status-specific evidence requirements
++| Status | Requirement |
++|---|---|
++| OPEN | None |
++| All other statuses | At least one valid evidence item |
++| Any status except OPEN, BLOCKED and EMPIRICAL | Test-only evidence → `TEST_ONLY_PROMOTION` |
++| EMPIRICAL | Test evidence. It never implies proof |
++| CITED-THEOREM | Literature evidence (strict mode also needs a locator). A published theorem does **not** discharge a BQS-specific obligation; applicability stays in remaining_gaps |
++| CERTIFIED-NUMERIC | A model run or numeric certificate. The certificate does **not** establish its underlying theorem |
++| CONDITIONAL-PAPER | A hashed proof document, non-empty assumptions, and a consistent **operator-authorized** independent review |
++| MACHINE-CHECKED | A verified checker-run record, **plus** the explicit `--allow-machine-checked` flag. Without the flag → `MACHINE_CHECK_FROZEN`; nothing in FV-001 uses the flag |
++
++Further rules:
++- **Closure:** a status in {CITED-THEOREM, CONDITIONAL-PAPER, CERTIFIED-NUMERIC, MACHINE-CHECKED} may depend only on obligations in that same set.
++- **Gaps:** every status except MACHINE-CHECKED needs non-empty remaining_gaps.
++
++## Promotion authorization
++- **Baseline:** statuses are compared with the canonical V0.1 registry, pinned by SHA-256 inside the validator (`BASELINE_PIN_MISMATCH` otherwise).
++- **Strict mode:** any status change, or a new obligation that is not OPEN, needs an operator trust-policy entry (po_id, from, to, statement SHA-256). Otherwise → `UNAUTHORIZED_PROMOTION`.
++- **Legacy mode:** status changes are refused outright (`LEGACY_STATUS_CHANGED`).
++- **Statement or experiment changes** → `SCOPE_CHANGED`. Use a new obligation ID instead.
++- **Removed assumptions** → `ASSUMPTION_REMOVED`.
++- **Removed obligations** → `OBLIGATION_REMOVED`.
++
++## Machine-check evidence policy (minimum for any future MACHINE-CHECKED)
++1. The exact proof artifact and its SHA-256.
++2. Checker identity and version, which must be in the operator's `supported_checkers`.
++3. Checker or toolchain provenance.
++4. The checked theorem identifier.
++5. The reproducible invocation, recorded as text.
++6. The execution log and its SHA-256.
++7. Explicit assumptions and TCB (registry fields).
++8. An authorized verification record in the operator trust policy matching po_id, theorem_id, artifact_sha256, log_sha256, checker and version.
++
++Further constraints:
++- The validator **never runs** the invocation.
++- Claimed exit codes or success flags are rejected.
++- Without a trusted verification record, MACHINE-CHECKED is rejected.
++- **No BQS obligation is MACHINE-CHECKED; the count is 0.**
++
++## Trust boundary
++The validator checks evidence structure, path confinement, digests and governance. It does not check:
++- the truth of mathematical statements;
++- reviewer competence or honesty;
++- the soundness of a checker or toolchain;
++- the integrity of the operator's trust-policy file itself.
++
++**Validator acceptance is not mathematical proof.**
+diff --git a/research/formal-verification/v0.2/README.md b/research/formal-verification/v0.2/README.md
+new file mode 100644
+index 0000000..16339d0
+--- /dev/null
++++ b/research/formal-verification/v0.2/README.md
+@@ -0,0 +1,23 @@
++# Formal Verification Architecture v0.2 (FV-001)
++
++This directory is additive. The historical validator `../tools/fvmap.py` and all V0.1 registry files are unchanged.
++
++| File | Purpose |
++|---|---|
++| `fvmap_v02.py` | Hardened validator and preview generator (standard library only, deterministic, read-only by default) |
++| `test_fvmap_v02.py` | Regression suite. Run as `python3 -I test_fvmap_v02.py <repo_root>`; any failure exits nonzero |
++| `FV-V0.2-EVIDENCE-SCHEMA-AND-VALIDATION-POLICY.md` | Evidence types, fields, path confinement, digests |
++| `FV-V0.2-STATUS-PROMOTION-POLICY.md` | Status dimensions, promotion authorization, machine-check evidence policy, trust boundary |
++| `FV-V0.2-HISTORICAL-COMPATIBILITY.md` | Legacy mode versus strict mode |
++| `preview/` | Generated Verification Map V0.2 **preview** (JSON and Markdown) |
++
++To regenerate the preview:
++
++```
++python3 -I fvmap_v02.py generate-preview --root <repo> --mode legacy --out preview \
++  --overlay research/v0.2/cp2f/CP2F-PROOF-OBLIGATION-DISPOSITION.md \
++  --overlay research/v0.2/cp3a/CP3A-PROOF-OBLIGATION-DISPOSITION.md \
++  --overlay research/v0.2/cp3a/CP3A-A1-SECURITY-THEOREM.md
++```
++
++**Validator acceptance does not constitute mathematical proof.**
+diff --git a/research/formal-verification/v0.2/fvmap_v02.py b/research/formal-verification/v0.2/fvmap_v02.py
+new file mode 100644
+index 0000000..e325904
+--- /dev/null
++++ b/research/formal-verification/v0.2/fvmap_v02.py
+@@ -0,0 +1,429 @@
++#!/usr/bin/env python3
++"""BQS Formal Verification validator v0.2 (FV-001). Standard library only; deterministic.
++
++Read-only by default. It writes files only for `generate-preview --out DIR`, and only after mandatory validation passes.
++It never runs commands taken from registry data: a checker-run 'invocation' is stored text only.
++
++Trust boundary: this tool checks the structure, integrity (SHA-256), path confinement and status governance of evidence
++records. It does not decide whether any mathematical statement is true. Acceptance by this tool is not proof.
++
++Usage:
++  fvmap_v02.py validate --root R [--mode legacy|strict] [--fv-dir REL] [--trust FILE]
++                        [--baseline FILE --baseline-sha256 HEX] [--allow-machine-checked]
++  fvmap_v02.py generate-preview --root R --out DIR [--mode legacy] [--overlay REL ...] (same options)
++Exit codes: 0 valid, 1 validation failure (controlled diagnostics), 2 internal error."""
++import argparse, hashlib, json, os, re, sys
++
++VERSION = "fvmap-v0.2"
++DEFAULT_FV = "research/formal-verification"
++CANONICAL_BASELINE = "research/formal-verification/PROOF-OBLIGATIONS-V0.1.json"
++CANONICAL_BASELINE_SHA256 = "f4669cc41cf941f844c33074df6799cf594ddf5ac764c23e4ca7d48e2b8a1c22"
++REG_FILES = {"obligations": ("PROOF-OBLIGATIONS-V0.1.json", "bqs-fv-proof-obligations/v0.1", "obligations"),
++             "assumptions": ("ASSUMPTION-REGISTRY-V0.1.json", "bqs-fv-assumptions/v0.1", "assumptions"),
++             "tcb": ("TCB-MAP-V0.1.json", "bqs-fv-tcb/v0.1", "components")}
++STATUSES = ("OPEN", "BLOCKED", "SPECIFIED", "CANDIDATE", "EMPIRICAL", "CITED-THEOREM", "CONDITIONAL-PAPER", "CERTIFIED-NUMERIC", "MACHINE-CHECKED")
++CLOSURE_SUPPORT = {"CITED-THEOREM", "CONDITIONAL-PAPER", "CERTIFIED-NUMERIC", "MACHINE-CHECKED"}
++EVIDENCE_TYPES = ("document", "literature", "test", "model-run", "numeric-certificate", "review-record", "checker-run")
++SELF_CLAIM_KEYS = {"authorized", "approved", "verified", "success", "exit_code", "passed", "result", "status"}
++CHECKER_FIELDS = {"artifact_ref", "artifact_sha256", "checker", "checker_version", "provenance", "theorem_id", "invocation", "log_ref", "log_sha256", "verification_record_id"}
++EV_FIELDS = {  # type: (required in strict mode, allowed)
++    "document": ({"ref", "sha256"}, {"ref", "sha256", "note"}),
++    "test": ({"ref", "sha256"}, {"ref", "sha256", "note"}),
++    "model-run": ({"ref", "sha256"}, {"ref", "sha256", "output_ref", "output_sha256", "note"}),
++    "numeric-certificate": ({"ref", "sha256", "output_ref", "output_sha256"}, {"ref", "sha256", "output_ref", "output_sha256", "note"}),
++    "literature": ({"ref", "locator"}, {"ref", "locator", "note", "artifact_ref", "artifact_sha256"}),
++    "review-record": ({"ref", "sha256"}, {"ref", "sha256", "note"}),
++    "checker-run": (CHECKER_FIELDS, CHECKER_FIELDS | {"note"}),
++}
++MODERN_TYPES = {"numeric-certificate", "review-record", "checker-run"}  # always strict, also in legacy mode
++ID_RE = {"obligations": re.compile(r"^PO-[A-Z0-9]+(?:-[A-Z0-9]+)*$"), "assumptions": re.compile(r"^A-[A-Z0-9]+(?:-[A-Z0-9]+)*$"),
++         "tcb": re.compile(r"^T-[A-Z0-9]+(?:-[A-Z0-9]+)*$")}
++PO_ID_IN = re.compile(r"(PO-[A-Z0-9]+(?:-[A-Z0-9]+)*)")
++HEX64 = re.compile(r"^[0-9a-f]{64}$")
++SPEC = {"obligations": ({"id": str, "title": str, "statement": str, "experiment": str, "depends_on": list, "assumptions": list, "evidence": list,
++                         "bound_direction": str, "status": str, "remaining_gaps": list, "acceptance_criteria": list}, {"tcb": list}),
++        "assumptions": ({"id": str, "statement": str, "type": str}, {"note": str}),
++        "tcb": ({"id": str, "component": str, "category": str, "trust_status": str}, {"evidence": str})}
++LIST_STR = {"obligations": ("depends_on", "assumptions", "remaining_gaps", "acceptance_criteria", "tcb"), "assumptions": (), "tcb": ()}
++REVIEW_SPEC = {"schema": str, "po_id": str, "statement_sha256": str, "experiment": str, "assumptions": list, "artifact_ref": str,
++               "artifact_sha256": str, "reviewer": str, "decision": str, "limitations": list}
++REVIEW_DECISIONS = ("ACCEPT", "ACCEPT-WITH-LIMITATIONS", "REJECT")
++TRUST_SPEC = {"schema": str, "authorized_reviewers": list, "authorized_reviews": list, "supported_checkers": list,
++              "verification_records": list, "authorized_promotions": list}
++
++def sha256_file(path):
++    h = hashlib.sha256()
++    with open(path, "rb") as f:
++        for b in iter(lambda: f.read(65536), b""): h.update(b)
++    return h.hexdigest()
++def sha256_text(s): return hashlib.sha256(s.encode("utf-8")).hexdigest()
++def _within(root, real):
++    try: return os.path.commonpath([real, root]) == root
++    except ValueError: return False
++
++class Ctx:
++    def __init__(c, root, mode, allow_mc):
++        if mode not in ("legacy", "strict"): raise ValueError("mode")
++        c.root = os.path.realpath(root); c.mode = mode; c.allow_mc = allow_mc
++        c.errors = set(); c.gaps = set(); c.labels = {}; c.review_status = {}; c.mc_status = {}
++        c.po = {}; c.assumptions = []; c.tcb = []; c.trust = None
++    def err(c, code, where, detail=""): c.errors.add((code, where, str(detail)))
++    def gap(c, code, where, detail=""): c.gaps.add((code, where, str(detail)))
++    def strict_req(c, code, where, detail=""): (c.err if c.mode == "strict" else c.gap)(code, where, detail)
++    def resolve(c, ref, where, kind="file"):
++        """Repository-confined resolution. kind: file | dir | any. Returns the real path or None (after an error)."""
++        if not isinstance(ref, str): c.err("SCHEMA_TYPE", where, "path must be a string"); return None
++        if ref == "" or ref != ref.strip() or "\\" in ref or any(ord(ch) < 32 for ch in ref):
++            c.err("PATH_MALFORMED", where, repr(ref)); return None
++        if ref.startswith("/") or ref.startswith("~") or re.match(r"^[A-Za-z]:", ref): c.err("PATH_ABSOLUTE", where, ref); return None
++        body = ref[:-1] if (kind != "file" and ref.endswith("/")) else ref
++        parts = body.split("/")
++        if any(p == ".." for p in parts): c.err("PATH_TRAVERSAL", where, ref); return None
++        if any(p in ("", ".") for p in parts): c.err("PATH_MALFORMED", where, ref); return None
++        real = os.path.realpath(os.path.join(c.root, *parts))
++        if not _within(c.root, real): c.err("PATH_ESCAPE", where, ref); return None
++        ok = {"file": os.path.isfile, "dir": os.path.isdir, "any": os.path.exists}[kind](real)
++        if not ok: c.err("EVIDENCE_MISSING", where, ref); return None
++        return real
++    def verify_hash(c, real, sha, where):
++        if not isinstance(sha, str) or not HEX64.match(sha): c.err("SCHEMA_TYPE", where, "sha256 must be 64 lowercase hex"); return False
++        if not os.path.isfile(real): c.err("EVIDENCE_MISSING", where, "not a regular file"); return False
++        if sha256_file(real) != sha: c.err("HASH_MISMATCH", where, ""); return False
++        return True
++    def load_json(c, path, where):
++        try:
++            with open(path, "rb") as f: data = f.read()
++            return True, json.loads(data.decode("utf-8"))
++        except FileNotFoundError: c.err("MISSING_FILE", where, os.path.basename(path))
++        except (UnicodeDecodeError, ValueError, RecursionError) as e: c.err("MALFORMED_JSON", where, type(e).__name__)
++        except OSError as e: c.err("IO_ERROR", where, type(e).__name__)
++        return False, None
++    def check_fields(c, rec, req, opt, where):
++        if not isinstance(rec, dict): c.err("SCHEMA_TYPE", where, "record must be an object"); return False
++        ok = True
++        for k, t in sorted(req.items()):
++            if k not in rec: c.err("SCHEMA_MISSING_FIELD", where, k); ok = False
++            elif not isinstance(rec[k], t) or isinstance(rec[k], bool) or (t is str and rec[k] == ""): c.err("SCHEMA_TYPE", where, f"{k}: {t.__name__}"); ok = False
++        for k, t in sorted(opt.items()):
++            if k in rec and not isinstance(rec[k], t): c.err("SCHEMA_TYPE", where, f"{k}: {t.__name__}"); ok = False
++        for k in sorted(set(rec) - set(req) - set(opt)): c.err("SCHEMA_UNKNOWN_FIELD", where, k); ok = False
++        return ok
++
++    # ---------------- trust policy (operator-supplied; never read from the registry) ----------------
++    def load_trust(c, path, fv_real):
++        if path is None: return
++        real = os.path.realpath(path)
++        if _within(fv_real, real): c.err("TRUST_IN_REGISTRY", "trust", "a trust policy inside the registry cannot authorize the registry"); return
++        ok, t = c.load_json(real, "trust")
++        if not ok: return
++        claims = sorted(SELF_CLAIM_KEYS & set(t)) if isinstance(t, dict) else []
++        if not c.check_fields(t, TRUST_SPEC, {}, "trust"): return
++        if t["schema"] != "bqs-fv-trust/v0.2": c.err("SCHEMA_VERSION", "trust", t["schema"]); return
++        good = all(isinstance(x, str) and x for x in t["authorized_reviewers"])
++        for k in ("authorized_reviews", "supported_checkers", "verification_records", "authorized_promotions"):
++            good &= all(isinstance(x, dict) and all(isinstance(v, str) for v in x.values()) for x in t[k])
++        if not good or claims: c.err("SCHEMA_TYPE", "trust", "malformed trust entries"); return
++        c.trust = t
++
++    # ---------------- evidence ----------------
++    def check_evidence(c, p):
++        pid = p["id"]; types = set(); info = dict(docs={}, review_found=False, review_ok=False, review_artifacts=[], mc_ok=False)
++        c.labels[pid] = []
++        for i, e in enumerate(p["evidence"]):
++            w = f"{pid}.evidence[{i}]"
++            if not isinstance(e, dict): c.err("SCHEMA_TYPE", w, "evidence must be an object"); continue
++            t = e.get("type")
++            if not isinstance(t, str) or t not in EVIDENCE_TYPES: c.err("EVIDENCE_TYPE_UNKNOWN", w, repr(t)); continue
++            bad = False
++            claims = sorted(SELF_CLAIM_KEYS & set(e))
++            if claims: c.err("SELF_REPORTED_RESULT", w, ",".join(claims)); bad = True
++            req, allowed = EV_FIELDS[t]
++            for k in sorted(set(e) - allowed - {"type"} - SELF_CLAIM_KEYS): c.err("SCHEMA_UNKNOWN_FIELD", w, k); bad = True
++            need = req if (c.mode == "strict" or t in MODERN_TYPES) else ({"ref"} & req)
++            for k in sorted(need - set(e)): c.err("CHECKER_RUN_INCOMPLETE" if t == "checker-run" else "SCHEMA_MISSING_FIELD", w, k); bad = True
++            for k in sorted(set(e) & allowed):
++                if not isinstance(e[k], str): c.err("SCHEMA_TYPE", w, f"{k}: str"); bad = True
++            if c.mode == "legacy" and t == "literature" and "locator" not in e: c.gap("LITERATURE_LOCATOR_MISSING", w, "")
++            if bad:
++                if t in ("document", "test", "model-run", "numeric-certificate", "review-record") and isinstance(e.get("ref"), str):
++                    c.resolve(e["ref"], w)  # diagnostics only: path problems are reported even when other fields are invalid
++                continue
++            ok = getattr(c, "_ev_" + t.replace("-", "_"))(p, e, w, info)
++            if ok: types.add(t)
++        return types, info
++    def _ev_path(c, p, e, w, info, t):
++        ref = e["ref"]
++        if c.mode == "legacy" and "sha256" not in e:
++            tok = ref.split(";")[0].split(" ")[0]
++            if "/" not in tok:
++                c.labels[p["id"]].append((t, ref, "LEGACY-DESCRIPTIVE")); c.gap("LEGACY_DESCRIPTIVE_REF", w, ref); return True
++            real = c.resolve(tok, w, kind="any")
++            if real is None: return False
++            c.labels[p["id"]].append((t, tok, "LEGACY-UNHASHED")); c.gap("LEGACY_UNHASHED", w, tok)
++        else:
++            real = c.resolve(ref, w)
++            if real is None or not c.verify_hash(real, e["sha256"], w): return False
++            c.labels[p["id"]].append((t, ref, "HASH-VERIFIED"))
++            if t == "document": info["docs"][ref] = real
++        if ("output_ref" in e) != ("output_sha256" in e): c.err("SCHEMA_MISSING_FIELD", w, "output_ref/output_sha256 must be given together"); return False
++        if "output_ref" in e:
++            o = c.resolve(e["output_ref"], w + ".output_ref")
++            if o is None or not c.verify_hash(o, e["output_sha256"], w + ".output_ref"): return False
++        return True
++    def _ev_document(c, p, e, w, info): return c._ev_path(p, e, w, info, "document")
++    def _ev_test(c, p, e, w, info): return c._ev_path(p, e, w, info, "test")
++    def _ev_model_run(c, p, e, w, info): return c._ev_path(p, e, w, info, "model-run")
++    def _ev_numeric_certificate(c, p, e, w, info): return c._ev_path(p, e, w, info, "numeric-certificate")
++    def _ev_literature(c, p, e, w, info):
++        if ("artifact_ref" in e) != ("artifact_sha256" in e): c.err("SCHEMA_MISSING_FIELD", w, "artifact_ref/artifact_sha256 must be given together"); return False
++        if "artifact_ref" in e:
++            a = c.resolve(e["artifact_ref"], w + ".artifact_ref")
++            if a is None or not c.verify_hash(a, e["artifact_sha256"], w + ".artifact_ref"): return False
++        c.labels[p["id"]].append(("literature", e["ref"], "LITERATURE-CITED" + ("-PINNED" if "artifact_ref" in e else "")))
++        return True
++    def _ev_review_record(c, p, e, w, info):
++        pid = p["id"]; real = c.resolve(e["ref"], w)
++        if real is None or not c.verify_hash(real, e["sha256"], w): return False
++        ok, r = c.load_json(real, w)
++        if not ok: return False
++        if isinstance(r, dict) and SELF_CLAIM_KEYS & set(r): c.err("SELF_REPORTED_RESULT", w, ",".join(sorted(SELF_CLAIM_KEYS & set(r))))
++        if not c.check_fields(r, REVIEW_SPEC, {}, w + ":review"): return False
++        info["review_found"] = True; good = True
++        if r["schema"] != "bqs-fv-review/v0.2": c.err("SCHEMA_VERSION", w, r["schema"]); good = False
++        if r["po_id"] != pid: c.err("REVIEW_WRONG_OBLIGATION", w, r["po_id"]); good = False
++        if r["statement_sha256"] != sha256_text(p["statement"]): c.err("REVIEW_STATEMENT_MISMATCH", w, ""); good = False
++        if r["experiment"] != p["experiment"] or sorted(map(str, r["assumptions"])) != sorted(p["assumptions"]): c.err("REVIEW_SCOPE_MISMATCH", w, ""); good = False
++        if r["decision"] not in REVIEW_DECISIONS: c.err("SCHEMA_TYPE", w, "decision"); good = False
++        elif r["decision"] == "REJECT": c.err("REVIEW_REJECTED", w, ""); good = False
++        if not all(isinstance(x, str) for x in r["limitations"]): c.err("SCHEMA_TYPE", w, "limitations"); good = False
++        art = c.resolve(r["artifact_ref"], w + ":artifact_ref")
++        if art is None: good = False
++        elif not isinstance(r["artifact_sha256"], str) or sha256_file(art) != r["artifact_sha256"]: c.err("REVIEW_STALE_ARTIFACT", w, r["artifact_ref"]); good = False
++        info["review_artifacts"].append(r["artifact_ref"])
++        t = c.trust; authorized = bool(t) and r["reviewer"] in t["authorized_reviewers"] and any(
++            a.get("po_id") == pid and a.get("review_sha256") == e["sha256"] and a.get("reviewer") == r["reviewer"] for a in t["authorized_reviews"])
++        c.review_status[pid] = "AUTHORIZED-RECORD" if (good and authorized) else ("RECORDED-UNAUTHORIZED" if good else "INVALID")
++        if good and authorized: info["review_ok"] = True
++        c.labels[pid].append(("review-record", e["ref"], c.review_status[pid]))
++        return good
++    def _ev_checker_run(c, p, e, w, info):
++        pid = p["id"]; good = True
++        for rk, hk in (("artifact_ref", "artifact_sha256"), ("log_ref", "log_sha256")):
++            real = c.resolve(e[rk], f"{w}.{rk}")
++            if real is None or not c.verify_hash(real, e[hk], f"{w}.{rk}"): good = False
++        t = c.trust
++        if not (t and any(x.get("checker") == e["checker"] and x.get("version") == e["checker_version"] for x in t["supported_checkers"])):
++            c.err("CHECKER_UNSUPPORTED", w, f"{e['checker']} {e['checker_version']}"); good = False
++        keys = ("theorem_id", "artifact_sha256", "log_sha256", "checker", "checker_version")
++        if not (t and any(v.get("id") == e["verification_record_id"] and v.get("po_id") == pid and all(v.get(k) == e[k] for k in keys) for v in t["verification_records"])):
++            c.err("CHECKER_RUN_UNVERIFIED", w, "no matching authorized verification record"); good = False
++        c.mc_status[pid] = "VERIFIED-RECORD" if good else "UNVERIFIED"
++        c.labels[pid].append(("checker-run", e["artifact_ref"], c.mc_status[pid] + " (invocation not executed)"))
++        if good: info["mc_ok"] = True
++        return good
++
++    # ---------------- status rules ----------------
++    def status_rules(c, p, types, info):
++        s = p["status"]; pid = p["id"]
++        if s != "OPEN" and not types: c.err("STATUS_EVIDENCE_MISSING", pid, f"{s} needs valid evidence")
++        if s not in ("OPEN", "BLOCKED", "EMPIRICAL") and types and not (types - {"test"}): c.err("TEST_ONLY_PROMOTION", pid, f"tests cannot support {s}")
++        if s == "EMPIRICAL" and "test" not in types: c.err("STATUS_EVIDENCE_MISSING", pid, "EMPIRICAL needs test evidence")
++        if s == "CITED-THEOREM" and "literature" not in types: c.err("STATUS_EVIDENCE_MISSING", pid, "CITED-THEOREM needs literature")
++        if s == "CERTIFIED-NUMERIC" and not ({"model-run", "numeric-certificate"} & types): c.err("STATUS_EVIDENCE_MISSING", pid, "CERTIFIED-NUMERIC needs a model run or numeric certificate")
++        if s == "CONDITIONAL-PAPER":
++            if "document" not in types: c.err("STATUS_EVIDENCE_MISSING", pid, "CONDITIONAL-PAPER needs a hashed proof document")
++            if not p["assumptions"]: c.err("CONDITIONAL_WITHOUT_ASSUMPTIONS", pid, "")
++            if not info["review_found"]: c.err("REVIEW_MISSING", pid, "independent review record required")
++            elif not info["review_ok"]: c.err("REVIEW_NOT_AUTHORIZED", pid, "review not authorized by the operator trust policy")
++            for a in info["review_artifacts"]:
++                if a not in info["docs"]: c.err("REVIEW_ARTIFACT_NOT_EVIDENCE", pid, a)
++        if s == "MACHINE-CHECKED":
++            if not info["mc_ok"]: c.err("MACHINE_CHECK_UNVERIFIED", pid, "requires a verified checker-run record")
++            if not c.allow_mc: c.err("MACHINE_CHECK_FROZEN", pid, "MACHINE-CHECKED is not authorized in FV-001")
++        if s in CLOSURE_SUPPORT:
++            for d in p["depends_on"]:
++                if d in c.po and c.po[d]["status"] not in CLOSURE_SUPPORT: c.err("UNSUPPORTED_CLOSURE", pid, f"depends on {d} ({c.po[d]['status']})")
++        if s != "MACHINE-CHECKED" and not p["remaining_gaps"]: c.err("MISSING_GAPS", pid, "")
++
++    def governance(c, baseline, baseline_sha256):
++        real = os.path.realpath(baseline)
++        if not os.path.isfile(real): c.err("BASELINE_MISSING", "baseline", ""); return
++        if sha256_file(real) != baseline_sha256: c.err("BASELINE_PIN_MISMATCH", "baseline", "baseline registry differs from its pinned SHA-256"); return
++        ok, b = c.load_json(real, "baseline")
++        if not ok: return
++        try: base = {x["id"]: x for x in b["obligations"]}
++        except (TypeError, KeyError): c.err("SCHEMA_TYPE", "baseline", ""); return
++        t = c.trust
++        def authorized(pid, frm, to, stmt):
++            return bool(t) and any(a.get("po_id") == pid and a.get("from") == frm and a.get("to") == to and a.get("statement_sha256") == sha256_text(stmt) for a in t["authorized_promotions"])
++        for pid in sorted(c.po):
++            p = c.po[pid]; bp = base.get(pid)
++            if bp is None:
++                if p["status"] != "OPEN":
++                    if c.mode == "legacy": c.err("LEGACY_STATUS_CHANGED", pid, f"new obligation with status {p['status']}")
++                    elif not authorized(pid, "NEW", p["status"], p["statement"]): c.err("UNAUTHORIZED_PROMOTION", pid, f"NEW -> {p['status']}")
++                continue
++            if p["statement"] != bp.get("statement") or p["experiment"] != bp.get("experiment"): c.err("SCOPE_CHANGED", pid, "statement or experiment differs from baseline")
++            missing_a = sorted(set(bp.get("assumptions", [])) - set(p["assumptions"]))
++            if missing_a: c.err("ASSUMPTION_REMOVED", pid, ",".join(missing_a))
++            if p["status"] != bp.get("status"):
++                if c.mode == "legacy": c.err("LEGACY_STATUS_CHANGED", pid, f"{bp.get('status')} -> {p['status']}")
++                elif not authorized(pid, bp.get("status"), p["status"], p["statement"]): c.err("UNAUTHORIZED_PROMOTION", pid, f"{bp.get('status')} -> {p['status']}")
++        for pid in sorted(set(base) - set(c.po)): c.err("OBLIGATION_REMOVED", pid, "")
++
++def validate(root, mode="strict", fv_rel=DEFAULT_FV, trust=None, baseline=None, baseline_sha256=None, allow_mc=False, docs=None):
++    c = Ctx(root, mode, allow_mc)
++    fv_real = c.resolve(fv_rel, "fv_dir", kind="dir")
++    if fv_real is None: return c
++    c.load_trust(trust, fv_real)
++    if docs is None:
++        docs = {}
++        for kind, (fn, _, _) in REG_FILES.items():
++            ok, d = c.load_json(os.path.join(fv_real, fn), fn)
++            if ok: docs[kind] = d
++    recs = {}
++    for kind, (fn, schema, key) in REG_FILES.items():
++        d = docs.get(kind); recs[kind] = []
++        if d is None: continue
++        if not isinstance(d, dict): c.err("SCHEMA_TYPE", fn, "top level must be an object"); continue
++        for k in sorted(set(d) - {"schema", key}): c.err("SCHEMA_UNKNOWN_FIELD", fn, k)
++        if d.get("schema") != schema: c.err("SCHEMA_VERSION", fn, repr(d.get("schema")))
++        if not isinstance(d.get(key), list): c.err("SCHEMA_TYPE", fn, f"{key} must be a list"); continue
++        recs[kind] = d[key]
++    valid = {k: [] for k in REG_FILES}; ids = []
++    for kind, lst in recs.items():
++        for i, r in enumerate(lst):
++            rid = r.get("id") if isinstance(r, dict) and isinstance(r.get("id"), str) else None
++            where = rid or f"{kind}[{i}]"
++            ok = c.check_fields(r, *SPEC[kind], where)
++            if ok:
++                for k in LIST_STR[kind]:
++                    if k in r and not all(isinstance(x, str) and x for x in r[k]): c.err("SCHEMA_TYPE", where, f"{k}: list of non-empty strings"); ok = False
++            if rid is not None:
++                ids.append(rid)
++                if not ID_RE[kind].match(rid): c.err("INVALID_ID", where, rid); ok = False
++            if ok: valid[kind].append(r)
++    for i in sorted({x for x in ids if ids.count(x) > 1}): c.err("DUPLICATE_ID", i, "")
++    for p in valid["obligations"]: c.po.setdefault(p["id"], p)
++    c.assumptions = valid["assumptions"]; c.tcb = valid["tcb"]
++    aid = {a["id"] for a in c.assumptions}; tid = {t["id"] for t in c.tcb}
++    for pid in sorted(c.po):
++        p = c.po[pid]
++        for d in p["depends_on"]:
++            if d not in c.po: c.err("UNKNOWN_DEPENDENCY", pid, d)
++        for a in p["assumptions"]:
++            if a not in aid: c.err("UNKNOWN_ASSUMPTION", pid, a)
++        for t in p.get("tcb", []):
++            if t not in tid: c.err("UNKNOWN_TCB", pid, t)
++        if p["status"] not in STATUSES: c.err("INVALID_STATUS", pid, p["status"]); continue
++        types, info = c.check_evidence(p)
++        c.status_rules(p, types, info)
++    state = {}
++    for start in sorted(c.po):
++        stack = [(start, iter(sorted(c.po[start]["depends_on"])))]; path = [start]
++        if state.get(start): continue
++        state[start] = 1
++        while stack:
++            n, it = stack[-1]; nxt = next(it, None)
++            if nxt is None: state[n] = 2; stack.pop(); path.pop(); continue
++            if nxt not in c.po: continue
++            if state.get(nxt) == 1: c.err("DEPENDENCY_CYCLE", nxt, " -> ".join(path[path.index(nxt):] + [nxt])); continue
++            if state.get(nxt) == 2: continue
++            state[nxt] = 1; stack.append((nxt, iter(sorted(c.po[nxt]["depends_on"])))); path.append(nxt)
++    if baseline is None: baseline, baseline_sha256 = os.path.join(c.root, CANONICAL_BASELINE), CANONICAL_BASELINE_SHA256
++    c.governance(baseline, baseline_sha256)
++    return c
++
++def report(c):
++    return {"tool": VERSION, "mode": c.mode, "valid": not c.errors,
++            "errors": [dict(code=a, where=b, detail=d) for a, b, d in sorted(c.errors)],
++            "qualification_gaps": [dict(code=a, where=b, detail=d) for a, b, d in sorted(c.gaps)]}
++
++HEADLINE = ["Restricted A1-R: conditional analytical qualification.", "Full BQS: QSEC128-NOT-ESTABLISHED."]
++LIMITATIONS = [
++    "Validator acceptance checks evidence integrity and status governance only; it is not mathematical proof.",
++    "Canonical statuses are those of the pinned V0.1 registry; none were changed.",
++    "Legacy evidence is labelled LEGACY-UNHASHED or LEGACY-DESCRIPTIVE and is not newly verified.",
++    "CITED-THEOREM does not discharge a BQS-specific obligation; CERTIFIED-NUMERIC does not establish its underlying theorem; EMPIRICAL is not proof.",
++    "Conditional results keep every listed assumption.",
++    "Proposed CP2F and CP3A dispositions are shown as proposals only and are not merged into the canonical registry.",
++]
++def build_preview(c, strict, overlays):
++    by_po = {}
++    for code, where, _ in strict.errors | strict.gaps:
++        m = PO_ID_IN.match(where)
++        if m: by_po.setdefault(m.group(1), set()).add(code)
++    tcb = {t["id"]: t for t in c.tcb}
++    nodes = []
++    for pid in sorted(c.po):
++        p = c.po[pid]
++        impl = [f"{t}: {tcb[t]['trust_status']}" for t in p.get("tcb", []) if t in tcb] or ["not assessed"]
++        if p["status"] == "EMPIRICAL": impl = ["EMPIRICAL (tests only; not proof)"] + impl
++        nodes.append(dict(id=pid, title=p["title"], canonical_status=p["status"], statement_sha256=sha256_text(p["statement"]), experiment=p["experiment"],
++                          assumptions=sorted(p["assumptions"]), depends_on=sorted(p["depends_on"]), tcb=sorted(p.get("tcb", [])),
++                          evidence=[dict(type=a, ref=b, qualification=q) for a, b, q in sorted(c.labels.get(pid, []))],
++                          review_status=c.review_status.get(pid, "NONE"), machine_check_status=c.mc_status.get(pid, "NONE"),
++                          remaining_gaps=p["remaining_gaps"], implementation_assurance=impl, strict_mode_findings=sorted(by_po.get(pid, set()))))
++    from collections import Counter
++    used = {a["id"]: sorted(p for p in c.po if a["id"] in c.po[p]["assumptions"]) for a in c.assumptions}
++    return dict(schema="bqs-fv-verification-map-preview/v0.2", generator=VERSION, validation_mode=c.mode,
++                baseline=dict(ref=CANONICAL_BASELINE, sha256=CANONICAL_BASELINE_SHA256), headline=HEADLINE,
++                machine_checked_bqs_proof_count=sum(1 for p in c.po.values() if p["status"] == "MACHINE-CHECKED"),
++                status_summary=dict(sorted(Counter(p["status"] for p in c.po.values()).items())), nodes=nodes,
++                edges=[dict(src=p, dst=d) for p in sorted(c.po) for d in sorted(c.po[p]["depends_on"])],
++                assumptions=[dict(id=a["id"], type=a["type"], statement=a["statement"], used_by=used[a["id"]]) for a in sorted(c.assumptions, key=lambda a: a["id"])],
++                tcb=[dict(id=t["id"], component=t["component"], category=t["category"], trust_status=t["trust_status"], evidence=t.get("evidence", ""),
++                          evidence_qualification="LEGACY-DESCRIPTIVE") for t in sorted(c.tcb, key=lambda t: t["id"])],
++                proposed_overlays=overlays, limitations=LIMITATIONS)
++def render_md(m):
++    esc = lambda s: str(s).replace("|", "\\|").replace("\n", " ")
++    L = ["# BQS Verification Map V0.2 — PREVIEW (generated by fvmap_v02.py; do not edit)", "", *[f"**{h}**" for h in m["headline"]], "",
++         f"Machine-checked BQS proof count: **{m['machine_checked_bqs_proof_count']}**. Validation mode: {m['validation_mode']}. "
++         f"Baseline: `{m['baseline']['ref']}` (SHA-256 `{m['baseline']['sha256']}`).", "", "## Limitations", ""] + [f"- {x}" for x in m["limitations"]]
++    L += ["", "Status summary (canonical, unchanged): " + ", ".join(f"{k} {v}" for k, v in m["status_summary"].items()), "",
++          "## Obligations (separate dimensions)", "", "| ID | Canonical status | Experiment | Assumptions | Depends on | Evidence (qualification) | Review | Machine check | Implementation assurance | Strict-mode findings | Remaining gaps |",
++          "|---|---|---|---|---|---|---|---|---|---|---|"]
++    for n in m["nodes"]:
++        ev = "; ".join(f"{e['type']}: {e['ref']} [{e['qualification']}]" for e in n["evidence"]) or "—"
++        L.append("| " + " | ".join(esc(x) for x in [n["id"], n["canonical_status"], n["experiment"], ", ".join(n["assumptions"]) or "—", ", ".join(n["depends_on"]) or "—", ev,
++                 n["review_status"], n["machine_check_status"], "; ".join(n["implementation_assurance"]), ", ".join(n["strict_mode_findings"]) or "—", "; ".join(n["remaining_gaps"])]) + " |")
++    L += ["", "## Dependencies", "", "```mermaid", "flowchart BT"] + [f"    {e['src'].replace('-', '_')} --> {e['dst'].replace('-', '_')}" for e in m["edges"]] + ["```", "",
++          "## Assumptions", "", "| ID | Type | Statement | Used by |", "|---|---|---|---|"]
++    L += [f"| {a['id']} | {esc(a['type'])} | {esc(a['statement'])} | {', '.join(a['used_by']) or '—'} |" for a in m["assumptions"]]
++    L += ["", "## Trusted computing base", "", "| ID | Component | Category | Trust status | Evidence (qualification) |", "|---|---|---|---|---|"]
++    L += [f"| {t['id']} | {esc(t['component'])} | {esc(t['category'])} | {esc(t['trust_status'])} | {esc(t['evidence'])} [{t['evidence_qualification']}] |" for t in m["tcb"]]
++    L += ["", "## Proposed disposition overlays (PROPOSED — NOT MERGED)", "", "| Overlay | SHA-256 | State |", "|---|---|---|"]
++    L += [f"| `{o['ref']}` | `{o['sha256']}` | {o['state']} |" for o in m["proposed_overlays"]]
++    return "\n".join(L) + "\n"
++
++def main(argv):
++    ap = argparse.ArgumentParser(prog="fvmap_v02.py")
++    ap.add_argument("command", choices=["validate", "generate-preview"])
++    ap.add_argument("--root", required=True); ap.add_argument("--mode", choices=["legacy", "strict"], default="strict")
++    ap.add_argument("--fv-dir", default=DEFAULT_FV); ap.add_argument("--trust"); ap.add_argument("--baseline"); ap.add_argument("--baseline-sha256")
++    ap.add_argument("--allow-machine-checked", action="store_true"); ap.add_argument("--out"); ap.add_argument("--overlay", action="append", default=[])
++    a = ap.parse_args(argv)
++    if (a.baseline is None) != (a.baseline_sha256 is None): print(json.dumps({"tool": VERSION, "valid": False, "errors": [{"code": "USAGE", "where": "baseline", "detail": "--baseline and --baseline-sha256 go together"}]})); return 1
++    c = validate(a.root, a.mode, a.fv_dir, a.trust, a.baseline, a.baseline_sha256, a.allow_machine_checked)
++    if a.command == "validate" or c.errors:
++        print(json.dumps(report(c), indent=1, sort_keys=True, ensure_ascii=False)); return 0 if not c.errors else 1
++    if not a.out: print(json.dumps({"tool": VERSION, "valid": False, "errors": [{"code": "USAGE", "where": "out", "detail": "--out required"}]})); return 1
++    strict = validate(a.root, "strict", a.fv_dir, a.trust, a.baseline, a.baseline_sha256, a.allow_machine_checked)
++    overlays = []
++    for ref in sorted(a.overlay):
++        real = c.resolve(ref, "overlay")
++        if real is not None: overlays.append(dict(ref=ref, sha256=sha256_file(real), state="PROPOSED-NOT-MERGED"))
++    if c.errors: print(json.dumps(report(c), indent=1, sort_keys=True, ensure_ascii=False)); return 1
++    m = build_preview(c, strict, overlays)
++    js = json.dumps(m, indent=1, sort_keys=True, ensure_ascii=False) + "\n"; md = render_md(m)
++    os.makedirs(a.out, exist_ok=True)
++    with open(os.path.join(a.out, "VERIFICATION-MAP-V0.2-PREVIEW.json"), "w", encoding="utf-8") as f: f.write(js)
++    with open(os.path.join(a.out, "VERIFICATION-MAP-V0.2-PREVIEW.md"), "w", encoding="utf-8") as f: f.write(md)
++    print(json.dumps({"tool": VERSION, "generated": True, "machine_checked_bqs_proof_count": m["machine_checked_bqs_proof_count"], "status_summary": m["status_summary"]}, sort_keys=True))
++    return 0
++
++if __name__ == "__main__":
++    try: sys.exit(main(sys.argv[1:]))
++    except SystemExit: raise
++    except Exception as e:
++        print(json.dumps({"tool": VERSION, "valid": False, "errors": [{"code": "INTERNAL_ERROR", "where": "", "detail": type(e).__name__}]})); sys.exit(2)
+diff --git a/research/formal-verification/v0.2/preview/VERIFICATION-MAP-V0.2-PREVIEW.json b/research/formal-verification/v0.2/preview/VERIFICATION-MAP-V0.2-PREVIEW.json
+new file mode 100644
+index 0000000..6863aa2
+--- /dev/null
++++ b/research/formal-verification/v0.2/preview/VERIFICATION-MAP-V0.2-PREVIEW.json
+@@ -0,0 +1,1349 @@
++{
++ "assumptions": [
++  {
++   "id": "A-CLASSICAL-SIGN",
++   "statement": "Signing-oracle queries are classical.",
++   "type": "model",
++   "used_by": [
++    "PO-A2-001",
++    "PO-A3-001",
++    "PO-A4-001",
++    "PO-SIG-001"
++   ]
++  },
++  {
++   "id": "A-DSPR",
++   "statement": "F is SM-DSPR.",
++   "type": "cryptographic (conjectured)",
++   "used_by": [
++    "PO-SIG-005"
++   ]
++  },
++  {
++   "id": "A-ENT",
++   "statement": "Honest seeds have stated conditional min-entropy given all public information.",
++   "type": "operational / entropy",
++   "used_by": [
++    "PO-A1-002",
++    "PO-H320-003",
++    "PO-H320-004",
++    "PO-H320-005",
++    "PO-H320-006",
++    "PO-KEY-001"
++   ]
++  },
++  {
++   "id": "A-HONEST-TREE",
++   "statement": "All commitment-tree nodes are honestly generated (no attacker-built trees).",
++   "type": "scope",
++   "used_by": [
++    "PO-A1-001",
++    "PO-A1-002",
++    "PO-H320-004",
++    "PO-H320-005"
++   ]
++  },
++  {
++   "id": "A-ITSR",
++   "statement": "H_msg is ITSR.",
++   "type": "cryptographic (conjectured)",
++   "used_by": [
++    "PO-SIG-005"
++   ]
++  },
++  {
++   "id": "A-NA",
++   "statement": "Occupancy indicators of balls-into-bins are negatively associated.",
++   "type": "mathematical (cited)",
++   "used_by": [
++    "PO-FORS-001"
++   ]
++  },
++  {
++   "id": "A-NO-ADVICE",
++   "statement": "No non-uniform quantum or classical advice; precomputation is counted in q.",
++   "type": "model",
++   "used_by": [
++    "PO-H320-003"
++   ]
++  },
++  {
++   "id": "A-PRF",
++   "statement": "PRF and PRF_msg behave as PRFs.",
++   "type": "cryptographic",
++   "used_by": [
++    "PO-FORS-001",
++    "PO-SIG-005"
++   ]
++  },
++  {
++   "id": "A-QUERY-MODEL",
++   "statement": "q counts every quantum oracle query (all parallel queries counted individually, k*q total); QSEC-50 = log2 of the minimal total queries for success >= 1/2.",
++   "type": "model",
++   "used_by": [
++    "PO-H320-001",
++    "PO-H320-002",
++    "PO-H320-003",
++    "PO-KEY-001",
++    "PO-OBJ-001"
++   ]
++  },
++  {
++   "id": "A-RO-SHA256",
++   "statement": "SHA-256 (F, PRF) is modelled as a random oracle independent of SHA-512.",
++   "type": "cryptographic idealization",
++   "used_by": [
++    "PO-KEY-001",
++    "PO-SIG-001",
++    "PO-SIG-003"
++   ]
++  },
++  {
++   "id": "A-RO-SHA512",
++   "statement": "SHA-512 (and its truncations) is modelled as a quantum-accessible random oracle.",
++   "type": "cryptographic idealization",
++   "used_by": [
++    "PO-A1-002",
++    "PO-BIND-002",
++    "PO-FORS-001",
++    "PO-H320-001",
++    "PO-H320-002",
++    "PO-H320-003",
++    "PO-H320-004",
++    "PO-H320-005",
++    "PO-H320-006",
++    "PO-KEY-001",
++    "PO-SIG-001",
++    "PO-SIG-002"
++   ]
++  },
++  {
++   "id": "A-SPEC-CONFORMANT",
++   "statement": "Verifiers execute the specification exactly; deviations are an implementation-assurance term, not assumed negligible.",
++   "type": "implementation boundary",
++   "used_by": [
++    "PO-A1-001",
++    "PO-A1-002",
++    "PO-COMP-001",
++    "PO-IMPL-001",
++    "PO-IMPL-002",
++    "PO-IMPL-003",
++    "PO-LEAK-001"
++   ]
++  },
++  {
++   "id": "A-TH-SHA2",
++   "statement": "SHA-2 instantiations satisfy the tweakable-hash properties used by SPHINCS+ proofs.",
++   "type": "cryptographic",
++   "used_by": [
++    "PO-SIG-001",
++    "PO-SIG-004"
++   ]
++  },
++  {
++   "id": "A-TRUNC",
++   "statement": "Truncation of a random oracle to 320 bits is a random oracle with M = 2^320.",
++   "type": "modeling",
++   "used_by": [
++    "PO-H320-001",
++    "PO-H320-002",
++    "PO-H320-003",
++    "PO-H320-004",
++    "PO-H320-005"
++   ]
++  }
++ ],
++ "baseline": {
++  "ref": "research/formal-verification/PROOF-OBLIGATIONS-V0.1.json",
++  "sha256": "f4669cc41cf941f844c33074df6799cf594ddf5ac764c23e4ca7d48e2b8a1c22"
++ },
++ "edges": [
++  {
++   "dst": "PO-A1-001",
++   "src": "PO-A1-002"
++  },
++  {
++   "dst": "PO-H320-005",
++   "src": "PO-A1-002"
++  },
++  {
++   "dst": "PO-H320-006",
++   "src": "PO-A1-002"
++  },
++  {
++   "dst": "PO-IMPL-001",
++   "src": "PO-A1-002"
++  },
++  {
++   "dst": "PO-KEY-001",
++   "src": "PO-A1-002"
++  },
++  {
++   "dst": "PO-LEAK-001",
++   "src": "PO-A1-002"
++  },
++  {
++   "dst": "PO-BIND-001",
++   "src": "PO-A2-001"
++  },
++  {
++   "dst": "PO-BIND-002",
++   "src": "PO-A2-001"
++  },
++  {
++   "dst": "PO-IMPL-001",
++   "src": "PO-A2-001"
++  },
++  {
++   "dst": "PO-SIG-001",
++   "src": "PO-A2-001"
++  },
++  {
++   "dst": "PO-A2-001",
++   "src": "PO-A3-001"
++  },
++  {
++   "dst": "PO-FORS-001",
++   "src": "PO-A3-001"
++  },
++  {
++   "dst": "PO-A2-001",
++   "src": "PO-A4-001"
++  },
++  {
++   "dst": "PO-BIND-001",
++   "src": "PO-BIND-002"
++  },
++  {
++   "dst": "PO-A1-002",
++   "src": "PO-COMP-001"
++  },
++  {
++   "dst": "PO-A2-001",
++   "src": "PO-COMP-001"
++  },
++  {
++   "dst": "PO-A3-001",
++   "src": "PO-COMP-001"
++  },
++  {
++   "dst": "PO-A4-001",
++   "src": "PO-COMP-001"
++  },
++  {
++   "dst": "PO-IMPL-003",
++   "src": "PO-COMP-001"
++  },
++  {
++   "dst": "PO-OBJ-001",
++   "src": "PO-COMP-001"
++  },
++  {
++   "dst": "PO-H320-001",
++   "src": "PO-H320-002"
++  },
++  {
++   "dst": "PO-H320-001",
++   "src": "PO-H320-003"
++  },
++  {
++   "dst": "PO-H320-003",
++   "src": "PO-H320-004"
++  },
++  {
++   "dst": "PO-H320-002",
++   "src": "PO-H320-005"
++  },
++  {
++   "dst": "PO-H320-004",
++   "src": "PO-H320-005"
++  },
++  {
++   "dst": "PO-IMPL-001",
++   "src": "PO-IMPL-003"
++  },
++  {
++   "dst": "PO-IMPL-002",
++   "src": "PO-IMPL-003"
++  },
++  {
++   "dst": "PO-SIG-002",
++   "src": "PO-SIG-001"
++  },
++  {
++   "dst": "PO-SIG-003",
++   "src": "PO-SIG-001"
++  },
++  {
++   "dst": "PO-SIG-004",
++   "src": "PO-SIG-001"
++  },
++  {
++   "dst": "PO-SIG-005",
++   "src": "PO-SIG-001"
++  }
++ ],
++ "generator": "fvmap-v0.2",
++ "headline": [
++  "Restricted A1-R: conditional analytical qualification.",
++  "Full BQS: QSEC128-NOT-ESTABLISHED."
++ ],
++ "limitations": [
++  "Validator acceptance checks evidence integrity and status governance only; it is not mathematical proof.",
++  "Canonical statuses are those of the pinned V0.1 registry; none were changed.",
++  "Legacy evidence is labelled LEGACY-UNHASHED or LEGACY-DESCRIPTIVE and is not newly verified.",
++  "CITED-THEOREM does not discharge a BQS-specific obligation; CERTIFIED-NUMERIC does not establish its underlying theorem; EMPIRICAL is not proof.",
++  "Conditional results keep every listed assumption.",
++  "Proposed CP2F and CP3A dispositions are shown as proposals only and are not merged into the canonical registry."
++ ],
++ "machine_checked_bqs_proof_count": 0,
++ "nodes": [
++  {
++   "assumptions": [
++    "A-HONEST-TREE",
++    "A-SPEC-CONFORMANT"
++   ],
++   "canonical_status": "CANDIDATE",
++   "depends_on": [],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/mathematics/A1-SECURITY-GAME-V0.1.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "A1 primary game",
++   "id": "PO-A1-001",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Not yet a quantitative reduction (F-124)",
++    "Not independently reviewed"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "edc1e00599f0a3ebc326842c3bdc0d7edf65336d4a8ea76af2db51824b30f30b",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD",
++    "STATUS_EVIDENCE_MISSING"
++   ],
++   "tcb": [],
++   "title": "A1 exhaustive event lemma"
++  },
++  {
++   "assumptions": [
++    "A-ENT",
++    "A-HONEST-TREE",
++    "A-RO-SHA512",
++    "A-SPEC-CONFORMANT"
++   ],
++   "canonical_status": "OPEN",
++   "depends_on": [
++    "PO-A1-001",
++    "PO-H320-005",
++    "PO-H320-006",
++    "PO-IMPL-001",
++    "PO-KEY-001",
++    "PO-LEAK-001"
++   ],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/mathematics/A1-COMPOSITION-SECURITY.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "A1",
++   "id": "PO-A1-002",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "All component terms open"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "304c2e50a871126593b5ad0c4a2015805c1b6e15eb1963cfc8c6d3a0879660ac",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD"
++   ],
++   "tcb": [],
++   "title": "Quantitative A1 bound"
++  },
++  {
++   "assumptions": [
++    "A-CLASSICAL-SIGN"
++   ],
++   "canonical_status": "OPEN",
++   "depends_on": [
++    "PO-BIND-001",
++    "PO-BIND-002",
++    "PO-IMPL-001",
++    "PO-SIG-001"
++   ],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/mathematics/NATIVE320-EXPOSURE-STAGE-SECURITY.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "A2",
++   "id": "PO-A2-001",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Depends on PO-SIG-001"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "2f41046373078d51fd4f2a6bf7affdb160971b16ba4090e86fa8411828b82580",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD"
++   ],
++   "tcb": [],
++   "title": "A2 post-disclosure authorization"
++  },
++  {
++   "assumptions": [
++    "A-CLASSICAL-SIGN"
++   ],
++   "canonical_status": "OPEN",
++   "depends_on": [
++    "PO-A2-001",
++    "PO-FORS-001"
++   ],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/mathematics/NATIVE320-EXPOSURE-STAGE-SECURITY.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "A3",
++   "id": "PO-A3-001",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Inherits A2"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "1aa42990951db689f29e9613efaa6522fbd3828865cee17580ca98d61aba051a",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD"
++   ],
++   "tcb": [],
++   "title": "A3 repeated signing"
++  },
++  {
++   "assumptions": [
++    "A-CLASSICAL-SIGN"
++   ],
++   "canonical_status": "OPEN",
++   "depends_on": [
++    "PO-A2-001"
++   ],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/mathematics/NATIVE320-EXPOSURE-STAGE-SECURITY.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "A4",
++   "id": "PO-A4-001",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Inherits A2; reuse prohibited by policy"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "40b4c9aa1091ce05be85a5306cf54ca19ed96205ffc78762dc37e3f3738d3164",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD"
++   ],
++   "tcb": [],
++   "title": "A4 key/root reuse"
++  },
++  {
++   "assumptions": [],
++   "canonical_status": "CANDIDATE",
++   "depends_on": [],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER.md",
++     "type": "document"
++    },
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "crates/bqs-native",
++     "type": "test"
++    }
++   ],
++   "experiment": "A2-A4 binding",
++   "id": "PO-BIND-001",
++   "implementation_assurance": [
++    "T-SER: tested"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Paper argument not independently reviewed or machine-checked"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "dc3323037cf1a84de7fff8886924f0582cdc21128e1197bb2b6e095cf7b03439",
++   "strict_mode_findings": [
++    "EVIDENCE_MISSING",
++    "SCHEMA_MISSING_FIELD",
++    "STATUS_EVIDENCE_MISSING"
++   ],
++   "tcb": [
++    "T-SER"
++   ],
++   "title": "Canonical bound-field serialization injective"
++  },
++  {
++   "assumptions": [
++    "A-RO-SHA512"
++   ],
++   "canonical_status": "OPEN",
++   "depends_on": [
++    "PO-BIND-001"
++   ],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/mathematics/MESSAGE-BOUND-AUTHORIZATION-ANALYSIS.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "A2-A4 binding",
++   "id": "PO-BIND-002",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Quantum collision bound not retrieved with constants"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "932953c15c6fb4339c943400b947fdd3f91bc9de807a850928f745e2af92b844",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD"
++   ],
++   "tcb": [],
++   "title": "txctx collision resistance"
++  },
++  {
++   "assumptions": [],
++   "canonical_status": "OPEN",
++   "depends_on": [],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.5.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "Cross-domain replay",
++   "id": "PO-BIND-003",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "BQSAM v2 has no chain domain"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "76a7a17204253b793229a2ad3de2b03ecac3acf0e638cba91100adfed3889280",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD"
++   ],
++   "tcb": [],
++   "title": "Chain-domain binding"
++  },
++  {
++   "assumptions": [
++    "A-SPEC-CONFORMANT"
++   ],
++   "canonical_status": "OPEN",
++   "depends_on": [
++    "PO-A1-002",
++    "PO-A2-001",
++    "PO-A3-001",
++    "PO-A4-001",
++    "PO-IMPL-003",
++    "PO-OBJ-001"
++   ],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/formal-verification/SECURITY-COMPOSITION-V0.1.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "All",
++   "id": "PO-COMP-001",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "All profile bounds open"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "21ba0012e5b9c2de7b82b019ea8554b00bcc6349e652ae240f620a8615a6e5ea",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD"
++   ],
++   "tcb": [],
++   "title": "System acceptance"
++  },
++  {
++   "assumptions": [
++    "A-NA",
++    "A-PRF",
++    "A-RO-SHA512"
++   ],
++   "canonical_status": "CERTIFIED-NUMERIC",
++   "depends_on": [],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/mathematics/bqs_qsec_models_v5.py",
++     "type": "model-run"
++    }
++   ],
++   "experiment": "Covering attack on FORS (A3)",
++   "id": "PO-FORS-001",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Covering attack only; not full SLH-DSA security",
++    "Model assumptions (ROM, negative association)"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "f1ca75b6353de8d0131dbcd68cbcf17a6f54e21833dfe8930ececac4aac5f889",
++   "strict_mode_findings": [
++    "EVIDENCE_MISSING",
++    "SCHEMA_MISSING_FIELD",
++    "STATUS_EVIDENCE_MISSING"
++   ],
++   "tcb": [],
++   "title": "Conditional FORS covering bound (numerics)"
++  },
++  {
++   "assumptions": [
++    "A-QUERY-MODEL",
++    "A-RO-SHA512",
++    "A-TRUNC"
++   ],
++   "canonical_status": "CITED-THEOREM",
++   "depends_on": [],
++   "evidence": [
++    {
++     "qualification": "LITERATURE-CITED",
++     "ref": "arXiv:2010.11658 Thm 5.7, 5.17, Ex. 5.18",
++     "type": "literature"
++    }
++   ],
++   "experiment": "Fixed-target preimage, uniform random function, empty initial database",
++   "id": "PO-H320-001",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Source not hash-pinned",
++    "Applies only to a target fixed independently of H; not the BQS honest-commitment experiment"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "996289f0a7437d619859dd786f48192c41f7f1729b90c6f18342b61a163a5fab",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD",
++    "STATUS_EVIDENCE_MISSING"
++   ],
++   "tcb": [],
++   "title": "Fixed-target QROM preimage bound"
++  },
++  {
++   "assumptions": [
++    "A-QUERY-MODEL",
++    "A-RO-SHA512",
++    "A-TRUNC"
++   ],
++   "canonical_status": "CANDIDATE",
++   "depends_on": [
++    "PO-H320-001"
++   ],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "Fixed-set preimage, uniform random function",
++   "id": "PO-H320-002",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Verify the strong-recognizability conditions of Thm 5.17 for L_x",
++    "Verify the additive term (Thm 5.7 output-check term with l = 1)"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "3210b0a0fd5aa0b91bf40eebff7c97a4a0202c6be778a13ba9814fef8bb4438d",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD",
++    "STATUS_EVIDENCE_MISSING"
++   ],
++   "tcb": [],
++   "title": "Fixed target set of size T"
++  },
++  {
++   "assumptions": [
++    "A-ENT",
++    "A-NO-ADVICE",
++    "A-QUERY-MODEL",
++    "A-RO-SHA512",
++    "A-TRUNC"
++   ],
++   "canonical_status": "OPEN",
++   "depends_on": [
++    "PO-H320-001"
++   ],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "Honest single-leaf commitment (A1, depth 0)",
++   "id": "PO-H320-003",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "The target depends on H through a hidden classical query; CFHL starts from an empty database and fixed relation",
++    "Need a compressed-oracle analysis with an initial honest database entry, or an O2H/reprogramming argument with explicit constants"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "c1de50f22a34b00eec999d202de77e8cf6eca142dd25896c524279a8e3a712b2",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD"
++   ],
++   "tcb": [],
++   "title": "Hidden-input single-level transfer"
++  },
++  {
++   "assumptions": [
++    "A-ENT",
++    "A-HONEST-TREE",
++    "A-RO-SHA512",
++    "A-TRUNC"
++   ],
++   "canonical_status": "OPEN",
++   "depends_on": [
++    "PO-H320-003"
++   ],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "Honest multi-leaf commitment (A1)",
++   "id": "PO-H320-004",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Intermediate node values are oracle outputs, so hidden-input entropy propagates through the oracle; need an inductive or database argument with explicit per-level loss"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "2cbe28f7d78d596b9287fb6f574a8a33ee02d980c035a2364dee0acf6a6c0395",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD"
++   ],
++   "tcb": [],
++   "title": "Dependent multi-level Merkle roots"
++  },
++  {
++   "assumptions": [
++    "A-ENT",
++    "A-HONEST-TREE",
++    "A-RO-SHA512",
++    "A-TRUNC"
++   ],
++   "canonical_status": "OPEN",
++   "depends_on": [
++    "PO-H320-002",
++    "PO-H320-004"
++   ],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "A1 with T targets",
++   "id": "PO-H320-005",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Targets are dependent on H and on each other only through independent hidden inputs; need a joint argument rather than a union bound, or an accepted union-bound loss"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "be4b32afaecd39a3fb5a0b4e340da6bf563fa7c5896e952eed98df198f07d5d8",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD"
++   ],
++   "tcb": [],
++   "title": "Multi-target hidden-input roots"
++  },
++  {
++   "assumptions": [
++    "A-ENT",
++    "A-RO-SHA512"
++   ],
++   "canonical_status": "CANDIDATE",
++   "depends_on": [],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "All profiles",
++   "id": "PO-H320-006",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Formal statement that prefix-disjoint subdomains of one random oracle are independent random oracles (standard in the ROM/QROM, to be cited or proven)",
++    "Confirm exact SLH-DSA SHA-512 input layouts against FIPS 205 text"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "108346cf2d4a116342e3f279f99ad87af39000a9fbb8f711a324474332e21334",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD",
++    "STATUS_EVIDENCE_MISSING"
++   ],
++   "tcb": [],
++   "title": "Domain separation of H320 from other SHA-512 uses"
++  },
++  {
++   "assumptions": [
++    "A-SPEC-CONFORMANT"
++   ],
++   "canonical_status": "EMPIRICAL",
++   "depends_on": [],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "evidence/checkpoints/CP8E-TEST-RESULTS.txt",
++     "type": "test"
++    }
++   ],
++   "experiment": "All",
++   "id": "PO-IMPL-001",
++   "implementation_assurance": [
++    "EMPIRICAL (tests only; not proof)",
++    "T-RUST-NATIVE: tested",
++    "T-PRIM-SLHDSA: trusted-unverified (tested: 56 ACVP sigVer)",
++    "T-PRIM-SHA2: trusted-unverified"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Tests are not proofs; no formal specification of the verifier"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "b1062389d0f64faaaae59f43b94811b1937cbf4f0febd2bb2246394d22ccf5ef",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD",
++    "STATUS_EVIDENCE_MISSING"
++   ],
++   "tcb": [
++    "T-PRIM-SHA2",
++    "T-PRIM-SLHDSA",
++    "T-RUST-NATIVE"
++   ],
++   "title": "Rust verifier conformance"
++  },
++  {
++   "assumptions": [
++    "A-SPEC-CONFORMANT"
++   ],
++   "canonical_status": "EMPIRICAL",
++   "depends_on": [],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "evidence/checkpoints/CP8A-REPORT.md",
++     "type": "test"
++    }
++   ],
++   "experiment": "All (node)",
++   "id": "PO-IMPL-002",
++   "implementation_assurance": [
++    "EMPIRICAL (tests only; not proof)",
++    "T-FFI: tested historically (isolated)",
++    "T-CPP-INTERP: tested historically (isolated harness)"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Isolated harness only; not re-run in CP8E"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "11d03cf96808812a7e0f461966a014eb8b9056cac27ee0785e89c67833892c97",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD",
++    "STATUS_EVIDENCE_MISSING"
++   ],
++   "tcb": [
++    "T-CPP-INTERP",
++    "T-FFI"
++   ],
++   "title": "FFI / context identity"
++  },
++  {
++   "assumptions": [
++    "A-SPEC-CONFORMANT"
++   ],
++   "canonical_status": "BLOCKED",
++   "depends_on": [
++    "PO-IMPL-001",
++    "PO-IMPL-002"
++   ],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "docs/release/LEVEL4-RECOVERY-HANDOFF.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "All (node)",
++   "id": "PO-IMPL-003",
++   "implementation_assurance": [
++    "T-CORE-VALIDATION: not-present (L4 blocked)"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "No node built or executed"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "d0e2de3af6a3c979f555c7e7e368ae33b9c6ce793669001ed0d5384bd595ae1b",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD",
++    "STATUS_EVIDENCE_MISSING"
++   ],
++   "tcb": [
++    "T-CORE-VALIDATION"
++   ],
++   "title": "Level 4 node integration"
++  },
++  {
++   "assumptions": [
++    "A-ENT",
++    "A-QUERY-MODEL",
++    "A-RO-SHA256",
++    "A-RO-SHA512"
++   ],
++   "canonical_status": "OPEN",
++   "depends_on": [],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/mathematics/KEY-ENTROPY-ANALYSIS-V0.1.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "A1",
++   "id": "PO-KEY-001",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Grover iterations are not hash-oracle queries (F-126)",
++    "No qualified entropy source (F-116/F-125)"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "57f09ea44c5751cdcec55109f85d6aa280118e1cccfa04a5b7a279937cf91320",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD"
++   ],
++   "tcb": [],
++   "title": "Seed-search / key recovery bound"
++  },
++  {
++   "assumptions": [
++    "A-SPEC-CONFORMANT"
++   ],
++   "canonical_status": "OPEN",
++   "depends_on": [],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/mathematics/PQ-KEY-LIFECYCLE-POLICY-V0.2.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "A1",
++   "id": "PO-LEAK-001",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Operational; no mathematical bound possible without a leakage model"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "3343927cba925c15e0bf0fdab4921d5c09d0b4c1cb6ff2fdd1b42eae350d491d",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD"
++   ],
++   "tcb": [],
++   "title": "Leakage term"
++  },
++  {
++   "assumptions": [
++    "A-QUERY-MODEL"
++   ],
++   "canonical_status": "SPECIFIED",
++   "depends_on": [],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/v0.2/BQS-SECURITY-OBJECTIVE-V0.2.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "all",
++   "id": "PO-OBJ-001",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Independent review of the definitions"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "3692e1eb34974394318a61a8aa4eaa420ac87b96f5acee3afdd6b9fcddfc7bb2",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD",
++    "STATUS_EVIDENCE_MISSING"
++   ],
++   "tcb": [],
++   "title": "Security objective"
++  },
++  {
++   "assumptions": [
++    "A-CLASSICAL-SIGN",
++    "A-RO-SHA256",
++    "A-RO-SHA512",
++    "A-TH-SHA2"
++   ],
++   "canonical_status": "OPEN",
++   "depends_on": [
++    "PO-SIG-002",
++    "PO-SIG-003",
++    "PO-SIG-004",
++    "PO-SIG-005"
++   ],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/mathematics/SLH-DSA-THEOREM-MAPPING.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "A2-A4",
++   "id": "PO-SIG-001",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "No known reduction path reaches the target; quantum lifting open"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "2c9bf7b8aea03853da0b982e491593e562ebd6748ffab891d3645fe8dcbbf5ce",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD"
++   ],
++   "tcb": [],
++   "title": "SLH-DSA-SHA2-256s quantum EUF-CMA within budget"
++  },
++  {
++   "assumptions": [
++    "A-RO-SHA512"
++   ],
++   "canonical_status": "OPEN",
++   "depends_on": [],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/mathematics/SLH-DSA-THEOREM-MAPPING.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "SLH-DSA EUF-CMA",
++   "id": "PO-SIG-002",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Conjectured"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "0997c128ae59ad13ae0e68208603ea3784b3cd3acf9dea7e3b232d2e8193cf58",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD"
++   ],
++   "tcb": [],
++   "title": "ITSR of H_msg"
++  },
++  {
++   "assumptions": [
++    "A-RO-SHA256"
++   ],
++   "canonical_status": "OPEN",
++   "depends_on": [],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/mathematics/SLH-DSA-THEOREM-MAPPING.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "SLH-DSA EUF-CMA",
++   "id": "PO-SIG-003",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Conjectured"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "a1b63b05d5efaf2c15bf3eaa8dd48ce8d05dcc62b05b0fcbe50000ac77751b53",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD"
++   ],
++   "tcb": [],
++   "title": "SM-DSPR of F"
++  },
++  {
++   "assumptions": [
++    "A-TH-SHA2"
++   ],
++   "canonical_status": "OPEN",
++   "depends_on": [],
++   "evidence": [
++    {
++     "qualification": "LEGACY-UNHASHED",
++     "ref": "research/mathematics/HISTORICAL-CRYPTANALYSIS-REVIEW-V0.2.md",
++     "type": "document"
++    }
++   ],
++   "experiment": "SLH-DSA EUF-CMA",
++   "id": "PO-SIG-004",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Assumption; SHA-256 residual in F/PRF open"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "4e6ec9de406ae591d2118eebe20f00a750fc2ca1373662d58580e2345972fa37",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD"
++   ],
++   "tcb": [],
++   "title": "SHA-2 instantiation of tweakable-hash properties"
++  },
++  {
++   "assumptions": [
++    "A-DSPR",
++    "A-ITSR",
++    "A-PRF"
++   ],
++   "canonical_status": "CITED-THEOREM",
++   "depends_on": [],
++   "evidence": [
++    {
++     "qualification": "LITERATURE-CITED",
++     "ref": "ePrint 2024/910; github.com/MM45/FV-SPHINCSPLUS-EC @ a28e4c53",
++     "type": "literature"
++    }
++   ],
++   "experiment": "Classical EUF-CMA",
++   "id": "PO-SIG-005",
++   "implementation_assurance": [
++    "not assessed"
++   ],
++   "machine_check_status": "NONE",
++   "remaining_gaps": [
++    "Classical adversaries only",
++    "Not re-executed by BQS",
++    "Abstract tweakable hashes"
++   ],
++   "review_status": "NONE",
++   "statement_sha256": "07f42470d383f912525eca6b65b6bdad9f6b623ab2d5bfe2d6c4ca0851d06ca4",
++   "strict_mode_findings": [
++    "SCHEMA_MISSING_FIELD",
++    "STATUS_EVIDENCE_MISSING"
++   ],
++   "tcb": [],
++   "title": "Classical machine-checked SPHINCS+ reduction (2024/910)"
++  }
++ ],
++ "proposed_overlays": [
++  {
++   "ref": "research/v0.2/cp2f/CP2F-PROOF-OBLIGATION-DISPOSITION.md",
++   "sha256": "9337b4987745d4bccdea5a0470d47ffef1cbe17a41c00e03de07846a6ba0a547",
++   "state": "PROPOSED-NOT-MERGED"
++  },
++  {
++   "ref": "research/v0.2/cp3a/CP3A-A1-SECURITY-THEOREM.md",
++   "sha256": "4de2c58ce2ced4581530b588e2fd98b59717492dfdf458fa44ee1e420fd2b87b",
++   "state": "PROPOSED-NOT-MERGED"
++  },
++  {
++   "ref": "research/v0.2/cp3a/CP3A-PROOF-OBLIGATION-DISPOSITION.md",
++   "sha256": "4f70bc9490d831c5f592b1a5613e877056ec9839b799b201028e3614063655ee",
++   "state": "PROPOSED-NOT-MERGED"
++  }
++ ],
++ "schema": "bqs-fv-verification-map-preview/v0.2",
++ "status_summary": {
++  "BLOCKED": 1,
++  "CANDIDATE": 4,
++  "CERTIFIED-NUMERIC": 1,
++  "CITED-THEOREM": 2,
++  "EMPIRICAL": 2,
++  "OPEN": 16,
++  "SPECIFIED": 1
++ },
++ "tcb": [
++  {
++   "category": "toolchain",
++   "component": "rustc / cargo, g++ toolchains",
++   "evidence": "evidence/checkpoints/cp8e/fresh_binaries.txt",
++   "evidence_qualification": "LEGACY-DESCRIPTIVE",
++   "id": "T-COMPILER",
++   "trust_status": "trusted-unverified"
++  },
++  {
++   "category": "implementation (node)",
++   "component": "Bitcoin Core node validation, caches, mempool",
++   "evidence": "docs/release/LEVEL4-RECOVERY-HANDOFF.md",
++   "evidence_qualification": "LEGACY-DESCRIPTIVE",
++   "id": "T-CORE-VALIDATION",
++   "trust_status": "not-present (L4 blocked)"
++  },
++  {
++   "category": "implementation (C++ integration)",
++   "component": "Patched copy of Bitcoin Core v32.1 interpreter",
++   "evidence": "scripts/native_harness/*.patch",
++   "evidence_qualification": "LEGACY-DESCRIPTIVE",
++   "id": "T-CPP-INTERP",
++   "trust_status": "tested historically (isolated harness)"
++  },
++  {
++   "category": "implementation (entropy)",
++   "component": "Entropy source / key generator",
++   "evidence": "crates/bqs-pqcrypto/src/lib.rs keygen_from_seeds",
++   "evidence_qualification": "LEGACY-DESCRIPTIVE",
++   "id": "T-ENTROPY",
++   "trust_status": "not-present (caller-supplied seeds only)"
++  },
++  {
++   "category": "implementation (FFI)",
++   "component": "C ABI bqs_native_ctx.h",
++   "evidence": "scripts/native_harness/",
++   "evidence_qualification": "LEGACY-DESCRIPTIVE",
++   "id": "T-FFI",
++   "trust_status": "tested historically (isolated)"
++  },
++  {
++   "category": "implementation (cryptographic library)",
++   "component": "RustCrypto sha2 0.10.9 / 0.11.3, hmac",
++   "evidence": "Cargo.lock",
++   "evidence_qualification": "LEGACY-DESCRIPTIVE",
++   "id": "T-PRIM-SHA2",
++   "trust_status": "trusted-unverified"
++  },
++  {
++   "category": "implementation (cryptographic library)",
++   "component": "RustCrypto slh-dsa 0.1.0 (pre-release signature 2.3.0-pre.4)",
++   "evidence": "docs/release/DEPENDENCY-INVENTORY.md",
++   "evidence_qualification": "LEGACY-DESCRIPTIVE",
++   "id": "T-PRIM-SLHDSA",
++   "trust_status": "trusted-unverified (tested: 56 ACVP sigVer)"
++  },
++  {
++   "category": "toolchain (verification)",
++   "component": "Proof assistant / checker kernel",
++   "evidence": "FORMAL-VERIFICATION-TOOLCHAIN-DECISION.md",
++   "evidence_qualification": "LEGACY-DESCRIPTIVE",
++   "id": "T-PROOF-KERNEL",
++   "trust_status": "not-present (no machine-checked BQS proofs yet)"
++  },
++  {
++   "category": "toolchain (analysis)",
++   "component": "CPython and decimal module (math models)",
++   "evidence": "research/mathematics/bqs_qsec_models_v*.py",
++   "evidence_qualification": "LEGACY-DESCRIPTIVE",
++   "id": "T-PYTHON",
++   "trust_status": "trusted-unverified"
++  },
++  {
++   "category": "toolchain/runtime",
++   "component": "OS, libc, CPU",
++   "evidence": "",
++   "evidence_qualification": "LEGACY-DESCRIPTIVE",
++   "id": "T-RUNTIME",
++   "trust_status": "trusted-unverified"
++  },
++  {
++   "category": "implementation",
++   "component": "bqs-native verifier logic",
++   "evidence": "CP8E-TEST-RESULTS",
++   "evidence_qualification": "LEGACY-DESCRIPTIVE",
++   "id": "T-RUST-NATIVE",
++   "trust_status": "tested"
++  },
++  {
++   "category": "implementation (protocol serialization)",
++   "component": "BQSAM v2 / txctx serialization (Rust)",
++   "evidence": "crates/bqs-native/src/lib.rs, ctx.rs",
++   "evidence_qualification": "LEGACY-DESCRIPTIVE",
++   "id": "T-SER",
++   "trust_status": "tested"
++  }
++ ],
++ "validation_mode": "legacy"
++}
+diff --git a/research/formal-verification/v0.2/preview/VERIFICATION-MAP-V0.2-PREVIEW.md b/research/formal-verification/v0.2/preview/VERIFICATION-MAP-V0.2-PREVIEW.md
+new file mode 100644
+index 0000000..9bbce81
+--- /dev/null
++++ b/research/formal-verification/v0.2/preview/VERIFICATION-MAP-V0.2-PREVIEW.md
+@@ -0,0 +1,130 @@
++# BQS Verification Map V0.2 — PREVIEW (generated by fvmap_v02.py; do not edit)
++
++**Restricted A1-R: conditional analytical qualification.**
++**Full BQS: QSEC128-NOT-ESTABLISHED.**
++
++Machine-checked BQS proof count: **0**. Validation mode: legacy. Baseline: `research/formal-verification/PROOF-OBLIGATIONS-V0.1.json` (SHA-256 `f4669cc41cf941f844c33074df6799cf594ddf5ac764c23e4ca7d48e2b8a1c22`).
++
++## Limitations
++
++- Validator acceptance checks evidence integrity and status governance only; it is not mathematical proof.
++- Canonical statuses are those of the pinned V0.1 registry; none were changed.
++- Legacy evidence is labelled LEGACY-UNHASHED or LEGACY-DESCRIPTIVE and is not newly verified.
++- CITED-THEOREM does not discharge a BQS-specific obligation; CERTIFIED-NUMERIC does not establish its underlying theorem; EMPIRICAL is not proof.
++- Conditional results keep every listed assumption.
++- Proposed CP2F and CP3A dispositions are shown as proposals only and are not merged into the canonical registry.
++
++Status summary (canonical, unchanged): BLOCKED 1, CANDIDATE 4, CERTIFIED-NUMERIC 1, CITED-THEOREM 2, EMPIRICAL 2, OPEN 16, SPECIFIED 1
++
++## Obligations (separate dimensions)
++
++| ID | Canonical status | Experiment | Assumptions | Depends on | Evidence (qualification) | Review | Machine check | Implementation assurance | Strict-mode findings | Remaining gaps |
++|---|---|---|---|---|---|---|---|---|---|---|
++| PO-A1-001 | CANDIDATE | A1 primary game | A-HONEST-TREE, A-SPEC-CONFORMANT | — | document: research/mathematics/A1-SECURITY-GAME-V0.1.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD, STATUS_EVIDENCE_MISSING | Not yet a quantitative reduction (F-124); Not independently reviewed |
++| PO-A1-002 | OPEN | A1 | A-ENT, A-HONEST-TREE, A-RO-SHA512, A-SPEC-CONFORMANT | PO-A1-001, PO-H320-005, PO-H320-006, PO-IMPL-001, PO-KEY-001, PO-LEAK-001 | document: research/mathematics/A1-COMPOSITION-SECURITY.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD | All component terms open |
++| PO-A2-001 | OPEN | A2 | A-CLASSICAL-SIGN | PO-BIND-001, PO-BIND-002, PO-IMPL-001, PO-SIG-001 | document: research/mathematics/NATIVE320-EXPOSURE-STAGE-SECURITY.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD | Depends on PO-SIG-001 |
++| PO-A3-001 | OPEN | A3 | A-CLASSICAL-SIGN | PO-A2-001, PO-FORS-001 | document: research/mathematics/NATIVE320-EXPOSURE-STAGE-SECURITY.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD | Inherits A2 |
++| PO-A4-001 | OPEN | A4 | A-CLASSICAL-SIGN | PO-A2-001 | document: research/mathematics/NATIVE320-EXPOSURE-STAGE-SECURITY.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD | Inherits A2; reuse prohibited by policy |
++| PO-BIND-001 | CANDIDATE | A2-A4 binding | — | — | document: research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER.md [LEGACY-UNHASHED]; test: crates/bqs-native [LEGACY-UNHASHED] | NONE | NONE | T-SER: tested | EVIDENCE_MISSING, SCHEMA_MISSING_FIELD, STATUS_EVIDENCE_MISSING | Paper argument not independently reviewed or machine-checked |
++| PO-BIND-002 | OPEN | A2-A4 binding | A-RO-SHA512 | PO-BIND-001 | document: research/mathematics/MESSAGE-BOUND-AUTHORIZATION-ANALYSIS.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD | Quantum collision bound not retrieved with constants |
++| PO-BIND-003 | OPEN | Cross-domain replay | — | — | document: research/mathematics/MATHEMATICAL-REMEDIATION-REGISTER-V0.5.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD | BQSAM v2 has no chain domain |
++| PO-COMP-001 | OPEN | All | A-SPEC-CONFORMANT | PO-A1-002, PO-A2-001, PO-A3-001, PO-A4-001, PO-IMPL-003, PO-OBJ-001 | document: research/formal-verification/SECURITY-COMPOSITION-V0.1.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD | All profile bounds open |
++| PO-FORS-001 | CERTIFIED-NUMERIC | Covering attack on FORS (A3) | A-NA, A-PRF, A-RO-SHA512 | — | model-run: research/mathematics/bqs_qsec_models_v5.py [LEGACY-UNHASHED] | NONE | NONE | not assessed | EVIDENCE_MISSING, SCHEMA_MISSING_FIELD, STATUS_EVIDENCE_MISSING | Covering attack only; not full SLH-DSA security; Model assumptions (ROM, negative association) |
++| PO-H320-001 | CITED-THEOREM | Fixed-target preimage, uniform random function, empty initial database | A-QUERY-MODEL, A-RO-SHA512, A-TRUNC | — | literature: arXiv:2010.11658 Thm 5.7, 5.17, Ex. 5.18 [LITERATURE-CITED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD, STATUS_EVIDENCE_MISSING | Source not hash-pinned; Applies only to a target fixed independently of H; not the BQS honest-commitment experiment |
++| PO-H320-002 | CANDIDATE | Fixed-set preimage, uniform random function | A-QUERY-MODEL, A-RO-SHA512, A-TRUNC | PO-H320-001 | document: research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD, STATUS_EVIDENCE_MISSING | Verify the strong-recognizability conditions of Thm 5.17 for L_x; Verify the additive term (Thm 5.7 output-check term with l = 1) |
++| PO-H320-003 | OPEN | Honest single-leaf commitment (A1, depth 0) | A-ENT, A-NO-ADVICE, A-QUERY-MODEL, A-RO-SHA512, A-TRUNC | PO-H320-001 | document: research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD | The target depends on H through a hidden classical query; CFHL starts from an empty database and fixed relation; Need a compressed-oracle analysis with an initial honest database entry, or an O2H/reprogramming argument with explicit constants |
++| PO-H320-004 | OPEN | Honest multi-leaf commitment (A1) | A-ENT, A-HONEST-TREE, A-RO-SHA512, A-TRUNC | PO-H320-003 | document: research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD | Intermediate node values are oracle outputs, so hidden-input entropy propagates through the oracle; need an inductive or database argument with explicit per-level loss |
++| PO-H320-005 | OPEN | A1 with T targets | A-ENT, A-HONEST-TREE, A-RO-SHA512, A-TRUNC | PO-H320-002, PO-H320-004 | document: research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD | Targets are dependent on H and on each other only through independent hidden inputs; need a joint argument rather than a union bound, or an accepted union-bound loss |
++| PO-H320-006 | CANDIDATE | All profiles | A-ENT, A-RO-SHA512 | — | document: research/v0.2/H320-HIDDEN-INPUT-PROOF-INVESTIGATION.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD, STATUS_EVIDENCE_MISSING | Formal statement that prefix-disjoint subdomains of one random oracle are independent random oracles (standard in the ROM/QROM, to be cited or proven); Confirm exact SLH-DSA SHA-512 input layouts against FIPS 205 text |
++| PO-IMPL-001 | EMPIRICAL | All | A-SPEC-CONFORMANT | — | test: evidence/checkpoints/CP8E-TEST-RESULTS.txt [LEGACY-UNHASHED] | NONE | NONE | EMPIRICAL (tests only; not proof); T-RUST-NATIVE: tested; T-PRIM-SLHDSA: trusted-unverified (tested: 56 ACVP sigVer); T-PRIM-SHA2: trusted-unverified | SCHEMA_MISSING_FIELD, STATUS_EVIDENCE_MISSING | Tests are not proofs; no formal specification of the verifier |
++| PO-IMPL-002 | EMPIRICAL | All (node) | A-SPEC-CONFORMANT | — | test: evidence/checkpoints/CP8A-REPORT.md [LEGACY-UNHASHED] | NONE | NONE | EMPIRICAL (tests only; not proof); T-FFI: tested historically (isolated); T-CPP-INTERP: tested historically (isolated harness) | SCHEMA_MISSING_FIELD, STATUS_EVIDENCE_MISSING | Isolated harness only; not re-run in CP8E |
++| PO-IMPL-003 | BLOCKED | All (node) | A-SPEC-CONFORMANT | PO-IMPL-001, PO-IMPL-002 | document: docs/release/LEVEL4-RECOVERY-HANDOFF.md [LEGACY-UNHASHED] | NONE | NONE | T-CORE-VALIDATION: not-present (L4 blocked) | SCHEMA_MISSING_FIELD, STATUS_EVIDENCE_MISSING | No node built or executed |
++| PO-KEY-001 | OPEN | A1 | A-ENT, A-QUERY-MODEL, A-RO-SHA256, A-RO-SHA512 | — | document: research/mathematics/KEY-ENTROPY-ANALYSIS-V0.1.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD | Grover iterations are not hash-oracle queries (F-126); No qualified entropy source (F-116/F-125) |
++| PO-LEAK-001 | OPEN | A1 | A-SPEC-CONFORMANT | — | document: research/mathematics/PQ-KEY-LIFECYCLE-POLICY-V0.2.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD | Operational; no mathematical bound possible without a leakage model |
++| PO-OBJ-001 | SPECIFIED | all | A-QUERY-MODEL | — | document: research/v0.2/BQS-SECURITY-OBJECTIVE-V0.2.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD, STATUS_EVIDENCE_MISSING | Independent review of the definitions |
++| PO-SIG-001 | OPEN | A2-A4 | A-CLASSICAL-SIGN, A-RO-SHA256, A-RO-SHA512, A-TH-SHA2 | PO-SIG-002, PO-SIG-003, PO-SIG-004, PO-SIG-005 | document: research/mathematics/SLH-DSA-THEOREM-MAPPING.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD | No known reduction path reaches the target; quantum lifting open |
++| PO-SIG-002 | OPEN | SLH-DSA EUF-CMA | A-RO-SHA512 | — | document: research/mathematics/SLH-DSA-THEOREM-MAPPING.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD | Conjectured |
++| PO-SIG-003 | OPEN | SLH-DSA EUF-CMA | A-RO-SHA256 | — | document: research/mathematics/SLH-DSA-THEOREM-MAPPING.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD | Conjectured |
++| PO-SIG-004 | OPEN | SLH-DSA EUF-CMA | A-TH-SHA2 | — | document: research/mathematics/HISTORICAL-CRYPTANALYSIS-REVIEW-V0.2.md [LEGACY-UNHASHED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD | Assumption; SHA-256 residual in F/PRF open |
++| PO-SIG-005 | CITED-THEOREM | Classical EUF-CMA | A-DSPR, A-ITSR, A-PRF | — | literature: ePrint 2024/910; github.com/MM45/FV-SPHINCSPLUS-EC @ a28e4c53 [LITERATURE-CITED] | NONE | NONE | not assessed | SCHEMA_MISSING_FIELD, STATUS_EVIDENCE_MISSING | Classical adversaries only; Not re-executed by BQS; Abstract tweakable hashes |
++
++## Dependencies
++
++```mermaid
++flowchart BT
++    PO_A1_002 --> PO_A1_001
++    PO_A1_002 --> PO_H320_005
++    PO_A1_002 --> PO_H320_006
++    PO_A1_002 --> PO_IMPL_001
++    PO_A1_002 --> PO_KEY_001
++    PO_A1_002 --> PO_LEAK_001
++    PO_A2_001 --> PO_BIND_001
++    PO_A2_001 --> PO_BIND_002
++    PO_A2_001 --> PO_IMPL_001
++    PO_A2_001 --> PO_SIG_001
++    PO_A3_001 --> PO_A2_001
++    PO_A3_001 --> PO_FORS_001
++    PO_A4_001 --> PO_A2_001
++    PO_BIND_002 --> PO_BIND_001
++    PO_COMP_001 --> PO_A1_002
++    PO_COMP_001 --> PO_A2_001
++    PO_COMP_001 --> PO_A3_001
++    PO_COMP_001 --> PO_A4_001
++    PO_COMP_001 --> PO_IMPL_003
++    PO_COMP_001 --> PO_OBJ_001
++    PO_H320_002 --> PO_H320_001
++    PO_H320_003 --> PO_H320_001
++    PO_H320_004 --> PO_H320_003
++    PO_H320_005 --> PO_H320_002
++    PO_H320_005 --> PO_H320_004
++    PO_IMPL_003 --> PO_IMPL_001
++    PO_IMPL_003 --> PO_IMPL_002
++    PO_SIG_001 --> PO_SIG_002
++    PO_SIG_001 --> PO_SIG_003
++    PO_SIG_001 --> PO_SIG_004
++    PO_SIG_001 --> PO_SIG_005
++```
++
++## Assumptions
++
++| ID | Type | Statement | Used by |
++|---|---|---|---|
++| A-CLASSICAL-SIGN | model | Signing-oracle queries are classical. | PO-A2-001, PO-A3-001, PO-A4-001, PO-SIG-001 |
++| A-DSPR | cryptographic (conjectured) | F is SM-DSPR. | PO-SIG-005 |
++| A-ENT | operational / entropy | Honest seeds have stated conditional min-entropy given all public information. | PO-A1-002, PO-H320-003, PO-H320-004, PO-H320-005, PO-H320-006, PO-KEY-001 |
++| A-HONEST-TREE | scope | All commitment-tree nodes are honestly generated (no attacker-built trees). | PO-A1-001, PO-A1-002, PO-H320-004, PO-H320-005 |
++| A-ITSR | cryptographic (conjectured) | H_msg is ITSR. | PO-SIG-005 |
++| A-NA | mathematical (cited) | Occupancy indicators of balls-into-bins are negatively associated. | PO-FORS-001 |
++| A-NO-ADVICE | model | No non-uniform quantum or classical advice; precomputation is counted in q. | PO-H320-003 |
++| A-PRF | cryptographic | PRF and PRF_msg behave as PRFs. | PO-FORS-001, PO-SIG-005 |
++| A-QUERY-MODEL | model | q counts every quantum oracle query (all parallel queries counted individually, k*q total); QSEC-50 = log2 of the minimal total queries for success >= 1/2. | PO-H320-001, PO-H320-002, PO-H320-003, PO-KEY-001, PO-OBJ-001 |
++| A-RO-SHA256 | cryptographic idealization | SHA-256 (F, PRF) is modelled as a random oracle independent of SHA-512. | PO-KEY-001, PO-SIG-001, PO-SIG-003 |
++| A-RO-SHA512 | cryptographic idealization | SHA-512 (and its truncations) is modelled as a quantum-accessible random oracle. | PO-A1-002, PO-BIND-002, PO-FORS-001, PO-H320-001, PO-H320-002, PO-H320-003, PO-H320-004, PO-H320-005, PO-H320-006, PO-KEY-001, PO-SIG-001, PO-SIG-002 |
++| A-SPEC-CONFORMANT | implementation boundary | Verifiers execute the specification exactly; deviations are an implementation-assurance term, not assumed negligible. | PO-A1-001, PO-A1-002, PO-COMP-001, PO-IMPL-001, PO-IMPL-002, PO-IMPL-003, PO-LEAK-001 |
++| A-TH-SHA2 | cryptographic | SHA-2 instantiations satisfy the tweakable-hash properties used by SPHINCS+ proofs. | PO-SIG-001, PO-SIG-004 |
++| A-TRUNC | modeling | Truncation of a random oracle to 320 bits is a random oracle with M = 2^320. | PO-H320-001, PO-H320-002, PO-H320-003, PO-H320-004, PO-H320-005 |
++
++## Trusted computing base
++
++| ID | Component | Category | Trust status | Evidence (qualification) |
++|---|---|---|---|---|
++| T-COMPILER | rustc / cargo, g++ toolchains | toolchain | trusted-unverified | evidence/checkpoints/cp8e/fresh_binaries.txt [LEGACY-DESCRIPTIVE] |
++| T-CORE-VALIDATION | Bitcoin Core node validation, caches, mempool | implementation (node) | not-present (L4 blocked) | docs/release/LEVEL4-RECOVERY-HANDOFF.md [LEGACY-DESCRIPTIVE] |
++| T-CPP-INTERP | Patched copy of Bitcoin Core v32.1 interpreter | implementation (C++ integration) | tested historically (isolated harness) | scripts/native_harness/*.patch [LEGACY-DESCRIPTIVE] |
++| T-ENTROPY | Entropy source / key generator | implementation (entropy) | not-present (caller-supplied seeds only) | crates/bqs-pqcrypto/src/lib.rs keygen_from_seeds [LEGACY-DESCRIPTIVE] |
++| T-FFI | C ABI bqs_native_ctx.h | implementation (FFI) | tested historically (isolated) | scripts/native_harness/ [LEGACY-DESCRIPTIVE] |
++| T-PRIM-SHA2 | RustCrypto sha2 0.10.9 / 0.11.3, hmac | implementation (cryptographic library) | trusted-unverified | Cargo.lock [LEGACY-DESCRIPTIVE] |
++| T-PRIM-SLHDSA | RustCrypto slh-dsa 0.1.0 (pre-release signature 2.3.0-pre.4) | implementation (cryptographic library) | trusted-unverified (tested: 56 ACVP sigVer) | docs/release/DEPENDENCY-INVENTORY.md [LEGACY-DESCRIPTIVE] |
++| T-PROOF-KERNEL | Proof assistant / checker kernel | toolchain (verification) | not-present (no machine-checked BQS proofs yet) | FORMAL-VERIFICATION-TOOLCHAIN-DECISION.md [LEGACY-DESCRIPTIVE] |
++| T-PYTHON | CPython and decimal module (math models) | toolchain (analysis) | trusted-unverified | research/mathematics/bqs_qsec_models_v*.py [LEGACY-DESCRIPTIVE] |
++| T-RUNTIME | OS, libc, CPU | toolchain/runtime | trusted-unverified |  [LEGACY-DESCRIPTIVE] |
++| T-RUST-NATIVE | bqs-native verifier logic | implementation | tested | CP8E-TEST-RESULTS [LEGACY-DESCRIPTIVE] |
++| T-SER | BQSAM v2 / txctx serialization (Rust) | implementation (protocol serialization) | tested | crates/bqs-native/src/lib.rs, ctx.rs [LEGACY-DESCRIPTIVE] |
++
++## Proposed disposition overlays (PROPOSED — NOT MERGED)
++
++| Overlay | SHA-256 | State |
++|---|---|---|
++| `research/v0.2/cp2f/CP2F-PROOF-OBLIGATION-DISPOSITION.md` | `9337b4987745d4bccdea5a0470d47ffef1cbe17a41c00e03de07846a6ba0a547` | PROPOSED-NOT-MERGED |
++| `research/v0.2/cp3a/CP3A-A1-SECURITY-THEOREM.md` | `4de2c58ce2ced4581530b588e2fd98b59717492dfdf458fa44ee1e420fd2b87b` | PROPOSED-NOT-MERGED |
++| `research/v0.2/cp3a/CP3A-PROOF-OBLIGATION-DISPOSITION.md` | `4f70bc9490d831c5f592b1a5613e877056ec9839b799b201028e3614063655ee` | PROPOSED-NOT-MERGED |
+diff --git a/research/formal-verification/v0.2/test_fvmap_v02.py b/research/formal-verification/v0.2/test_fvmap_v02.py
+new file mode 100644
+index 0000000..d52515a
+--- /dev/null
++++ b/research/formal-verification/v0.2/test_fvmap_v02.py
+@@ -0,0 +1,195 @@
++#!/usr/bin/env python3
++"""FV-001 regression suite (standard library only). Every result is computed; any failure gives exit code 1.
++Usage: python3 -I test_fvmap_v02.py <repo_root>
++Part A: the original ten selftests of the historical validator (run unchanged).
++Part B: reproduction of supervisor defects FV-F01..F04 on the historical validator, then remediation in v0.2.
++Part C: the original ten cases ported to v0.2.   Part D: new negative tests.   Part E: positive controls.
++Part F: canonical registry, governance, determinism and safety checks.
++Negative fixtures are synthetic temporary files; no system file is read."""
++import copy, hashlib, importlib.util, json, os, subprocess, sys, tempfile
++R = os.path.realpath(sys.argv[1]); HERE = os.path.dirname(os.path.realpath(__file__))
++OLD = os.path.join(R, "research/formal-verification/tools/fvmap.py"); NEW = os.path.join(HERE, "fvmap_v02.py"); FVD = os.path.join(R, "research/formal-verification")
++def load(name, path):
++    s = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
++old = load("fvmap_old", OLD); M = load("fvmap_v02", NEW); old.ROOT = R
++counts = {}; fails = []
++def rec(part, name, ok, info=""):
++    counts.setdefault(part, [0, 0]); counts[part][0] += 1; counts[part][1] += bool(ok)
++    print(f"{'PASS' if ok else 'FAIL'} [{part}] {name}" + (f"  ({info})" if info else "")); ok or fails.append(f"[{part}] {name}")
++codes = lambda c: sorted({e[0] for e in c.errors})
++def expect(part, name, c, code): ok = code in codes(c); rec(part, name, ok, f"expected {code}; got {','.join(codes(c)) or 'none'}")
++def clean(part, name, c): rec(part, name, not c.errors, ",".join(codes(c)) or "no errors")
++canon = {k: json.load(open(os.path.join(FVD, fn), encoding="utf-8")) for k, (fn, _, _) in M.REG_FILES.items()}
++def cdocs(): return copy.deepcopy(canon)
++g = lambda d, i: next(p for p in d["obligations"]["obligations"] if p["id"] == i)
++def ndocs(d, mode="legacy"): return M.validate(R, mode, docs=d)
++# ---------------- Part A ----------------
++r = subprocess.run([sys.executable, "-I", OLD, "selftest", FVD], capture_output=True, text=True)
++lines = [l for l in r.stdout.splitlines() if l.startswith(("PASS ", "FAIL "))]
++for l in lines: rec("A-original", l[5:], l.startswith("PASS "))
++rec("A-original", "historical selftest exit code 0 and exactly 10 cases", r.returncode == 0 and len(lines) == 10, f"rc={r.returncode}, cases={len(lines)}")
++# ---------------- Part B ----------------
++base_old = old.validate(canon["obligations"]["obligations"], canon["assumptions"]["assumptions"], canon["tcb"]["components"])
++rec("B-repro", "historical validator: canonical baseline has no errors", base_old == [], str(base_old))
++outside = tempfile.mkdtemp(prefix="fv001-outside-"); secret = os.path.join(outside, "synthetic-outside.txt"); open(secret, "w").write("synthetic file outside the repository\n")
++TGT = "PO-OBJ-001"  # no dependencies, so only the mutated evidence decides
++defects = {
++  "FV-F01 fabricated checker-run": (dict(status="MACHINE-CHECKED", evidence=[{"type": "checker-run", "command": "false", "artifact": "not-a-real-proof", "checker": "invented"}]), "CHECKER_RUN_INCOMPLETE"),
++  "FV-F02 CONDITIONAL-PAPER without review": (dict(status="CONDITIONAL-PAPER"), "REVIEW_MISSING"),
++  "FV-F03 unknown evidence type": (dict(status="CONDITIONAL-PAPER", evidence=[{"type": "invented"}]), "EVIDENCE_TYPE_UNKNOWN"),
++  "FV-F04 absolute path outside repository": (dict(evidence=[{"type": "document", "ref": secret, "note": ""}]), "PATH_ABSOLUTE"),
++}
++for name, (upd, code) in defects.items():
++    d = cdocs(); g(d, TGT).update(copy.deepcopy(upd))
++    e_old = [x for x in old.validate(d["obligations"]["obligations"], d["assumptions"]["assumptions"], d["tcb"]["components"]) if TGT in x]
++    rec("B-repro", f"{name}: historical validator ACCEPTS (defect reproduced)", e_old == [], "; ".join(e_old) or "accepted")
++    for mode in ("legacy", "strict"): expect("B-fixed", f"{name}: v0.2 rejects ({mode})", ndocs(copy.deepcopy(d), mode), code)
++# ---------------- Part C ----------------
++ported = [
++  ("duplicate id", lambda d: d["obligations"]["obligations"].append(copy.deepcopy(d["obligations"]["obligations"][0])), "DUPLICATE_ID"),
++  ("missing dependency target", lambda d: g(d, "PO-A1-002")["depends_on"].append("PO-NOPE-999"), "UNKNOWN_DEPENDENCY"),
++  ("unknown assumption", lambda d: g(d, "PO-H320-003")["assumptions"].append("A-NOPE"), "UNKNOWN_ASSUMPTION"),
++  ("machine-checked without checker run", lambda d: g(d, "PO-SIG-005").update(status="MACHINE-CHECKED"), "MACHINE_CHECK_UNVERIFIED"),
++  ("tests promote to proof", lambda d: g(d, "PO-IMPL-001").update(status="CONDITIONAL-PAPER"), "TEST_ONLY_PROMOTION"),
++  ("closure over open dependency", lambda d: g(d, "PO-H320-004").update(status="CONDITIONAL-PAPER"), "UNSUPPORTED_CLOSURE"),
++  ("missing evidence", lambda d: g(d, "PO-FORS-001").update(evidence=[]), "STATUS_EVIDENCE_MISSING"),
++  ("dependency cycle", lambda d: g(d, "PO-H320-001")["depends_on"].append("PO-H320-005"), "DEPENDENCY_CYCLE"),
++  ("unknown TCB ref", lambda d: g(d, "PO-BIND-001")["tcb"].append("T-NOPE"), "UNKNOWN_TCB"),
++  ("evidence file missing", lambda d: g(d, "PO-IMPL-001")["evidence"].append(dict(type="test", ref="tests/does-not-exist.txt")), "EVIDENCE_MISSING"),
++]
++for name, mut, code in ported:
++    d = cdocs(); mut(d); expect("C-ported", name, ndocs(d), code)
++# ---------------- synthetic fixture ----------------
++def w(p, s, mode="w"):
++    os.makedirs(os.path.dirname(p), exist_ok=True)
++    with open(p, mode) as f: f.write(s)
++def sh(p): return hashlib.sha256(open(p, "rb").read()).hexdigest()
++class Fx:
++    def __init__(f):
++        f.base = tempfile.mkdtemp(prefix="fv001-fx-"); f.root = os.path.join(f.base, "repo"); f.fv = os.path.join(f.root, "research/formal-verification")
++        for rel, txt in [("proofs/p1.md", "synthetic proof one\n"), ("proofs/p2.md", "synthetic proof two\n"), ("tests/t1.txt", "synthetic test\n"),
++                         ("logs/check.log", "synthetic checker log\n"), ("proofs/thm.v", "synthetic checker artifact\n")]: w(os.path.join(f.root, rel), txt)
++        os.symlink(secret, os.path.join(f.root, "proofs/link.md"))
++        f.A = {"schema": "bqs-fv-assumptions/v0.1", "assumptions": [{"id": "A-X", "statement": "synthetic", "type": "synthetic"}, {"id": "A-Y", "statement": "synthetic", "type": "synthetic"}]}
++        f.T = {"schema": "bqs-fv-tcb/v0.1", "components": [{"id": "T-X", "component": "synthetic", "category": "synthetic", "trust_status": "synthetic"}]}
++        f.P = {"schema": "bqs-fv-proof-obligations/v0.1", "obligations": [f.po("PO-SYN-001", "OPEN", []), f.po("PO-SYN-002", "SPECIFIED", [f.doc("proofs/p1.md")]),
++                                                                         f.po("PO-SYN-003", "CANDIDATE", [f.doc("proofs/p2.md")])]}
++        f.bl = os.path.join(f.base, "baseline.json"); w(f.bl, json.dumps(f.P)); f.bsha = sh(f.bl)
++    def po(f, i, s, ev, deps=None): return dict(id=i, title="synthetic", statement=f"synthetic statement {i}", experiment="SYN", depends_on=deps or [], assumptions=["A-X"],
++                                                 evidence=ev, bound_direction="n/a", status=s, remaining_gaps=["synthetic gap"], acceptance_criteria=["synthetic"], tcb=["T-X"])
++    def doc(f, ref, t="document"): return {"type": t, "ref": ref, "sha256": sh(os.path.join(f.root, ref))}
++    def review(f, po_id="PO-SYN-003", artifact="proofs/p2.md", extra=None, name="reviews/r1.json"):
++        r = dict(schema="bqs-fv-review/v0.2", po_id=po_id, statement_sha256=M.sha256_text("synthetic statement PO-SYN-003"), experiment="SYN", assumptions=["A-X"],
++                 artifact_ref=artifact, artifact_sha256=sh(os.path.join(f.root, artifact)), reviewer="reviewer:synthetic-1", decision="ACCEPT-WITH-LIMITATIONS", limitations=["synthetic"])
++        r.update(extra or {}); p = os.path.join(f.root, name); w(p, json.dumps(r)); return {"type": "review-record", "ref": name, "sha256": sh(p)}
++    def checker(f, **over):
++        e = dict(type="checker-run", artifact_ref="proofs/thm.v", artifact_sha256=sh(os.path.join(f.root, "proofs/thm.v")), checker="synthchk", checker_version="1.0",
++                 provenance="synthetic", theorem_id="thm_syn", invocation="synthchk proofs/thm.v", log_ref="logs/check.log", log_sha256=sh(os.path.join(f.root, "logs/check.log")),
++                 verification_record_id="VR-1"); e.update(over); return e
++    def trust(f, reviews=(), promos=(), checkers=(), records=()):
++        return dict(schema="bqs-fv-trust/v0.2", authorized_reviewers=["reviewer:synthetic-1"], authorized_reviews=list(reviews), supported_checkers=list(checkers),
++                    verification_records=list(records), authorized_promotions=list(promos))
++    def promo(f, pid, frm, to): return dict(po_id=pid, **{"from": frm, "to": to}, statement_sha256=M.sha256_text(f"synthetic statement {pid}"))
++    def run(f, P=None, trust=None, mode="strict", allow_mc=False, trust_path=None, raw=None):
++        w(os.path.join(f.fv, "ASSUMPTION-REGISTRY-V0.1.json"), json.dumps(f.A)); w(os.path.join(f.fv, "TCB-MAP-V0.1.json"), json.dumps(f.T))
++        w(os.path.join(f.fv, "PROOF-OBLIGATIONS-V0.1.json"), raw if raw is not None else json.dumps(P or f.P))
++        tp = trust_path
++        if trust is not None:
++            tp = tp or os.path.join(f.base, "trust.json"); w(tp, json.dumps(trust))
++        return M.validate(f.root, mode, trust=tp, baseline=f.bl, baseline_sha256=f.bsha, allow_mc=allow_mc)
++    def mut(f, pid, **upd):
++        P = copy.deepcopy(f.P); next(p for p in P["obligations"] if p["id"] == pid).update(upd); return P
++# ---------------- Part E (positive controls) ----------------
++fx = Fx()
++clean("E-positive", "synthetic OPEN/SPECIFIED/CANDIDATE registry with hashed evidence (strict)", fx.run())
++rv = fx.review(); rsha = rv["sha256"]
++cp_ev = [fx.doc("proofs/p2.md"), rv]
++cp_trust = fx.trust(reviews=[dict(po_id="PO-SYN-003", review_sha256=rsha, reviewer="reviewer:synthetic-1")], promos=[fx.promo("PO-SYN-003", "CANDIDATE", "CONDITIONAL-PAPER")])
++clean("E-positive", "CONDITIONAL-PAPER with consistent, operator-authorized review and authorized promotion", fx.run(fx.mut("PO-SYN-003", status="CONDITIONAL-PAPER", evidence=cp_ev), cp_trust))
++mc_trust = fx.trust(promos=[fx.promo("PO-SYN-003", "CANDIDATE", "MACHINE-CHECKED")], checkers=[dict(checker="synthchk", version="1.0")],
++                    records=[dict(id="VR-1", po_id="PO-SYN-003", theorem_id="thm_syn", artifact_sha256=fx.checker()["artifact_sha256"], log_sha256=fx.checker()["log_sha256"], checker="synthchk", checker_version="1.0")])
++mcP = fx.mut("PO-SYN-003", status="MACHINE-CHECKED", evidence=[fx.checker()])
++clean("E-positive", "synthetic MACHINE-CHECKED with full record, trust policy and explicit allow flag", fx.run(mcP, mc_trust, allow_mc=True))
++clean("E-positive", "repository-internal symlink to a file inside the repository is accepted", (os.symlink(os.path.join(fx.root, "proofs/p1.md"), os.path.join(fx.root, "proofs/inner.md")), fx.run(fx.mut("PO-SYN-002", evidence=[fx.doc("proofs/inner.md")])))[1])
++clean("E-positive", "canonical V0.1 registry validates in legacy mode", M.validate(R, "legacy"))
++# ---------------- Part D (new negative tests) ----------------
++D = "D-negative"
++expect(D, "fabricated checker-run (old style)", fx.run(fx.mut("PO-SYN-003", evidence=[{"type": "checker-run", "command": "false", "artifact": "not-a-real-proof", "checker": "invented"}]), mc_trust, allow_mc=True), "CHECKER_RUN_INCOMPLETE")
++expect(D, "missing checker artifact", fx.run(fx.mut("PO-SYN-003", status="MACHINE-CHECKED", evidence=[fx.checker(artifact_ref="proofs/missing.v")]), mc_trust, allow_mc=True), "EVIDENCE_MISSING")
++expect(D, "unsupported checker", fx.run(fx.mut("PO-SYN-003", status="MACHINE-CHECKED", evidence=[fx.checker(checker="invented")]), mc_trust, allow_mc=True), "CHECKER_UNSUPPORTED")
++claim = fx.mut("PO-SYN-003", status="MACHINE-CHECKED", evidence=[dict(fx.checker(verification_record_id="VR-unknown"), exit_code=0, success=True)])
++c = fx.run(claim, mc_trust, allow_mc=True); expect(D, "claimed success without trusted execution: self-reported result", c, "SELF_REPORTED_RESULT")
++expect(D, "claimed success without trusted execution: no verification record", fx.run(fx.mut("PO-SYN-003", status="MACHINE-CHECKED", evidence=[fx.checker(verification_record_id="VR-unknown")]), mc_trust, allow_mc=True), "CHECKER_RUN_UNVERIFIED")
++expect(D, "valid MACHINE-CHECKED record still frozen without allow flag", fx.run(mcP, mc_trust), "MACHINE_CHECK_FROZEN")
++expect(D, "missing independent review", fx.run(fx.mut("PO-SYN-003", status="CONDITIONAL-PAPER", evidence=[fx.doc("proofs/p2.md")]), cp_trust), "REVIEW_MISSING")
++wrong = fx.review(po_id="PO-SYN-002", name="reviews/r-wrong.json")
++expect(D, "review tied to the wrong obligation", fx.run(fx.mut("PO-SYN-003", status="CONDITIONAL-PAPER", evidence=[fx.doc("proofs/p2.md"), wrong]), cp_trust), "REVIEW_WRONG_OBLIGATION")
++expect(D, "review not authorized (no operator trust policy)", fx.run(fx.mut("PO-SYN-003", status="CONDITIONAL-PAPER", evidence=cp_ev), None), "REVIEW_NOT_AUTHORIZED")
++self_auth = fx.review(extra={"authorized": True}, name="reviews/r-self.json")
++expect(D, "review record claiming its own authorization", fx.run(fx.mut("PO-SYN-003", status="CONDITIONAL-PAPER", evidence=[fx.doc("proofs/p2.md"), self_auth]), cp_trust), "SELF_REPORTED_RESULT")
++expect(D, "trust policy placed inside the registry", fx.run(fx.mut("PO-SYN-003", status="CONDITIONAL-PAPER", evidence=cp_ev), cp_trust, trust_path=os.path.join(fx.fv, "trust.json")), "TRUST_IN_REGISTRY")
++w(os.path.join(fx.root, "proofs/p2.md"), "synthetic proof two (modified after review)\n")
++expect(D, "proof modified after review", fx.run(fx.mut("PO-SYN-003", status="CONDITIONAL-PAPER", evidence=[fx.doc("proofs/p2.md"), rv]), cp_trust), "REVIEW_STALE_ARTIFACT")
++w(os.path.join(fx.root, "proofs/p2.md"), "synthetic proof two\n")
++expect(D, "unknown evidence type", fx.run(fx.mut("PO-SYN-002", evidence=[{"type": "invented"}])), "EVIDENCE_TYPE_UNKNOWN")
++expect(D, "test-only promotion", fx.run(fx.mut("PO-SYN-002", evidence=[fx.doc("tests/t1.txt", "test")])), "TEST_ONLY_PROMOTION")
++expect(D, "absolute evidence path", fx.run(fx.mut("PO-SYN-002", evidence=[{"type": "document", "ref": secret, "sha256": sh(secret)}])), "PATH_ABSOLUTE")
++expect(D, "parent-directory traversal", fx.run(fx.mut("PO-SYN-002", evidence=[{"type": "document", "ref": "../outside.txt", "sha256": "0" * 64}])), "PATH_TRAVERSAL")
++expect(D, "symlink escape", fx.run(fx.mut("PO-SYN-002", evidence=[{"type": "document", "ref": "proofs/link.md", "sha256": sh(secret)}])), "PATH_ESCAPE")
++expect(D, "malformed path (empty component)", fx.run(fx.mut("PO-SYN-002", evidence=[{"type": "document", "ref": "proofs//p1.md", "sha256": "0" * 64}])), "PATH_MALFORMED")
++expect(D, "nonexistent required artifact", fx.run(fx.mut("PO-SYN-002", evidence=[{"type": "document", "ref": "proofs/none.md", "sha256": "0" * 64}])), "EVIDENCE_MISSING")
++expect(D, "evidence hash mismatch", fx.run(fx.mut("PO-SYN-002", evidence=[{"type": "document", "ref": "proofs/p1.md", "sha256": "0" * 64}])), "HASH_MISMATCH")
++expect(D, "strict mode requires sha256", fx.run(fx.mut("PO-SYN-002", evidence=[{"type": "document", "ref": "proofs/p1.md"}])), "SCHEMA_MISSING_FIELD")
++P = copy.deepcopy(fx.P); del P["obligations"][1]["statement"]; expect(D, "missing required field", fx.run(P), "SCHEMA_MISSING_FIELD")
++expect(D, "invalid field type", fx.run(fx.mut("PO-SYN-002", depends_on="PO-SYN-001")), "SCHEMA_TYPE")
++expect(D, "unknown record field", fx.run(fx.mut("PO-SYN-002", approved_by="me")), "SCHEMA_UNKNOWN_FIELD")
++P = copy.deepcopy(fx.P); P["obligations"].append(copy.deepcopy(P["obligations"][0])); expect(D, "duplicate IDs", fx.run(P), "DUPLICATE_ID")
++expect(D, "invalid identifier", fx.run(fx.mut("PO-SYN-001", id="po syn 1")), "INVALID_ID")
++expect(D, "unknown dependency", fx.run(fx.mut("PO-SYN-002", depends_on=["PO-NOPE-1"])), "UNKNOWN_DEPENDENCY")
++P = fx.mut("PO-SYN-001", depends_on=["PO-SYN-002"]); next(p for p in P["obligations"] if p["id"] == "PO-SYN-002")["depends_on"] = ["PO-SYN-001"]
++expect(D, "dependency cycle", fx.run(P), "DEPENDENCY_CYCLE")
++expect(D, "unknown assumption", fx.run(fx.mut("PO-SYN-002", assumptions=["A-X", "A-NOPE"])), "UNKNOWN_ASSUMPTION")
++expect(D, "unknown TCB reference", fx.run(fx.mut("PO-SYN-002", tcb=["T-NOPE"])), "UNKNOWN_TCB")
++expect(D, "unauthorized status promotion", fx.run(fx.mut("PO-SYN-001", status="CANDIDATE", evidence=[fx.doc("proofs/p1.md")])), "UNAUTHORIZED_PROMOTION")
++expect(D, "legacy mode refuses promotion even with authorization", fx.run(fx.mut("PO-SYN-003", status="CONDITIONAL-PAPER", evidence=cp_ev), cp_trust, mode="legacy"), "LEGACY_STATUS_CHANGED")
++expect(D, "silent scope change", fx.run(fx.mut("PO-SYN-002", statement="a different statement")), "SCOPE_CHANGED")
++expect(D, "assumption removed from a conditional obligation", fx.run(fx.mut("PO-SYN-002", assumptions=[])), "ASSUMPTION_REMOVED")
++expect(D, "malformed JSON registry", fx.run(raw="{not json"), "MALFORMED_JSON")
++expect(D, "baseline pin mismatch (canonical)", M.validate(R, "legacy", baseline=os.path.join(R, M.CANONICAL_BASELINE), baseline_sha256="0" * 64), "BASELINE_PIN_MISMATCH")
++fx.run(raw="{not json")
++r = subprocess.run([sys.executable, "-I", NEW, "validate", "--root", fx.root, "--baseline", fx.bl, "--baseline-sha256", fx.bsha], capture_output=True, text=True)
++rec(D, "malformed JSON via CLI: exit 1, controlled diagnostic, no traceback", r.returncode == 1 and "MALFORMED_JSON" in r.stdout and "Traceback" not in r.stderr, f"rc={r.returncode}")
++out_fail = os.path.join(fx.base, "out-fail")
++r = subprocess.run([sys.executable, "-I", NEW, "generate-preview", "--root", fx.root, "--baseline", fx.bl, "--baseline-sha256", fx.bsha, "--out", out_fail], capture_output=True, text=True)
++rec(D, "no generated output when mandatory validation fails", r.returncode == 1 and not os.path.exists(out_fail), f"rc={r.returncode}")
++# ---------------- Part F ----------------
++F = "F-canonical"
++strict = M.validate(R, "strict")
++rec(F, "canonical strict mode: missing modern qualification records are visible (findings > 0, not silently accepted)", len(strict.errors) > 0, f"{len(strict.errors)} strict findings")
++rec(F, "canonical registry: machine-checked BQS proof count = 0", sum(p["status"] == "MACHINE-CHECKED" for p in canon["obligations"]["obligations"]) == 0)
++rec(F, "canonical baseline matches pinned SHA-256", hashlib.sha256(open(os.path.join(R, M.CANONICAL_BASELINE), "rb").read()).hexdigest() == M.CANONICAL_BASELINE_SHA256)
++def tree_hash(d): return sorted((f, hashlib.sha256(open(os.path.join(d, f), "rb").read()).hexdigest()) for f in os.listdir(d) if os.path.isfile(os.path.join(d, f)))
++before = tree_hash(FVD); r = subprocess.run([sys.executable, "-I", NEW, "validate", "--root", R, "--mode", "legacy"], capture_output=True, text=True)
++rec(F, "validate is read-only and exits 0 on the canonical registry (legacy)", r.returncode == 0 and tree_hash(FVD) == before, f"rc={r.returncode}")
++src = open(NEW, encoding="utf-8").read()
++rec(F, "validator contains no command-execution primitives", not any(t in src for t in ("subprocess", "os.system", "popen", "exec(", "eval(", "__import__", "shell=True")))
++ovl = ["research/v0.2/cp2f/CP2F-PROOF-OBLIGATION-DISPOSITION.md", "research/v0.2/cp3a/CP3A-PROOF-OBLIGATION-DISPOSITION.md", "research/v0.2/cp3a/CP3A-A1-SECURITY-THEOREM.md"]
++outs = []
++for k in (1, 2):
++    o = tempfile.mkdtemp(prefix=f"fv001-prev{k}-"); args = [sys.executable, "-I", NEW, "generate-preview", "--root", R, "--mode", "legacy", "--out", o]
++    for x in ovl: args += ["--overlay", x]
++    r = subprocess.run(args, capture_output=True, text=True); outs.append((r.returncode, o))
++same = all(rc == 0 for rc, _ in outs) and all(open(os.path.join(outs[0][1], n), "rb").read() == open(os.path.join(outs[1][1], n), "rb").read() for n in ("VERIFICATION-MAP-V0.2-PREVIEW.json", "VERIFICATION-MAP-V0.2-PREVIEW.md"))
++rec(F, "preview generation is deterministic (two runs byte-identical)", same)
++pj = json.load(open(os.path.join(outs[0][1], "VERIFICATION-MAP-V0.2-PREVIEW.json")))
++rec(F, "preview: required headline statements present", pj["headline"] == ["Restricted A1-R: conditional analytical qualification.", "Full BQS: QSEC128-NOT-ESTABLISHED."])
++rec(F, "preview: machine-checked count 0 and canonical statuses unchanged", pj["machine_checked_bqs_proof_count"] == 0 and
++    {n["id"]: n["canonical_status"] for n in pj["nodes"]} == {p["id"]: p["status"] for p in canon["obligations"]["obligations"]})
++rec(F, "preview: overlays shown as PROPOSED-NOT-MERGED only", len(pj["proposed_overlays"]) == 3 and all(o["state"] == "PROPOSED-NOT-MERGED" for o in pj["proposed_overlays"]))
++committed = os.path.join(HERE, "preview")
++if os.path.isdir(committed) and os.listdir(committed):
++    rec(F, "committed preview equals regenerated preview", all(open(os.path.join(committed, n), "rb").read() == open(os.path.join(outs[0][1], n), "rb").read() for n in ("VERIFICATION-MAP-V0.2-PREVIEW.json", "VERIFICATION-MAP-V0.2-PREVIEW.md")))
++print()
++for k in sorted(counts): print(f"SUMMARY {k}: {counts[k][1]}/{counts[k][0]} passed")
++tot = sum(v[0] for v in counts.values()); ok = sum(v[1] for v in counts.values())
++print(f"TOTAL: {ok}/{tot} passed, {tot - ok} failed"); sys.exit(0 if not fails else 1)
+diff --git a/research/v0.2/fv001/CP3A-REVIEW-ADDENDUM.md b/research/v0.2/fv001/CP3A-REVIEW-ADDENDUM.md
+new file mode 100644
+index 0000000..6ce26d7
+--- /dev/null
++++ b/research/v0.2/fv001/CP3A-REVIEW-ADDENDUM.md
+@@ -0,0 +1,9 @@
++# CP3A review addendum (F-V02-037 … 040)
++CP3A artifacts are unchanged byte-for-byte. CP3A is not reopened, and its mathematical model is not modified.
++
++| Finding | Disposition |
++|---|---|
++| F-V02-037 | **Clarified.** Index i in (i, tx, w) and in ρ_i is a **target-root (UTXO) index**, i ∈ {1..T}. Leaves are indexed per tree by (i, ℓ), with ℓ ∈ {1..L_i} and L = Σ L_i. Keys under K = L are indexed by (i, ℓ) as well. The canonical G_A1 text generates keys "for i = 1..T" but builds trees with L_i ≥ 1 leaves. That **ambiguity remains documented and UNRESOLVED** in the canonical text; CP3A's one-key-per-leaf reading is an interpretation call. |
++| F-V02-038 | **Clarified.** The CP3A line "Adv_{A1-R} = Adv_{G_A1[𝒜]}" is justified only where the two experiments are **identical**: same oracles, key generation, forest, public data, query accounting and acceptance predicate. Where they differ (A1-R being any superset model, or Q counted over more oracles), only the justified **inequality** Adv_{G_A1[𝒜]}(Q) ≤ Pr[Win_EXP-H320] ≤ 6 × 10^-7 is claimed. The inequality is the operative statement. |
++| F-V02-039 | **Clarified.** Two separate issues, not to be conflated. (a) **Witness version 3 is undefined** by current Bitcoin consensus: an output paying to a v3 witness program is not protected by any consensus rule (L4 BLOCKED). (b) Byte 0xbb is **OP_SUCCESS187 only within Tapscript execution** (witness v1 script-path spends), where an OP_SUCCESS opcode makes the script succeed. It matters only if the BQS leaf template were run as Tapscript; it is not the v3 issue. |
++| F-V02-040 | **Clarified.** The deployed-system composition Adv_deployed ≤ Bound(𝒜) + ε_seed + ε_leak + ε_impl + ε_RO-gap + ε_consensus is an **illustrative obligation framework, not an established theorem**. Its unresolved terms are **not assumed negligible**; ε_consensus in particular is currently unbounded. |
+diff --git a/research/v0.2/fv001/FV-001-REPORT.md b/research/v0.2/fv001/FV-001-REPORT.md
+new file mode 100644
+index 0000000..45043be
+--- /dev/null
++++ b/research/v0.2/fv001/FV-001-REPORT.md
+@@ -0,0 +1,56 @@
++# BQS-V0.2-FV-001 — Report
++
++**Overall: PASS (candidate, pending independent review).** QSEC128-NOT-ESTABLISHED is unchanged for full BQS. No canonical status was changed, and the machine-checked BQS proof count is **0**.
++
++## Defects (G2, G3)
++All four were reproduced on the unchanged historical validator, which accepted each one. All four are rejected by v0.2 in both legacy and strict modes.
++
++| Defect | v0.2 diagnostic |
++|---|---|
++| FV-F01 fabricated checker-run | `CHECKER_RUN_INCOMPLETE` (plus machine-check rules) |
++| FV-F02 CONDITIONAL-PAPER without review | `REVIEW_MISSING` |
++| FV-F03 `{"type": "invented"}` | `EVIDENCE_TYPE_UNKNOWN` |
++| FV-F04 absolute out-of-repository path | `PATH_ABSOLUTE`. The fixture is a synthetic temporary file; no system file was read |
++
++## Verdicts
++| Area | Verdict |
++|---|---|
++| Evidence integrity | **Pass** |
++| Path confinement | **Pass** |
++| Status-promotion governance | **Pass** |
++| Independent-review validation | **Pass** |
++| Machine-check evidence policy | **Pass** |
++| Regression coverage | **Pass: 87/87** |
++| Historical preservation | **Pass** |
++| Verification Map V0.2 preview | **Pass** |
++
++- **Evidence integrity.** Strict type allowlist; SHA-256 verification; self-reported results rejected.
++- **Path confinement.** Absolute paths, traversal, symlink escapes, malformed paths and missing files are all rejected.
++- **Promotion governance.** Pinned baseline; operator-authorized promotions only (strict mode); none permitted in legacy mode; scope and assumption changes detected.
++- **Independent review.** Review records are tied to the obligation, the statement digest, the experiment and assumptions, and the artifact hash. Authorization comes only from an operator trust policy outside the registry.
++- **Machine-check policy.** Defined. Invocations are never executed. MACHINE-CHECKED is frozen in FV-001.
++- **Regression coverage:**
++
++  | Part | Result |
++  |---|---|
++  | Original selftests | 10/10, plus an exit-code check |
++  | Defect reproductions | 5/5 |
++  | Remediations | 8/8 |
++  | Ported original cases | 10/10 |
++  | New negative tests | 38/38 |
++  | Positive controls | 5/5 |
++  | Canonical and safety checks | 10/10 |
++
++- **Historical preservation.** The V0.1 registry, the historical validator and all manifests are byte-identical. The canonical registry passes legacy mode. Strict mode shows 46 missing modern qualification records.
++- **Preview.** Generated deterministically and identical across runs. It states the required headline lines. Overlays are shown as PROPOSED-NOT-MERGED.
++
++## Trust boundary
++The validator checks integrity and governance, not mathematical truth, reviewer competence or checker soundness.
++
++## CP3A addendum
++F-V02-037 to 040 are recorded.
++
++## Interpretation calls
++1. Authorization records live in an operator-supplied trust file. FV-001 supplies none, so no review or promotion is authorized.
++2. Legacy references with extra descriptive text keep the historical first-token parsing, and are labelled as such.
++3. The delta manifest uses repository-relative paths, because the delta spans two directories.
+diff --git a/research/v0.2/fv001/FV-001-TEST-RESULTS.txt b/research/v0.2/fv001/FV-001-TEST-RESULTS.txt
+new file mode 100644
+index 0000000..9776ca3
+--- /dev/null
++++ b/research/v0.2/fv001/FV-001-TEST-RESULTS.txt
+@@ -0,0 +1,96 @@
++PASS [A-original] duplicate id -> DUPLICATE_ID
++PASS [A-original] missing dependency target -> INVALID_DEPENDENCY
++PASS [A-original] unknown assumption -> UNKNOWN_ASSUMPTION
++PASS [A-original] machine-checked without checker run -> UNJUSTIFIED_PROMOTION
++PASS [A-original] tests promote to proof -> EMPIRICAL_PROMOTION
++PASS [A-original] closure over open dependency -> UNSUPPORTED_CLOSURE
++PASS [A-original] missing evidence -> MISSING_EVIDENCE
++PASS [A-original] dependency cycle -> DEPENDENCY_CYCLE
++PASS [A-original] unknown TCB ref -> UNKNOWN_TCB
++PASS [A-original] evidence file missing -> MISSING_EVIDENCE_FILE
++PASS [A-original] historical selftest exit code 0 and exactly 10 cases  (rc=0, cases=10)
++PASS [B-repro] historical validator: canonical baseline has no errors  ([])
++PASS [B-repro] FV-F01 fabricated checker-run: historical validator ACCEPTS (defect reproduced)  (accepted)
++PASS [B-fixed] FV-F01 fabricated checker-run: v0.2 rejects (legacy)  (expected CHECKER_RUN_INCOMPLETE; got CHECKER_RUN_INCOMPLETE,LEGACY_STATUS_CHANGED,MACHINE_CHECK_FROZEN,MACHINE_CHECK_UNVERIFIED,SCHEMA_UNKNOWN_FIELD,STATUS_EVIDENCE_MISSING)
++PASS [B-fixed] FV-F01 fabricated checker-run: v0.2 rejects (strict)  (expected CHECKER_RUN_INCOMPLETE; got CHECKER_RUN_INCOMPLETE,EVIDENCE_MISSING,MACHINE_CHECK_FROZEN,MACHINE_CHECK_UNVERIFIED,SCHEMA_MISSING_FIELD,SCHEMA_UNKNOWN_FIELD,STATUS_EVIDENCE_MISSING,UNAUTHORIZED_PROMOTION)
++PASS [B-repro] FV-F02 CONDITIONAL-PAPER without review: historical validator ACCEPTS (defect reproduced)  (accepted)
++PASS [B-fixed] FV-F02 CONDITIONAL-PAPER without review: v0.2 rejects (legacy)  (expected REVIEW_MISSING; got LEGACY_STATUS_CHANGED,REVIEW_MISSING)
++PASS [B-fixed] FV-F02 CONDITIONAL-PAPER without review: v0.2 rejects (strict)  (expected REVIEW_MISSING; got EVIDENCE_MISSING,REVIEW_MISSING,SCHEMA_MISSING_FIELD,STATUS_EVIDENCE_MISSING,UNAUTHORIZED_PROMOTION)
++PASS [B-repro] FV-F03 unknown evidence type: historical validator ACCEPTS (defect reproduced)  (accepted)
++PASS [B-fixed] FV-F03 unknown evidence type: v0.2 rejects (legacy)  (expected EVIDENCE_TYPE_UNKNOWN; got EVIDENCE_TYPE_UNKNOWN,LEGACY_STATUS_CHANGED,REVIEW_MISSING,STATUS_EVIDENCE_MISSING)
++PASS [B-fixed] FV-F03 unknown evidence type: v0.2 rejects (strict)  (expected EVIDENCE_TYPE_UNKNOWN; got EVIDENCE_MISSING,EVIDENCE_TYPE_UNKNOWN,REVIEW_MISSING,SCHEMA_MISSING_FIELD,STATUS_EVIDENCE_MISSING,UNAUTHORIZED_PROMOTION)
++PASS [B-repro] FV-F04 absolute path outside repository: historical validator ACCEPTS (defect reproduced)  (accepted)
++PASS [B-fixed] FV-F04 absolute path outside repository: v0.2 rejects (legacy)  (expected PATH_ABSOLUTE; got PATH_ABSOLUTE,STATUS_EVIDENCE_MISSING)
++PASS [B-fixed] FV-F04 absolute path outside repository: v0.2 rejects (strict)  (expected PATH_ABSOLUTE; got EVIDENCE_MISSING,PATH_ABSOLUTE,SCHEMA_MISSING_FIELD,STATUS_EVIDENCE_MISSING)
++PASS [C-ported] duplicate id  (expected DUPLICATE_ID; got DUPLICATE_ID)
++PASS [C-ported] missing dependency target  (expected UNKNOWN_DEPENDENCY; got UNKNOWN_DEPENDENCY)
++PASS [C-ported] unknown assumption  (expected UNKNOWN_ASSUMPTION; got UNKNOWN_ASSUMPTION)
++PASS [C-ported] machine-checked without checker run  (expected MACHINE_CHECK_UNVERIFIED; got LEGACY_STATUS_CHANGED,MACHINE_CHECK_FROZEN,MACHINE_CHECK_UNVERIFIED)
++PASS [C-ported] tests promote to proof  (expected TEST_ONLY_PROMOTION; got LEGACY_STATUS_CHANGED,REVIEW_MISSING,STATUS_EVIDENCE_MISSING,TEST_ONLY_PROMOTION)
++PASS [C-ported] closure over open dependency  (expected UNSUPPORTED_CLOSURE; got LEGACY_STATUS_CHANGED,REVIEW_MISSING,UNSUPPORTED_CLOSURE)
++PASS [C-ported] missing evidence  (expected STATUS_EVIDENCE_MISSING; got STATUS_EVIDENCE_MISSING)
++PASS [C-ported] dependency cycle  (expected DEPENDENCY_CYCLE; got DEPENDENCY_CYCLE,UNSUPPORTED_CLOSURE)
++PASS [C-ported] unknown TCB ref  (expected UNKNOWN_TCB; got UNKNOWN_TCB)
++PASS [C-ported] evidence file missing  (expected EVIDENCE_MISSING; got EVIDENCE_MISSING)
++PASS [E-positive] synthetic OPEN/SPECIFIED/CANDIDATE registry with hashed evidence (strict)  (no errors)
++PASS [E-positive] CONDITIONAL-PAPER with consistent, operator-authorized review and authorized promotion  (no errors)
++PASS [E-positive] synthetic MACHINE-CHECKED with full record, trust policy and explicit allow flag  (no errors)
++PASS [E-positive] repository-internal symlink to a file inside the repository is accepted  (no errors)
++PASS [E-positive] canonical V0.1 registry validates in legacy mode  (no errors)
++PASS [D-negative] fabricated checker-run (old style)  (expected CHECKER_RUN_INCOMPLETE; got CHECKER_RUN_INCOMPLETE,SCHEMA_UNKNOWN_FIELD,STATUS_EVIDENCE_MISSING)
++PASS [D-negative] missing checker artifact  (expected EVIDENCE_MISSING; got EVIDENCE_MISSING,MACHINE_CHECK_UNVERIFIED,STATUS_EVIDENCE_MISSING)
++PASS [D-negative] unsupported checker  (expected CHECKER_UNSUPPORTED; got CHECKER_RUN_UNVERIFIED,CHECKER_UNSUPPORTED,MACHINE_CHECK_UNVERIFIED,STATUS_EVIDENCE_MISSING)
++PASS [D-negative] claimed success without trusted execution: self-reported result  (expected SELF_REPORTED_RESULT; got MACHINE_CHECK_UNVERIFIED,SELF_REPORTED_RESULT,STATUS_EVIDENCE_MISSING)
++PASS [D-negative] claimed success without trusted execution: no verification record  (expected CHECKER_RUN_UNVERIFIED; got CHECKER_RUN_UNVERIFIED,MACHINE_CHECK_UNVERIFIED,STATUS_EVIDENCE_MISSING)
++PASS [D-negative] valid MACHINE-CHECKED record still frozen without allow flag  (expected MACHINE_CHECK_FROZEN; got MACHINE_CHECK_FROZEN)
++PASS [D-negative] missing independent review  (expected REVIEW_MISSING; got REVIEW_MISSING)
++PASS [D-negative] review tied to the wrong obligation  (expected REVIEW_WRONG_OBLIGATION; got REVIEW_NOT_AUTHORIZED,REVIEW_WRONG_OBLIGATION)
++PASS [D-negative] review not authorized (no operator trust policy)  (expected REVIEW_NOT_AUTHORIZED; got REVIEW_NOT_AUTHORIZED,UNAUTHORIZED_PROMOTION)
++PASS [D-negative] review record claiming its own authorization  (expected SELF_REPORTED_RESULT; got REVIEW_MISSING,SCHEMA_UNKNOWN_FIELD,SELF_REPORTED_RESULT)
++PASS [D-negative] trust policy placed inside the registry  (expected TRUST_IN_REGISTRY; got REVIEW_NOT_AUTHORIZED,TRUST_IN_REGISTRY,UNAUTHORIZED_PROMOTION)
++PASS [D-negative] proof modified after review  (expected REVIEW_STALE_ARTIFACT; got REVIEW_NOT_AUTHORIZED,REVIEW_STALE_ARTIFACT)
++PASS [D-negative] unknown evidence type  (expected EVIDENCE_TYPE_UNKNOWN; got EVIDENCE_TYPE_UNKNOWN,STATUS_EVIDENCE_MISSING)
++PASS [D-negative] test-only promotion  (expected TEST_ONLY_PROMOTION; got TEST_ONLY_PROMOTION)
++PASS [D-negative] absolute evidence path  (expected PATH_ABSOLUTE; got PATH_ABSOLUTE,STATUS_EVIDENCE_MISSING)
++PASS [D-negative] parent-directory traversal  (expected PATH_TRAVERSAL; got PATH_TRAVERSAL,STATUS_EVIDENCE_MISSING)
++PASS [D-negative] symlink escape  (expected PATH_ESCAPE; got PATH_ESCAPE,STATUS_EVIDENCE_MISSING)
++PASS [D-negative] malformed path (empty component)  (expected PATH_MALFORMED; got PATH_MALFORMED,STATUS_EVIDENCE_MISSING)
++PASS [D-negative] nonexistent required artifact  (expected EVIDENCE_MISSING; got EVIDENCE_MISSING,STATUS_EVIDENCE_MISSING)
++PASS [D-negative] evidence hash mismatch  (expected HASH_MISMATCH; got HASH_MISMATCH,STATUS_EVIDENCE_MISSING)
++PASS [D-negative] strict mode requires sha256  (expected SCHEMA_MISSING_FIELD; got SCHEMA_MISSING_FIELD,STATUS_EVIDENCE_MISSING)
++PASS [D-negative] missing required field  (expected SCHEMA_MISSING_FIELD; got OBLIGATION_REMOVED,SCHEMA_MISSING_FIELD)
++PASS [D-negative] invalid field type  (expected SCHEMA_TYPE; got OBLIGATION_REMOVED,SCHEMA_TYPE)
++PASS [D-negative] unknown record field  (expected SCHEMA_UNKNOWN_FIELD; got OBLIGATION_REMOVED,SCHEMA_UNKNOWN_FIELD)
++PASS [D-negative] duplicate IDs  (expected DUPLICATE_ID; got DUPLICATE_ID)
++PASS [D-negative] invalid identifier  (expected INVALID_ID; got INVALID_ID,OBLIGATION_REMOVED)
++PASS [D-negative] unknown dependency  (expected UNKNOWN_DEPENDENCY; got UNKNOWN_DEPENDENCY)
++PASS [D-negative] dependency cycle  (expected DEPENDENCY_CYCLE; got DEPENDENCY_CYCLE)
++PASS [D-negative] unknown assumption  (expected UNKNOWN_ASSUMPTION; got UNKNOWN_ASSUMPTION)
++PASS [D-negative] unknown TCB reference  (expected UNKNOWN_TCB; got UNKNOWN_TCB)
++PASS [D-negative] unauthorized status promotion  (expected UNAUTHORIZED_PROMOTION; got UNAUTHORIZED_PROMOTION)
++PASS [D-negative] legacy mode refuses promotion even with authorization  (expected LEGACY_STATUS_CHANGED; got LEGACY_STATUS_CHANGED)
++PASS [D-negative] silent scope change  (expected SCOPE_CHANGED; got SCOPE_CHANGED)
++PASS [D-negative] assumption removed from a conditional obligation  (expected ASSUMPTION_REMOVED; got ASSUMPTION_REMOVED)
++PASS [D-negative] malformed JSON registry  (expected MALFORMED_JSON; got MALFORMED_JSON,OBLIGATION_REMOVED)
++PASS [D-negative] baseline pin mismatch (canonical)  (expected BASELINE_PIN_MISMATCH; got BASELINE_PIN_MISMATCH)
++PASS [D-negative] malformed JSON via CLI: exit 1, controlled diagnostic, no traceback  (rc=1)
++PASS [D-negative] no generated output when mandatory validation fails  (rc=1)
++PASS [F-canonical] canonical strict mode: missing modern qualification records are visible (findings > 0, not silently accepted)  (46 strict findings)
++PASS [F-canonical] canonical registry: machine-checked BQS proof count = 0
++PASS [F-canonical] canonical baseline matches pinned SHA-256
++PASS [F-canonical] validate is read-only and exits 0 on the canonical registry (legacy)  (rc=0)
++PASS [F-canonical] validator contains no command-execution primitives
++PASS [F-canonical] preview generation is deterministic (two runs byte-identical)
++PASS [F-canonical] preview: required headline statements present
++PASS [F-canonical] preview: machine-checked count 0 and canonical statuses unchanged
++PASS [F-canonical] preview: overlays shown as PROPOSED-NOT-MERGED only
++PASS [F-canonical] committed preview equals regenerated preview
++
++SUMMARY A-original: 11/11 passed
++SUMMARY B-fixed: 8/8 passed
++SUMMARY B-repro: 5/5 passed
++SUMMARY C-ported: 10/10 passed
++SUMMARY D-negative: 38/38 passed
++SUMMARY E-positive: 5/5 passed
++SUMMARY F-canonical: 10/10 passed
++TOTAL: 87/87 passed, 0 failed

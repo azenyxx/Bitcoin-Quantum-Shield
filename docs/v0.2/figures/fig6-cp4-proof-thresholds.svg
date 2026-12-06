@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="355" viewBox="0 0 880 355" font-family="Arial, Helvetica, sans-serif">
+<rect width="880" height="355" fill="white"/>
+<text x="26" y="32" font-size="21" font-weight="bold" fill="#17324d">SLH-DSA proof-route thresholds</text>
+<text x="26" y="55" font-size="13" fill="#526476">CP4B | evaluated expressions at n = 256 | threshold = 1/2</text>
+<path d="M330 78 V253" stroke="#dce3e9"/><text x="330" y="274" text-anchor="middle" font-size="12" fill="#526476">110</text>
+<path d="M455 78 V253" stroke="#dce3e9"/><text x="455" y="274" text-anchor="middle" font-size="12" fill="#526476">115</text>
+<path d="M580 78 V253" stroke="#dce3e9"/><text x="580" y="274" text-anchor="middle" font-size="12" fill="#526476">120</text>
+<path d="M705 78 V253" stroke="#dce3e9"/><text x="705" y="274" text-anchor="middle" font-size="12" fill="#526476">125</text>
+<path d="M830 78 V253" stroke="#dce3e9"/><text x="830" y="274" text-anchor="middle" font-size="12" fill="#526476">130</text>
+<text x="26" y="109" font-size="14" fill="#17324d">SM-UD with w = 16</text><path d="M330 104 H565.3750000000002" stroke="#457b9d" stroke-width="3"/><circle cx="565.3750000000002" cy="104" r="5" fill="#17324d"/><text x="575.3750000000002" y="95" font-size="13" fill="#17324d">119.415</text>
+<text x="26" y="165" font-size="14" fill="#17324d">Explicit partial sum</text><path d="M330 160 H565.175" stroke="#457b9d" stroke-width="3"/><circle cx="565.175" cy="160" r="5" fill="#17324d"/><text x="575.175" y="151" font-size="13" fill="#17324d">119.407</text>
+<text x="26" y="221" font-size="14" fill="#17324d">Hypothetical without SM-UD</text><path d="M330 216 H659.4499999999999" stroke="#457b9d" stroke-width="3"/><circle cx="659.4499999999999" cy="216" r="5" fill="#17324d"/><text x="669.4499999999999" y="207" font-size="13" fill="#17324d">123.178</text>
+<path d="M780 72 V253" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4"/><text x="774" y="73" text-anchor="end" font-size="12" fill="#b45309">128-bit target</text>
+<text x="580" y="296" text-anchor="middle" font-size="13" fill="#526476">log2(query count in the evaluated expression)</text>
+<text x="26" y="322" font-size="12" fill="#526476">Unknown terms are not zero; primitive-query transfer remains open.</text>
+<text x="26" y="340" font-size="12" fill="#526476">These are numerical formula thresholds, not measured attack work or proven security levels.</text>
+</svg>

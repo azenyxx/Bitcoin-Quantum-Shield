@@ -1,0 +1,45 @@
+== E1 published terms at Q = 2^128, n = 256 (simulation overhead only increases q; terms non-decreasing)
+     w*SM-UD (HK22 L3 x Thm3 w=16)          >= 2^  7.585
+PASS w*SM-UD (HK22 L3 x Thm3 w=16): exceeds 1/2 and 1/8 (published bound vacuous at 2^128)
+     SM-TCR per instance (2026/632 2.2)     >= 2^  5.585
+PASS SM-TCR per instance (2026/632 2.2): exceeds 1/2 and 1/8 (published bound vacuous at 2^128)
+     7 x SM-TCR (Cor.10 multiplicities)     >= 2^  8.392
+PASS 7 x SM-TCR (Cor.10 multiplicities): exceeds 1/2 and 1/8 (published bound vacuous at 2^128)
+     SM-PRE (2026/632 3.1)                  >= 2^  5.000
+PASS SM-PRE (2026/632 3.1): exceeds 1/2 and 1/8 (published bound vacuous at 2^128)
+     SM-openPRE lower part (>= SM-PRE)      >= 2^  5.000
+PASS SM-openPRE lower part (>= SM-PRE): exceeds 1/2 and 1/8 (published bound vacuous at 2^128)
+     itsr(H_msg)                            UNKNOWN (no published bound; never set to zero)
+     prf(PRF)                               UNKNOWN (no published bound; never set to zero)
+     prf(PRF_msg)                           UNKNOWN (no published bound; never set to zero)
+     SM-openPRE upper (p' unresolved)       UNKNOWN (no published bound; never set to zero)
+== E2 acceptance at Q = 2^128 for q_s in {1, 2^8, 2^16, 2^64}
+     q_s =    1: vs 1/2 NOT ESTABLISHED; vs 1/8 NOT ESTABLISHED (limiting: w*SM-UD; unknown: ITSR, PRF)
+PASS q_s = 1: acceptance correctly not claimed
+     q_s =  2^8: vs 1/2 NOT ESTABLISHED; vs 1/8 NOT ESTABLISHED (limiting: w*SM-UD; unknown: ITSR, PRF)
+PASS q_s = 2^8: acceptance correctly not claimed
+     q_s = 2^16: vs 1/2 NOT ESTABLISHED; vs 1/8 NOT ESTABLISHED (limiting: w*SM-UD; unknown: ITSR, PRF)
+PASS q_s = 2^16: acceptance correctly not claimed
+     q_s = 2^64: vs 1/2 NOT ESTABLISHED; vs 1/8 NOT ESTABLISHED (limiting: w*SM-UD; unknown: ITSR, PRF)
+PASS q_s = 2^64: acceptance correctly not claimed
+== E3 proof-route ceilings: largest q with term <= threshold (exact bisection; display log2)
+PASS w*SM-UD: boundary exact (f(q*) <= thr < f(q*+1))  [1/2 at 2^119.415; 1/8 at 2^117.415]
+PASS SM-TCR (1 instance): boundary exact (f(q*) <= thr < f(q*+1))  [1/2 at 2^124.708; 1/8 at 2^123.708]
+PASS SM-PRE: boundary exact (f(q*) <= thr < f(q*+1))  [1/2 at 2^125.000; 1/8 at 2^124.000]
+PASS explicit partial sum: boundary exact (f(q*) <= thr < f(q*+1))  [1/2 at 2^119.407; 1/8 at 2^117.413]
+PASS w*SM-UD 1/2-ceiling reproduces CP4A 119.415 (display)
+== E4 single-user vs multi-user (U-key guessing hybrid: U * Adv_SU; no published MU theorem)
+PASS U = 2^0: hybrid bound vacuous (RESTRICTED; not A4 qualification)  [>= 2^9.21]
+PASS U = 2^10: hybrid bound vacuous (RESTRICTED; not A4 qualification)  [>= 2^19.21]
+PASS U = 2^20: hybrid bound vacuous (RESTRICTED; not A4 qualification)  [>= 2^29.21]
+PASS U = 2^30: hybrid bound vacuous (RESTRICTED; not A4 qualification)  [>= 2^39.21]
+PASS U = 2^40: hybrid bound vacuous (RESTRICTED; not A4 qualification)  [>= 2^49.21]
+== E5 HYPOTHETICAL non-standard width n = 320 (explicit terms only; NOT a qualification)
+PASS n = 320: explicit partial sum < 1/8 at 2^128  [2^-24.42]
+     ITSR, PRF, PRF_msg, openPRE upper and instantiation remain UNKNOWN at n = 320 -> objective NOT established.
+== E6 HYPOTHETICAL: published explicit terms WITHOUT w*SM-UD (if a future proof removed it); n = 256
+PASS no-UD partial sum still vacuous at 2^128  [>= 2^8.644]
+PASS no-UD ceilings exact  [1/2 at 2^123.178; 1/8 at 2^122.178]
+     constant reduction needed for the explicit no-UD terms to reach 1/2 at 2^128: factor >= 2^9.644
+
+SUMMARY: ALL CHECKS PASSED

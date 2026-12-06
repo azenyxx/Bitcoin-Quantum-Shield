@@ -1,0 +1,41 @@
+PASS C = 274943 (PRF 17152 + F 257280 + T 256 + H 255)  [C=274943, log2=18.0688]
+PASS C <= 2^20
+PASS all gate inputs within one execution are distinct (oracle, length, ADRSc)
+PASS PRF/F separated at SHA-256 message byte 73 (type 5 vs 0)
+compressions plain SHA-256=548864 SHA-512=5374; with PK.seed midstate SHA-256=274432 SHA-512=4863
+PASS compression counts
+PASS leaf message length 70 bytes (0xb3,0x44,0x01,0x02,0x40,pk64,0xbb)
+PASS X4 = (C+2)(2C+3)(3C+4)
+PASS supervisor candidate dominated: (C+2)(2C+3)(3C+4) <= 6(1+C^2)^3 at actual C
+PASS dominance for all 2<=C<=10^4 (exact)
+-log2 Pred_avg bound: actual C 369.8022; C=2^20 (Lemma K) 368.3538; supervisor form C=2^20 353.3538
+PASS certified s_avg >= 369 bits (model A, actual C)  [s_lb=369]
+PASS supervisor estimate 353.35 reproduced for its form
+  info: k=2 moment: -log2 bound = 246.97 (informational, not used for acceptance)
+  info: k=3 moment: -log2 bound = 328.95 (informational, not used for acceptance)
+  info: k=4 moment: -log2 bound = 369.80 (k=4 is the accepted bound above)
+  info: k=6 moment: -log2 bound = 410.46 (informational, not used for acceptance)
+  info: k=8 moment: -log2 bound = 430.65 (informational, not used for acceptance)
+
+T, d, L | need s_avg (<=1/8) | total with model-A bound (log2) | <=1/8
+2^0, 32, 2^32 | 294 | -60.674 | True
+PASS T=2^0 d=32: model-A bound meets 1/8
+PASS T=2^0: s_avg 369 >= required 294
+2^10, 32, 2^42 | 304 | -50.674 | True
+PASS T=2^10 d=32: model-A bound meets 1/8
+PASS T=2^10: s_avg 369 >= required 304
+2^20, 32, 2^52 | 314 | -40.674 | True
+PASS T=2^20 d=32: model-A bound meets 1/8
+PASS T=2^20: s_avg 369 >= required 314
+2^30, 32, 2^62 | 324 | -30.674 | True
+PASS T=2^30 d=32: model-A bound meets 1/8
+PASS T=2^30: s_avg 369 >= required 324
+2^40, 32, 2^72 | 334 | -20.674 | True
+PASS T=2^40 d=32: model-A bound meets 1/8
+PASS T=2^40: s_avg 369 >= required 334
+PASS CP2C thresholds reproduced: L=1 ->262, L=2^40 (d=0)->302, L=2^72 ->334
+PASS model B: 4 Q'^2 * 2^-256 >= 4 (bound vacuous for every L>=1)
+PASS worst-case pointwise s = 256 < 262 (pointwise route unattainable)
+PASS accidental-duplicate coupling term at L=2^72 <= 2^-113
+
+RESULT: ALL CHECKS PASSED
