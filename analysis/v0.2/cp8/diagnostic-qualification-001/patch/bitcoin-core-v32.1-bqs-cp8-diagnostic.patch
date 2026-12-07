@@ -1,0 +1,18 @@
+--- a/src/script/interpreter.cpp
++++ b/src/script/interpreter.cpp
+@@ -4,6 +4,7 @@
+ // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+ 
+ #include <script/interpreter.h>
++#include <logging.h> // BQS-CP8.5 DIAGNOSTIC ONLY
+ #include <script/bqs_native.h> // BQS-CP8B EXPERIMENTAL
+ 
+ #include <crypto/ripemd160.h>
+@@ -1944,6 +1945,7 @@
+         if (!bqs_spk.IsWitnessProgram(bqs_v, bqs_prog) || bqs_v != 3 || bqs_prog != program) return set_error(serror, SCRIPT_ERR_UNKNOWN_ERROR);
+         uint32_t bqs_detail = 0;
+         const int32_t bqs_rc = bqs_ctx_verify_input_v2(bqs_d->m_bqs_ctx.get(), bqs_w, BQS_NODE_MODE, bqs_n, bqs_d->m_spent_outputs[bqs_n].nValue, bqs_spk.data(), bqs_spk.size(), &bqs_detail);
++        LogInfo("BQS-DIAG verify_input_v2 n_in=%u rc=%d detail=%u", static_cast<unsigned>(bqs_n), static_cast<int>(bqs_rc), static_cast<unsigned>(bqs_detail)); // BQS-CP8.5 DIAGNOSTIC ONLY
+         if (bqs_rc == 0) return set_success(serror);
+         return set_error(serror, SCRIPT_ERR_UNKNOWN_ERROR);
+     }

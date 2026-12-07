@@ -1,0 +1,9 @@
+input D archive (original CP8 evidence) sha256: 96234b494d12fdb7bb3a92238a1e8190a85d35f73cf9409020cec7241233a6dc (unchanged)
+baseline A: 1015/1015
+upstream clone: HEAD f0de87f040621468b956f01f526a43a010310501 dirty=0
+CP8B patch: 0db9fef479729ce047c7b4d0836a0cea04bceba66f3ae08f57fb7015767111cb
+build tree vs CP8B-only tree: only src/CMakeLists.txt differs (1 file)
+Cargo.lock: d87db5d2393dba959a3db84f6b31aa4174ae91f315a3e17c16a10c78b1d5693a
+workspace crates vs CP7 overlay: 0 diffs
+libbqs_native.a: 6ea5540c2fce6e5a1f602f8581f16c8760bd32944cc518789368f28295dee98d 22771238
+no Rust, C++ cryptographic or consensus source modified; amendment is CMake-only

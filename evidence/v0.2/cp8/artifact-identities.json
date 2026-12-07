@@ -1,0 +1,37 @@
+{
+ "bitcoin_core_commit": "f0de87f040621468b956f01f526a43a010310501",
+ "tag_signature": "NOT VERIFIED (F-V02-086)",
+ "cp8b_patch": "0db9fef479729ce047c7b4d0836a0cea04bceba66f3ae08f57fb7015767111cb",
+ "cmake_amendment": [
+  "7dab9af5eb9f37118a0a0ffe7d7c0a93408df2d918eef103261358146e7de2ff"
+ ],
+ "diagnostic_patch": [
+  "beeebb2709f4793e704b0f670d3ba4fe95ba0c09017e005047b7c2d3738f8376"
+ ],
+ "cargo_lock": "d87db5d2393dba959a3db84f6b31aa4174ae91f315a3e17c16a10c78b1d5693a",
+ "libbqs_native.a": {
+  "sha256": "6ea5540c2fce6e5a1f602f8581f16c8760bd32944cc518789368f28295dee98d",
+  "size": 22771238,
+  "in_archive": false,
+  "available_locally": true
+ },
+ "bitcoind_original": {
+  "sha256": "ca578875754707e2fa425ee52b97e497d9e0319ad5415c3ed74d383d1c708aca",
+  "size": 20473656,
+  "in_archive": false,
+  "available_locally": true
+ },
+ "bitcoind_diag": {
+  "sha256": "463d615850a0a6fdaefed90eb9f35dd63bc46873ca210c47f5af23997578fd8f",
+  "size": 20478080,
+  "research_only": true,
+  "not_the_original": true,
+  "in_archive": false,
+  "source": "H logs/diag-artifact-identity.txt + local file"
+ },
+ "bqs_native_executable": {
+  "sha256": "dd96530ca970fc9ca08eaf3bb0b7fb5c926082cdd825304c671d724f94dad586",
+  "in_archive": false
+ },
+ "binaries_note": "binaries excluded from archive; provenance only; no rebuild performed"
+}

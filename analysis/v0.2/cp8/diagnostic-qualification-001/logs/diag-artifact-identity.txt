@@ -1,0 +1,6 @@
+original bitcoind: ca578875754707e2fa425ee52b97e497d9e0319ad5415c3ed74d383d1c708aca (frozen ca578875...)
+bitcoind-diag: 463d615850a0a6fdaefed90eb9f35dd63bc46873ca210c47f5af23997578fd8f 20478080
+BQS-DIAG format string present: diag=1 original=0
+original libbitcoin_consensus.a: 5e559b2c46d78a1d (unchanged; build tree untouched)
+ELF: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux)
+bqs undefined: 0

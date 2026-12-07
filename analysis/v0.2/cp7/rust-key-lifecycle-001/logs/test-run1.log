@@ -1,0 +1,20 @@
+
+running 15 tests
+test tests::commitment_reuse_is_advisory_only_under_v01 ... ok
+test tests::commitment_reuse_is_violation_under_v02 ... ok
+test tests::counter_gap_and_repeat_rejected ... ok
+test tests::counter_overflow_boundary_rejected ... ok
+test tests::duplicate_key_rejected ... ok
+test tests::empty_log_is_empty_report ... ok
+test tests::events_after_retirement_rejected ... ok
+test tests::keys_are_independent ... ok
+test tests::q_policy_boundary_is_advisory_only ... ok
+test tests::restore_forward_is_advisory_and_adopted ... ok
+test tests::restore_rollback_rejected_and_not_applied ... ok
+test tests::stage_relabel_rejected_under_v02_and_stays_a2 ... ok
+test tests::unknown_key_rejected ... ok
+test tests::valid_lifecycle_passes_both_revisions ... ok
+test tests::validation_is_deterministic ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

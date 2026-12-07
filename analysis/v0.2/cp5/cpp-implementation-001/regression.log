@@ -1,0 +1,20 @@
+deterministic_diamond PASS
+duplicate PASS
+invalid_ref PASS
+missing_evidence PASS
+missing_dependency PASS
+cycle PASS
+boundaries PASS
+promotion PASS
+empty PASS
+cycle_groups_and_blocked_descendants PASS
+unverified_digest PASS
+unverified_origin PASS
+permitted_local PASS
+unsupported_proof PASS
+review_required PASS
+owner_required PASS
+synthetic_approved PASS
+invalid_identity_transition PASS
+executed=18 passed=18 failed=0 skipped=0
+exit=0

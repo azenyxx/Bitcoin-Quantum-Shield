@@ -1,0 +1,7 @@
+[-listen=0 -connect=0] rc=1 Error: BQS-CP8B experimental binary refuses to start without -listen=0 and -connect=0 (isolated regtest only) 
+[-nolisten -noconnect] rc=124 
+[-listen=0 -noconnect] rc=124 
+[-nolisten -connect=0] rc=1 Error: BQS-CP8B experimental binary refuses to start without -listen=0 and -connect=0 (isolated regtest only) 
+[-connect=0] rc=1 Error: BQS-CP8B experimental binary refuses to start without -listen=0 and -connect=0 (isolated regtest only) 
+[-listen=0] rc=1 Error: BQS-CP8B experimental binary refuses to start without -listen=0 and -connect=0 (isolated regtest only) 
+[] rc=1 Error: BQS-CP8B experimental binary refuses to start without -listen=0 and -connect=0 (isolated regtest only) 

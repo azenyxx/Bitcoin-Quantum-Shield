@@ -1,0 +1,104 @@
+[
+ [
+  "N-01 invalid PQ sig",
+  true,
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)",
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)"
+ ],
+ [
+  "N-02 changed recipient",
+  true,
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)",
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)"
+ ],
+ [
+  "N-03 changed amount",
+  true,
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)",
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)"
+ ],
+ [
+  "N-04 incorrect spent context",
+  true,
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)",
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)"
+ ],
+ [
+  "N-05 wrong input association",
+  true,
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)",
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)"
+ ],
+ [
+  "N-06 cross-profile 256R",
+  true,
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)",
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)"
+ ],
+ [
+  "N-07 unknown algorithm",
+  true,
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)",
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)"
+ ],
+ [
+  "N-08 weaker 128s",
+  true,
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)",
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)"
+ ],
+ [
+  "N-09 missing witness",
+  true,
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)",
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)"
+ ],
+ [
+  "N-10 invalid proof",
+  true,
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)",
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)"
+ ],
+ [
+  "N-11 missing input",
+  true,
+  "TestBlockValidity failed: bad-txns-inputs-missingorspent, CheckTxInputs: inputs missing/spent in transaction 95424ada7c4237bc5e3185313018ad2",
+  "TestBlockValidity failed: bad-txns-inputs-missingorspent, CheckTxInputs: inputs missing/spent in transaction 95424ada7c4237bc5e3185313018ad2"
+ ],
+ [
+  "N-12 double spend",
+  true,
+  "TestBlockValidity failed: bad-txns-inputs-missingorspent, CheckTxInputs: inputs missing/spent in transaction 946919b0698eef7f5303ad4793dd1d1",
+  "TestBlockValidity failed: bad-txns-inputs-missingorspent, CheckTxInputs: inputs missing/spent in transaction 946919b0698eef7f5303ad4793dd1d1"
+ ],
+ [
+  "N-13 duplicate input",
+  true,
+  "TestBlockValidity failed: bad-txns-inputs-duplicate, Transaction check failed",
+  "TestBlockValidity failed: bad-txns-inputs-duplicate, Transaction check failed"
+ ],
+ [
+  "N-14 negative output",
+  true,
+  "TestBlockValidity failed: bad-txns-vout-negative, Transaction check failed",
+  "TestBlockValidity failed: bad-txns-vout-negative, Transaction check failed"
+ ],
+ [
+  "N-15 output > MAX_MONEY",
+  true,
+  "TestBlockValidity failed: bad-txns-vout-toolarge, Transaction check failed",
+  "TestBlockValidity failed: bad-txns-vout-toolarge, Transaction check failed"
+ ],
+ [
+  "N-16 F-75 outputs > inputs (valid sig)",
+  true,
+  "TestBlockValidity failed: bad-txns-in-belowout, value in (8.00) < value out (9.00) in transaction 70f040eb1170d33c36d7ff0489287a539e9ef319a8",
+  "TestBlockValidity failed: bad-txns-in-belowout, value in (8.00) < value out (9.00) in transaction 70f040eb1170d33c36d7ff0489287a539e9ef319a8"
+ ],
+ [
+  "N-17 invalid sig in block, chainstate unchanged",
+  true,
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)",
+  "TestBlockValidity failed: block-script-verify-flag-failed (unknown error)"
+ ]
+]

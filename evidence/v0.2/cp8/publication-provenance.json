@@ -1,0 +1,537 @@
+{
+  "public_base": "dc4e9f6ce09704487c4b0ff9db1ed07785a952e5",
+  "source_archive_sha256": "7d9cba217e9bdd701fb9d290db65a64839ca2d3526f1ef787c72100cda85ce4f",
+  "review_packet_sha256": "55df0844978ce4e94ac4a07944e2b63c1b8a32f2afd08d358f116d28133cdda6",
+  "scope": "CP5–CP8.5 selected source, tests, structured evidence; no CP9; no binaries; original cumulative archive unchanged",
+  "historical_exclusions": [
+    "bulk historical Markdown, nested source archives, environment and raw RPC/build logs, obsolete unsafe CP8.3 launchers, caches and binaries; preserved in cumulative handoff",
+    "A1-R review-only packet metadata kept separate; all 48 shared files match"
+  ],
+  "files": [
+    {
+      "path": "analysis/v0.2/cp5/astra-completion/arithmetic.rs",
+      "sha256": "f0a4a56d4d5685cb81da40b65bb61875aa6dd987a8a9db8ab782a8eb303fbdbb",
+      "source": "research/v0.2/cp5/astra-completion/arithmetic.rs"
+    },
+    {
+      "path": "analysis/v0.2/cp5/astra-completion/evidence.rs",
+      "sha256": "1aa52e4fd1fa31c14cfd429d6a23d8aa7a151a870a65ce3e7b25772a667b0afc",
+      "source": "research/v0.2/cp5/astra-completion/evidence.rs"
+    },
+    {
+      "path": "analysis/v0.2/cp5/astra-completion/smoke.cpp",
+      "sha256": "0ba3f0294bdcb225f63b945f5f855c1b945d0d8b6be0a37266de8353e33dbfda",
+      "source": "research/v0.2/cp5/astra-completion/smoke.cpp"
+    },
+    {
+      "path": "analysis/v0.2/cp5/astra-completion/smoke.rs",
+      "sha256": "3c154ce1cec44aa3cc2e54c88ad869a1629ae1aac55a5e2fd85cbe2b2f481867",
+      "source": "research/v0.2/cp5/astra-completion/smoke.rs"
+    },
+    {
+      "path": "analysis/v0.2/cp5/astra-completion/tests.rs",
+      "sha256": "f1ab44b18c45ef87ba7d081d0df7058e2a545c86ba7bfe6ba556a20115198d8f",
+      "source": "research/v0.2/cp5/astra-completion/tests.rs"
+    },
+    {
+      "path": "analysis/v0.2/cp5/astra-engineering-review-001/evidence.rs",
+      "sha256": "a5441eebbc5adf9a2bb7b099768f962570e85f16c09c52c9162fd47aa9f1eca7",
+      "source": "research/v0.2/cp5/astra-engineering-review-001/evidence.rs"
+    },
+    {
+      "path": "analysis/v0.2/cp5/astra-engineering-review-001/source.diff",
+      "sha256": "d6594cfb44fc08bec28ab2b4525aa2213a15ffc076c04d39c2501c5172b98410",
+      "source": "research/v0.2/cp5/astra-engineering-review-001/source.diff"
+    },
+    {
+      "path": "analysis/v0.2/cp5/astra-engineering-review-001/tests.rs",
+      "sha256": "30d71a270ab82103e96b4feaa5ad4547c7ff68510e65c14c062074a644ae3fbd",
+      "source": "research/v0.2/cp5/astra-engineering-review-001/tests.rs"
+    },
+    {
+      "path": "analysis/v0.2/cp5/build-verification-001/CPP-SMOKE.log",
+      "sha256": "ab1448da9f3d58c62cd26e9f9b3b71a63c85feb96c6901ba54755c54c71b4267",
+      "source": "research/v0.2/cp5/build-verification-001/CPP-SMOKE.log"
+    },
+    {
+      "path": "analysis/v0.2/cp5/build-verification-001/RUST-COMPILATION.log",
+      "sha256": "b255a09b446af17a4ececcf0c91a053a7105b92d10670b781a089a374a27966f",
+      "source": "research/v0.2/cp5/build-verification-001/RUST-COMPILATION.log"
+    },
+    {
+      "path": "analysis/v0.2/cp5/build-verification-001/RUST-REGRESSION.log",
+      "sha256": "48e4e7543b661712a974493857a85610a765cfe56870fae58d863028d73aa8e7",
+      "source": "research/v0.2/cp5/build-verification-001/RUST-REGRESSION.log"
+    },
+    {
+      "path": "analysis/v0.2/cp5/build-verification-001/TOOLCHAIN-VERSIONS.txt",
+      "sha256": "3c86ac9502d2601063bf52d82b9442cb38fb8be516a307de80545b6eba709604",
+      "source": "research/v0.2/cp5/build-verification-001/TOOLCHAIN-VERSIONS.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp5/cpp-implementation-001/CMakeLists.txt",
+      "sha256": "68aeef0c749fe8bcbfa28f95e95d927066c1932322bf95b09730beceb2e12651",
+      "source": "research/v0.2/cp5/cpp-implementation-001/CMakeLists.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp5/cpp-implementation-001/include/evidence.hpp",
+      "sha256": "c37560c6cd2631ad590fda65fe461d77dde6db58c0e3b4bba384c387ffd9eac1",
+      "source": "research/v0.2/cp5/cpp-implementation-001/include/evidence.hpp"
+    },
+    {
+      "path": "analysis/v0.2/cp5/cpp-implementation-001/regression.log",
+      "sha256": "7b0efaf5e8716233256922681d1818831c459253052e2326cf1866eee976362f",
+      "source": "research/v0.2/cp5/cpp-implementation-001/regression.log"
+    },
+    {
+      "path": "analysis/v0.2/cp5/cpp-implementation-001/repeat.log",
+      "sha256": "7b0efaf5e8716233256922681d1818831c459253052e2326cf1866eee976362f",
+      "source": "research/v0.2/cp5/cpp-implementation-001/repeat.log"
+    },
+    {
+      "path": "analysis/v0.2/cp5/cpp-implementation-001/sanitizer-no-leaks.log",
+      "sha256": "7b0efaf5e8716233256922681d1818831c459253052e2326cf1866eee976362f",
+      "source": "research/v0.2/cp5/cpp-implementation-001/sanitizer-no-leaks.log"
+    },
+    {
+      "path": "analysis/v0.2/cp5/cpp-implementation-001/sanitizer.log",
+      "sha256": "2ea6573aa8512291534bbce89c2a9d797c3257835a8f5693903867af02efdc69",
+      "source": "research/v0.2/cp5/cpp-implementation-001/sanitizer.log"
+    },
+    {
+      "path": "analysis/v0.2/cp5/cpp-implementation-001/src/evidence.cpp",
+      "sha256": "fe539722ecd004fd0fec4e9c7e231f3d55efabb5c314fb49a3fa588a2730c60b",
+      "source": "research/v0.2/cp5/cpp-implementation-001/src/evidence.cpp"
+    },
+    {
+      "path": "analysis/v0.2/cp5/cpp-implementation-001/tests/fixtures.hpp",
+      "sha256": "7ab3e845796e1984ff3d2dcf3ac6a41293a51a3cbaa0b46fa9bde46423893f90",
+      "source": "research/v0.2/cp5/cpp-implementation-001/tests/fixtures.hpp"
+    },
+    {
+      "path": "analysis/v0.2/cp5/cpp-implementation-001/tests/regression.cpp",
+      "sha256": "14648198ac19416c3648af72927ab21e3aa6e0b3aeea92f1bef696d00a4cbf2c",
+      "source": "research/v0.2/cp5/cpp-implementation-001/tests/regression.cpp"
+    },
+    {
+      "path": "analysis/v0.2/cp5/cpp-numerical-qualification-001/fixtures/grid.txt",
+      "sha256": "be223e6dc002f114998a4aab2cf78e2f821b9932a041da393bd2a73561ebb1a8",
+      "source": "research/v0.2/cp5/cpp-numerical-qualification-001/fixtures/grid.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp5/cpp-numerical-qualification-001/include/numeric.hpp",
+      "sha256": "cdee3120397a51e70239b9dc896501b74d0f1af0504829a6ebf3c87681346430",
+      "source": "research/v0.2/cp5/cpp-numerical-qualification-001/include/numeric.hpp"
+    },
+    {
+      "path": "analysis/v0.2/cp5/cpp-numerical-qualification-001/negative.log",
+      "sha256": "58fa5198569df2eba7baac390c9882d0fb15c3f3e13ce7ac527946d6fa6552fa",
+      "source": "research/v0.2/cp5/cpp-numerical-qualification-001/negative.log"
+    },
+    {
+      "path": "analysis/v0.2/cp5/cpp-numerical-qualification-001/regression.log",
+      "sha256": "71b610bfe0c210e977883eb7412123cdf9b84f2a55943e9ee850daf6fcadf686",
+      "source": "research/v0.2/cp5/cpp-numerical-qualification-001/regression.log"
+    },
+    {
+      "path": "analysis/v0.2/cp5/cpp-numerical-qualification-001/reproduction.log",
+      "sha256": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061",
+      "source": "research/v0.2/cp5/cpp-numerical-qualification-001/reproduction.log"
+    },
+    {
+      "path": "analysis/v0.2/cp5/cpp-numerical-qualification-001/sanitizer.log",
+      "sha256": "d4439fea84ed5e25a566b80f70a52c8472840714b5299f00b13ba58ccd7b532f",
+      "source": "research/v0.2/cp5/cpp-numerical-qualification-001/sanitizer.log"
+    },
+    {
+      "path": "analysis/v0.2/cp5/cpp-numerical-qualification-001/scenarios.txt",
+      "sha256": "6df0eb4dff5727947cb2d9f26d7344c236e91dda93017e58f979cba04db80a91",
+      "source": "research/v0.2/cp5/cpp-numerical-qualification-001/scenarios.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp5/cpp-numerical-qualification-001/src/reproduce.cpp",
+      "sha256": "b6dd55ec06ee95ce976fdd4be34f2b8c8b4673217503b1a0e0f032ee09a40a4a",
+      "source": "research/v0.2/cp5/cpp-numerical-qualification-001/src/reproduce.cpp"
+    },
+    {
+      "path": "analysis/v0.2/cp5/cpp-numerical-qualification-001/tests/numeric_regression.cpp",
+      "sha256": "6e8f8e7dd4c4757e3f6c872b9533210925804f09e33111fd8e795c34a4087ab8",
+      "source": "research/v0.2/cp5/cpp-numerical-qualification-001/tests/numeric_regression.cpp"
+    },
+    {
+      "path": "analysis/v0.2/cp6/cpp-implementation-001/build.sh",
+      "sha256": "39c5e95b04642422d72b2ea0779da475c641b55fda475a03773d2d320043c51b",
+      "source": "research/v0.2/cp6/cpp-implementation-001/build.sh"
+    },
+    {
+      "path": "analysis/v0.2/cp6/cpp-implementation-001/include/context.hpp",
+      "sha256": "6794015d797d03bf60e31d1561371b0aef298f73c5136aee3d053010dacd9429",
+      "source": "research/v0.2/cp6/cpp-implementation-001/include/context.hpp"
+    },
+    {
+      "path": "analysis/v0.2/cp6/cpp-implementation-001/regression.log",
+      "sha256": "8b2e836a38004e49f001478af88dd9f671eb36a1188e3f11a01054c8874f1021",
+      "source": "research/v0.2/cp6/cpp-implementation-001/regression.log"
+    },
+    {
+      "path": "analysis/v0.2/cp6/cpp-implementation-001/repeat.log",
+      "sha256": "8b2e836a38004e49f001478af88dd9f671eb36a1188e3f11a01054c8874f1021",
+      "source": "research/v0.2/cp6/cpp-implementation-001/repeat.log"
+    },
+    {
+      "path": "analysis/v0.2/cp6/cpp-implementation-001/sanitizer.log",
+      "sha256": "8b2e836a38004e49f001478af88dd9f671eb36a1188e3f11a01054c8874f1021",
+      "source": "research/v0.2/cp6/cpp-implementation-001/sanitizer.log"
+    },
+    {
+      "path": "analysis/v0.2/cp6/cpp-implementation-001/src/context.cpp",
+      "sha256": "ad89056b6a89700585c267d58946bcccfeb154c2bb8806d793d109c5cceb38dd",
+      "source": "research/v0.2/cp6/cpp-implementation-001/src/context.cpp"
+    },
+    {
+      "path": "analysis/v0.2/cp6/cpp-implementation-001/tests/context_regression.cpp",
+      "sha256": "fbbeb6906cd7876a7e00a7061d0da726c683101cbb604220d577f67cc2469491",
+      "source": "research/v0.2/cp6/cpp-implementation-001/tests/context_regression.cpp"
+    },
+    {
+      "path": "analysis/v0.2/cp6/cpp-implementation-001/tests/fixtures.hpp",
+      "sha256": "f334d1992cb936bd1137dcdf3b011f52c13bf7102f90a4f24740afd62b787a9d",
+      "source": "research/v0.2/cp6/cpp-implementation-001/tests/fixtures.hpp"
+    },
+    {
+      "path": "analysis/v0.2/cp7/rust-key-lifecycle-001/logs/test-run1.log",
+      "sha256": "9ae355ea9dc4925557f36d4b47ee76c1d01b91b37cad4c6c12f97ecfb9e5a641",
+      "source": "research/v0.2/cp7/rust-key-lifecycle-001/logs/test-run1.log"
+    },
+    {
+      "path": "analysis/v0.2/cp7/rust-key-lifecycle-001/logs/test-run2.log",
+      "sha256": "9ae355ea9dc4925557f36d4b47ee76c1d01b91b37cad4c6c12f97ecfb9e5a641",
+      "source": "research/v0.2/cp7/rust-key-lifecycle-001/logs/test-run2.log"
+    },
+    {
+      "path": "analysis/v0.2/cp7/rust-key-lifecycle-001/logs/test-run3.log",
+      "sha256": "9ae355ea9dc4925557f36d4b47ee76c1d01b91b37cad4c6c12f97ecfb9e5a641",
+      "source": "research/v0.2/cp7/rust-key-lifecycle-001/logs/test-run3.log"
+    },
+    {
+      "path": "analysis/v0.2/cp7/rust-key-lifecycle-001/rust/lifecycle_metadata.rs",
+      "sha256": "47cab50789268db66e75ef28bbc5835085c0be921d99211182101fdf870c64be",
+      "source": "research/v0.2/cp7/rust-key-lifecycle-001/rust/lifecycle_metadata.rs"
+    },
+    {
+      "path": "analysis/v0.2/cp7/rust-key-lifecycle-001/rust/lifecycle_metadata.rs.diff",
+      "sha256": "d082d6a678239565cbbbd844bae35b79281d1952e4c980f0b9f7d9a4a57f08c2",
+      "source": "research/v0.2/cp7/rust-key-lifecycle-001/rust/lifecycle_metadata.rs.diff"
+    },
+    {
+      "path": "analysis/v0.2/cp7/rust-lifecycle-integration-001/logs/f081-f082-reproducer.rs",
+      "sha256": "d956c8e4d87fcc7b52835f24d43a431847a00db5b8c6a4b47ba056bc48f3bcc2",
+      "source": "research/v0.2/cp7/rust-lifecycle-integration-001/logs/f081-f082-reproducer.rs"
+    },
+    {
+      "path": "analysis/v0.2/cp7/rust-lifecycle-integration-001/logs/lifecycle-test-names.txt",
+      "sha256": "afa0f598ed288f9e82265cc341c9d677372d9911dc22764cfa9099ab14f86739",
+      "source": "research/v0.2/cp7/rust-lifecycle-integration-001/logs/lifecycle-test-names.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp7/rust-lifecycle-integration-001/logs/test-summary.txt",
+      "sha256": "3bc329b8aed39c6d103645238bc4245539cebddce4a96ce6ab44a2a14974bcdf",
+      "source": "research/v0.2/cp7/rust-lifecycle-integration-001/logs/test-summary.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp7/rust-lifecycle-integration-001/patch/cp7-lifecycle-integration.patch",
+      "sha256": "5ea926799d2752cc2b8c5c43a5d3817e148dc7c574c93375a27ce1ec754a32ab",
+      "source": "research/v0.2/cp7/rust-lifecycle-integration-001/patch/cp7-lifecycle-integration.patch"
+    },
+    {
+      "path": "analysis/v0.2/cp7/rust-lifecycle-integration-001/patch/derivative-vs-standalone.diff",
+      "sha256": "026a3b122023e8ec39556ec852f8db085c24d7584d3e36723c432bed244cd27e",
+      "source": "research/v0.2/cp7/rust-lifecycle-integration-001/patch/derivative-vs-standalone.diff"
+    },
+    {
+      "path": "analysis/v0.2/cp7/rust-release-qualification-001/logs/test-summary.txt",
+      "sha256": "6046efaff22a7e99b3ad0c0b290603e6271eb56ea138868d5f10e65cbeae9c5c",
+      "source": "research/v0.2/cp7/rust-release-qualification-001/logs/test-summary.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/diagnostic-qualification-001/logs/artifact-identity.txt",
+      "sha256": "360d8b8b519d25a6a8316a25dd00bddb0d79f7d422255a0d146459362dfe51a7",
+      "source": "research/v0.2/cp8/diagnostic-qualification-001/logs/artifact-identity.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/diagnostic-qualification-001/logs/debug-bqs-lines.log",
+      "sha256": "713b22cc5ac3bfd54fe62530bdc9910f49edeb090a84600ceb674d41110d5d0f",
+      "source": "research/v0.2/cp8/diagnostic-qualification-001/logs/debug-bqs-lines.log"
+    },
+    {
+      "path": "analysis/v0.2/cp8/diagnostic-qualification-001/logs/diag-artifact-identity.txt",
+      "sha256": "1900b08aaa78167fb97e9e928d9b909e548a05dcf66952d24a06e96502e08314",
+      "source": "research/v0.2/cp8/diagnostic-qualification-001/logs/diag-artifact-identity.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/diagnostic-qualification-001/logs/exit-status.txt",
+      "sha256": "6a051e9b2cc6bd1794558e6a7154ff326541d23bc0a3b7a62141ced453930095",
+      "source": "research/v0.2/cp8/diagnostic-qualification-001/logs/exit-status.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/diagnostic-qualification-001/logs/results.json",
+      "sha256": "8f9bf19bd61808b66f7508b6643eddb46a7112257e27c6cc69a3f486dfd88f8a",
+      "source": "research/v0.2/cp8/diagnostic-qualification-001/logs/results.json"
+    },
+    {
+      "path": "analysis/v0.2/cp8/diagnostic-qualification-001/logs/source-preservation.txt",
+      "sha256": "ce0f29a497e6e8531cbe81879c796fc237f3770998eb29e97cbeee5b3dee1e5d",
+      "source": "research/v0.2/cp8/diagnostic-qualification-001/logs/source-preservation.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/diagnostic-qualification-001/logs/verdict-comparison.json",
+      "sha256": "3ce5c2b3866fa8c38e3ed46f57d76ac724e330b84fec25702bb8e1216d915c32",
+      "source": "research/v0.2/cp8/diagnostic-qualification-001/logs/verdict-comparison.json"
+    },
+    {
+      "path": "analysis/v0.2/cp8/diagnostic-qualification-001/patch/bitcoin-core-v32.1-bqs-cp8-diagnostic.patch",
+      "sha256": "beeebb2709f4793e704b0f670d3ba4fe95ba0c09017e005047b7c2d3738f8376",
+      "source": "research/v0.2/cp8/diagnostic-qualification-001/patch/bitcoin-core-v32.1-bqs-cp8-diagnostic.patch"
+    },
+    {
+      "path": "analysis/v0.2/cp8/diagnostic-qualification-001/tools/runner2.py",
+      "sha256": "642a1d2ef508e531b4cfcaa3e8b276188f100046ea519ad76bbd253d1801efe2",
+      "source": "research/v0.2/cp8/diagnostic-qualification-001/tools/runner2.py"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/logs/artifact-identity.txt",
+      "sha256": "9aeb7390ec821bcd926a33139f6fe703b8c1e736901d5adb982d28bb8f349204",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/logs/artifact-identity.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/logs/exit-status.txt",
+      "sha256": "ce25a489bd4cdb1045ad79fdae44e785ad00a6d071ffb44b90296ec302a8728a",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/logs/exit-status.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/logs/results.json",
+      "sha256": "c4b39a4abf62ff5deba5fb4503e0273606aa136f09b5e8071d56e42ff9eba320",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/logs/results.json"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/logs/source-preservation.txt",
+      "sha256": "7a1e8c72a197dfc6e7365a03d139b602a6c9df1aa75ab7dde109eba622084987",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/logs/source-preservation.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/F1.spec",
+      "sha256": "ef833fab707896fe78e76625503ccd19c427efd00bc8e0a66bf3ba48479780f7",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/F1.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/N01.spec",
+      "sha256": "29cea62fcda776ecba317eda60c75f9279888100e9d37f22f0db337a3016cdba",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/N01.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/N01b.spec",
+      "sha256": "29cea62fcda776ecba317eda60c75f9279888100e9d37f22f0db337a3016cdba",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/N01b.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/N02.spec",
+      "sha256": "41372389f8a2f7198475043a481f1f7c9dfb5c9c23403e9bcb9e597451616548",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/N02.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/N03.spec",
+      "sha256": "c3ac2b01f5d524766ba2244c7774bc2cecf905a5daccabe90ec52b62bc85376f",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/N03.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/N04.spec",
+      "sha256": "d937149b4047481dc9ad9e95f900c58c0db995584463e53f30ae11d75aeb924b",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/N04.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/N05.spec",
+      "sha256": "f85b56f88c49b1bd2d7922995152d1ebed1d7bc9f8a98dfc0df49b7231942c23",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/N05.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/N06.spec",
+      "sha256": "04971b1a20e543ec0db5688ba8198b2083dfcb3814def483fa136aae240f312f",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/N06.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/N07.spec",
+      "sha256": "e7701a3c484f7c316a71caed5504b62743e060bfe20c1812845e8cc34d4effaa",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/N07.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/N08.spec",
+      "sha256": "bb7b9ea6b0b26542f1c7aba2b294e4ddb3aebf32ae1f6b2cf9ee4af561ea1791",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/N08.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/N09.spec",
+      "sha256": "bfae1d000b8c13004797d8b12a982545c4d10e6a1d5e98be184b12ff70f7bc16",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/N09.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/N10.spec",
+      "sha256": "54796a370f5d549f35f1fac191bfb2f7ba6f863c0b892d9fbd8b28d1a416ddac",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/N10.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/N11.spec",
+      "sha256": "96defb758f126e669e76c526bbc0bb15023ef2a8d1d6b2d3787e73f5f01587b5",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/N11.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/N12.spec",
+      "sha256": "79177b2256923f5012f6bee3134a417376306143c7463563cff7515722dec1ab",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/N12.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/N13.spec",
+      "sha256": "796c263975dd821e22dfc170cb09044930d641c23c950ca853ce818cfce35f6d",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/N13.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/N14.spec",
+      "sha256": "8cdc3fdf8b2329ccd3acfe3d6a5a9fb5510c4a70e553f6cdda9cae818e0f1e74",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/N14.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/N15.spec",
+      "sha256": "b259134a00162a38b60a551f124b84d5b64aa33cb5fcfc56b54aa39c49d5136a",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/N15.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/N16.spec",
+      "sha256": "fd274b850f245b6754be6d80d30f13b09e6f010a5704c266b0a0903ca69dc129",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/N16.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/N17.spec",
+      "sha256": "29cea62fcda776ecba317eda60c75f9279888100e9d37f22f0db337a3016cdba",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/N17.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/specs/S1.spec",
+      "sha256": "0ba24fb7afd7eff7f5b4a31c263d8a7440c3aedd7178eb809f5abea0f895c4de",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/specs/S1.spec"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-completion-001/tools/runner.py",
+      "sha256": "6df08f2847b70f101e8bf6e04e845566b2a8330a0abe84787fd6bfc49269ec95",
+      "source": "research/v0.2/cp8/level4-functional-completion-001/tools/runner.py"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-qualification-001/logs/artifact-identity.txt",
+      "sha256": "4d15db2e5a663085a55572e8c75558e653a97091798bf64dac84d576bd8867b0",
+      "source": "research/v0.2/cp8/level4-functional-qualification-001/logs/artifact-identity.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-qualification-001/logs/exit-status.txt",
+      "sha256": "4b895465f32dfb9e3850d1b2a523bb1b729510ac707cc641f14daa3ff6f9823c",
+      "source": "research/v0.2/cp8/level4-functional-qualification-001/logs/exit-status.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-qualification-001/logs/guard-tests.txt",
+      "sha256": "37efbbd552cbd36a7c4d0d71250e4cc1d866602741bfe999524cfb068599f7de",
+      "source": "research/v0.2/cp8/level4-functional-qualification-001/logs/guard-tests.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-qualification-001/logs/session3.log",
+      "sha256": "b42c36f79787e5be81033997a6ea9519b846b0219598e469ccc1d5e69da405fb",
+      "source": "research/v0.2/cp8/level4-functional-qualification-001/logs/session3.log"
+    },
+    {
+      "path": "analysis/v0.2/cp8/level4-functional-qualification-001/logs/source-preservation.txt",
+      "sha256": "0deda730f9b9723f733647bd3d5f6a5a2a494042e3bdf5e26800b8b2d040f342",
+      "source": "research/v0.2/cp8/level4-functional-qualification-001/logs/source-preservation.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/native-build-qualification-001/logs/exit-status.txt",
+      "sha256": "1aef5b49b4ebad6b24a54ce15fe74c092bb13883785186d23ccc62f4f7f84673",
+      "source": "research/v0.2/cp8/native-build-qualification-001/logs/exit-status.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/native-build-qualification-001/logs/ffi-symbols.txt",
+      "sha256": "b80d389c25f0193dc574ce46d2d797955677ac528bf1360cd040e63b2d15a7e5",
+      "source": "research/v0.2/cp8/native-build-qualification-001/logs/ffi-symbols.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/native-build-qualification-001/logs/source-preservation.txt",
+      "sha256": "488cca3e03c0c8b6787722b9fb0c0fe5da2c0313345871a9ab6303b27eebcd28",
+      "source": "research/v0.2/cp8/native-build-qualification-001/logs/source-preservation.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/native-build-qualification-001/logs/undefined-symbols.txt",
+      "sha256": "26186509144c5f7c3c5129121bb852a558689063f190e52410e6afc841a58e86",
+      "source": "research/v0.2/cp8/native-build-qualification-001/logs/undefined-symbols.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/native-linkage-finalization-001/logs/executable-inspection.txt",
+      "sha256": "75e7b854b7d9660f956e165ecb2f8024c31eb16b5e89f0d2ca3f03a5d22b73a2",
+      "source": "research/v0.2/cp8/native-linkage-finalization-001/logs/executable-inspection.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/native-linkage-finalization-001/logs/exit-status.txt",
+      "sha256": "283cd38dab2e1580123c4b10a9fd604fdc372923ec1e1a326b93696cb9e4863d",
+      "source": "research/v0.2/cp8/native-linkage-finalization-001/logs/exit-status.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/native-linkage-finalization-001/logs/final-link-command.redacted.txt",
+      "sha256": "fa47deab6102230565f47cfa595c9008b377c950be56689921676ac878db7ee7",
+      "source": "research/v0.2/cp8/native-linkage-finalization-001/logs/final-link-command.redacted.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/native-linkage-finalization-001/logs/source-preservation.txt",
+      "sha256": "44599fdb68b0bbc57ddbe9561aa77d2c306287e0dbcd8108702d1387fe1bfb8d",
+      "source": "research/v0.2/cp8/native-linkage-finalization-001/logs/source-preservation.txt"
+    },
+    {
+      "path": "analysis/v0.2/cp8/native-linkage-finalization-001/patch/bitcoin-core-v32.1-bqs-cp8-cmake-linkage.patch",
+      "sha256": "7dab9af5eb9f37118a0a0ffe7d7c0a93408df2d918eef103261358146e7de2ff",
+      "source": "research/v0.2/cp8/native-linkage-finalization-001/patch/bitcoin-core-v32.1-bqs-cp8-cmake-linkage.patch"
+    },
+    {
+      "path": "crates/bqs-shield/src/lib.rs",
+      "sha256": "c50e36bf1490aa3d31b73a144a6647d0126a6dee5ae265b4e3cc69dcf66a962d",
+      "source": "crates/bqs-shield/src/lib.rs"
+    },
+    {
+      "path": "crates/bqs-shield/src/lifecycle_metadata.rs",
+      "sha256": "b53b910f693246b9248c8245201e3eb1749a2b6de65d3aa8a769e1c61df9bea4",
+      "source": "crates/bqs-shield/src/lifecycle_metadata.rs"
+    },
+    {
+      "path": "docs/v0.2/figures/polished/fig7-cp8-functional-qualification.svg",
+      "sha256": "869a3e7f41faffec17357a20203bde06bf45f95b2cf33ae44fa234d2f8c14efb",
+      "source": "public release presentation / derived evidence"
+    },
+    {
+      "path": "docs/v0.2/figures/polished/fig8-cp8-runtime-counters.svg",
+      "sha256": "f23258c6166990da4fb17d0aab3ed5fb67a9923bb68f5239a0509c55eb6f6af2",
+      "source": "public release presentation / derived evidence"
+    },
+    {
+      "path": "docs/v0.2/figures/polished/generate_cp8_figures.py",
+      "sha256": "ea3588d7a603b146422df80f7579316171ceddd2cab102f1e684d4913379765a",
+      "source": "public release presentation / derived evidence"
+    },
+    {
+      "path": "docs/v0.2/publication/CP8-NATIVE-INTEGRATION.md",
+      "sha256": "ab7a4450d02a707685a8161f092e8d89f5cb71b940a47ce710487fe34c90d115",
+      "source": "public release presentation / derived evidence"
+    },
+    {
+      "path": "docs/v0.2/publication/CP8-SCIENTIFIC-BOUNDARIES.md",
+      "sha256": "9f393db3771b0ef13d9726eddb464f8797038bbb90bf8a40abfe00193428a9af",
+      "source": "public release presentation / derived evidence"
+    },
+    {
+      "path": "evidence/v0.2/cp8/artifact-identities.json",
+      "sha256": "31397115a8db3bed9d1f81d0ccc28a997ff75aaf896d01121fa26d6c65bddf70",
+      "source": "docs/release/cp8-cumulative-handoff-001/ARTIFACT-IDENTITIES.json"
+    }
+  ]
+}

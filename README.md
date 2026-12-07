@@ -210,6 +210,122 @@ FV-001 and FV-001-R1 contain 87 and 74 regression checks respectively. These are
 
 CP5: T2-DUP, structural dependencies, canonical A1 and entropy generalization (authorized research, no delivered result in this snapshot). CP6: transaction authorization binding; CP7: key generation and lifecycle enforcement; CP8: experimental Bitcoin Core L4; CP9: machine-checked proofs; CP10: end-to-end composition; CP11: independent audit; CP12: final qualification and research release. A2–A4 mathematical obligations remain open throughout. No architecture change, live deployment or full-system 128-bit security claim is authorized. Stock Bitcoin nodes do not enforce BQS Native witness-v3 rules. Never fund experimental outputs.
 
+### 3.6. V0.2 native Bitcoin Core integration — CP5–CP8.5 (December 2026)
+
+**New experimental milestone.** BQS has progressed from standalone cryptographic components and an interpreter harness to an isolated native node-level proof of concept. In the recorded CP8.4/CP8.5 experiments, a modified Bitcoin Core v32.1 node processed a BQS-authorized synthetic transaction through the Rust/C++ integration, confirmed it in a regtest block and preserved UTXO state across restart and controlled branch replacement. CP8 is frozen within this limited engineering scope; full Level 4 qualification is not established.
+
+This dated section supersedes earlier snapshot-specific statements about CP5–CP8 progress and the active publication manifest, without changing the historical text, data, figures, or proof qualifications below. Stock Bitcoin does not enforce BQS witness-v3 authorization. No production deployment or funding is authorized.
+
+#### 3.6.1. Mathematical and numerical qualification
+
+The existing conditional H320 theorem is unchanged:
+
+$$\mathrm{Adv}_{H320}(Q)\leq\varepsilon_{\mathrm{domain}}+\varepsilon_{\mathrm{duplicate}}+\varepsilon_{\mathrm{collision}}+\left(\sqrt{\varepsilon_{\mathrm{ref}}}+2Q'\sqrt{\pi_{\mathrm{avg}}}\right)^2.$$
+
+Here $Q'=Q+34$ in the frozen V7 evaluation. CP5 adds an independent-language, GMP-backed C++ arithmetic implementation with conservative rational enclosures, not a new cryptographic proof. It reproduces the 50 V7 stress rows and all 107 numerical predicates. At the conservative $C=2^{20}$, $T=2^{40}$, $d=32$ corner, the upper bound is enclosed as follows:
+
+$$5.9865457394298\times10^{-7}\leq U_{V7}\leq5.9865457394299\times10^{-7}<6\times10^{-7}.$$
+
+The original conditional restricted-model result remains:
+
+$$\mathrm{Adv}_{A1\text{-}R}(2^{128})\leq6\times10^{-7}<\frac12.$$
+
+The approximately 369.80-bit conditional average leaf min-entropy and 334-bit sufficient threshold retain their original hypotheses, including the candidate Lemma K and independent seed policy. CP5 review preserves canonical A1–A4 as open, and no numerical result establishes a full-system security guarantee.
+
+<div align="center">
+<table align="center">
+  <thead>
+    <tr><th align="center">Evidence</th><th align="center">Recorded result</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="left">CP5 C++ evidence-state regression</td><td align="center">18/18</td></tr>
+    <tr><td align="left">CP5 C++ exact-rational arithmetic assertions</td><td align="center">10/10</td></tr>
+    <tr><td align="left">V7 stress scenarios / numerical predicates</td><td align="center">50/50 · 107/107</td></tr>
+    <tr><td align="left">CP6 synthetic C++ context regression</td><td align="center">17/17</td></tr>
+    <tr><td align="left">CP7 standalone lifecycle diagnostics</td><td align="center">15/15</td></tr>
+    <tr><td align="left">CP7 integrated workspace regression</td><td align="center">82/82 (57 historical + 25 lifecycle)</td></tr>
+  </tbody>
+</table>
+</div>
+
+#### 3.6.2. Rust and C++ native integration
+
+The existing Rust cryptographic workspace and CP8B integration are retained, with the CP7 diagnostic lifecycle module added to `bqs-shield`. It validates synthetic lifecycle metadata; it is not an operational key manager. CP8.1 compiled the patched Core sources but failed linkage. CP8.2 resolved the missing static library linkage through a separate CMake amendment. CP8.3 executed the resulting node in an isolated network namespace; only ordinary chainstate was exercised in that run. CP8.4 then exercised native BQS authorization, and CP8.5 added a separate research-only logging amendment. The original executable remains distinct from the diagnostic executable.
+
+<div align="center">
+<table align="center">
+  <thead>
+    <tr><th align="center">Checkpoint</th><th align="center">Engineering evidence</th><th align="center">Qualification</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="left">CP8.1</td><td align="center">Compilation; initial link failed</td><td align="center">PARTIAL</td></tr>
+    <tr><td align="left">CP8.2</td><td align="center">Rust static library linked into bitcoind</td><td align="center">BUILT / LINKED</td></tr>
+    <tr><td align="left">CP8.3</td><td align="center">110 regtest blocks; ordinary restart and restoration</td><td align="center">EXECUTED</td></tr>
+    <tr><td align="left">CP8.4</td><td align="center">BQS block-level spend; state persistence</td><td align="center">LIMITED</td></tr>
+    <tr><td align="left">CP8.5</td><td align="center">Native detail-code evidence; diagnostic build</td><td align="center">LIMITED FREEZE</td></tr>
+  </tbody>
+</table>
+</div>
+
+#### 3.6.3. Experimental block-level authorization
+
+The CP8.4/5 runs funded six synthetic test outputs across mixed profiles, confirmed a BQS-authorized spend and inspected both spent and newly created UTXOs. The diagnostic node recorded `BQS-DIAG verify_input_v2 n_in=0 rc=0 detail=0`. The successful synthetic transaction S1 (not a mainnet transaction) has TXID:
+
+<p align="center"><code>cf6bd61328c6ced24800b25e8b98111fcb45ae68be4219141ee7be437a0a28ca</code></p>
+
+The recorded CP8.4 transaction measures 30,003 bytes, 30,285 weight units and 7,572 virtual bytes. A local relay-policy check still rejects this witness-v3 spend as nonstandard; the demonstrated confirmation is at block level, not standard mempool relay.
+
+#### 3.6.4. Chainstate, restart and controlled branch replacement
+
+The recorded experiments compare nonempty tip and UTXO hashes before and after restart, recover the original unspent output after forced block invalidation, build an alternative branch and re-include the authorized spend. CP8.4's restart snapshots use the same UTXO-set digest:
+
+<p align="center"><code>f116cdb03e327e290c1719b19381048dde645acdbc4fc22ed4ab93d1e8a0aff2</code></p>
+
+$$H_{\mathrm{UTXO}}^{\mathrm{before}}=H_{\mathrm{UTXO}}^{\mathrm{after}}.$$
+
+This is observed equality in a bounded experiment, not a chainstate correctness theorem. Automatic competing-chain reorganization without forced invalidation remains open.
+
+#### 3.6.5. Native diagnostics and regression evidence
+
+<p align="center">
+  <img src="docs/v0.2/figures/polished/fig7-cp8-functional-qualification.svg" alt="CP8.4 and CP8.5 recorded functional requirements" width="820">
+</p>
+
+<p align="center">
+  <img src="docs/v0.2/figures/polished/fig8-cp8-runtime-counters.svg" alt="Observed native BQS execution counters" width="820">
+</p>
+
+<div align="center">
+<table align="center">
+  <thead>
+    <tr><th align="center">Recorded evidence</th><th align="center">CP8.4</th><th align="center">CP8.5</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="left">Requirements (executor classification)</td><td align="center">34</td><td align="center">36</td></tr>
+    <tr><td align="left">PASS / PARTIAL / FAIL</td><td align="center">22 / 12 / 0</td><td align="center">32 / 4 / 0</td></tr>
+    <tr><td align="left">BQS negative observations rejected</td><td align="center">11/11</td><td align="center">11/11</td></tr>
+    <tr><td align="left">Matching observed detail codes</td><td align="center">0/11</td><td align="center">11/11</td></tr>
+    <tr><td align="left">Ordinary Bitcoin negative tests</td><td align="center">6/6</td><td align="center">6/6</td></tr>
+    <tr><td align="left">Signature verification calls</td><td align="center">13</td><td align="center">15</td></tr>
+    <tr><td align="left">Context creations / destructions</td><td align="center">17 / 17</td><td align="center">19 / 19</td></tr>
+  </tbody>
+</table>
+</div>
+
+The two builds have identical observed rejection classes for 17 compared negative/repeat cases. Diagnostic agreement is empirical and does not establish implementation equivalence. Repeated witnesses are not independent cryptographic trials; aggregate context counts do not establish memory safety. The historical runners retain residual evidence-accounting limitations. Blocked native vector files, cache qualification, mempool compatibility, automatic reorganization, guard coverage, concurrency, upstream tag signature and independent binary reproducibility remain open. The reported requirement counts exclude unexecuted coverage.
+
+#### 3.6.6. Scientific boundary and next objectives
+
+The architecture remains **KEEP-CONDITIONAL**. The principal objective remains $\mathrm{QSEC}_{50}\geq128$ for the complete authorization architecture; **QSEC128-NOT-ESTABLISHED**. Restricted A1-R is a conditional candidate, canonical A1–A4 remain open, and there are zero machine-checked BQS cryptographic proofs at the CP8.5 boundary. CP9 starts with the A1-INC logical inclusion obligation, not a completed quantitative proof. D7, canonical key indexing, AMB-22, AMB-2, T2-DUP, seed-source qualification, post-disclosure security and implementation refinement remain unresolved.
+
+- [Consolidated CP5–CP8.5 engineering report](docs/v0.2/publication/CP8-NATIVE-INTEGRATION.md)
+- [Scientific claims, assumptions and remaining proof obligations](docs/v0.2/publication/CP8-SCIENTIFIC-BOUNDARIES.md)
+- [CP8.4 recorded results](analysis/v0.2/cp8/level4-functional-completion-001/logs/results.json) · [CP8.5 recorded results](analysis/v0.2/cp8/diagnostic-qualification-001/logs/results.json) · [Native diagnostic records](analysis/v0.2/cp8/diagnostic-qualification-001/logs/debug-bqs-lines.log)
+- [C++ arithmetic source and tests](analysis/v0.2/cp5/cpp-numerical-qualification-001/) · [Rust lifecycle module](crates/bqs-shield/src/lifecycle_metadata.rs) · [Frozen artifact identities](evidence/v0.2/cp8/artifact-identities.json)
+- [Current public-tree SHA-256 manifest (CP8)](docs/manifests/PUBLIC-RELEASE-MANIFEST-V0.2-CP8.sha256) · [Publication provenance](evidence/v0.2/cp8/publication-provenance.json)
+
+Verify the active snapshot from the repository root with `shasum -a 256 -c docs/manifests/PUBLIC-RELEASE-MANIFEST-V0.2-CP8.sha256` (Linux: `sha256sum -c`). Historical CP4-R2 verification instructions below apply to their original commit. All published results are historical observations unless explicitly labeled as a new reproduction.
+
 ## 4. Abstract
 
 BQS investigates whether Bitcoin authorization can withstand quantum adversaries at a target of 128 bits of quantum query complexity. We reproduced a published Fireblocks PQB baseline, explored a bounded family of current-consensus alternatives, and built two research prototypes: BQS Native 320, an experimental consensus-change authorization architecture using standardized SLH-DSA-SHA2-256s, and BQS Shield V0.3.1, an offline synthetic-fixture risk assessment and migration-planning tool. Native is integrated into an isolated patched copy of the Bitcoin Core interpreter, not a running node. Six versions of numerical models support reproducible analysis. In the idealized common-domain H320 search model, the 50%-success iteration exponent is 158.65 for one target and 138.65 for 2^40 targets, providing a promising component-level margin toward the 128-bit objective. Ongoing work addresses full-authorization proof qualification and the separate current-consensus research objective. These figures are not a full-protocol security guarantee.

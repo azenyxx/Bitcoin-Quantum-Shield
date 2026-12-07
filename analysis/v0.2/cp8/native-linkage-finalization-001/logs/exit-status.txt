@@ -1,0 +1,3 @@
+configure without BQS_NATIVE_LIB exit=1 (expected nonzero)
+configure exit=0 (1s): cmake -S l4 -B build -G Ninja <20 recorded opts> -DBQS_NATIVE_LIB=<path>/libbqs_native.a
+build exit=0 (1s): cmake --build build --target bitcoind -j2 -- -d explain

@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.12)
+project(cp5_reference LANGUAGES CXX)
+add_executable(cp5-regression src/evidence.cpp tests/regression.cpp)
+target_compile_features(cp5-regression PRIVATE cxx_std_17)
+target_include_directories(cp5-regression PRIVATE include)
+enable_testing()
+add_test(NAME regression COMMAND cp5-regression)

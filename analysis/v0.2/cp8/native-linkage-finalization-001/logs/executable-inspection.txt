@@ -1,0 +1,27 @@
+path: build/bin/bitcoind
+/home/claude/c8/btc/build/bin/bitcoind: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=f88e590368a0cafda7e23c1a24ee2876d05d83a6, for GNU/Linux 3.2.0, with debug_info, not stripped
+size: 20473656
+sha256: ca578875754707e2fa425ee52b97e497d9e0319ad5415c3ed74d383d1c708aca
+--- ELF header type
+  Type:                              DYN (Position-Independent Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+--- dynamic NEEDED
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
+--- GNU_RELRO segment
+1
+--- bqs symbols defined in executable
+bqs_counters_reset
+bqs_counters_snapshot
+bqs_ctx_create
+bqs_ctx_destroy
+bqs_ctx_verify_input
+bqs_ctx_verify_input_v2
+bqs_ffi_verify_input
+--- undefined bqs symbols
+0

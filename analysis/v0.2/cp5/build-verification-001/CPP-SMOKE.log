@@ -1,0 +1,7 @@
+$ c++ -std=c++17 -Wall -Wextra -pedantic smoke.cpp -o /tmp/bqs-cp5-bv/bin/cpp-smoke
+[exit status: 0]
+
+$ /tmp/bqs-cp5-bv/bin/cpp-smoke
+cpp smoke ok
+[exit status: 0]
+
