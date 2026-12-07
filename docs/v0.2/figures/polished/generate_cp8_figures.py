@@ -29,7 +29,7 @@ counts=[Counter(x['verdict'] for x in r['results']) for r in records]
 assert [(x['PASS'],x['PARTIAL'],x['FAIL']) for x in counts]==[(22,12,0),(32,4,0)]
 fig,ax=plot('Native functional qualification','Recorded requirements','Executor classification: 34 and 36 recorded requirements; 0 FAIL in both runs.\nBlocked vectors and other unexecuted obligations are outside these denominators.')
 x=[0,1]; p=[r['PASS'] for r in counts]; q=[r['PARTIAL'] for r in counts]
-ax.bar(x,p,width=.45,color=BLUE,label='PASS'); ax.bar(x,q,bottom=p,width=.45,color=ORANGE,label='PARTIAL')
+ax.bar(x,p,width=.25,color=BLUE,label='PASS'); ax.bar(x,q,bottom=p,width=.25,color=ORANGE,label='PARTIAL')
 for k in x:
     ax.text(k,p[k]/2,str(p[k]),color='white',ha='center',va='center',fontsize=13,fontweight='bold')
     ax.text(k,p[k]+q[k]/2,str(q[k]),color='#202020',ha='center',va='center',fontsize=12,fontweight='bold')

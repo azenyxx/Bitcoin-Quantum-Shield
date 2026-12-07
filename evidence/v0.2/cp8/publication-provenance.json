@@ -505,7 +505,7 @@
     },
     {
       "path": "docs/v0.2/figures/polished/fig7-cp8-functional-qualification.svg",
-      "sha256": "869a3e7f41faffec17357a20203bde06bf45f95b2cf33ae44fa234d2f8c14efb",
+      "sha256": "e8f7e97c44156f3477f72688e9f8126d7c30973cf722adb7169b247d9317caa6",
       "source": "public release presentation / derived evidence"
     },
     {
@@ -515,12 +515,12 @@
     },
     {
       "path": "docs/v0.2/figures/polished/generate_cp8_figures.py",
-      "sha256": "ea3588d7a603b146422df80f7579316171ceddd2cab102f1e684d4913379765a",
+      "sha256": "45254e3bf6aff5cc38b5106ade1889f7e9309dd9046079d8186721a890bd5438",
       "source": "public release presentation / derived evidence"
     },
     {
       "path": "docs/v0.2/publication/CP8-NATIVE-INTEGRATION.md",
-      "sha256": "ab7a4450d02a707685a8161f092e8d89f5cb71b940a47ce710487fe34c90d115",
+      "sha256": "dc84bfaccf28ec7aab6612a16493af8d5eaa7ea5f8063f5ce4f84c1a746af195",
       "source": "public release presentation / derived evidence"
     },
     {
