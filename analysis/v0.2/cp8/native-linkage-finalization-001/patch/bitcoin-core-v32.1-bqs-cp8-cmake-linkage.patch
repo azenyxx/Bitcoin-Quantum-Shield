@@ -1,0 +1,24 @@
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -294,6 +294,21 @@
+     $<TARGET_NAME_IF_EXISTS:Boost::headers>
+     $<TARGET_NAME_IF_EXISTS:USDT::headers>
+ )
++
++# --- BQS-CP8 EXPERIMENTAL: native Rust static library (build-system only) ---
++# Configure with -DBQS_NATIVE_LIB=<path to libbqs_native.a>. No default path.
++set(BQS_NATIVE_LIB "" CACHE FILEPATH "Path to the BQS Rust static library libbqs_native.a (experimental)")
++if(NOT BQS_NATIVE_LIB OR NOT EXISTS "${BQS_NATIVE_LIB}")
++  message(FATAL_ERROR "BQS: BQS_NATIVE_LIB must name an existing libbqs_native.a (current value: '${BQS_NATIVE_LIB}'). Build it with: cargo build --release --locked -p bqs-native")
++endif()
++find_package(Threads REQUIRED)
++add_library(bqs_native STATIC IMPORTED)
++set_target_properties(bqs_native PROPERTIES IMPORTED_LOCATION "${BQS_NATIVE_LIB}")
++target_link_libraries(bqs_native INTERFACE Threads::Threads ${CMAKE_DL_LIBS} m)
++# Only the translation units that reference bqs_* symbols: script/interpreter.cpp, validation.cpp.
++target_link_libraries(bitcoin_consensus PRIVATE bqs_native)
++target_link_libraries(bitcoin_node PRIVATE bqs_native)
++# --- end BQS-CP8 ---
+ if(WITH_EMBEDDED_ASMAP)
+   target_compile_definitions(bitcoin_node PRIVATE ENABLE_EMBEDDED_ASMAP=1)
+   include(TargetDataSources)

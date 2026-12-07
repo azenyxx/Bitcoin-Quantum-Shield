@@ -1,0 +1,41 @@
+2026-12-07T21:44:03Z BQS-CP8B ctx created wtxid=6b6fbe1a5268efcaed1d44a808e87595e54b2cf659eab4ae99a300cf18a6ddf2 inputs=1 native_v3=1 rust_tx_parse=1 rust_parse_bytes=30003 rust_tx_serialize=0 txctx_hash_320=1 sig_verify=0 ctx_create=1 ctx_destroy=0 spent_parse=1 core_ctx_serializations=1
+2026-12-07T21:44:03Z BQS-DIAG verify_input_v2 n_in=0 rc=1 detail=15
+2026-12-07T21:44:03Z BQS-CP8B ctx created wtxid=362e87ace6619cabc2a817cf4714abeb381654f2f9f83f1c3c7e590f1c13d8d2 inputs=1 native_v3=1 rust_tx_parse=2 rust_parse_bytes=60006 rust_tx_serialize=0 txctx_hash_320=2 sig_verify=1 ctx_create=2 ctx_destroy=1 spent_parse=2 core_ctx_serializations=2
+2026-12-07T21:44:03Z BQS-DIAG verify_input_v2 n_in=0 rc=1 detail=15
+2026-12-07T21:44:04Z BQS-CP8B ctx created wtxid=1e829c94dc66516ccb4d7009b8f60a66e6fbaae5fd0e74eaccb35b4f8187910e inputs=1 native_v3=1 rust_tx_parse=3 rust_parse_bytes=90009 rust_tx_serialize=0 txctx_hash_320=3 sig_verify=2 ctx_create=3 ctx_destroy=2 spent_parse=3 core_ctx_serializations=3
+2026-12-07T21:44:04Z BQS-DIAG verify_input_v2 n_in=0 rc=1 detail=15
+2026-12-07T21:44:04Z BQS-CP8B ctx created wtxid=ecb89e49efe3ce55c661fb498c86c4b0b7fa71dea0e1de9148a2fb59b45fb94a inputs=1 native_v3=1 rust_tx_parse=4 rust_parse_bytes=120012 rust_tx_serialize=0 txctx_hash_320=4 sig_verify=3 ctx_create=4 ctx_destroy=3 spent_parse=4 core_ctx_serializations=4
+2026-12-07T21:44:04Z BQS-DIAG verify_input_v2 n_in=0 rc=1 detail=15
+2026-12-07T21:44:05Z BQS-CP8B ctx created wtxid=3364ceee0296f33724933b04c1c2e15a42725f2450551b5592a6ff607dd2759c inputs=2 native_v3=2 rust_tx_parse=5 rust_parse_bytes=179963 rust_tx_serialize=0 txctx_hash_320=5 sig_verify=4 ctx_create=5 ctx_destroy=4 spent_parse=5 core_ctx_serializations=5
+2026-12-07T21:44:05Z BQS-DIAG verify_input_v2 n_in=0 rc=1 detail=15
+2026-12-07T21:44:05Z BQS-DIAG verify_input_v2 n_in=1 rc=1 detail=15
+2026-12-07T21:44:06Z BQS-CP8B ctx created wtxid=c1f983e797cb92e5f6459cabf707870fe4b338647c5a6cd2722c042c16b91933 inputs=1 native_v3=1 rust_tx_parse=6 rust_parse_bytes=209926 rust_tx_serialize=0 txctx_hash_320=5 sig_verify=6 ctx_create=6 ctx_destroy=5 spent_parse=6 core_ctx_serializations=6
+2026-12-07T21:44:06Z BQS-DIAG verify_input_v2 n_in=0 rc=1 detail=104
+2026-12-07T21:44:06Z BQS-CP8B ctx created wtxid=7907ab252003e73b28186eb434c3a6281a0428f13b7b709de4155aa5840d1fd8 inputs=1 native_v3=1 rust_tx_parse=7 rust_parse_bytes=239857 rust_tx_serialize=0 txctx_hash_320=6 sig_verify=6 ctx_create=7 ctx_destroy=6 spent_parse=7 core_ctx_serializations=7
+2026-12-07T21:44:06Z BQS-DIAG verify_input_v2 n_in=0 rc=1 detail=13
+2026-12-07T21:44:06Z BQS-CP8B ctx created wtxid=51b575635e208c144a9843de1cb84126f5d94a4a084d7030b5b72bf77b27d232 inputs=1 native_v3=1 rust_tx_parse=8 rust_parse_bytes=247852 rust_tx_serialize=0 txctx_hash_320=7 sig_verify=6 ctx_create=8 ctx_destroy=7 spent_parse=8 core_ctx_serializations=8
+2026-12-07T21:44:06Z BQS-DIAG verify_input_v2 n_in=0 rc=1 detail=17
+2026-12-07T21:44:06Z BQS-CP8B ctx created wtxid=58d851d0f1a5c801e4b11ded223e9929fc026bded78c573f0f15cba7ddd70040 inputs=1 native_v3=1 rust_tx_parse=9 rust_parse_bytes=247946 rust_tx_serialize=0 txctx_hash_320=8 sig_verify=6 ctx_create=9 ctx_destroy=8 spent_parse=9 core_ctx_serializations=9
+2026-12-07T21:44:06Z BQS-DIAG verify_input_v2 n_in=0 rc=1 detail=6
+2026-12-07T21:44:07Z BQS-CP8B ctx created wtxid=9557673f131db99bdb76aedf06f180f4aa40af9da9f4b53ba994159e8983d9e9 inputs=1 native_v3=1 rust_tx_parse=10 rust_parse_bytes=277950 rust_tx_serialize=0 txctx_hash_320=9 sig_verify=6 ctx_create=10 ctx_destroy=9 spent_parse=10 core_ctx_serializations=10
+2026-12-07T21:44:07Z BQS-DIAG verify_input_v2 n_in=0 rc=1 detail=8
+2026-12-07T21:44:08Z BQS-CP8B ctx created wtxid=6b6fbe1a5268efcaed1d44a808e87595e54b2cf659eab4ae99a300cf18a6ddf2 inputs=1 native_v3=1 rust_tx_parse=11 rust_parse_bytes=307953 rust_tx_serialize=0 txctx_hash_320=10 sig_verify=6 ctx_create=11 ctx_destroy=10 spent_parse=11 core_ctx_serializations=11
+2026-12-07T21:44:08Z BQS-DIAG verify_input_v2 n_in=0 rc=1 detail=15
+2026-12-07T21:44:08Z BQS-CP8B ctx created wtxid=6b6fbe1a5268efcaed1d44a808e87595e54b2cf659eab4ae99a300cf18a6ddf2 inputs=1 native_v3=1 rust_tx_parse=12 rust_parse_bytes=337956 rust_tx_serialize=0 txctx_hash_320=11 sig_verify=7 ctx_create=12 ctx_destroy=11 spent_parse=12 core_ctx_serializations=12
+2026-12-07T21:44:08Z BQS-DIAG verify_input_v2 n_in=0 rc=1 detail=15
+2026-12-07T21:44:09Z BQS-CP8B ctx created wtxid=97a01065c28cae680f049f2928149cea46fe198c2e976fd42e8049cb6b71069e inputs=1 native_v3=1 rust_tx_parse=13 rust_parse_bytes=367959 rust_tx_serialize=0 txctx_hash_320=12 sig_verify=8 ctx_create=13 ctx_destroy=12 spent_parse=13 core_ctx_serializations=13
+2026-12-07T21:44:09Z BQS-DIAG verify_input_v2 n_in=0 rc=0 detail=0
+2026-12-07T21:44:09Z BQS-CP8B ctx created wtxid=97a01065c28cae680f049f2928149cea46fe198c2e976fd42e8049cb6b71069e inputs=1 native_v3=1 rust_tx_parse=14 rust_parse_bytes=397962 rust_tx_serialize=0 txctx_hash_320=13 sig_verify=9 ctx_create=14 ctx_destroy=13 spent_parse=14 core_ctx_serializations=14
+2026-12-07T21:44:09Z BQS-DIAG verify_input_v2 n_in=0 rc=0 detail=0
+2026-12-07T21:44:09Z BQS-CP8B ctx created wtxid=97a01065c28cae680f049f2928149cea46fe198c2e976fd42e8049cb6b71069e inputs=1 native_v3=1 rust_tx_parse=15 rust_parse_bytes=427965 rust_tx_serialize=0 txctx_hash_320=14 sig_verify=10 ctx_create=15 ctx_destroy=14 spent_parse=15 core_ctx_serializations=15
+2026-12-07T21:44:09Z BQS-DIAG verify_input_v2 n_in=0 rc=0 detail=0
+2026-12-07T21:44:09Z BQS-CP8B ctx created wtxid=97a01065c28cae680f049f2928149cea46fe198c2e976fd42e8049cb6b71069e inputs=1 native_v3=1 rust_tx_parse=16 rust_parse_bytes=457968 rust_tx_serialize=0 txctx_hash_320=15 sig_verify=11 ctx_create=16 ctx_destroy=15 spent_parse=16 core_ctx_serializations=16
+2026-12-07T21:44:09Z BQS-DIAG verify_input_v2 n_in=0 rc=0 detail=0
+2026-12-07T21:44:10Z BQS-CP8B ctx created wtxid=6b6fbe1a5268efcaed1d44a808e87595e54b2cf659eab4ae99a300cf18a6ddf2 inputs=1 native_v3=1 rust_tx_parse=17 rust_parse_bytes=487971 rust_tx_serialize=0 txctx_hash_320=16 sig_verify=12 ctx_create=17 ctx_destroy=16 spent_parse=17 core_ctx_serializations=17
+2026-12-07T21:44:10Z BQS-DIAG verify_input_v2 n_in=0 rc=1 detail=15
+2026-12-07T21:44:10Z BQS-CP8B shutdown counters: rust_tx_parse=17 rust_parse_bytes=487971 rust_tx_serialize=0 txctx_hash_320=16 sig_verify=13 ctx_create=17 ctx_destroy=17 spent_parse=17 core_ctx_serializations=17
+2026-12-07T21:44:11Z BQS-CP8B ctx created wtxid=97a01065c28cae680f049f2928149cea46fe198c2e976fd42e8049cb6b71069e inputs=1 native_v3=1 rust_tx_parse=1 rust_parse_bytes=30003 rust_tx_serialize=0 txctx_hash_320=1 sig_verify=0 ctx_create=1 ctx_destroy=0 spent_parse=1 core_ctx_serializations=1
+2026-12-07T21:44:11Z BQS-DIAG verify_input_v2 n_in=0 rc=0 detail=0
+2026-12-07T21:44:11Z BQS-CP8B ctx created wtxid=97a01065c28cae680f049f2928149cea46fe198c2e976fd42e8049cb6b71069e inputs=1 native_v3=1 rust_tx_parse=2 rust_parse_bytes=60006 rust_tx_serialize=0 txctx_hash_320=2 sig_verify=1 ctx_create=2 ctx_destroy=1 spent_parse=2 core_ctx_serializations=2
+2026-12-07T21:44:11Z BQS-DIAG verify_input_v2 n_in=0 rc=0 detail=0
+2026-12-07T21:44:11Z BQS-CP8B shutdown counters: rust_tx_parse=2 rust_parse_bytes=60006 rust_tx_serialize=0 txctx_hash_320=2 sig_verify=2 ctx_create=2 ctx_destroy=2 spent_parse=2 core_ctx_serializations=2

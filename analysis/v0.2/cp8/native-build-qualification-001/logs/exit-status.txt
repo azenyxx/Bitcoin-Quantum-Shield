@@ -1,0 +1,3 @@
+configure exit=1 (0s): cmake -S l4 -B build -G Ninja <recorded opts>
+configure exit=0 (10s): cmake -S l4 -B build -G Ninja <recorded opts, 1 arg per -D>
+build exit=1 (323s): cmake --build build --target bitcoind -j2 (timeout 1140s)

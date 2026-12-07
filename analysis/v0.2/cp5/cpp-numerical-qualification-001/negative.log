@@ -1,0 +1,4 @@
+expected result mismatch
+exit=1 /tmp/wrong-v7
+incomplete grid
+exit=1 /tmp/missing-v7

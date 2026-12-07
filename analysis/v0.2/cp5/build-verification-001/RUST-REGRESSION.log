@@ -1,0 +1,17 @@
+$ /tmp/bqs-cp5-bv/bin/evidence-tests --test-threads=1
+
+running 9 tests
+test tests::boundaries ... ok
+test tests::cycle ... ok
+test tests::deterministic_diamond ... ok
+test tests::duplicate ... ok
+test tests::empty ... ok
+test tests::invalid_ref ... ok
+test tests::missing_dependency ... ok
+test tests::missing_evidence ... ok
+test tests::promotion ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[exit status: 0]
+

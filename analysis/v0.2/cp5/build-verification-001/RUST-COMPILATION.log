@@ -1,0 +1,13 @@
+$ rustc --edition=2021 smoke.rs -o /tmp/bqs-cp5-bv/bin/rust-smoke
+[exit status: 0]
+
+$ /tmp/bqs-cp5-bv/bin/rust-smoke
+rust smoke ok
+[exit status: 0]
+
+$ rustc --edition=2021 --crate-type=lib evidence.rs -o /tmp/bqs-cp5-bv/bin/libevidence.rlib
+[exit status: 0]
+
+$ rustc --edition=2021 --test evidence.rs -o /tmp/bqs-cp5-bv/bin/evidence-tests
+[exit status: 0]
+

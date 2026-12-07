@@ -6,6 +6,7 @@ use secp256k1::PublicKey;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
+pub mod lifecycle_metadata; // BQS V0.2 CP7 diagnostic-only module (no production call sites)
 
 pub const FIXTURE_FORMAT: &str = "bqs-shield-fixture/v2";
 pub const FIXTURE_FORMAT_V1: &str = "bqs-shield-fixture/v1"; // accepted (backward compatible input schema)

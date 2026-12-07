@@ -1,0 +1,4 @@
+diag compile exit=0 object_present=yes verdict=OK (4s) warnings=0
+ar replace exit=0 member_sha=d20f9c21ec1f6a71 object_sha=d20f9c21ec1f6a71 verdict=OK
+diag link exit=0 binary_present=yes (1s) diag_lines=0
+runner2 exit=0 (10s)

@@ -1,0 +1,85 @@
+--- original/evidence.rs
++++ reviewed/evidence.rs
+@@ -16,7 +16,7 @@
+ #[derive(Debug, PartialEq)]
+ pub enum Error {
+     Duplicate(Id), MissingEvidence(Id), MissingDependency(Id), InvalidReference(Id, Id),
+-    Cycle(Vec<Id>), UnsupportedPromotion(Id), Overflow,
++    Cycle { groups: Vec<Vec<Id>>, blocked: Vec<Id> }, UnsupportedPromotion(Id), Overflow,
+ }
+ fn add(count: usize, amount: usize) -> Result<usize, Error> {
+     count.checked_add(amount).ok_or(Error::Overflow)
+@@ -54,8 +54,47 @@
+         }
+     }
+     if ordered.len() != graph.len() {
+-        // Residual nodes include a cycle and may include its blocked descendants.
+-        return Err(Error::Cycle(waiting.into_iter().filter(|(_, n)| *n > 0).map(|(id, _)| id).collect()));
++        let residual: BTreeSet<_> = waiting.into_iter()
++            .filter(|(_, count)| *count > 0).map(|(id, _)| id).collect();
++        // Kosaraju on the residual graph. Explicit stacks avoid recursion limits.
++        let mut seen = BTreeSet::new();
++        let mut finish = Vec::new();
++        for &root in &residual {
++            let mut stack = vec![(root, false)];
++            while let Some((id, exiting)) = stack.pop() {
++                if exiting {
++                    finish.push(id);
++                } else if seen.insert(id) {
++                    stack.push((id, true));
++                    for &next in &graph[&id].dependencies {
++                        if residual.contains(&next) { stack.push((next, false)); }
++                    }
++                }
++            }
++        }
++        seen.clear();
++        let mut groups = Vec::new();
++        let mut blocked = Vec::new();
++        for root in finish.into_iter().rev() {
++            if !seen.insert(root) { continue; }
++            let mut group = Vec::new();
++            let mut stack = vec![root];
++            while let Some(id) = stack.pop() {
++                group.push(id);
++                for &next in dependents.get(&id).into_iter().flatten() {
++                    if residual.contains(&next) && seen.insert(next) { stack.push(next); }
++                }
++            }
++            if group.len() > 1 || graph[&root].dependencies.contains(&root) {
++                group.sort_unstable();
++                groups.push(group);
++            } else {
++                blocked.push(root);
++            }
++        }
++        groups.sort_unstable();
++        blocked.sort_unstable();
++        return Err(Error::Cycle { groups, blocked });
+     }
+     Ok((ordered, edges))
+ }
+--- original/tests.rs
++++ reviewed/tests.rs
+@@ -14,7 +14,20 @@
+ #[test] fn invalid_ref(){assert_eq!(verify(&[rec(2,&[3])]),Err(Error::InvalidReference(Id(2),Id(3))));}
+ #[test] fn missing_evidence(){let mut r=rec(1,&[]);r.evidence.clear();assert_eq!(verify(&[r]),Err(Error::MissingEvidence(Id(1))));}
+ #[test] fn missing_dependency(){let mut r=rec(1,&[]);r.kind=Kind::Regression;assert_eq!(verify(&[r]),Err(Error::MissingDependency(Id(1))));}
+-#[test] fn cycle(){assert_eq!(verify(&[rec(3,&[2]),rec(2,&[3])]),Err(Error::Cycle(vec![Id(2),Id(3)])));}
++#[test] fn cycle(){assert_eq!(verify(&[rec(3,&[2]),rec(2,&[3])]),Err(Error::Cycle { groups: vec![vec![Id(2),Id(3)]], blocked: vec![] }));}
+ #[test] fn boundaries(){assert_eq!(add(usize::MAX,0),Ok(usize::MAX));assert_eq!(add(usize::MAX,1),Err(Error::Overflow));}
+ #[test] fn promotion(){let mut r=rec(1,&[]);r.kind=Kind::Mathematical;r.requests_qualification=true;assert_eq!(verify(&[r]),Err(Error::UnsupportedPromotion(Id(1))));}
+ #[test] fn empty(){assert_eq!(verify(&[]),Ok((vec![],0)));}
++
++#[test]
++fn cycle_groups_and_blocked_descendants() {
++    let mut records = vec![rec(1,&[2]),rec(2,&[1]),rec(3,&[2]),rec(4,&[4]),
++                           rec(5,&[3,4]),rec(6,&[])];
++    let expected = Err(Error::Cycle {
++        groups: vec![vec![Id(1),Id(2)],vec![Id(4)]],
++        blocked: vec![Id(3),Id(5)],
++    });
++    assert_eq!(verify(&records), expected);
++    records.reverse();
++    assert_eq!(verify(&records), expected);
++}

@@ -1,0 +1,8 @@
+baseline (upload) manifest: 1015/1015 unchanged
+patch: 0db9fef479729ce047c7b4d0836a0cea04bceba66f3ae08f57fb7015767111cb (matches recorded patch_hash.txt)
+upstream clone dirty files: 0; HEAD f0de87f040621468b956f01f526a43a010310501
+workspace Cargo.lock: d87db5d2393dba959a3db84f6b31aa4174ae91f315a3e17c16a10c78b1d5693a
+workspace vs CP7-tested tree diffs: 0
+lifecycle_metadata.rs: b53b910f693246b9248c8245201e3eb1749a2b6de65d3aa8a769e1c61df9bea4
+CP5 review delta: 11/11 verified, not modified
+no BQS source, patch or Cargo file modified; Core modified only in isolated copy btc/l4 via the recorded patch

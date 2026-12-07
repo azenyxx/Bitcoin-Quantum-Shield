@@ -1,0 +1,4 @@
+      1 undefined reference to `bqs_counters_snapshot'
+      1 undefined reference to `bqs_ctx_create'
+      2 undefined reference to `bqs_ctx_destroy'
+      1 undefined reference to `bqs_ctx_verify_input_v2'

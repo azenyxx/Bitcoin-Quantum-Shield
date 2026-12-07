@@ -1,0 +1,20 @@
+lo up
+netns interfaces (/proc/net/dev): lo 
+external connect attempt: curl: (7) Failed to connect to 127.0.0.1 port 42179 after 0 ms: Couldn't connect to server
+external connect attempt: curl: (7) Failed to connect to 127.0.0.1 port 42179 after 0 ms: Couldn't connect to server
+start 1: RPC up (pid 1539)
+networkactive True connections 0 localaddresses [] version /Satoshi:32.1.0/
+chain regtest blocks 0
+descriptor: raw(00204ae81572f06e1b88fd5ced7a1a000945432e83e1551e6f721ee9c00b8cc33260)#evlldn9p
+generated 110
+before-restart height=110 tip=30f38973f114b1d03786878f7a3f8a4f80c5cbeb64552faeff99d1e6f861de2a utxo_hash=85761105449ae326ec323d8e3e1bda1f1f0d2a13e0a0b06d51db715961de7ae1
+stop 1: exit=0 alive=no
+start 2: RPC up (pid 1618)
+after-restart height=110 tip=30f38973f114b1d03786878f7a3f8a4f80c5cbeb64552faeff99d1e6f861de2a utxo_hash=85761105449ae326ec323d8e3e1bda1f1f0d2a13e0a0b06d51db715961de7ae1
+RESTART CONSISTENCY: MATCH
+after-invalidate height=109 tip=33f207488db1c366de97b20cae84761602b7c854fc148be8ab3cd207e7a045b4 utxo_hash=b016b746a5b378bd03c4171dbad03669f511de2f39ebf19985808ac45a6d2c86
+after-reconsider height=110 tip=30f38973f114b1d03786878f7a3f8a4f80c5cbeb64552faeff99d1e6f861de2a utxo_hash=85761105449ae326ec323d8e3e1bda1f1f0d2a13e0a0b06d51db715961de7ae1
+REORG ROUND-TRIP: MATCH
+debug.log BQS lines: 1
+2026-12-07T21:05:22Z BQS-CP8B shutdown counters: rust_tx_parse=0 rust_parse_bytes=0 rust_tx_serialize=0 txctx_hash_320=0 sig_verify=0 ctx_create=0 ctx_destroy=0 spent_parse=0 core_ctx_serializations=0
+stop 2: exit=0 alive=no

@@ -1,0 +1,18 @@
+hand-derived golden bytes PASS
+repeat PASS
+round trip PASS
+ownership PASS
+empty input count PASS
+count mismatch PASS
+bad ref PASS
+maximum PASS
+oversize count PASS
+narrow boundary PASS
+mode PASS
+version PASS
+length PASS
+truncated PASS
+trailing PASS
+empty payload PASS
+history domains PASS
+total=17 failed=0

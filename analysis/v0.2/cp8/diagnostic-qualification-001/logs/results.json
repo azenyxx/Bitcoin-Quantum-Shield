@@ -1,0 +1,332 @@
+{
+ "results": [
+  {
+   "id": "F091-SELFTEST",
+   "fixture": "runner",
+   "expected": "all accounting self-checks true",
+   "observed": "[True, True, True, True, True, True, True, True, True, True, True, True, True, True]",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "ISO-1",
+   "fixture": "netns",
+   "expected": "only lo; no routes; direct TCP fails (no proxy involved)",
+   "observed": "ifaces=['lo'] routes=[] 1.1.1.1:errno=101 140.82.112.3:errno=101",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "TOOL-SPKS",
+   "fixture": "bqs-native l4 spks",
+   "expected": "6 spk entries",
+   "observed": "['128s', '256R', '320A', '320B', 'unk', 'wsh_true']",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "L-1 guarded start",
+   "fixture": "isolated regtest flags",
+   "expected": "RPC up",
+   "observed": "True",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "L-2 synthetic coinbase",
+   "fixture": "generatetodescriptor raw(P2WSH(OP_TRUE))",
+   "expected": "110 blocks; cb vout0 spk = wsh_true",
+   "observed": "blocks=110 cbspk=00204ae81572f06e1b88.. value=5000000000",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "L-3 maturity",
+   "fixture": "coinbase h=1",
+   "expected": ">=100 confirmations",
+   "observed": "110",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "L-4 BQS-320 funding",
+   "fixture": "spec F1 (6 BQS outputs)",
+   "expected": "6 confirmed BQS outputs with expected spks",
+   "observed": "txid=fbc8a683e577497912f9ffdd69a9ecb1159ade6fd05ddb9e04a25a543aa53491 path=mempool present=[True, True, True, True, True, True]",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "N-01 invalid PQ sig",
+   "fixture": "N01",
+   "expected": "reject; discriminator ['15', '109']; chain unchanged",
+   "observed": "gb_err=TestBlockValidity failed: block-script-verify-flag-failed (unknown error), input 0 of a2f0b874fab67fc45e1d99e45acc5afd4650aa190c69fcf0c492c7 | mempool=bad-txns-nonstandard-inputs | rust=['RUSTVERIFY in=0 code=15'] | diag=[('0', '1', '15')] | unchanged=True",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "N-02 changed recipient",
+   "fixture": "N02",
+   "expected": "reject; discriminator ['15', '109']; chain unchanged",
+   "observed": "gb_err=TestBlockValidity failed: block-script-verify-flag-failed (unknown error), input 0 of 2e30fce2361fbfe784eadd8bc8bbcb67def3bbc1daf6bad31d4c63 | mempool=bad-txns-nonstandard-inputs | rust=['RUSTVERIFY in=0 code=15'] | diag=[('0', '1', '15')] | unchanged=True",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "N-03 changed amount",
+   "fixture": "N03",
+   "expected": "reject; discriminator ['15', '109']; chain unchanged",
+   "observed": "gb_err=TestBlockValidity failed: block-script-verify-flag-failed (unknown error), input 0 of f56065c605ce2419ac218664cf1720233aa6fa8259eb41f56d7d25 | mempool=bad-txns-nonstandard-inputs | rust=['RUSTVERIFY in=0 code=15'] | diag=[('0', '1', '15')] | unchanged=True",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "N-04 incorrect spent context",
+   "fixture": "N04",
+   "expected": "reject; discriminator ['15', '109']; chain unchanged",
+   "observed": "gb_err=TestBlockValidity failed: block-script-verify-flag-failed (unknown error), input 0 of a2f0b874fab67fc45e1d99e45acc5afd4650aa190c69fcf0c492c7 | mempool=bad-txns-nonstandard-inputs | rust=['RUSTVERIFY in=0 code=15'] | diag=[('0', '1', '15')] | unchanged=True",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "N-05 wrong input association",
+   "fixture": "N05",
+   "expected": "reject; discriminator ['15', '109']; chain unchanged",
+   "observed": "gb_err=TestBlockValidity failed: block-script-verify-flag-failed (unknown error), input 0 of 70b9c323a8c301a7369f903a453e53a011da92314bda361c5f0659 | mempool=bad-txns-nonstandard-inputs | rust=['RUSTVERIFY in=0 code=15', 'RUSTVERIFY in=1 code=15'] | diag=[('0', '1', '15'), ('1', '1', '15')] | unchanged=True",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "N-06 cross-profile 256R",
+   "fixture": "N06",
+   "expected": "reject; discriminator ['104']; chain unchanged",
+   "observed": "gb_err=TestBlockValidity failed: block-script-verify-flag-failed (unknown error), input 0 of 43ecf9bd8656649cfc83cc067a425b33a18c2e21189a5abfbf570a | mempool=bad-txns-nonstandard-inputs | rust=['RUSTVERIFY in=0 code=104'] | diag=[('0', '1', '104')] | unchanged=True",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "N-07 unknown algorithm",
+   "fixture": "N07",
+   "expected": "reject; discriminator ['13']; chain unchanged",
+   "observed": "gb_err=TestBlockValidity failed: block-script-verify-flag-failed (unknown error), input 0 of badd264a7d89c003f71e6a2a4f2179b7dffb9b6911fbcf0321d597 | mempool=bad-txns-nonstandard-inputs | rust=['RUSTVERIFY in=0 code=13'] | diag=[('0', '1', '13')] | unchanged=True",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "N-08 weaker 128s",
+   "fixture": "N08",
+   "expected": "reject; discriminator ['17']; chain unchanged",
+   "observed": "gb_err=TestBlockValidity failed: block-script-verify-flag-failed (unknown error), input 0 of 385877828d6e135bfc1f62dca414fbd010dcf83629ef035523fafd | mempool=bad-txns-nonstandard-inputs | rust=['RUSTVERIFY in=0 code=17'] | diag=[('0', '1', '17')] | unchanged=True",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "N-09 missing witness",
+   "fixture": "N09",
+   "expected": "reject; discriminator ['6']; chain unchanged",
+   "observed": "gb_err=TestBlockValidity failed: block-script-verify-flag-failed (unknown error), input 0 of 58d851d0f1a5c801e4b11ded223e9929fc026bded78c573f0f15cb | mempool=bad-txns-nonstandard-inputs | rust=['RUSTVERIFY in=0 code=6'] | diag=[('0', '1', '6')] | unchanged=True",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "N-10 invalid proof",
+   "fixture": "N10",
+   "expected": "reject; discriminator ['8']; chain unchanged",
+   "observed": "gb_err=TestBlockValidity failed: block-script-verify-flag-failed (unknown error), input 0 of 58d851d0f1a5c801e4b11ded223e9929fc026bded78c573f0f15cb | mempool=bad-txns-nonstandard-inputs | rust=['RUSTVERIFY in=0 code=8'] | diag=[('0', '1', '8')] | unchanged=True",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "N-11 missing input",
+   "fixture": "N11",
+   "expected": "reject; discriminator missingorspent; chain unchanged",
+   "observed": "gb_err=TestBlockValidity failed: bad-txns-inputs-missingorspent, CheckTxInputs: inputs missing/spent in transaction 95424ada7c4237bc5e3185313018ad2 | mempool=missing-inputs | rust=['RUSTVERIFY in=0 code=0'] | diag=[] | unchanged=True",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "N-13 duplicate input",
+   "fixture": "N13",
+   "expected": "reject; discriminator bad-txns-inputs-duplicate; chain unchanged",
+   "observed": "gb_err=TestBlockValidity failed: bad-txns-inputs-duplicate, Transaction check failed (tx hash 3acc0db7684096c3165eb3f6f53fd94286a19362466af2478dc81 | mempool=bad-txns-inputs-duplicate | rust=['RUSTVERIFY in=0 code=6', 'RUSTVERIFY in=1 code=6'] | diag=[] | unchanged=True",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "N-14 negative output",
+   "fixture": "N14",
+   "expected": "reject; discriminator bad-txns-vout-negative; chain unchanged",
+   "observed": "gb_err=TestBlockValidity failed: bad-txns-vout-negative, Transaction check failed (tx hash 38266ecdcce2bfbc39fbf54278e297f764fadcda06c77ae1838b4a3b | mempool=bad-txns-vout-negative | rust=['RUSTVERIFY in=0 code=6'] | diag=[] | unchanged=True",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "N-15 output > MAX_MONEY",
+   "fixture": "N15",
+   "expected": "reject; discriminator bad-txns-vout-toolarge; chain unchanged",
+   "observed": "gb_err=TestBlockValidity failed: bad-txns-vout-toolarge, Transaction check failed (tx hash 3f36042ec485037f5e5efa0084162b426b6b6fdf9c9ec2d0883e63a3 | mempool=bad-txns-vout-toolarge | rust=['RUSTVERIFY in=0 code=6'] | diag=[] | unchanged=True",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "N-16 F-75 outputs > inputs (valid sig)",
+   "fixture": "N16",
+   "expected": "reject; discriminator bad-txns-in-belowout; chain unchanged; RUSTVERIFY code=0",
+   "observed": "gb_err=TestBlockValidity failed: bad-txns-in-belowout, value in (8.00) < value out (9.00) in transaction 70f040eb1170d33c36d7ff0489287a539e9ef319a8 | mempool=bad-txns-in-belowout | rust=['RUSTVERIFY in=0 code=0'] | diag=[] | unchanged=True",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "C-1 cold/warm repeat (invalid)",
+   "fixture": "N01b x2 via generateblock",
+   "expected": "identical non-empty verdicts",
+   "observed": "TestBlockValidity failed: block-script-verify-flag-failed (unknown error), input || TestBlockValidity failed: block-script-verify-flag-failed (unknown error), input",
+   "exit": 0,
+   "verdict": "PARTIAL",
+   "limitation": "F-096: repeatability of rejection only; not cache evidence"
+  },
+  {
+   "id": "L-5 PQ authorization (tool)",
+   "fixture": "S1 spec",
+   "expected": "RUSTVERIFY code=0",
+   "observed": "['RUSTVERIFY in=0 code=0']",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "L-6 local submission (mempool)",
+   "fixture": "S1",
+   "expected": "observe mempool verdict",
+   "observed": "{'txid': 'cf6bd61328c6ced24800b25e8b98111fcb45ae68be4219141ee7be437a0a28ca', 'wtxid': '97a01065c28cae680f049f2928149cea46fe198c2e976fd42e8049cb6b71069e', 'allowed': False, 'reject-reason': 'bad-txns-nonstandard-inputs', 'reject-details': 'bad-txns-nonstandard-inputs, input 0 witness program is undefined'}",
+   "exit": 0,
+   "verdict": "PARTIAL",
+   "limitation": "mempool policy outcome recorded as observed"
+  },
+  {
+   "id": "C-2 cold/warm repeat (valid, mempool)",
+   "fixture": "S1 x2",
+   "expected": "identical non-empty verdicts",
+   "observed": "[{'txid': 'cf6bd61328c6ced24800b25e8b98111fcb45ae68be4219141ee7be437a0a28ca', 'wtxid': '97a01065c28cae680f049f2928149cea46fe198c2e976fd42e8049cb6b71069e', 'allowed': False, 'reject-reason': 'bad-txns-nonstandard-inputs', 'reject-details': 'bad-txns-nonstandard-inputs, input 0 witness program is undefined'}] || [{'txid': 'cf6bd61328c6ced24800b25e8b98111fcb45ae68be4219141ee7be437a0a28ca', 'wtxid': '97a01065c28cae680f049f2928149cea46fe198c2e976fd42e8049cb6b71069e', 'allowed': False, 'reject-reason': 'bad-txns-nonstandard-inputs', 'reject-details': 'bad-txns-nonstandard-inputs, input 0 witness pro",
+   "exit": 0,
+   "verdict": "PARTIAL",
+   "limitation": "F-096: repeatability of policy rejection only"
+  },
+  {
+   "id": "C-3 script-cache observation",
+   "fixture": "S1 TestBlockValidity x2 (submit=false)",
+   "expected": "verifier invoked on 1st; on 2nd: 0 invocations => cache hit",
+   "observed": "1st ok=True diag=1; 2nd ok=True diag=1",
+   "exit": 0,
+   "verdict": "PARTIAL",
+   "limitation": "cache-hit inferred from absent verifier invocation; source reason for non-hit (parallel checks) in report"
+  },
+  {
+   "id": "C-4 connect after checks",
+   "fixture": "S1 generateblock submit",
+   "expected": "observe verifier invocations on real connect",
+   "observed": "diag=2",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": "observation only"
+  },
+  {
+   "id": "L-7 block confirmation",
+   "fixture": "S1 via generateblock",
+   "expected": "block accepted",
+   "observed": "{'hash': '0b8947e955867987f546f8c7277f0cf507c7c68603f8e50e4dc4b53358f38562'}",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "L-8 UTXO verification",
+   "fixture": "S1",
+   "expected": "F1:0 spent; S1:0 present",
+   "observed": "F1:0=None S1:0=present",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "N-12 double spend",
+   "fixture": "N12",
+   "expected": "reject; discriminator missingorspent; chain unchanged",
+   "observed": "gb_err=TestBlockValidity failed: bad-txns-inputs-missingorspent, CheckTxInputs: inputs missing/spent in transaction 946919b0698eef7f5303ad4793dd1d1 | mempool=missing-inputs | rust=['RUSTVERIFY in=0 code=0'] | diag=[] | unchanged=True",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "N-17 invalid sig in block, chainstate unchanged",
+   "fixture": "N17",
+   "expected": "reject; discriminator ['15', '109']; chain unchanged",
+   "observed": "gb_err=TestBlockValidity failed: block-script-verify-flag-failed (unknown error), input 0 of a2f0b874fab67fc45e1d99e45acc5afd4650aa190c69fcf0c492c7 | mempool=bad-txns-nonstandard-inputs | rust=['RUSTVERIFY in=0 code=15'] | diag=[('0', '1', '15')] | unchanged=True",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "R-1 BQS-state restart",
+   "fixture": "after S1",
+   "expected": "tip and UTXO hash identical; F1:0 spent, S1:0 present",
+   "observed": "before=(112, '0b8947e955867987f546f8c7277f0cf507c7c68603f8e50e4dc4b53358f38562', 'f116cdb03e327e290c1719b19381048dde645acdbc4fc22ed4ab93d1e8a0aff2') after=(112, '0b8947e955867987f546f8c7277f0cf507c7c68603f8e50e4dc4b53358f38562', 'f116cdb03e327e290c1719b19381048dde645acdbc4fc22ed4ab93d1e8a0aff2') stop_rc=0",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "G-1 competing-branch reorg",
+   "fixture": "invalidate S1 block, mine 2-block branch, reconsider",
+   "expected": "new branch active; S1 block inactive; F1:0 unspent on active chain",
+   "observed": "restored_after_invalidate=True mempool_has_S1=False newtip=True F1:0_unspent=True",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": "if S1 re-entered the mempool, F1:0 is unspent only on the chain"
+  },
+  {
+   "id": "G-2 re-inclusion on new branch",
+   "fixture": "S1 re-validated",
+   "expected": "accepted; F1:0 spent",
+   "observed": "gb=True err=None F1:0=None",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  },
+  {
+   "id": "L-10 shutdown",
+   "fixture": "rpc stop",
+   "expected": "exit 0",
+   "observed": "0",
+   "exit": 0,
+   "verdict": "PASS",
+   "limitation": ""
+  }
+ ],
+ "shutdown_counters": [
+  "2026-12-07T21:44:10Z BQS-CP8B shutdown counters: rust_tx_parse=17 rust_parse_bytes=487971 rust_tx_serialize=0 txctx_hash_320=16 sig_verify=13 ctx_create=17 ctx_destroy=17 spent_parse=17 core_ctx_serializations=17",
+  "2026-12-07T21:44:11Z BQS-CP8B shutdown counters: rust_tx_parse=2 rust_parse_bytes=60006 rust_tx_serialize=0 txctx_hash_320=2 sig_verify=2 ctx_create=2 ctx_destroy=2 spent_parse=2 core_ctx_serializations=2"
+ ]
+}

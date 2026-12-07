@@ -1,0 +1,11 @@
+unittests src/lib.rs ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+unittests src/main.rs ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+unittests src/lib.rs ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+unittests src/lib.rs ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+unittests src/main.rs ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+tests/cp7_regression_v3.rs ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+tests/cp8c.rs ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+tests/cp8d_b.rs ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+doctest bqs_native ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+doctest bqs_pqcrypto ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+doctest bqs_shield ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
