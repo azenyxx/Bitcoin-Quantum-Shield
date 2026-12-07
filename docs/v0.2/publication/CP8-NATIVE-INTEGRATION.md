@@ -43,6 +43,12 @@ The original [CP8B patch](../../../scripts/l4/bitcoin-core-v32.1-bqs-cp8b.patch)
 
 ## 4. Functional evidence and qualification limits
 
+> **Bitcoin Quantum Shield V0.2 — Experimental Native Node-Level Proof of Concept**
+>
+> For the first time in BQS research, the recorded CP8.4–CP8.5 experiments demonstrate successful experimental block-level processing of a BQS post-quantum-authorized transaction through a native Rust/C++ integration with Bitcoin Core, with demonstrated UTXO-state consistency across restart and controlled chain reorganization (forced invalidation and alternative-branch replacement).
+>
+> **Evidence:** isolated regtest block confirmation; native verification `rc=0, detail=0` in the diagnostic build; exact restart UTXO-set digest match; restoration and re-inclusion of the authorized spend. Full Level 4 and full-system 128-bit security remain unestablished.
+
 | Observation | CP8.4 | CP8.5 |
 |---|---:|---:|
 | Recorded requirements | 34 | 36 |

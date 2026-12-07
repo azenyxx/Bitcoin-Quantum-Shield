@@ -212,6 +212,12 @@ CP5: T2-DUP, structural dependencies, canonical A1 and entropy generalization (a
 
 ### 3.6. V0.2 native Bitcoin Core integration — CP5–CP8.5 (December 2026)
 
+> **Bitcoin Quantum Shield V0.2 — Experimental Native Node-Level Proof of Concept**
+>
+> For the first time in BQS research, the recorded CP8.4–CP8.5 experiments demonstrate successful experimental block-level processing of a BQS post-quantum-authorized transaction through a native Rust/C++ integration with Bitcoin Core, with demonstrated UTXO-state consistency across restart and controlled chain reorganization (forced invalidation and alternative-branch replacement).
+>
+> **Evidence:** isolated regtest block confirmation; native verification `rc=0, detail=0` in the diagnostic build; exact restart UTXO-set digest match; restoration and re-inclusion of the authorized spend. Full Level 4 and full-system 128-bit security remain unestablished.
+
 **New experimental milestone.** BQS has progressed from standalone cryptographic components and an interpreter harness to an isolated native node-level proof of concept. In the recorded CP8.4/CP8.5 experiments, a modified Bitcoin Core v32.1 node processed a BQS-authorized synthetic transaction through the Rust/C++ integration, confirmed it in a regtest block and preserved UTXO state across restart and controlled branch replacement. CP8 is frozen within this limited engineering scope; full Level 4 qualification is not established.
 
 This dated section supersedes earlier snapshot-specific statements about CP5–CP8 progress and the active publication manifest, without changing the historical text, data, figures, or proof qualifications below. Stock Bitcoin does not enforce BQS witness-v3 authorization. No production deployment or funding is authorized.
