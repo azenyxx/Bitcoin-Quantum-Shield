@@ -1,0 +1,53 @@
+true
+true
+true
+'BQS.CP9.Ser.le_length' depends on axioms: [propext]
+'BQS.CP9.Ser.leVal_le' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.takeN_app' depends on axioms: [propext]
+'BQS.CP9.Ser.rdLE_app' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.rdIn_app' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.rdOut_app' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.rdMany_app' depends on axioms: [propext]
+'BQS.CP9.Ser.decode_ser' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.ser_injective' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.le4_wraps' does not depend on any axioms
+'BQS.CP9.Ser.authMsg_injective' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.txctxPre_injective' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.ctx_digest_equal_implies_hash_collision' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.authMsg_equal_implies_hash_collision' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.ex_adm' does not depend on any axioms
+'BQS.CP9.Ser.ex_roundtrip' does not depend on any axioms
+'BQS.CP9.Ser.ex_order_matters' does not depend on any axioms
+'BQS.CP9.Ser.ex_script_length_matters' does not depend on any axioms
+'BQS.CP9.Ser.ex_len' does not depend on any axioms
+'BQS.CP9.Ser.ex_inadmissible' does not depend on any axioms
+'BQS.CP9.Ser.ex_trailing_rejected' does not depend on any axioms
+'BQS.CP9.Ser.ex_auth_len' does not depend on any axioms
+BQS.CP9.Ser.ser_injective : ∀ (p q : BQS.CP9.Ser.Proj),
+  BQS.CP9.Ser.Adm p → BQS.CP9.Ser.Adm q → BQS.CP9.Ser.ser p = BQS.CP9.Ser.ser q → p = q
+BQS.CP9.Ser.decode_ser : ∀ (p : BQS.CP9.Ser.Proj), BQS.CP9.Ser.Adm p → BQS.CP9.Ser.decode (BQS.CP9.Ser.ser p) = some p
+BQS.CP9.Ser.authMsg_injective : ∀ (a b : BQS.CP9.Ser.AuthFields),
+  BQS.CP9.Ser.AuthOK a → BQS.CP9.Ser.AuthOK b → BQS.CP9.Ser.authMsg a = BQS.CP9.Ser.authMsg b → a = b
+BQS.CP9.Ser.ctx_digest_equal_implies_hash_collision : ∀ (H : BQS.CP9.Ser.Bytes → BQS.CP9.Ser.Bytes)
+  (p q : BQS.CP9.Ser.Proj),
+  BQS.CP9.Ser.Adm p →
+    BQS.CP9.Ser.Adm q →
+      p ≠ q →
+        H (BQS.CP9.Ser.txctxPre p) = H (BQS.CP9.Ser.txctxPre q) →
+          BQS.CP9.Ser.txctxPre p ≠ BQS.CP9.Ser.txctxPre q ∧ H (BQS.CP9.Ser.txctxPre p) = H (BQS.CP9.Ser.txctxPre q)
+BQS.CP9.Ser.authMsg_equal_implies_hash_collision : ∀ (H : BQS.CP9.Ser.Bytes → BQS.CP9.Ser.Bytes),
+  (∀ (m : BQS.CP9.Ser.Bytes), List.length (H m) = 64) →
+    ∀ (p q : BQS.CP9.Ser.Proj),
+      BQS.CP9.Ser.Adm p →
+        BQS.CP9.Ser.Adm q →
+          p ≠ q →
+            ∀ (alg alg' : UInt8) (i i' : Nat) (lf lf' : BQS.CP9.Ser.Bytes),
+              i < 4294967296 →
+                i' < 4294967296 →
+                  List.length lf = 40 →
+                    List.length lf' = 40 →
+                      BQS.CP9.Ser.authMsg { alg := alg, ctx := H (BQS.CP9.Ser.txctxPre p), idx := i, leaf := lf } =
+                          BQS.CP9.Ser.authMsg
+                            { alg := alg', ctx := H (BQS.CP9.Ser.txctxPre q), idx := i', leaf := lf' } →
+                        BQS.CP9.Ser.txctxPre p ≠ BQS.CP9.Ser.txctxPre q ∧
+                          H (BQS.CP9.Ser.txctxPre p) = H (BQS.CP9.Ser.txctxPre q)

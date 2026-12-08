@@ -1,0 +1,8 @@
+'BQS.CP9.PO_A1_001_A1_INC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BQS.CP9.nonvacuous_win' does not depend on any axioms
+'BQS.CP9.verifier_rejects_mutation' does not depend on any axioms
+'BQS.CP9.post_check_matters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BQS.CP9.chain_eq_fold' depends on axioms: [propext]
+'BQS.CP9.length_chunks' depends on axioms: [propext]
+'BQS.CP9.chunks_len40' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.h320_rejects_wrong_version' does not depend on any axioms

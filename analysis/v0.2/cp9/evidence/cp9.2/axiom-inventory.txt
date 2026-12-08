@@ -1,0 +1,20 @@
+'RustCommitmentPath_refines_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rustCore320_commit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rustVerifyAny_320' depends on axioms: [propext, Quot.sound]
+'RustAccept_canonical_implies_H320_opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chunksAux_eq' depends on axioms: [propext, Quot.sound]
+'rustChunks_eq' depends on axioms: [propext, Quot.sound]
+'leafHash_len' does not depend on any axioms
+'branchB_len' does not depend on any axioms
+'fold_len40' does not depend on any axioms
+'rhoDemo_len' depends on axioms: [propext, Quot.sound]
+'demo_accepts' depends on axioms: [propext, Quot.sound]
+'demo_rejects_wrong_root' depends on axioms: [propext, Quot.sound]
+'demo_rejects_leaf_version' depends on axioms: [propext, Quot.sound]
+'demo_rejects_malformed_ctrl' depends on axioms: [propext, Quot.sound]
+'demo_rejects_depth' depends on axioms: [propext, Quot.sound]
+'demo_rejects_arity' depends on axioms: [propext, Quot.sound]
+'demo_rejects_no_op3' depends on axioms: [propext, Quot.sound]
+'demo_rejects_disabled' depends on axioms: [propext, Quot.sound]
+'demo_rejects_post' depends on axioms: [propext, Quot.sound]
+'demo_composition' depends on axioms: [propext, Classical.choice, Quot.sound]

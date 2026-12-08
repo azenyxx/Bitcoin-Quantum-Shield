@@ -1,0 +1,34 @@
+'BQS.CP9.Auth.oa_ne_sr' does not depend on any axioms
+'BQS.CP9.Auth.sr_ne_gen' does not depend on any axioms
+'BQS.CP9.Auth.gen_imp_request' does not depend on any axioms
+'BQS.CP9.Auth.request_imp_auth' does not depend on any axioms
+'BQS.CP9.Auth.signed_imp_auth' does not depend on any axioms
+'BQS.CP9.Auth.wobj_imp_wdef' does not depend on any axioms
+'BQS.CP9.Auth.gen_imp_scope' does not depend on any axioms
+'BQS.CP9.Auth.wobjC_imp_wdefK' does not depend on any axioms
+'BQS.CP9.Auth.wobjC_iff_wdefK' depends on axioms: [propext]
+'BQS.CP9.Auth.signedTupleK_imp' does not depend on any axioms
+'BQS.CP9.Auth.signedMsgK_imp' does not depend on any axioms
+'BQS.CP9.Auth.wdef_imp_wdefK' does not depend on any axioms
+'BQS.CP9.Auth.auth_mono' does not depend on any axioms
+'BQS.CP9.Auth.signed_mono' does not depend on any axioms
+'BQS.CP9.Auth.signedMsgK_mono' does not depend on any axioms
+'BQS.CP9.Auth.wdef_antitone' does not depend on any axioms
+'BQS.CP9.Auth.emsg_forces_distinct_tx' does not depend on any axioms
+'BQS.CP9.Auth.authMsg_eq_decompose' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Auth.leafhash_eq_not_encoding_eq' does not depend on any axioms
+'BQS.CP9.Auth.same_msg_distinct_full_tx' does not depend on any axioms
+'BQS.CP9.Auth.cm_signed_not_auth' depends on axioms: [propext]
+'BQS.CP9.Auth.cm_request_not_signed' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Auth.cm_wobj_not_wdef' depends on axioms: [propext]
+'BQS.CP9.Auth.cm_wdef_not_wobj_under_AAuthSign' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Auth.cm_aauthsign_alone_insufficient' depends on axioms: [propext]
+'BQS.CP9.Auth.cm_replace_abandon' depends on axioms: [propext]
+'BQS.CP9.Auth.cm_persist_after_lifecycle' depends on axioms: [propext]
+'BQS.CP9.Auth.cm_publish_confirm_not_auth' depends on axioms: [propext]
+'BQS.CP9.Auth.cm_per_key' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Auth.cm_wdefK_not_wdef' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Auth.cm_intent_vs_recorded' depends on axioms: [propext]
+'BQS.CP9.Auth.cm_emsg_without_policy' depends on axioms: [propext]
+'BQS.CP9.Auth.cm_scope_not_signed' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Auth.cand_A_vs_B' depends on axioms: [propext]

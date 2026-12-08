@@ -1,0 +1,56 @@
+{
+ "checkpoints": [
+  {
+   "id": "CP8",
+   "status": "LIMITED ENGINEERING FREEZE"
+  },
+  {
+   "id": "CP9.1-R2",
+   "status": "MACHINE-CHECKED (A1-INC, abstract model)",
+   "declarations": 8
+  },
+  {
+   "id": "CP9.2",
+   "status": "MACHINE-CHECKED (model-level commitment-path refinement)",
+   "declarations": 20
+  },
+  {
+   "id": "CP9.3",
+   "status": "MACHINE-CHECKED (serialization, admissible domain)",
+   "declarations": 22
+  },
+  {
+   "id": "CP9.4",
+   "status": "MACHINE-CHECKED (authorization history)",
+   "declarations": 34
+  },
+  {
+   "id": "CP9.5",
+   "status": "MACHINE-CHECKED (scoped message correspondence)",
+   "declarations": 24
+  },
+  {
+   "id": "CP9.1-CP9.5",
+   "status": "LIMITED FORMAL VERIFICATION FREEZE",
+   "declarations": 108
+  },
+  {
+   "id": "CP9-Q1",
+   "status": "ACCEPTED QUANTITATIVE ASSESSMENT"
+  },
+  {
+   "id": "CP9-Q2 (original Claude)",
+   "status": "BLOCKED / INCONCLUSIVE / ARTIFACT NOT DELIVERED"
+  },
+  {
+   "id": "CP9-Q2-ASTRA",
+   "status": "ACCEPTED / V2 SPECIFIC CANDIDATE OBSTRUCTION NOT ESTABLISHED"
+  },
+  {
+   "id": "CP9-Q3",
+   "status": "PARTIAL / BLOCKED / ARTIFACT NOT DELIVERED (proposed C2 provisional)"
+  }
+ ],
+ "architecture": "KEEP-CONDITIONAL",
+ "full_system": "QSEC128-NOT-ESTABLISHED"
+}

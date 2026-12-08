@@ -1,0 +1,52 @@
+'BQS.CP9.Rust.RustCommitmentPath_refines_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BQS.CP9.Rust.rustCore320_commit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BQS.CP9.Rust.rustVerifyAny_320' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Rust.RustAccept_canonical_implies_H320_opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BQS.CP9.Rust.chunksAux_eq' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Rust.rustChunks_eq' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Rust.leafHash_len' does not depend on any axioms
+'BQS.CP9.Rust.branchB_len' does not depend on any axioms
+'BQS.CP9.Rust.fold_len40' does not depend on any axioms
+'BQS.CP9.Rust.rhoDemo_len' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Rust.demo_accepts' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Rust.demo_rejects_wrong_root' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Rust.demo_rejects_leaf_version' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Rust.demo_rejects_malformed_ctrl' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Rust.demo_rejects_depth' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Rust.demo_rejects_arity' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Rust.demo_rejects_no_op3' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Rust.demo_rejects_disabled' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Rust.demo_rejects_post' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Rust.demo_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+BQS.CP9.Rust.RustCommitmentPath_refines_spec : ∀ (R : BQS.CP9.Rust.RustHash)
+  (post : BQS.CP9.Bytes → Except BQS.CP9.Rust.Err Unit) (spk : BQS.CP9.Bytes) (w : List BQS.CP9.Bytes),
+  BQS.CP9.Rust.commit320 R post spk w = Except.ok () → BQS.CP9.coreCommitOK (BQS.CP9.Rust.toParams R) spk w = true
+BQS.CP9.Rust.rustCore320_commit : ∀ (R : BQS.CP9.Rust.RustHash)
+  (post : BQS.CP9.Rust.RTx → List BQS.CP9.TxOut → Nat → BQS.CP9.Bytes → Except BQS.CP9.Rust.Err Unit)
+  (cfg : BQS.CP9.Rust.ExpConfig) (tx : BQS.CP9.Rust.RTx) (spent : List BQS.CP9.TxOut) (idx : Nat),
+  BQS.CP9.Rust.rustCore320 R post cfg tx spent idx = Except.ok () →
+    ∀ (o : BQS.CP9.TxOut) (inp : BQS.CP9.Rust.RIn),
+      spent[idx]? = some o →
+        tx.inputs[idx]? = some inp →
+          List.length o.script = 42 ∧
+            o.script[0]? = some BQS.CP9.OP_3 ∧
+              o.script[1]? = some 40 ∧ BQS.CP9.coreCommitOK (BQS.CP9.Rust.toParams R) o.script inp.witness = true
+BQS.CP9.Rust.rustVerifyAny_320 : ∀ (R : BQS.CP9.Rust.RustHash)
+  (post : BQS.CP9.Rust.RTx → List BQS.CP9.TxOut → Nat → BQS.CP9.Bytes → Except BQS.CP9.Rust.Err Unit)
+  (v256 : BQS.CP9.Rust.RTx → List BQS.CP9.TxOut → Nat → Except BQS.CP9.Rust.Err Unit) (cfg : BQS.CP9.Rust.ExpConfig)
+  (tx : BQS.CP9.Rust.RTx) (spent : List BQS.CP9.TxOut) (idx : Nat) (o : BQS.CP9.TxOut),
+  spent[idx]? = some o →
+    o.script[0]? = some BQS.CP9.OP_3 →
+      List.length o.script = 42 →
+        o.script[1]? = some 40 →
+          BQS.CP9.Rust.rustVerifyAny R post v256 cfg tx spent idx = Except.ok () →
+            BQS.CP9.Rust.rustCore320 R post cfg tx spent idx = Except.ok ()
+BQS.CP9.Rust.RustAccept_canonical_implies_H320_opening : ∀ (R : BQS.CP9.Rust.RustHash)
+  (post : BQS.CP9.Rust.RTx → List BQS.CP9.TxOut → Nat → BQS.CP9.Bytes → Except BQS.CP9.Rust.Err Unit)
+  (v256 : BQS.CP9.Rust.RTx → List BQS.CP9.TxOut → Nat → Except BQS.CP9.Rust.Err Unit) (cfg : BQS.CP9.Rust.ExpConfig)
+  (t : BQS.CP9.Target) (tx : BQS.CP9.Rust.RTx) (spent : List BQS.CP9.TxOut) (j : Nat) (w : List BQS.CP9.Bytes),
+  Option.map BQS.CP9.Rust.RIn.prevout tx.inputs[j]? = some t.outpoint →
+    Option.map BQS.CP9.Rust.RIn.witness tx.inputs[j]? = some w →
+      spent[j]? = some { script := BQS.CP9.canonicalSpk t.rho, value := t.value } →
+        BQS.CP9.Rust.rustVerifyAny R post v256 cfg tx spent j = Except.ok () →
+          ∃ o, BQS.CP9.extract w = some o ∧ BQS.CP9.h320Accepts (BQS.CP9.Rust.toParams R) t.rho o

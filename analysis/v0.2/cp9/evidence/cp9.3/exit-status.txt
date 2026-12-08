@@ -1,0 +1,2 @@
+run1 exit=1 (2s)
+run2 exit=0 (2s)
