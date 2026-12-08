@@ -1,0 +1,22 @@
+'BQS.CP9.Ser.le_length' depends on axioms: [propext]
+'BQS.CP9.Ser.leVal_le' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.takeN_app' depends on axioms: [propext]
+'BQS.CP9.Ser.rdLE_app' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.rdIn_app' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.rdOut_app' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.rdMany_app' depends on axioms: [propext]
+'BQS.CP9.Ser.decode_ser' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.ser_injective' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.le4_wraps' does not depend on any axioms
+'BQS.CP9.Ser.authMsg_injective' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.txctxPre_injective' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.ctx_digest_equal_implies_hash_collision' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.authMsg_equal_implies_hash_collision' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Ser.ex_adm' does not depend on any axioms
+'BQS.CP9.Ser.ex_roundtrip' does not depend on any axioms
+'BQS.CP9.Ser.ex_order_matters' does not depend on any axioms
+'BQS.CP9.Ser.ex_script_length_matters' does not depend on any axioms
+'BQS.CP9.Ser.ex_len' does not depend on any axioms
+'BQS.CP9.Ser.ex_inadmissible' does not depend on any axioms
+'BQS.CP9.Ser.ex_trailing_rejected' does not depend on any axioms
+'BQS.CP9.Ser.ex_auth_len' does not depend on any axioms

@@ -1,0 +1,140 @@
+{
+  "source_archive": "BQS-V0.2-CP9-CUMULATIVE-SCIENTIFIC-BASELINE-001.tar.gz",
+  "sha256": "c4acb7b3b2a681e3b0053c0bba1de8fe3c29fc05112abc5c13de304d44d43970",
+  "source_archive_manifest_entries": 1474,
+  "public_scope": "allowlisted additive subset; historical reports summarized in two public Markdown documents; no private working material or incomplete research implementation published",
+  "source_copies": {
+    "analysis/v0.2/cp9/formal/A1IncR2.lean": {
+      "source_path": "research/v0.2/cp9/a1-inc-machine-check-recovery-002/formal/A1Inc.R2.lean",
+      "sha256": "2d0b7f5dbdd70032686962a4992dc50dad426f574b89deb6938cb6917f3e39b8"
+    },
+    "analysis/v0.2/cp9/evidence/cp9.1-r2/axiom-inventory.txt": {
+      "source_path": "research/v0.2/cp9/a1-inc-machine-check-recovery-002/logs/axiom-inventory.txt",
+      "sha256": "7a6199e483c042b147342ea1ae0b6a0f517003c40a4d7afa2768ec37d5a3a706"
+    },
+    "analysis/v0.2/cp9/evidence/cp9.1-r2/exit-status.txt": {
+      "source_path": "research/v0.2/cp9/a1-inc-machine-check-recovery-002/logs/exit-status.txt",
+      "sha256": "5fda73b43ee871692e6a03de719db32547c6e2e1f836dec8093bb8f87e59cd78"
+    },
+    "analysis/v0.2/cp9/evidence/cp9.1-r2/checker-final.log": {
+      "source_path": "research/v0.2/cp9/a1-inc-machine-check-recovery-002/logs/checker-final.log",
+      "sha256": "e660c670a3dd437f11d35c96fd95441ff4d26cc811560cc8fbccb58e5c311d3e"
+    },
+    "analysis/v0.2/cp9/formal/RustCommit.lean": {
+      "source_path": "research/v0.2/cp9/rust-commitment-refinement-001/formal/src/RustCommit.lean",
+      "sha256": "97db5ca9b60c1fb2045d33426cac79629742e7c9c77ffa15241e237f5c2b3092"
+    },
+    "analysis/v0.2/cp9/evidence/cp9.2/axiom-inventory.txt": {
+      "source_path": "research/v0.2/cp9/rust-commitment-refinement-001/logs/axiom-inventory.txt",
+      "sha256": "ed0458d597b97f89f03d2cf220a38072da12c1bcff5650caec25ec69572ea4fd"
+    },
+    "analysis/v0.2/cp9/evidence/cp9.2/exit-status.txt": {
+      "source_path": "research/v0.2/cp9/rust-commitment-refinement-001/logs/exit-status.txt",
+      "sha256": "ffc39773f6fca40c879dd7125aeeea9b77d6e97bcdfde820a63894123f4fa17c"
+    },
+    "analysis/v0.2/cp9/evidence/cp9.2/checker-final.log": {
+      "source_path": "research/v0.2/cp9/rust-commitment-refinement-001/logs/checker-final.log",
+      "sha256": "1cbd7eb50a7a5c5e3659756667aed06ca19616b72fde9cd90bc4f21b4a96c61f"
+    },
+    "analysis/v0.2/cp9/formal/BQSAMV2Serialization.lean": {
+      "source_path": "research/v0.2/cp9/bqsam-v2-serialization-001/formal/BQSAMV2Serialization.lean",
+      "sha256": "fb2485f600b56fd0f10c81f36a0dfc1d82f9dd3895c3c1957301b93489d94ce7"
+    },
+    "analysis/v0.2/cp9/evidence/cp9.3/axiom-inventory.txt": {
+      "source_path": "research/v0.2/cp9/bqsam-v2-serialization-001/logs/axiom-inventory.txt",
+      "sha256": "19c2e25786596de65b74290ebb7cbc5f2b57ae2a89d6a44ba9542996fbbe1b86"
+    },
+    "analysis/v0.2/cp9/evidence/cp9.3/exit-status.txt": {
+      "source_path": "research/v0.2/cp9/bqsam-v2-serialization-001/logs/exit-status.txt",
+      "sha256": "203fbb6a6889bd955e183302e18986e024cdbe48ae440800024a09bdc391b7d4"
+    },
+    "analysis/v0.2/cp9/evidence/cp9.3/checker-final.log": {
+      "source_path": "research/v0.2/cp9/bqsam-v2-serialization-001/logs/checker-final.log",
+      "sha256": "f25b9f0feaa46699699d53ad7cb9f5facb200d6bddfc82a88fa1e0889d8cbfb2"
+    },
+    "analysis/v0.2/cp9/formal/AuthorizationHistory.lean": {
+      "source_path": "research/v0.2/cp9/authorization-semantics-001/formal/AuthorizationHistory.lean",
+      "sha256": "6c7a80f155639d192d89d0447c606fefe26a4c60bea7a8087eb569e4726626dc"
+    },
+    "analysis/v0.2/cp9/evidence/cp9.4/axiom-inventory.txt": {
+      "source_path": "research/v0.2/cp9/authorization-semantics-001/logs/axiom-inventory.txt",
+      "sha256": "d998a580add1bb550ea7bfac7d0a6877af2ce3b4b764bdfe5a952c0b985eaf46"
+    },
+    "analysis/v0.2/cp9/evidence/cp9.4/exit-status.txt": {
+      "source_path": "research/v0.2/cp9/authorization-semantics-001/logs/exit-status.txt",
+      "sha256": "6949b1f339ec21adc6b7c934d25ee5105d5db10c7afd283218a2d7a3d8ec74d2"
+    },
+    "analysis/v0.2/cp9/evidence/cp9.4/checker-run1.log": {
+      "source_path": "research/v0.2/cp9/authorization-semantics-001/logs/checker-run1.log",
+      "sha256": "d998a580add1bb550ea7bfac7d0a6877af2ce3b4b764bdfe5a952c0b985eaf46"
+    },
+    "analysis/v0.2/cp9/formal/ScopedAuthorizationBinding.lean": {
+      "source_path": "research/v0.2/cp9/scoped-authorization-binding-001/formal/ScopedAuthorizationBinding.lean",
+      "sha256": "a9ff1e4e34b1d60ee25c52ff75ffe81cd013d276e96b1e745cedc556b4adb31b"
+    },
+    "analysis/v0.2/cp9/evidence/cp9.5/axiom-inventory.txt": {
+      "source_path": "research/v0.2/cp9/scoped-authorization-binding-001/logs/axiom-inventory.txt",
+      "sha256": "f9db0f6afcb2207909bd50abd1a5fb7f41e4a20f851983dd6fa21f158200e6ca"
+    },
+    "analysis/v0.2/cp9/evidence/cp9.5/exit-status.txt": {
+      "source_path": "research/v0.2/cp9/scoped-authorization-binding-001/logs/exit-status.txt",
+      "sha256": "f2ffdc146e00191992a573302d7ac571c294e67ba4175a9fb4fbf27724db3d3d"
+    },
+    "analysis/v0.2/cp9/evidence/cp9.5/checker-run2.log": {
+      "source_path": "research/v0.2/cp9/scoped-authorization-binding-001/logs/checker-run2.log",
+      "sha256": "f9db0f6afcb2207909bd50abd1a5fb7f41e4a20f851983dd6fa21f158200e6ca"
+    },
+    "analysis/v0.2/cp9/quantitative/astra/calc/cp9q2_astra_numeric.cpp": {
+      "source_path": "research/v0.2/cp9/q2-astra-independent-audit-001/calc/cp9q2_astra_numeric.cpp",
+      "sha256": "be806c4d97f4f0d2dc3df139e56afa735ebb05d863cb185aff77c7c41527eb26"
+    },
+    "analysis/v0.2/cp9/quantitative/astra/calc/numeric-results.json": {
+      "source_path": "research/v0.2/cp9/q2-astra-independent-audit-001/calc/numeric-results.json",
+      "sha256": "9cfba137409083e25024099a869bf4953b66b39bda867924ecedf693b814cb79"
+    },
+    "analysis/v0.2/cp9/quantitative/astra/calc/compiler-version.txt": {
+      "source_path": "research/v0.2/cp9/q2-astra-independent-audit-001/calc/compiler-version.txt",
+      "sha256": "5a57ffb7c5a2ccf2061079160a4969169ac2c79a0fdf6c8b5269b1bee7e51fec"
+    },
+    "analysis/v0.2/cp9/quantitative/astra/calc/exit-status.json": {
+      "source_path": "research/v0.2/cp9/q2-astra-independent-audit-001/calc/exit-status.json",
+      "sha256": "a41917d35db50a16a914cb0bfb3a6b56b77d10461586f8146e2617838282b27a"
+    },
+    "analysis/v0.2/cp9/quantitative/astra/calc/build.log": {
+      "source_path": "research/v0.2/cp9/q2-astra-independent-audit-001/calc/build.log",
+      "sha256": "a57286a257f91b32097d6d314e269751527c4fc110b9ad0a1e4126e1129cc31b"
+    },
+    "analysis/v0.2/cp9/quantitative/astra/calc/execution.log": {
+      "source_path": "research/v0.2/cp9/q2-astra-independent-audit-001/calc/execution.log",
+      "sha256": "9cfba137409083e25024099a869bf4953b66b39bda867924ecedf693b814cb79"
+    },
+    "analysis/v0.2/cp9/quantitative/astra/feasibility-verdict.json": {
+      "source_path": "research/v0.2/cp9/q2-astra-independent-audit-001/feasibility-verdict.json",
+      "sha256": "31f3a94f2afc8764a828df9a5613cd7f0b54ffc8bc033437af0f3507348d4573"
+    },
+    "analysis/v0.2/cp9/quantitative/astra/assumption-inventory.json": {
+      "source_path": "research/v0.2/cp9/q2-astra-independent-audit-001/assumption-inventory.json",
+      "sha256": "c703b8c5866f5570fe3db14cf442b407ebcb40e14ae83cc9dd5f23f8fbdcf7e4"
+    },
+    "analysis/v0.2/cp9/evidence/status/CHECKPOINT-STATUS.json": {
+      "source_path": "docs/release/cp9-cumulative-scientific-baseline-001/CHECKPOINT-STATUS.json",
+      "sha256": "e14934f25d61b80fdcedadb18feaecf10e1ca6d98e5f5c92493fe8733eefac27"
+    },
+    "analysis/v0.2/cp9/evidence/status/OPEN-OBLIGATIONS.json": {
+      "source_path": "docs/release/cp9-cumulative-scientific-baseline-001/OPEN-OBLIGATIONS.json",
+      "sha256": "3cd7623e242372479a07cb655fde6f92aa2f62b97af11258a92a13f36fbd738d"
+    },
+    "analysis/v0.2/cp9/evidence/status/INCOMPLETE-CHECKPOINT-REGISTER.json": {
+      "source_path": "docs/release/cp9-cumulative-scientific-baseline-001/INCOMPLETE-CHECKPOINT-REGISTER.json",
+      "sha256": "cf28017097fe8033910d8926bfc567f7a67d912af6b839e2051bd47264678b1f"
+    }
+  },
+  "publication_decisions": [
+    "Five final frozen modules only; failed and reconstructed historical proof attempts remain private.",
+    "Selected historical final logs and axiom records copied unchanged.",
+    "CP9-Q1 public summary only; speculative recovery analysis/calculation artifacts excluded.",
+    "Original Astra constructive numerical verifier and result copied unchanged.",
+    "No production code changes; no root README change.",
+    "No new Lean check in publication assembly."
+  ]
+}

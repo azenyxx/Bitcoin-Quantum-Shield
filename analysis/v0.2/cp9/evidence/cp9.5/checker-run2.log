@@ -1,0 +1,24 @@
+'BQS.CP9.Scope.Alg.toByte_injective' does not depend on any axioms
+'BQS.CP9.Scope.Alg.ofByte_toByte' does not depend on any axioms
+'BQS.CP9.Scope.toTuple_injective' depends on axioms: [propext]
+'BQS.CP9.Scope.withCtxSrc_eq' depends on axioms: [propext]
+'BQS.CP9.Scope.verifier_cached_eq_uncached' depends on axioms: [propext]
+'BQS.CP9.Scope.cached_stale_changes_msg' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Scope.signer_eq_verifier_uncached' does not depend on any axioms
+'BQS.CP9.Scope.signer_eq_verifier_cached' depends on axioms: [propext]
+'BQS.CP9.Scope.signer_msg_eq_scope_msg' depends on axioms: [propext]
+'BQS.CP9.Scope.signerLib_imp_PMsgOK' depends on axioms: [propext]
+'BQS.CP9.Scope.scoped_signed_imp_authScope' does not depend on any axioms
+'BQS.CP9.Scope.signed_imp_owner_intent' does not depend on any axioms
+'BQS.CP9.Scope.msg_key_independent' does not depend on any axioms
+'BQS.CP9.Scope.msg_eq_classify' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Scope.emsg_scoped_reduction' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Scope.cm_scope_approved_unsigned' depends on axioms: [propext, Quot.sound]
+'BQS.CP9.Scope.cm_recorded_not_intent' depends on axioms: [propext]
+'BQS.CP9.Scope.ex_body_ok' does not depend on any axioms
+'BQS.CP9.Scope.ex_msg_len' does not depend on any axioms
+'BQS.CP9.Scope.ex_signer_verifier' does not depend on any axioms
+'BQS.CP9.Scope.ex_stale_cache' does not depend on any axioms
+'BQS.CP9.Scope.ex_verifier_rejects' does not depend on any axioms
+'BQS.CP9.Scope.ex_leafhash_branch' does not depend on any axioms
+'BQS.CP9.Scope.ex_digest_branch' does not depend on any axioms

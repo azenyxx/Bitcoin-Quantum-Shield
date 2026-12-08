@@ -1,0 +1,5 @@
+{
+  "principal": "V2",
+  "architecture": "KEEP-CONDITIONAL",
+  "full_system": "QSEC128-NOT-ESTABLISHED"
+}

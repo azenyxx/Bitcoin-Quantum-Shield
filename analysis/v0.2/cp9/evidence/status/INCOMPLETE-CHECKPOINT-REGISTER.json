@@ -1,0 +1,24 @@
+{
+ "CP9-Q2_original": {
+  "status": "BLOCKED / INCONCLUSIVE / ARTIFACT NOT DELIVERED",
+  "note": "No completed archive exists; missing calculations/reports/logs are not fabricated."
+ },
+ "CP9-Q2-ASTRA": {
+  "status": "ACCEPTED scoped independent audit",
+  "verdict": "V2 SPECIFIC CANDIDATE OBSTRUCTION NOT ESTABLISHED",
+  "caveat": "does not establish full-system security, refute the original idealized estimate, or prove architectural feasibility",
+  "evidence": "research/v0.2/cp9/q2-astra-independent-audit-001/"
+ },
+ "CP9-Q3": {
+  "status": "PARTIAL / BLOCKED / ARTIFACT NOT DELIVERED",
+  "proposed_verdict": "C2 (provisional)",
+  "reported_limitations": [
+   "packaging command failure and foreground timeout",
+   "subsequent recovery operation blocked",
+   "no completed numerical execution evidence",
+   "no delivered archive",
+   "primary-source access limitation for ePrint 2026/632 (robots_disallowed)"
+  ],
+  "authentic_partial_artifacts": "none persisted to disk; status recorded only"
+ }
+}

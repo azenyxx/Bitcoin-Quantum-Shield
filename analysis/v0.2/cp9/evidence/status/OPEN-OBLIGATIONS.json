@@ -1,0 +1,28 @@
+{
+ "A1-R": "CONDITIONAL CANDIDATE: Adv_A1-R(2^128) <= 6e-7 < 1/2 (V7 enclosure 5.9865457394298e-7..5.9865457394299e-7; not promoted to canonical A1)",
+ "canonical_A1_A4": "OPEN",
+ "D7_AMB2": "BLOCKING",
+ "AMB22": "UNRESOLVED",
+ "A_AUTH_SIGN": "NOT ADOPTED",
+ "A_ENT_A_SEED_IND": "OPEN",
+ "T2_DUP": "OPEN",
+ "PO_IMPL_001_002": "OPEN / EMPIRICAL",
+ "PO_BIND_001": "CANDIDATE (scoped model-level evidence accepted)",
+ "PO_BIND_002_003": "OPEN",
+ "SLH_DSA_route": "every evaluated published bound vacuous at 2^128 (w*SM-UD=192); proof insufficiency, not a proven limitation",
+ "open_findings": [
+  "F-V02-105",
+  "F-V02-106",
+  "F-V02-107 PARTIAL",
+  "F-V02-113",
+  "F-V02-114",
+  "F-V02-116",
+  "F-V02-117",
+  "F-V02-118",
+  "F-V02-119",
+  "F-V02-120",
+  "F-V02-121",
+  "F-V02-122"
+ ],
+ "note": "This is a cumulative status overlay; canonical proof-obligation registries in the tree are unmodified."
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "public summary of accepted CP9-Q1 and scoped CP9-Q2-ASTRA audit; no new security theorem",
+  "query_budget": "2^128",
+  "objective": "QSEC-50 >= 128",
+  "restricted_A1_R": {
+    "status": "CONDITIONAL CANDIDATE",
+    "upper_bound": "6e-7",
+    "historical_V7_enclosure": [
+      "5.9865457394298e-7",
+      "5.9865457394299e-7"
+    ]
+  },
+  "canonical_profiles": {
+    "A1": "OPEN",
+    "A2": "OPEN",
+    "A3": "OPEN",
+    "A4": "OPEN"
+  },
+  "historical_signature_expression": {
+    "expression": "12*w*q / 2^128",
+    "w": 16,
+    "formal_argument": "2^128",
+    "value": 192,
+    "q_to_BQS_Q": "OPEN",
+    "primary_theorem_instantiation": "OPEN"
+  },
+  "astra_verdict": "V2: specific candidate obstruction not established",
+  "architecture": "KEEP-CONDITIONAL",
+  "full_system": "QSEC128-NOT-ESTABLISHED",
+  "unknown_terms": [
+    "A-SIG",
+    "ITSR",
+    "PRF",
+    "PRF_msg",
+    "HID1",
+    "BIND1",
+    "BIND2",
+    "E_MSG",
+    "delta_SIM",
+    "L-COV",
+    "L-COV-A3",
+    "L-COV-A4",
+    "multi-user",
+    "A-ENT correspondence",
+    "T2-DUP"
+  ]
+}

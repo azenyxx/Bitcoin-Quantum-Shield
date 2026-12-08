@@ -1,0 +1,8 @@
+{
+  "surrogate_conditioning": "open",
+  "query_cost_transfer": "open",
+  "canonical_win_transfer": "open",
+  "constructive_reduction_instantiation": "open",
+  "restricted_H320": "conditional",
+  "physical_feasibility": "unassessed"
+}
