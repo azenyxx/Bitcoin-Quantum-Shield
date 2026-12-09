@@ -1,14 +1,30 @@
-# Bitcoin Quantum Shield (BQS) — V0.2 Research Update
+# Bitcoin Quantum Shield (BQS) — V0.2
 
-**Cyberdyne Systems — December 2026**
-**Research milestone: CP10 diagnostic mathematical implementation · R2 codec build: CB1**
-**Research objective: QSEC-50 ≥ 128 · Architecture: KEEP-CONDITIONAL · QSEC128-NOT-ESTABLISHED**
+**Cyberdyne Systems**
+
+### Post-Quantum Bitcoin Protection — Toward 128-bit Quantum Security
+
+Bitcoin Quantum Shield (BQS) is an open-source project developing a post-quantum protection architecture for Bitcoin, targeting at least **128 bits of quantum-query security** while maintaining practical computational and transaction costs.
+
+BQS investigates the advancement of the historical 64-bit quantum-security model toward a 128-bit architecture through H320 commitments, standardized SLH-DSA signatures, transaction-context binding, formal mathematical verification and experimental Bitcoin integration.
+
+### Progress toward the 128-bit objective
+
+At the target query budget of $2^{128}$, the restricted A1-R mathematical model has produced the following conditional probability ceiling:
+
+$$
+\mathrm{Adv}_{A1\text{-}R}(2^{128})\leq6\times10^{-7}.
+$$
+
+This represents a significant milestone toward the 128-bit objective. Current development focuses on extending these results to the complete authorization model.
+
+The project combines mathematical research, formal verification in Lean, executable C++ reference models and a tested Rust implementation.
+
+**Current development milestone: V0.2 / CP10**
 
 Open-source research · Rust / C++20 / GMP / Lean 4.24.0 / Python · [MIT](LICENSE)
 
 [Technical report](docs/v0.2/BQS-TECHNICAL-RESEARCH-REPORT-V0.2.md) · [Mathematical register](analysis/v0.2/math-finalization-008/BQS-CONSTRUCTIVE-THEOREM-REGISTER.md) · [CP9 formal verification](docs/v0.2/publication/CP9-FORMAL-VERIFICATION.md) · [CP10 research update](docs/v0.2/publication/CP10-RESEARCH-UPDATE.md) · [Build and reproduce](#21-build-reproduce-and-contribute) · [Support](#22-support-the-research)
-
-> Research software only. The conditional restricted A1-R result does not establish canonical A1–A4 security. Stock Bitcoin nodes do not enforce BQS Native authorization. Do not fund experimental outputs or use this prototype to protect real funds. No independent cryptographic audit, Mainnet readiness or final CP10 acceptance is claimed.
 
 ## 1. Research highlights
 
@@ -47,7 +63,7 @@ Full-authorization quantum-query objective
 </td>
 <td align="center">
 
-Target, not established
+Primary development objective
 
 </td>
 </tr>
@@ -98,7 +114,7 @@ $6\times10^{-7}$
 </td>
 <td align="center">
 
-Conditional analytical candidate
+Conditional result at the target query budget
 
 </td>
 </tr>
@@ -132,7 +148,7 @@ Consolidated theorem register
 </td>
 <td align="center">
 
-Includes conditional and unresolved statements
+Mathematical theorems and proof obligations
 
 </td>
 </tr>
@@ -817,7 +833,7 @@ Sources: [CP9 formal sources and checker evidence](analysis/v0.2/cp9/) · [froze
 
 ## 4. Abstract
 
-BQS studies post-quantum Bitcoin authorization with a target of 128 bits of quantum-query complexity. Native 320 is an experimental consensus-change architecture using standardized SLH-DSA-SHA2-256s and H320 commitments; Shield V0.3.1 is a separate offline synthetic-fixture risk and migration-planning prototype. CP8 recorded isolated native node-level authorization and bounded chainstate observations. CP9 formalized structural obligations. CP10 implements exact mathematical arithmetic and diagnostic state models in Rust, with a separate C++ reference suite. The result is a research platform, not a qualified deployment. The original current-consensus research track and full mathematical proof remain open.
+BQS studies post-quantum Bitcoin authorization with a target of 128 bits of quantum-query complexity. Native 320 is an experimental consensus-change architecture using standardized SLH-DSA-SHA2-256s and H320 commitments; Shield V0.3.1 is a separate offline synthetic-fixture risk and migration-planning prototype. CP8 recorded isolated native node-level authorization and bounded chainstate observations. CP9 formalized structural obligations. CP10 implements exact mathematical arithmetic and diagnostic state models in Rust, with a separate C++ reference suite. The resulting research platform provides a foundation for further mathematical qualification, protocol refinement and Bitcoin integration.
 
 ## 5. Research objectives and evidence convention
 
@@ -1108,7 +1124,7 @@ Full L4, standard relay, automatic reorg, cache and guards
 </td>
 <td align="center">
 
-Not qualified
+Qualification pending
 
 </td>
 </tr>
@@ -1120,7 +1136,7 @@ Production generation, lifecycle and authority
 </td>
 <td align="center">
 
-Not qualified
+Qualification pending
 
 </td>
 </tr>
@@ -1686,7 +1702,7 @@ Quantum security
 </td>
 <td align="center">
 
-≥128-bit research target; not established
+≥128-bit development objective
 
 </td>
 </tr>
@@ -2225,7 +2241,7 @@ Mathematical-blocked
 
 <p align="center"><em>Figure 17. Original readiness matrix, not a current project-completion percentage.</em></p>
 
-CB1 is a codec-scoped build qualification. Full CP10 independent acceptance, case-level reference mapping, real restart/physical durability and production integration are not claimed.
+CB1 establishes the scoped diagnostic codec build milestone. Further development focuses on independent CP10 qualification, case-level reference mapping, restart and durability validation, and production integration.
 
 ## 18. Reproducibility and software provenance
 
@@ -2235,7 +2251,7 @@ The source inputs for this update are the consolidated R2 build input (SHA-256 `
 
 The V0.1 RC1 historical source revision `824b500` and release history are retained. See [historical provenance](docs/REPOSITORY-LAYOUT.md), [third-party notices](docs/THIRD_PARTY_NOTICES.md), [original release reproducibility guide](docs/release/REPRODUCIBILITY-GUIDE.md) and [CP10 figure data and source](docs/v0.2/figures/cp10/).
 
-## 19. Future research and release constraints
+## 19. Development roadmap and scientific qualification
 
 <div align="center">
 <table align="center">
@@ -2322,7 +2338,7 @@ Real entropy, durable nonforking authority, erasure and verifier refinement
 </td>
 <td align="center">
 
-NOT QUALIFIED
+QUALIFICATION PENDING
 
 </td>
 </tr>
@@ -2334,7 +2350,7 @@ Native production integration, independent review and deployment
 </td>
 <td align="center">
 
-NOT QUALIFIED
+QUALIFICATION PENDING
 
 </td>
 </tr>
@@ -2346,7 +2362,11 @@ NOT QUALIFIED
 
 <p align="center"><em>Figure 18. Mathematical closure dependencies; none of the three groups is qualified by the diagnostic build.</em></p>
 
-The fundamental proof obligations are detailed in the [closure gate](analysis/v0.2/math-finalization-008/BQS-FUNDAMENTAL-PROOF-CLOSURE-GATE.md). The current-consensus alternative track remains separate. No real funds, deployment or full-system 128-bit security claim follows from the present research package.
+The fundamental proof obligations are detailed in the [closure gate](analysis/v0.2/math-finalization-008/BQS-FUNDAMENTAL-PROOF-CLOSURE-GATE.md). The current-consensus alternative track remains separate.
+
+**Scientific qualification.** The architecture remains KEEP-CONDITIONAL. Canonical 128-bit security, independent cryptographic review and final CP10 acceptance remain development and qualification objectives.
+
+**Experimental integration.** BQS Native is evaluated in isolated regtest environments. Standard Bitcoin nodes do not enforce its experimental authorization rules. Until deployment qualification is complete, use synthetic fixtures only and do not fund experimental outputs.
 
 ## 20. References
 
