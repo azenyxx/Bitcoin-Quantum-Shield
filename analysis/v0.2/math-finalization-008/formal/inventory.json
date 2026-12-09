@@ -1,0 +1,28 @@
+{
+ "note": "Accepted scope per checkpoint. 108 machine-checked Lean declarations are NOT 108 independent cryptographic security proofs; imported declarations and smoke tests are not counted.",
+ "freeze": "LIMITED FORMAL VERIFICATION FREEZE",
+ "inventory": [
+  {
+   "checkpoint": "CP9.1-R2",
+   "declarations": 8
+  },
+  {
+   "checkpoint": "CP9.2",
+   "declarations": 20
+  },
+  {
+   "checkpoint": "CP9.3",
+   "declarations": 22
+  },
+  {
+   "checkpoint": "CP9.4",
+   "declarations": 34
+  },
+  {
+   "checkpoint": "CP9.5",
+   "declarations": 24
+  }
+ ],
+ "total": 108,
+ "source_and_checker_evidence": "preserved under research/v0.2/cp9/*/formal and */logs in the merged tree (see SCIENTIFIC-EVIDENCE-INDEX.json)"
+}

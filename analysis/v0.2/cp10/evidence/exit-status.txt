@@ -1,0 +1,13 @@
+01-check exit=0
+02-codec exit=0
+03-test exit=0
+04-doctest exit=0
+05-boundary exit=101
+06-boundary2 exit=0
+07-fmt-check exit=1
+07b-fmt-apply exit=0
+07c-fmt-recheck exit=0
+08-test exit=0
+09-doctest exit=0
+10-clippy exit=0
+11-ws-test exit=0

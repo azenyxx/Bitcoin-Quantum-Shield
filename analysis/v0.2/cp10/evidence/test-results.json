@@ -1,0 +1,111 @@
+{
+ "bqs-math": {
+  "per_binary": [
+   {
+    "binary": "src/lib.rs",
+    "passed": 0,
+    "failed": 0,
+    "ignored": 0
+   },
+   {
+    "binary": "tests/codec.rs",
+    "passed": 4,
+    "failed": 0,
+    "ignored": 0
+   },
+   {
+    "binary": "tests/codec_boundary.rs",
+    "passed": 5,
+    "failed": 0,
+    "ignored": 0
+   },
+   {
+    "binary": "tests/context_rejection.rs",
+    "passed": 4,
+    "failed": 0,
+    "ignored": 0
+   },
+   {
+    "binary": "tests/contracts.rs",
+    "passed": 7,
+    "failed": 0,
+    "ignored": 0
+   },
+   {
+    "binary": "tests/diagnostic.rs",
+    "passed": 3,
+    "failed": 0,
+    "ignored": 0
+   },
+   {
+    "binary": "tests/persistence.rs",
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0
+   },
+   {
+    "binary": "tests/session_two.rs",
+    "passed": 6,
+    "failed": 0,
+    "ignored": 0
+   },
+   {
+    "binary": "tests/session_two_negative.rs",
+    "passed": 8,
+    "failed": 0,
+    "ignored": 0
+   },
+   {
+    "binary": "DOCTEST",
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0
+   }
+  ],
+  "integration_and_unit": 38,
+  "doctest": 1,
+  "unique_total": 39,
+  "failed": 0,
+  "note": "`cargo test -p bqs-math` already runs the compile-fail doctest; the separate --doc run repeats the same one and is not re-counted (R2 \u00a710)"
+ },
+ "workspace": {
+  "unique_passed": 121,
+  "failed": 0,
+  "ignored": 0,
+  "result_lines": 21,
+  "derivation": "PB1 112 + 4 codec + 5 boundary = 121"
+ },
+ "codec_tests": [
+  "every_record_round_trips",
+  "canonical_empty_header",
+  "malformed_fixtures",
+  "index_and_authority_checks"
+ ],
+ "boundary_tests": [
+  "max_tape_round_trips",
+  "oversize_tape_rejected",
+  "max_records_round_trips",
+  "oversize_records_rejected",
+  "nonzero_metadata_round_trips"
+ ],
+ "expected": {
+  "bqs_math": 34,
+  "workspace": 116,
+  "note": "expected counts were pre-boundary; +5 boundary tests \u2192 bqs-math 39, workspace 121"
+ },
+ "exit_codes": {
+  "01-check": 0,
+  "02-codec": 0,
+  "03-test": 0,
+  "04-doctest": 0,
+  "05-boundary": 101,
+  "06-boundary2": 0,
+  "07-fmt-check": 1,
+  "07b-fmt-apply": 0,
+  "07c-fmt-recheck": 0,
+  "08-test": 0,
+  "09-doctest": 0,
+  "10-clippy": 0,
+  "11-ws-test": 0
+ }
+}

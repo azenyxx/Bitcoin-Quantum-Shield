@@ -1,0 +1,322 @@
+$ cargo test --locked --workspace --no-fail-fast
+   Compiling typenum v1.20.1
+   Compiling subtle v2.6.1
+   Compiling zeroize v1.9.2
+   Compiling cfg-if v1.0.5
+   Compiling libc v0.2.191
+   Compiling rand_core v0.10.1
+   Compiling getrandom v0.4.3
+   Compiling hybrid-array v0.4.15
+   Compiling cmov v0.5.4
+   Compiling ctutils v0.4.8
+   Compiling const-oid v0.10.3
+   Compiling block-buffer v0.12.1
+   Compiling proc-macro2 v1.0.107
+   Compiling crypto-common v0.2.2
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling digest v0.11.3
+   Compiling version_check v0.9.5
+   Compiling cpufeatures v0.3.1
+   Compiling sha2 v0.11.3
+   Compiling generic-array v0.14.7
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling hex v0.4.3
+   Compiling serde_json v1.0.154
+   Compiling itoa v1.0.19
+   Compiling shlex v2.0.1
+   Compiling memchr v2.8.3
+   Compiling find-msvc-tools v0.1.16
+   Compiling cc v1.12.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling cpubits v0.1.1
+   Compiling crypto-bigint v0.7.11
+   Compiling secp256k1-sys v0.10.1
+   Compiling digest v0.10.7
+   Compiling der v0.8.3
+   Compiling ff v0.14.0
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling serde v1.0.229
+   Compiling zerocopy-derive v0.7.35
+   Compiling group v0.14.0
+   Compiling spki v0.8.1
+   Compiling base16ct v1.0.0
+   Compiling rand_core v0.6.4
+   Compiling keccak v0.1.6
+   Compiling cpufeatures v0.2.17
+   Compiling byteorder v1.5.1
+   Compiling zerocopy v0.7.35
+   Compiling serde_derive v1.0.229
+   Compiling sha2 v0.10.9
+   Compiling sha3 v0.10.9
+   Compiling signature v2.3.0-pre.4
+   Compiling sec1 v0.8.1
+   Compiling pkcs8 v0.11.0
+   Compiling secp256k1 v0.29.1
+   Compiling hmac v0.12.1
+   Compiling ripemd v0.2.0
+   Compiling hybrid-array v0.2.3
+   Compiling elliptic-curve v0.14.3
+   Compiling primefield v0.14.0
+   Compiling slh-dsa v0.1.0
+   Compiling hmac v0.13.0
+   Compiling rfc6979 v0.6.0
+   Compiling wnaf v0.14.1
+   Compiling bqs-shield v0.1.0 (/home/claude/r2b/x/crates/bqs-shield)
+   Compiling signature v3.0.0
+   Compiling ecdsa v0.17.0
+   Compiling bqs-pqcrypto v0.1.0 (/home/claude/r2b/x/crates/bqs-pqcrypto)
+   Compiling primeorder v0.14.0
+   Compiling k256 v0.14.0
+   Compiling bqs-native v0.1.0 (/home/claude/r2b/x/crates/bqs-native)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 23.27s
+     Running unittests src/lib.rs (target/debug/deps/bqs_math-70ffa14582c696db)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/codec.rs (target/debug/deps/codec-acd584e4525b3e64)
+
+running 4 tests
+test canonical_empty_header ... ok
+test every_record_round_trips ... ok
+test malformed_fixtures ... ok
+test index_and_authority_checks ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/codec_boundary.rs (target/debug/deps/codec_boundary-a8567dedb25b5e78)
+
+running 5 tests
+test max_tape_round_trips ... ok
+test nonzero_metadata_round_trips ... ok
+test oversize_records_rejected ... ok
+test oversize_tape_rejected ... ok
+test max_records_round_trips ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/context_rejection.rs (target/debug/deps/context_rejection-4f4aa21cedecc99d)
+
+running 4 tests
+test differing_budget_rejected ... ok
+test differing_experiment_rejected ... ok
+test differing_unit_rejected ... ok
+test matching_context_composes ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/contracts.rs (target/debug/deps/contracts-9677b3c8fb0f04db)
+
+running 7 tests
+test budget_vectors ... ok
+test enclosures ... ok
+test evidence_rules ... ok
+test identity_boundaries ... ok
+test layout_vectors ... ok
+test tagged_layouts ... ok
+test equal_share ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/diagnostic.rs (target/debug/deps/diagnostic-151a34e744b5d2b4)
+
+running 3 tests
+test leaf_width_and_abort_values ... ok
+test interrupt_retry_and_authority ... ok
+test terminal_and_unknown_survive_replay ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/persistence.rs (target/debug/deps/persistence-a292163508898dd6)
+
+running 1 test
+test replay_and_restart ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/session_two.rs (target/debug/deps/session_two-e001a847473f4cba)
+
+running 6 tests
+test corrected_contracts ... ok
+test admission_and_arithmetic ... ok
+test histories ... ok
+test outpoint_order ... ok
+test scoped_records ... ok
+test explore ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/session_two_negative.rs (target/debug/deps/session_two_negative-9adba2e4e584ceeb)
+
+running 8 tests
+test complete_after_abandon_rejected ... ok
+test abandon_missing_rejected ... ok
+test duplicate_replacement_identifier_rejected ... ok
+test mismatched_scope_rejected ... ok
+test repeated_abandonment_rejected ... ok
+test rejection_leaves_state_unchanged ... ok
+test replace_closed_rejected ... ok
+test replace_missing_rejected ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/bqs_native-74bbb6794c9d2bfb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/bqs_native-4718f5a01a6dcb01)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/bqs_pqcrypto-4ccf8bbd37bf577a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/bqs_shield-2977a41b60fddfe8)
+
+running 25 tests
+test lifecycle_metadata::tests::commitment_reuse_is_violation_under_v02 ... ok
+test lifecycle_metadata::tests::commitment_reuse_is_advisory_only_under_v01 ... ok
+test lifecycle_metadata::tests::counter_gap_and_repeat_rejected ... ok
+test lifecycle_metadata::tests::counter_overflow_boundary_rejected ... ok
+test lifecycle_metadata::tests::d1_controlling_revision_is_v02_and_recorded ... ok
+test lifecycle_metadata::tests::duplicate_key_rejected ... ok
+test lifecycle_metadata::tests::empty_log_is_empty_report ... ok
+test lifecycle_metadata::tests::events_after_retirement_rejected ... ok
+test lifecycle_metadata::tests::f081_incomplete_report_exposes_no_validated_state ... ok
+test lifecycle_metadata::tests::f081_invalid_report_exposes_no_validated_state ... ok
+test lifecycle_metadata::tests::f081_unobserved_stage_advance_is_incomplete ... ok
+test lifecycle_metadata::tests::f081_validated_states_match_trace_only_when_validated ... ok
+test lifecycle_metadata::tests::determinism_across_all_statuses ... ok
+test lifecycle_metadata::tests::f082_restore_beyond_q_policy_emits_advisory ... ok
+test lifecycle_metadata::tests::f082_restore_to_exactly_q_policy_emits_no_advisory ... ok
+test lifecycle_metadata::tests::f082_signature_and_restore_paths_are_consistent ... ok
+test lifecycle_metadata::tests::keys_are_independent ... ok
+test lifecycle_metadata::tests::q_policy_boundary_is_advisory_only ... ok
+test lifecycle_metadata::tests::restore_forward_is_advisory_and_adopted ... ok
+test lifecycle_metadata::tests::restore_rollback_rejected_and_not_applied ... ok
+test lifecycle_metadata::tests::stage_relabel_rejected_under_v02_and_stays_a2 ... ok
+test lifecycle_metadata::tests::unknown_key_rejected ... ok
+test lifecycle_metadata::tests::valid_lifecycle_passes_both_revisions ... ok
+test lifecycle_metadata::tests::validation_is_deterministic ... ok
+test lifecycle_metadata::tests::f082_advisories_never_change_status ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/debug/deps/bqs_shield-6a50e2d11736679e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cp7_regression_v3.rs (target/debug/deps/cp7_regression_v3-56216fd628f128e8)
+
+running 36 tests
+test a02_p2pkh_previously_exposed ... ok
+test a01_p2pk ... ok
+test a03_p2pkh_incomplete_history ... ok
+test a05_p2wpkh_fresh_bounded ... ok
+test a04_p2wpkh_previously_exposed ... ok
+test a06_p2sh_known_and_unknown ... ok
+test a08_p2tr ... ok
+test a09_unknown_witness ... ok
+test a07_p2wsh_known_and_unknown ... ok
+test a10_bqs_native_experimental ... ok
+test a11_malformed_and_unsupported ... ok
+test b02_explicit_exposure_overrides ... ok
+test b01_missing_history_never_safe ... ok
+test b03_cross_type_reuse ... ok
+test b04_key_reuse_without_reveal_is_high ... ok
+test b05_contradiction_reported ... ok
+test b07_rejects_non_synthetic_and_duplicates ... ok
+test b06_unsupported_never_low ... ok
+test c02_known_weight_p2wpkh ... ok
+test c01_valid_sweep_and_conservation ... ok
+test c04_insufficient_funds ... ok
+test c05_fee_exceeds_value ... ok
+test c03_partial_with_change_v3 ... ok
+test c06_overflow ... ok
+test c08_dust_output ... ok
+test c09_invalid_change ... ok
+test c10_change_below_dust_dropped_to_fee ... ok
+test c11_empty_selection_and_unsupported_input ... ok
+test c07_invalid_destinations ... ok
+test d01_no_network_or_broadcast_code ... ok
+test d02_cli_has_no_broadcast_or_key_options ... ok
+test d03_no_full_protection_claim ... ok
+test d04_deterministic_reports ... ok
+test d05_policy_check_refuses_private_material_and_xpubs ... ok
+test d06_policy_check_dataset_findings ... ok
+test c12_conservation_property_nonvacuous ... ok
+
+test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests/cp8c.rs (target/debug/deps/cp8c-07f7e7c889da26b7)
+
+running 15 tests
+test f59_compressed_uncompressed_equivalence ... ok
+test f59_key_revealed_in_script_reused_in_other_type ... ok
+test f59_known_private_script_is_not_exposure ... ok
+test f59_xonly_and_negation_identity ... ok
+test deterministic_versioned_json ... ok
+test f60_destination_policy ... ok
+test f61_destination_change_key_reuse ... ok
+test f63_point_validation ... ok
+test f62_conservative_weights ... ok
+test f65_private_material_refused_without_echo ... ok
+test f66_public_api_gate ... ok
+test f67_multisig_semantics ... ok
+test f68_money_range_and_conservation ... ok
+test f64_standard_weight_boundary ... ok
+test f69_bounded_input ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.72s
+
+     Running tests/cp8d_b.rs (target/debug/deps/cp8d_b-684ed7c18b142fca)
+
+running 6 tests
+test f84_segwit_v0_key_policy ... ok
+test f85_bare_multisig_and_unrecognized_scripts ... ok
+test f86_p2wsh_change_gate ... ok
+test f83_p2sh_redeem_script_limits ... ok
+test f87_no_free_form_echo ... ok
+test f88_typed_aggregate_bound ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.72s
+
+   Doc-tests bqs_math
+
+running 1 test
+test crates/bqs-math/src/domain.rs - domain (line 2) - compile fail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+   Doc-tests bqs_native
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests bqs_pqcrypto
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests bqs_shield
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
