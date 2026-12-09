@@ -547,6 +547,31 @@ Lemma K, actual $C=274943$
 
 The static key-generation inventory counts 274,432 SHA-256 and 511 SHA-512 message-level evaluations. Under the candidate lemma, 369 bits are certified by exact arithmetic. Independent uniform seeds and the registered circuit hypotheses are necessary; the concrete reachable-call refinement remains open. A single 256-bit master seed is not qualified by this argument.
 
+#### 3.3.1. Higher-moment lemma and Theorem E — derivation
+
+Under the historical CP2E Model A assumptions, the leaf representation is a bijection of the public seed and root with fixed framing. The fourth-moment and Jensen step, with the registered uniform collision bound over the public seed, gives:
+
+$$
+\mathrm{Pred}_{\mathrm{avg}}(\ell\mid R)\leq 2^{-192}P_{\mathrm{4coll}}^{1/4}.
+$$
+
+The factor $2^{-192}$ is essential. Substitution of the Lemma K collision bound above gives Theorem E with denominator $2^{384}$. These are conditional results of the historical model, not a new proof of concrete circuit applicability. See the [V0.2 technical report, section 7](docs/v0.2/BQS-TECHNICAL-RESEARCH-REPORT-V0.2.md#7-higher-moment-leaf-entropy-cp2e).
+
+#### 3.3.2. Static evaluation inventory
+
+<div align="center">
+<table align="center">
+<thead><tr><th align="center">Oracle</th><th align="center">Message-level evaluations</th></tr></thead>
+<tbody>
+<tr><td align="center">SHA-256</td><td align="center">274,432</td></tr>
+<tr><td align="center">SHA-512</td><td align="center">511</td></tr>
+<tr><td align="center"><strong>Total</strong></td><td align="center"><strong>274,943</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+The inventory is statically derived; it is not an instrumented measurement.
+
 ### 3.4. Shared-oracle and integrated H320 theorem (CP2D–CP2F)
 
 The candidate domain-separated, joint-oracle model uses $M=2^{320}$ and the conditional accounting $Q'=Q+34$:
@@ -574,6 +599,18 @@ $$
 $$
 
  Shared full-width SHA-512 simulation, joint public-view conditioning and concrete query accounting remain open.
+
+#### 3.4.1. Shared-oracle domain model
+
+<p align="center"><img src="docs/v0.2/figures/cp10/fig-shared-oracle-model.svg" alt="Conceptual shared SHA-512 oracle partition" width="820"></p>
+
+<p align="center"><em>Figure 3a. Conceptual domain partition; concrete shared-oracle simulation remains conditional.</em></p>
+
+#### 3.4.2. Integrated theorem structure
+
+<p align="center"><img src="docs/v0.2/figures/cp10/fig-integrated-h320-structure.svg" alt="Integrated conditional H320 bound components" width="820"></p>
+
+<p align="center"><em>Figure 3b. Three exceptional-event terms and the full hybrid square, including its cross term.</em></p>
 
 ### 3.5. V7 exact arithmetic and restricted A1-R
 
@@ -704,6 +741,16 @@ $$
 U_i=\min(1,\delta_i+e_i+\sum_j b_{ij}),\qquad \Pr(\bigcap_j E_j)\leq\min_j\Pr(E_j).
 $$
 
+#### 3.6.1. Conditional event transfer and common simulation
+
+<p align="center"><img src="docs/v0.2/figures/cp10/fig-conditional-event-transfer.svg" alt="Conditional event inclusion in a common probability space" width="820"></p>
+
+<p align="center"><em>Figure 6a. Schematic event inclusion; areas are not probabilities.</em></p>
+
+<p align="center"><img src="docs/v0.2/figures/cp10/fig-common-simulation.svg" alt="Conditional common-simulation composition" width="820"></p>
+
+<p align="center"><em>Figure 6b. Composition under a justified common simulation; unknown terms remain unknown.</em></p>
+
 The shared simulation gap is counted once only for an actually common simulation. Unknown terms are not zero. The historical exact residual ceiling is
 
 $$
@@ -727,6 +774,12 @@ P_i(E(x))=x_i,\qquad D(E(x))=x,\qquad E(x)=E(y)\Rightarrow x=y.
 $$
 
 These statements concern encodings and designated fields, not hash injectivity.
+
+#### 3.6.2. Serialization and projection identities
+
+<p align="center"><img src="docs/v0.2/figures/cp10/fig-serialization-projection.svg" alt="Fixed-field projection and serialization identity" width="820"></p>
+
+<p align="center"><em>Figure 6c. Generic structural projection, not a claim of hash injectivity.</em></p>
 
 ### 3.7. CP9 formal structural verification
 
@@ -1548,6 +1601,12 @@ Uncertainty cannot silently become qualified
 $$
 I(S_0)\land(\forall S,S': I(S)\land\mathrm{Transition}(S,S')\Rightarrow I(S'))\Rightarrow\forall S\in\mathrm{Reachable}(S_0):I(S).
 $$
+
+#### 14.1.1. Inductive invariant preservation
+
+<p align="center"><img src="docs/v0.2/figures/cp10/fig-lifecycle-invariant-preservation.svg" alt="Inductive invariant preservation across abstract states" width="820"></p>
+
+<p align="center"><em>Figure 11a. Inductive preservation in the specified abstract transition system.</em></p>
 
 <div align="center">
 <table align="center">
