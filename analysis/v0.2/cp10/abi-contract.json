@@ -1,0 +1,59 @@
+{
+  "magic": "BQSD",
+  "version_u16": 1,
+  "endian": "little",
+  "header": [
+    "magic[4]",
+    "version:u16",
+    "history:u64",
+    "count:u32"
+  ],
+  "request": [
+    "id:u64",
+    "version:u64",
+    "epoch:u64",
+    "actor:u64",
+    "tag:u8",
+    "tag_fields"
+  ],
+  "tag_fields_indexed_from_zero": [
+    "Register(generation,key)",
+    "Allocate(key,commitment[32],occurrence)",
+    "Disclose(key)",
+    "Retire(key)",
+    "Uncertain(key)",
+    "Backup(copy)",
+    "Restore(copy)",
+    "Transfer(device)",
+    "Approve(approval,scope)",
+    "Request(request,approval,scope)",
+    "Complete(request,scope)",
+    "Abandon(request)",
+    "Replace(old_request,new_request,approval,scope)",
+    "Admit(key,generation,occurrence,known:u8,tape_count:u32,tape:u32[])"
+  ],
+  "default_scalar": "u64",
+  "scope": [
+    "key:u64",
+    "occurrence:u64",
+    "context[32]"
+  ],
+  "known": [
+    0,
+    1
+  ],
+  "max_requests": 1024,
+  "max_tape": 4096,
+  "max_bytes": 16840722,
+  "errors": {
+    "1": "Truncated",
+    "2": "Format",
+    "3": "Version",
+    "4": "Limit",
+    "5": "Trailing",
+    "6": "Inconsistent"
+  },
+  "ownership": "borrowed input for call only; returned Snapshot or Vec owns memory",
+  "future_ffi": "contain panic inside any future native adapter; no exported functions",
+  "authority": "Store::recover requires independent authority; decoding performs structural checks only"
+}

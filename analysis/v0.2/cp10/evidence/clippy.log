@@ -1,0 +1,3 @@
+$ cargo clippy --locked -p bqs-math --all-targets -- -D warnings
+    Checking bqs-math v0.1.0 (/home/claude/r2b/x/crates/bqs-math)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.84s

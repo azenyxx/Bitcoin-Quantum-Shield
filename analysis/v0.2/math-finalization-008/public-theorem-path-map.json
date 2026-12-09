@@ -1,0 +1,149 @@
+[
+  {
+    "title": "A1Inc.R2.lean",
+    "historical_path": "BQS-V0.2-CP9-CUMULATIVE-SCIENTIFIC-BASELINE-001/research/v0.2/cp9/a1-inc-machine-check-recovery-002/formal/A1Inc.R2.lean",
+    "public_path": "analysis/v0.2/math-finalization-008/formal/A1Inc.R2.lean",
+    "sha256": "2d0b7f5dbdd70032686962a4992dc50dad426f574b89deb6938cb6917f3e39b8",
+    "qualification": "accepted structural declarations"
+  },
+  {
+    "title": "AuthorizationHistory.lean",
+    "historical_path": "BQS-V0.2-CP9-CUMULATIVE-SCIENTIFIC-BASELINE-001/research/v0.2/cp9/authorization-semantics-001/formal/AuthorizationHistory.lean",
+    "public_path": "analysis/v0.2/math-finalization-008/formal/AuthorizationHistory.lean",
+    "sha256": "6c7a80f155639d192d89d0447c606fefe26a4c60bea7a8087eb569e4726626dc",
+    "qualification": "accepted structural declarations"
+  },
+  {
+    "title": "BQSAMV2Serialization.lean",
+    "historical_path": "BQS-V0.2-CP9-CUMULATIVE-SCIENTIFIC-BASELINE-001/research/v0.2/cp9/bqsam-v2-serialization-001/formal/BQSAMV2Serialization.lean",
+    "public_path": "analysis/v0.2/math-finalization-008/formal/BQSAMV2Serialization.lean",
+    "sha256": "fb2485f600b56fd0f10c81f36a0dfc1d82f9dd3895c3c1957301b93489d94ce7",
+    "qualification": "accepted structural declarations"
+  },
+  {
+    "title": "ScopedAuthorizationBinding.lean",
+    "historical_path": "BQS-V0.2-CP9-CUMULATIVE-SCIENTIFIC-BASELINE-001/research/v0.2/cp9/scoped-authorization-binding-001/formal/ScopedAuthorizationBinding.lean",
+    "public_path": "analysis/v0.2/math-finalization-008/formal/ScopedAuthorizationBinding.lean",
+    "sha256": "a9ff1e4e34b1d60ee25c52ff75ffe81cd013d276e96b1e745cedc556b4adb31b",
+    "qualification": "accepted structural declarations"
+  },
+  {
+    "title": "RustCommit.lean",
+    "historical_path": "BQS-V0.2-CP9-CUMULATIVE-SCIENTIFIC-BASELINE-001/research/v0.2/cp9/rust-commitment-refinement-001/formal/src/RustCommit.lean",
+    "public_path": "analysis/v0.2/math-finalization-008/formal/RustCommit.lean",
+    "sha256": "97db5ca9b60c1fb2045d33426cac79629742e7c9c77ffa15241e237f5c2b3092",
+    "qualification": "accepted structural declarations"
+  },
+  {
+    "title": "Event transfer",
+    "historical_path": "research/v0.2/math-finalization-003/CANONICAL-A1-MATHEMATICAL-THEOREM.md",
+    "public_path": "analysis/v0.2/math-finalization-003/CANONICAL-A1-MATHEMATICAL-THEOREM.md",
+    "sha256": "eef4ae54fe5203fe0b911319faaeea9a5fce2ac455577b8d09aaa76f50380148",
+    "qualification": "conditional"
+  },
+  {
+    "title": "Metadata",
+    "historical_path": "research/v0.2/math-resolution-001/BQS-MATHEMATICAL-RESOLUTION.md",
+    "public_path": "analysis/v0.2/math-resolution-001/BQS-MATHEMATICAL-RESOLUTION.md",
+    "sha256": "1369c9934c0ed4e89857e1aa0a3522a6c0f0f33ba249fdcf5533951c4aa5e3fe",
+    "qualification": "accepted"
+  },
+  {
+    "title": "Common simulation",
+    "historical_path": "research/v0.2/math-finalization-002/CONSTRUCTIVE-PROOF-CHAIN.md",
+    "public_path": "analysis/v0.2/math-finalization-002/CONSTRUCTIVE-PROOF-CHAIN.md",
+    "sha256": "76153259bacb8b32ed119670db6375299b0cbc98649ded4ae32c11c3291e9214",
+    "qualification": "conditional"
+  },
+  {
+    "title": "I1",
+    "historical_path": "research/v0.2/math-finalization-004/STATE-INVARIANT-PROOFS.md",
+    "public_path": "analysis/v0.2/math-finalization-004/STATE-INVARIANT-PROOFS.md",
+    "sha256": "c3a584f759cd00c340d9337bedd5563742faca35d7806b274cecaca2b15e740e",
+    "qualification": "accepted within model"
+  },
+  {
+    "title": "I2",
+    "historical_path": "research/v0.2/math-finalization-004/STATE-INVARIANT-PROOFS.md",
+    "public_path": "analysis/v0.2/math-finalization-004/STATE-INVARIANT-PROOFS.md",
+    "sha256": "c3a584f759cd00c340d9337bedd5563742faca35d7806b274cecaca2b15e740e",
+    "qualification": "accepted within model"
+  },
+  {
+    "title": "I3",
+    "historical_path": "research/v0.2/math-finalization-004/STATE-INVARIANT-PROOFS.md",
+    "public_path": "analysis/v0.2/math-finalization-004/STATE-INVARIANT-PROOFS.md",
+    "sha256": "c3a584f759cd00c340d9337bedd5563742faca35d7806b274cecaca2b15e740e",
+    "qualification": "accepted within model"
+  },
+  {
+    "title": "I4",
+    "historical_path": "research/v0.2/math-finalization-004/STATE-INVARIANT-PROOFS.md",
+    "public_path": "analysis/v0.2/math-finalization-004/STATE-INVARIANT-PROOFS.md",
+    "sha256": "c3a584f759cd00c340d9337bedd5563742faca35d7806b274cecaca2b15e740e",
+    "qualification": "accepted within model"
+  },
+  {
+    "title": "I5",
+    "historical_path": "research/v0.2/math-finalization-004/STATE-INVARIANT-PROOFS.md",
+    "public_path": "analysis/v0.2/math-finalization-004/STATE-INVARIANT-PROOFS.md",
+    "sha256": "c3a584f759cd00c340d9337bedd5563742faca35d7806b274cecaca2b15e740e",
+    "qualification": "accepted within model"
+  },
+  {
+    "title": "I6",
+    "historical_path": "research/v0.2/math-finalization-004/STATE-INVARIANT-PROOFS.md",
+    "public_path": "analysis/v0.2/math-finalization-004/STATE-INVARIANT-PROOFS.md",
+    "sha256": "c3a584f759cd00c340d9337bedd5563742faca35d7806b274cecaca2b15e740e",
+    "qualification": "accepted within model"
+  },
+  {
+    "title": "I7",
+    "historical_path": "research/v0.2/math-finalization-004/STATE-INVARIANT-PROOFS.md",
+    "public_path": "analysis/v0.2/math-finalization-004/STATE-INVARIANT-PROOFS.md",
+    "sha256": "c3a584f759cd00c340d9337bedd5563742faca35d7806b274cecaca2b15e740e",
+    "qualification": "accepted within model"
+  },
+  {
+    "title": "Completion",
+    "historical_path": "research/v0.2/math-finalization-005/KEY-GENERATION-MATHEMATICAL-CONTRACT.md",
+    "public_path": "analysis/v0.2/math-finalization-005/KEY-GENERATION-MATHEMATICAL-CONTRACT.md",
+    "sha256": "ff36f7aefd391820ff9563e9fa3732f5490827be3793e04285d509a394b3630f",
+    "qualification": "accepted"
+  },
+  {
+    "title": "Distinct leaves",
+    "historical_path": "research/v0.2/math-finalization-005/KEY-GENERATION-MATHEMATICAL-CONTRACT.md",
+    "public_path": "analysis/v0.2/math-finalization-005/KEY-GENERATION-MATHEMATICAL-CONTRACT.md",
+    "sha256": "ff36f7aefd391820ff9563e9fa3732f5490827be3793e04285d509a394b3630f",
+    "qualification": "accepted"
+  },
+  {
+    "title": "Reference acceptance",
+    "historical_path": "research/v0.2/math-finalization-006/PRIMARY-THEOREM-QUALIFICATION.md",
+    "public_path": "analysis/v0.2/math-finalization-006/PRIMARY-THEOREM-QUALIFICATION.md",
+    "sha256": "d8c921a9edb318f4482074c19ad0be7d8db345314b3f9437685d71837c958bde",
+    "qualification": "accepted"
+  },
+  {
+    "title": "Projection",
+    "historical_path": "research/v0.2/math-finalization-007/CONCRETE-MATHEMATICAL-SPECIFICATION-QUALIFICATION.md",
+    "public_path": "analysis/v0.2/math-finalization-007/CONCRETE-MATHEMATICAL-SPECIFICATION-QUALIFICATION.md",
+    "sha256": "c32718104238638b095edd7a6371e5001522832aedec461cd112a8b9c1dfda90",
+    "qualification": "accepted"
+  },
+  {
+    "title": "H320",
+    "historical_path": "BQS-V0.2-CP9-CUMULATIVE-SCIENTIFIC-BASELINE-001/research/v0.2/cp2f/CP2F-H320-INTEGRATED-THEOREM.md",
+    "public_path": "analysis/v0.2/cp2f/CP2F-H320-INTEGRATED-THEOREM.md",
+    "sha256": "42fae905cc9a82884208fbf8a5c33e7e276f36113f6874787c9e6b11ae2f1ce4",
+    "qualification": "OPEN integrated"
+  },
+  {
+    "title": "Objective",
+    "historical_path": "BQS-V0.2-CP9-CUMULATIVE-SCIENTIFIC-BASELINE-001/research/v0.2/BQS-SECURITY-OBJECTIVE-V0.2.md",
+    "public_path": "analysis/v0.2/BQS-SECURITY-OBJECTIVE-V0.2.md",
+    "sha256": "84c6d26fb6a5d471f3a0e61597f6451605bcfb41f8ae57c65d8e9ecaa25f3a6a",
+    "qualification": "objective; unresolved"
+  }
+]

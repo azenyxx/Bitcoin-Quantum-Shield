@@ -1,0 +1,587 @@
+[
+  {
+    "source": "crates/bqs-math/src/admission.rs",
+    "public_path": "crates/bqs-math/src/admission.rs",
+    "sha256": "70b3fe20a84501ae50e5e4f0dad6e041f798e7704702570b0d34206ec821654c"
+  },
+  {
+    "source": "crates/bqs-math/src/codec.rs",
+    "public_path": "crates/bqs-math/src/codec.rs",
+    "sha256": "dd53fc90b569c0ab816e53ff59973f6c02089c7ba5e67ad3eb978719f33ef8f0"
+  },
+  {
+    "source": "crates/bqs-math/src/diagnostic.rs",
+    "public_path": "crates/bqs-math/src/diagnostic.rs",
+    "sha256": "3d969f95989aa7cdd0515dd50f3ade4b289bf3f54ee0856d27eea418df3004a8"
+  },
+  {
+    "source": "crates/bqs-math/src/domain.rs",
+    "public_path": "crates/bqs-math/src/domain.rs",
+    "sha256": "499110e5f9425cae383456f552499a9f63d20fb59785f8c2c242d42e45d3705c"
+  },
+  {
+    "source": "crates/bqs-math/src/evidence.rs",
+    "public_path": "crates/bqs-math/src/evidence.rs",
+    "sha256": "dc996f1d58440e65a8325b10b3f85179cd6e4cad879080febbfa20bb4a00f257"
+  },
+  {
+    "source": "crates/bqs-math/src/lib.rs",
+    "public_path": "crates/bqs-math/src/lib.rs",
+    "sha256": "8be6dd677c22d083a89a1e003233b20847a6ca7236a38485a2ad66f13c7654be"
+  },
+  {
+    "source": "crates/bqs-math/src/lifecycle.rs",
+    "public_path": "crates/bqs-math/src/lifecycle.rs",
+    "sha256": "97f1503f01ccb3da6889270c9c7ec22d21c8fb0c7b8b5661b38ce364be1b1e63"
+  },
+  {
+    "source": "crates/bqs-math/src/math.rs",
+    "public_path": "crates/bqs-math/src/math.rs",
+    "sha256": "69a56bae5efdf14c0ba1d99a29dc096f065dde76a6759017699bf57372bacd21"
+  },
+  {
+    "source": "crates/bqs-math/src/persistence.rs",
+    "public_path": "crates/bqs-math/src/persistence.rs",
+    "sha256": "1ec73c5c6dacbe1e06343f62f8d5907d46577a2ea7fe28c38074c056ab0ff1ba"
+  },
+  {
+    "source": "crates/bqs-math/tests/codec.rs",
+    "public_path": "crates/bqs-math/tests/codec.rs",
+    "sha256": "162fb015c8ffe72c965759b1322996258b4ab7b293de9b791b901a7ccfc90fdf"
+  },
+  {
+    "source": "crates/bqs-math/tests/codec_boundary.rs",
+    "public_path": "crates/bqs-math/tests/codec_boundary.rs",
+    "sha256": "f3a83d5a8cbb2cbbc292cc723c6e93a2071bfef62b31f29e76cbf0bc50444024"
+  },
+  {
+    "source": "crates/bqs-math/tests/context_rejection.rs",
+    "public_path": "crates/bqs-math/tests/context_rejection.rs",
+    "sha256": "1f1ef7518bca8098004f88d31dc9de7bfc4c1c91e5627cc6262b4a6ac6ff75b3"
+  },
+  {
+    "source": "crates/bqs-math/tests/contracts.rs",
+    "public_path": "crates/bqs-math/tests/contracts.rs",
+    "sha256": "2ab002c9f66256c45e1969e90f2549b7427b09abee5c80ce4b2431eaffb9209b"
+  },
+  {
+    "source": "crates/bqs-math/tests/diagnostic.rs",
+    "public_path": "crates/bqs-math/tests/diagnostic.rs",
+    "sha256": "9b08da2c5ecc98556bb963c0d7ab4e09bd175cf6555919b5aba3d893303da93a"
+  },
+  {
+    "source": "crates/bqs-math/tests/persistence.rs",
+    "public_path": "crates/bqs-math/tests/persistence.rs",
+    "sha256": "9a87a9b8fbe42719f6be2633e820a68b7d3cb88f6dc2e28b867225e71863b851"
+  },
+  {
+    "source": "crates/bqs-math/tests/session_two.rs",
+    "public_path": "crates/bqs-math/tests/session_two.rs",
+    "sha256": "fed0cd3533b557f22aad6006236f68b46a10ee91cde0e8373932370f124ec763"
+  },
+  {
+    "source": "crates/bqs-math/tests/session_two_negative.rs",
+    "public_path": "crates/bqs-math/tests/session_two_negative.rs",
+    "sha256": "c22735a80430cfb251efaea68705d241a76d825b8c54eeaaf6d02811b9a41f0e"
+  },
+  {
+    "source": "crates/bqs-native/src/cp6.rs",
+    "public_path": "crates/bqs-native/src/cp6.rs",
+    "sha256": "ae0c0e9ac444cfb02a666d38c06ecd01d1e20cd0fc046e3f14cd3e185b70ff86"
+  },
+  {
+    "source": "crates/bqs-native/src/cp8a.rs",
+    "public_path": "crates/bqs-native/src/cp8a.rs",
+    "sha256": "4a4629e8ee549c3f06ff10cfde527dfad95cc9343de48c9c751d04c5fce175ae"
+  },
+  {
+    "source": "crates/bqs-native/src/cp8b.rs",
+    "public_path": "crates/bqs-native/src/cp8b.rs",
+    "sha256": "dda7ec0f47940f87a264cfb243fa1b32d47823d5c5f7a5cdfbe2ba97fa9e6dfe"
+  },
+  {
+    "source": "crates/bqs-native/src/ctx.rs",
+    "public_path": "crates/bqs-native/src/ctx.rs",
+    "sha256": "32c56464bc0eb1d982950cd4a16abe52a326cd6ce5544df791bee9c12f7647a2"
+  },
+  {
+    "source": "crates/bqs-native/src/lib.rs",
+    "public_path": "crates/bqs-native/src/lib.rs",
+    "sha256": "e76f48d972a9f15a00f44a1b42f72490884bfc697309d8e04224691e34afb534"
+  },
+  {
+    "source": "crates/bqs-native/src/main.rs",
+    "public_path": "crates/bqs-native/src/main.rs",
+    "sha256": "8f538cd8dafe255e61df0d0eb9d7343853902ba51090eae98e7b40dc01484881"
+  },
+  {
+    "source": "crates/bqs-pqcrypto/src/lib.rs",
+    "public_path": "crates/bqs-pqcrypto/src/lib.rs",
+    "sha256": "2205a23198166d3a025227f93b592091f9baaaea5aab012ee92876d60a6dd0b7"
+  },
+  {
+    "source": "crates/bqs-shield/historical/cp7_tests.rs",
+    "public_path": "crates/bqs-shield/historical/cp7_tests.rs",
+    "sha256": "03aa800073a2b0b7882a23584531f50d5b78b155a5d503b93838e61a34e867e7"
+  },
+  {
+    "source": "crates/bqs-shield/src/lib.rs",
+    "public_path": "crates/bqs-shield/src/lib.rs",
+    "sha256": "c50e36bf1490aa3d31b73a144a6647d0126a6dee5ae265b4e3cc69dcf66a962d"
+  },
+  {
+    "source": "crates/bqs-shield/src/lifecycle_metadata.rs",
+    "public_path": "crates/bqs-shield/src/lifecycle_metadata.rs",
+    "sha256": "b53b910f693246b9248c8245201e3eb1749a2b6de65d3aa8a769e1c61df9bea4"
+  },
+  {
+    "source": "crates/bqs-shield/src/main.rs",
+    "public_path": "crates/bqs-shield/src/main.rs",
+    "sha256": "fbcdc94a740a4b0d99ca3b985c319909a1a83520eea3e1b8ec9b295997e98c4a"
+  },
+  {
+    "source": "crates/bqs-shield/tests/cp7_regression_v3.rs",
+    "public_path": "crates/bqs-shield/tests/cp7_regression_v3.rs",
+    "sha256": "2d3d8c28ecb4c97fa147567fec245f4d80a5f670f08e26f988abae91b11fedce"
+  },
+  {
+    "source": "crates/bqs-shield/tests/cp8c.rs",
+    "public_path": "crates/bqs-shield/tests/cp8c.rs",
+    "sha256": "24570502f2438a7bf4e9b412047a2b94579ff427ead29c07a97a2c9037b0c5f4"
+  },
+  {
+    "source": "crates/bqs-shield/tests/cp8d_b.rs",
+    "public_path": "crates/bqs-shield/tests/cp8d_b.rs",
+    "sha256": "629047935ea21f9f196419589e14ccf880f6a94961f277fcc0e225ba07d121e3"
+  },
+  {
+    "source": "docs/release/cp8-cumulative-handoff-001/superseded/A/crates/bqs-shield/src/lib.rs",
+    "public_path": "analysis/v0.2/cp8/historical/superseded-shield-lib.rs",
+    "sha256": "3e5c27bc55fc3075d1076986908834bdb8fdeb0178e1495fd70a6bb522c7727d"
+  },
+  {
+    "source": "research/v0.2/cp5/astra-completion/arithmetic.rs",
+    "public_path": "analysis/v0.2/cp5/astra-completion/arithmetic.rs",
+    "sha256": "f0a4a56d4d5685cb81da40b65bb61875aa6dd987a8a9db8ab782a8eb303fbdbb"
+  },
+  {
+    "source": "research/v0.2/cp5/astra-completion/evidence.rs",
+    "public_path": "analysis/v0.2/cp5/astra-completion/evidence.rs",
+    "sha256": "1aa52e4fd1fa31c14cfd429d6a23d8aa7a151a870a65ce3e7b25772a667b0afc"
+  },
+  {
+    "source": "research/v0.2/cp5/astra-completion/smoke.cpp",
+    "public_path": "analysis/v0.2/cp5/astra-completion/smoke.cpp",
+    "sha256": "0ba3f0294bdcb225f63b945f5f855c1b945d0d8b6be0a37266de8353e33dbfda"
+  },
+  {
+    "source": "research/v0.2/cp5/astra-completion/smoke.rs",
+    "public_path": "analysis/v0.2/cp5/astra-completion/smoke.rs",
+    "sha256": "3c154ce1cec44aa3cc2e54c88ad869a1629ae1aac55a5e2fd85cbe2b2f481867"
+  },
+  {
+    "source": "research/v0.2/cp5/astra-completion/tests.rs",
+    "public_path": "analysis/v0.2/cp5/astra-completion/tests.rs",
+    "sha256": "f1ab44b18c45ef87ba7d081d0df7058e2a545c86ba7bfe6ba556a20115198d8f"
+  },
+  {
+    "source": "research/v0.2/cp5/astra-engineering-review-001/evidence.rs",
+    "public_path": "analysis/v0.2/cp5/astra-engineering-review-001/evidence.rs",
+    "sha256": "a5441eebbc5adf9a2bb7b099768f962570e85f16c09c52c9162fd47aa9f1eca7"
+  },
+  {
+    "source": "research/v0.2/cp5/astra-engineering-review-001/tests.rs",
+    "public_path": "analysis/v0.2/cp5/astra-engineering-review-001/tests.rs",
+    "sha256": "30d71a270ab82103e96b4feaa5ad4547c7ff68510e65c14c062074a644ae3fbd"
+  },
+  {
+    "source": "research/v0.2/cp5/cpp-implementation-001/include/evidence.hpp",
+    "public_path": "analysis/v0.2/cp5/cpp-implementation-001/include/evidence.hpp",
+    "sha256": "c37560c6cd2631ad590fda65fe461d77dde6db58c0e3b4bba384c387ffd9eac1"
+  },
+  {
+    "source": "research/v0.2/cp5/cpp-implementation-001/src/evidence.cpp",
+    "public_path": "analysis/v0.2/cp5/cpp-implementation-001/src/evidence.cpp",
+    "sha256": "fe539722ecd004fd0fec4e9c7e231f3d55efabb5c314fb49a3fa588a2730c60b"
+  },
+  {
+    "source": "research/v0.2/cp5/cpp-implementation-001/tests/fixtures.hpp",
+    "public_path": "analysis/v0.2/cp5/cpp-implementation-001/tests/fixtures.hpp",
+    "sha256": "7ab3e845796e1984ff3d2dcf3ac6a41293a51a3cbaa0b46fa9bde46423893f90"
+  },
+  {
+    "source": "research/v0.2/cp5/cpp-implementation-001/tests/regression.cpp",
+    "public_path": "analysis/v0.2/cp5/cpp-implementation-001/tests/regression.cpp",
+    "sha256": "14648198ac19416c3648af72927ab21e3aa6e0b3aeea92f1bef696d00a4cbf2c"
+  },
+  {
+    "source": "research/v0.2/cp5/cpp-numerical-qualification-001/include/numeric.hpp",
+    "public_path": "analysis/v0.2/cp5/cpp-numerical-qualification-001/include/numeric.hpp",
+    "sha256": "cdee3120397a51e70239b9dc896501b74d0f1af0504829a6ebf3c87681346430"
+  },
+  {
+    "source": "research/v0.2/cp5/cpp-numerical-qualification-001/src/reproduce.cpp",
+    "public_path": "analysis/v0.2/cp5/cpp-numerical-qualification-001/src/reproduce.cpp",
+    "sha256": "b6dd55ec06ee95ce976fdd4be34f2b8c8b4673217503b1a0e0f032ee09a40a4a"
+  },
+  {
+    "source": "research/v0.2/cp5/cpp-numerical-qualification-001/tests/numeric_regression.cpp",
+    "public_path": "analysis/v0.2/cp5/cpp-numerical-qualification-001/tests/numeric_regression.cpp",
+    "sha256": "6e8f8e7dd4c4757e3f6c872b9533210925804f09e33111fd8e795c34a4087ab8"
+  },
+  {
+    "source": "research/v0.2/cp6/cpp-implementation-001/include/context.hpp",
+    "public_path": "analysis/v0.2/cp6/cpp-implementation-001/include/context.hpp",
+    "sha256": "6794015d797d03bf60e31d1561371b0aef298f73c5136aee3d053010dacd9429"
+  },
+  {
+    "source": "research/v0.2/cp6/cpp-implementation-001/src/context.cpp",
+    "public_path": "analysis/v0.2/cp6/cpp-implementation-001/src/context.cpp",
+    "sha256": "ad89056b6a89700585c267d58946bcccfeb154c2bb8806d793d109c5cceb38dd"
+  },
+  {
+    "source": "research/v0.2/cp6/cpp-implementation-001/tests/context_regression.cpp",
+    "public_path": "analysis/v0.2/cp6/cpp-implementation-001/tests/context_regression.cpp",
+    "sha256": "fbbeb6906cd7876a7e00a7061d0da726c683101cbb604220d577f67cc2469491"
+  },
+  {
+    "source": "research/v0.2/cp6/cpp-implementation-001/tests/fixtures.hpp",
+    "public_path": "analysis/v0.2/cp6/cpp-implementation-001/tests/fixtures.hpp",
+    "sha256": "f334d1992cb936bd1137dcdf3b011f52c13bf7102f90a4f24740afd62b787a9d"
+  },
+  {
+    "source": "research/v0.2/cp7/rust-key-lifecycle-001/rust/lifecycle_metadata.rs",
+    "public_path": "analysis/v0.2/cp7/rust-key-lifecycle-001/rust/lifecycle_metadata.rs",
+    "sha256": "47cab50789268db66e75ef28bbc5835085c0be921d99211182101fdf870c64be"
+  },
+  {
+    "source": "research/v0.2/cp7/rust-lifecycle-integration-001/logs/f081-f082-reproducer.rs",
+    "public_path": "analysis/v0.2/cp7/rust-lifecycle-integration-001/logs/f081-f082-reproducer.rs",
+    "sha256": "d956c8e4d87fcc7b52835f24d43a431847a00db5b8c6a4b47ba056bc48f3bcc2"
+  },
+  {
+    "source": "research/v0.2/cp7/rust-lifecycle-integration-001/patch/cp7-lifecycle-integration.patch",
+    "public_path": "analysis/v0.2/cp7/rust-lifecycle-integration-001/patch/cp7-lifecycle-integration.patch",
+    "sha256": "5ea926799d2752cc2b8c5c43a5d3817e148dc7c574c93375a27ce1ec754a32ab"
+  },
+  {
+    "source": "research/v0.2/cp8/diagnostic-qualification-001/patch/bitcoin-core-v32.1-bqs-cp8-diagnostic.patch",
+    "public_path": "analysis/v0.2/cp8/diagnostic-qualification-001/patch/bitcoin-core-v32.1-bqs-cp8-diagnostic.patch",
+    "sha256": "beeebb2709f4793e704b0f670d3ba4fe95ba0c09017e005047b7c2d3738f8376"
+  },
+  {
+    "source": "research/v0.2/cp8/native-linkage-finalization-001/patch/bitcoin-core-v32.1-bqs-cp8-cmake-linkage.patch",
+    "public_path": "analysis/v0.2/cp8/native-linkage-finalization-001/patch/bitcoin-core-v32.1-bqs-cp8-cmake-linkage.patch",
+    "sha256": "7dab9af5eb9f37118a0a0ffe7d7c0a93408df2d918eef103261358146e7de2ff"
+  },
+  {
+    "source": "research/v0.2/cp9/q2-astra-independent-audit-001/calc/cp9q2_astra_numeric.cpp",
+    "public_path": "analysis/v0.2/cp9/quantitative/astra/calc/cp9q2_astra_numeric.cpp",
+    "sha256": "be806c4d97f4f0d2dc3df139e56afa735ebb05d863cb185aff77c7c41527eb26"
+  },
+  {
+    "source": "research/v0.2/math-finalization-002/cpp/bounds.cpp",
+    "public_path": "analysis/v0.2/math-finalization-002/cpp/bounds.cpp",
+    "sha256": "b2350ea3d7005c4454f9fbc1f01aa29def343edaf1884b9cb31e30c343723420"
+  },
+  {
+    "source": "research/v0.2/math-finalization-004/cpp/lifecycle_model.cpp",
+    "public_path": "analysis/v0.2/math-finalization-004/cpp/lifecycle_model.cpp",
+    "sha256": "56d934308c8e1fd5a20b5cf1b9f3d51c114e8ceb8db2dfc794e57b3775da0701"
+  },
+  {
+    "source": "research/v0.2/math-finalization-005/cpp/seed_admission_model.cpp",
+    "public_path": "analysis/v0.2/math-finalization-005/cpp/seed_admission_model.cpp",
+    "sha256": "540309306350984887fdb15dec265bf50df686b133b7357ba52958c8de05a32a"
+  },
+  {
+    "source": "research/v0.2/math-finalization-007/cpp/layout.cpp",
+    "public_path": "analysis/v0.2/math-finalization-007/cpp/layout.cpp",
+    "sha256": "d7816e50948d48e24eb178e89c1995f26f21d6279fa7516d14b70e78006c8e54"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/cpp/reference/1/budget.cpp",
+    "public_path": "analysis/v0.2/math-finalization-008/cpp/reference/1/budget.cpp",
+    "sha256": "e55ecb986e69f2f76ecba7c4637cf7446ee526f02b37baa40fd0d33042205949"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/cpp/reference/2/bounds.cpp",
+    "public_path": "analysis/v0.2/math-finalization-008/cpp/reference/2/bounds.cpp",
+    "sha256": "b2350ea3d7005c4454f9fbc1f01aa29def343edaf1884b9cb31e30c343723420"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/cpp/reference/4/lifecycle_model.cpp",
+    "public_path": "analysis/v0.2/math-finalization-008/cpp/reference/4/lifecycle_model.cpp",
+    "sha256": "56d934308c8e1fd5a20b5cf1b9f3d51c114e8ceb8db2dfc794e57b3775da0701"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/cpp/reference/5/seed_admission_model.cpp",
+    "public_path": "analysis/v0.2/math-finalization-008/cpp/reference/5/seed_admission_model.cpp",
+    "sha256": "540309306350984887fdb15dec265bf50df686b133b7357ba52958c8de05a32a"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/cpp/reference/7/layout.cpp",
+    "public_path": "analysis/v0.2/math-finalization-008/cpp/reference/7/layout.cpp",
+    "sha256": "d7816e50948d48e24eb178e89c1995f26f21d6279fa7516d14b70e78006c8e54"
+  },
+  {
+    "source": "research/v0.2/math-resolution-001/cpp/budget.cpp",
+    "public_path": "analysis/v0.2/math-resolution-001/cpp/budget.cpp",
+    "sha256": "e55ecb986e69f2f76ecba7c4637cf7446ee526f02b37baa40fd0d33042205949"
+  },
+  {
+    "source": "scripts/core_harness/bqs_harness.cpp",
+    "public_path": "scripts/core_harness/bqs_harness.cpp",
+    "sha256": "edeeacd7e2ed1493c0050f7217c8c3513d28c51d69190319432541853463e9f2"
+  },
+  {
+    "source": "scripts/l4/bitcoin-core-v32.1-bqs-cp8b.patch",
+    "public_path": "scripts/l4/bitcoin-core-v32.1-bqs-cp8b.patch",
+    "sha256": "0db9fef479729ce047c7b4d0836a0cea04bceba66f3ae08f57fb7015767111cb"
+  },
+  {
+    "source": "scripts/native_harness/bqs_native_ctx.h",
+    "public_path": "scripts/native_harness/bqs_native_ctx.h",
+    "sha256": "f02d218b083059e664fa8c8147f1967a4960d027d4b26c49c375d03e2d29b24e"
+  },
+  {
+    "source": "scripts/native_harness/bqs_native_harness.cpp",
+    "public_path": "scripts/native_harness/bqs_native_harness.cpp",
+    "sha256": "6d8a02c2a074ffa29e1df0c349336fca227be4f70b269943c3b5f0a17f13e2bc"
+  },
+  {
+    "source": "scripts/native_harness/bqs_native_harness_cp8a.cpp",
+    "public_path": "scripts/native_harness/bqs_native_harness_cp8a.cpp",
+    "sha256": "d0d828f3364d9959cc9d11fba931e0a61eb22c66eb555891cd82f3b395d61362"
+  },
+  {
+    "source": "scripts/native_harness/interpreter-bqs-cp6.patch",
+    "public_path": "scripts/native_harness/interpreter-bqs-cp6.patch",
+    "sha256": "57c592e26b5add137f1b4bbd06b1fbb85b87325000e13908561c6ee2cabd524c"
+  },
+  {
+    "source": "scripts/native_harness/interpreter-bqs-cp8a.patch",
+    "public_path": "scripts/native_harness/interpreter-bqs-cp8a.patch",
+    "sha256": "f4f2107faeb918775254113718d5a844b3801f21dd268f8aa6d44ffceb7f0e55"
+  },
+  {
+    "source": "crates/bqs-math/Cargo.toml",
+    "public_path": "crates/bqs-math/Cargo.toml",
+    "sha256": "e0d59ab0e9e4a5907f703c0c0c0a792153501be7158a19c83daa5ecf860182d7"
+  },
+  {
+    "source": "crates/bqs-native/Cargo.toml",
+    "public_path": "crates/bqs-native/Cargo.toml",
+    "sha256": "af433ee40bce382cb308395346c646ba5f9c33f02bcdc4469a8bd175e07c626e"
+  },
+  {
+    "source": "crates/bqs-pqcrypto/Cargo.toml",
+    "public_path": "crates/bqs-pqcrypto/Cargo.toml",
+    "sha256": "a1d10db83c63ebf02b4c6e5712fc2ad68894c99ec7368623da84a535fbd0afcf"
+  },
+  {
+    "source": "crates/bqs-shield/Cargo.toml",
+    "public_path": "crates/bqs-shield/Cargo.toml",
+    "sha256": "57466bcfc841d7ff8d85eaf8f6ae5b1183802f009388d1f533eb0a20b498387e"
+  },
+  {
+    "source": "crates/bqs-shield/fixtures/classification.json",
+    "public_path": "crates/bqs-shield/fixtures/classification.json",
+    "sha256": "72d33ac3c0f4b0ac1aaae86ce3657a5d2ee35661331151f73aabeb40af280c30"
+  },
+  {
+    "source": "crates/bqs-shield/fixtures/migration.json",
+    "public_path": "crates/bqs-shield/fixtures/migration.json",
+    "sha256": "5b4402247a219879d0c19e5922d6239996d4777071318bd8c2adf06df7b74874"
+  },
+  {
+    "source": "crates/bqs-shield/fixtures/v0.2/classification.json",
+    "public_path": "crates/bqs-shield/fixtures/v0.2/classification.json",
+    "sha256": "d801eb680acf6d4a2bc9d4c46d6a275e6ea64dcbaeb0e6c90eb9814afbe92d1c"
+  },
+  {
+    "source": "crates/bqs-shield/fixtures/v0.2/migration.json",
+    "public_path": "crates/bqs-shield/fixtures/v0.2/migration.json",
+    "sha256": "12aa112b8f252a9d83792bc6fc60c03e18a6b48cb576e67cf12f180978382f49"
+  },
+  {
+    "source": "Cargo.toml",
+    "public_path": "Cargo.toml",
+    "sha256": "d256fe6bc5869df36bafdee3b74ab0e8f157dcb3f84da0ac4d6d9225f8d6f6e2"
+  },
+  {
+    "source": "Cargo.lock",
+    "public_path": "Cargo.lock",
+    "sha256": "d123f6eb9285791fb91b713d5de35412e1100246fc8736227105943054796447"
+  },
+  {
+    "source": "research/v0.2/cp5/cpp-implementation-001/CMakeLists.txt",
+    "public_path": "analysis/v0.2/cp5/cpp-implementation-001/CMakeLists.txt",
+    "sha256": "68aeef0c749fe8bcbfa28f95e95d927066c1932322bf95b09730beceb2e12651"
+  },
+  {
+    "source": "research/v0.2/cp5/cpp-numerical-qualification-001/fixtures/grid.txt",
+    "public_path": "analysis/v0.2/cp5/cpp-numerical-qualification-001/fixtures/grid.txt",
+    "sha256": "be223e6dc002f114998a4aab2cf78e2f821b9932a041da393bd2a73561ebb1a8"
+  },
+  {
+    "source": "research/v0.2/cp6/cpp-implementation-001/build.sh",
+    "public_path": "analysis/v0.2/cp6/cpp-implementation-001/build.sh",
+    "sha256": "39c5e95b04642422d72b2ea0779da475c641b55fda475a03773d2d320043c51b"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/BQS-CONSOLIDATED-MATHEMATICAL-SPECIFICATION.md",
+    "public_path": "analysis/v0.2/math-finalization-008/BQS-CONSOLIDATED-MATHEMATICAL-SPECIFICATION.md",
+    "sha256": "8245145ef3ba5f377ad94e798fc79136b5613daf102b3f57363de1e5a20e7f0e"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/BQS-CONSTRUCTIVE-THEOREM-REGISTER.md",
+    "public_path": "analysis/v0.2/math-finalization-008/BQS-CONSTRUCTIVE-THEOREM-REGISTER.md",
+    "sha256": "8a1449f57e4236dd9a491621e680c40f8694381d211d10cc97af35dc836343a2"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/BQS-FUNDAMENTAL-PROOF-CLOSURE-GATE.md",
+    "public_path": "analysis/v0.2/math-finalization-008/BQS-FUNDAMENTAL-PROOF-CLOSURE-GATE.md",
+    "sha256": "7f025ed2a9b7fd48c951c662a5608a6419546c9166c41a2cb152861c00398d07"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/mathematical-theorem-register.json",
+    "public_path": "analysis/v0.2/math-finalization-008/mathematical-theorem-register.json",
+    "sha256": "7d19855b9673c7418aeb124c10afb6b22b5a867b97e981532bfa3567cb158bfa"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/reference-suite-results.json",
+    "public_path": "analysis/v0.2/math-finalization-008/reference-suite-results.json",
+    "sha256": "185c3dd50e27385243cb20b30099724ffc43ed219898d42c95b75e84bc3696db"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/frozen-source-identities.sha256",
+    "public_path": "analysis/v0.2/math-finalization-008/frozen-source-identities.sha256",
+    "sha256": "f5218d95e9017c535101d94bc530a4b178858571a3fa0ab16847d7fe012da3cc"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/cpp/runner/run.py",
+    "public_path": "analysis/v0.2/math-finalization-008/cpp/runner/run.py",
+    "sha256": "b1fbf6bcba1698b7687a49580f33c713f50596c11f1e58e396fe5e4dce2ef17a"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/cpp/BUILD.md",
+    "public_path": "analysis/v0.2/math-finalization-008/cpp/BUILD.md",
+    "sha256": "e40f2e463f6f4f81d4da942737836ddf3b6a70a50d3183cda775fab5e411b048"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/formal/inventory.json",
+    "public_path": "analysis/v0.2/math-finalization-008/formal/inventory.json",
+    "sha256": "33dc84f3ad818577b59f7f82c459bcefca5f81f06d87a607cda74c04567ba9ba"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/formal/RustCommit.lean",
+    "public_path": "analysis/v0.2/math-finalization-008/formal/RustCommit.lean",
+    "sha256": "97db5ca9b60c1fb2045d33426cac79629742e7c9c77ffa15241e237f5c2b3092"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/formal/A1Inc.R2.lean",
+    "public_path": "analysis/v0.2/math-finalization-008/formal/A1Inc.R2.lean",
+    "sha256": "2d0b7f5dbdd70032686962a4992dc50dad426f574b89deb6938cb6917f3e39b8"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/formal/BQSAMV2Serialization.lean",
+    "public_path": "analysis/v0.2/math-finalization-008/formal/BQSAMV2Serialization.lean",
+    "sha256": "fb2485f600b56fd0f10c81f36a0dfc1d82f9dd3895c3c1957301b93489d94ce7"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/formal/AuthorizationHistory.lean",
+    "public_path": "analysis/v0.2/math-finalization-008/formal/AuthorizationHistory.lean",
+    "sha256": "6c7a80f155639d192d89d0447c606fefe26a4c60bea7a8087eb569e4726626dc"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/formal/ScopedAuthorizationBinding.lean",
+    "public_path": "analysis/v0.2/math-finalization-008/formal/ScopedAuthorizationBinding.lean",
+    "sha256": "a9ff1e4e34b1d60ee25c52ff75ffe81cd013d276e96b1e745cedc556b4adb31b"
+  },
+  {
+    "source": "research/v0.2/math-resolution-001/BQS-MATHEMATICAL-RESOLUTION.md",
+    "public_path": "analysis/v0.2/math-resolution-001/BQS-MATHEMATICAL-RESOLUTION.md",
+    "sha256": "1369c9934c0ed4e89857e1aa0a3522a6c0f0f33ba249fdcf5533951c4aa5e3fe"
+  },
+  {
+    "source": "research/v0.2/math-finalization-002/CONSTRUCTIVE-PROOF-CHAIN.md",
+    "public_path": "analysis/v0.2/math-finalization-002/CONSTRUCTIVE-PROOF-CHAIN.md",
+    "sha256": "76153259bacb8b32ed119670db6375299b0cbc98649ded4ae32c11c3291e9214"
+  },
+  {
+    "source": "research/v0.2/math-finalization-003/CANONICAL-A1-MATHEMATICAL-THEOREM.md",
+    "public_path": "analysis/v0.2/math-finalization-003/CANONICAL-A1-MATHEMATICAL-THEOREM.md",
+    "sha256": "eef4ae54fe5203fe0b911319faaeea9a5fce2ac455577b8d09aaa76f50380148"
+  },
+  {
+    "source": "research/v0.2/math-finalization-004/STATE-INVARIANT-PROOFS.md",
+    "public_path": "analysis/v0.2/math-finalization-004/STATE-INVARIANT-PROOFS.md",
+    "sha256": "c3a584f759cd00c340d9337bedd5563742faca35d7806b274cecaca2b15e740e"
+  },
+  {
+    "source": "research/v0.2/math-finalization-005/KEY-GENERATION-MATHEMATICAL-CONTRACT.md",
+    "public_path": "analysis/v0.2/math-finalization-005/KEY-GENERATION-MATHEMATICAL-CONTRACT.md",
+    "sha256": "ff36f7aefd391820ff9563e9fa3732f5490827be3793e04285d509a394b3630f"
+  },
+  {
+    "source": "research/v0.2/math-finalization-006/PRIMARY-THEOREM-QUALIFICATION.md",
+    "public_path": "analysis/v0.2/math-finalization-006/PRIMARY-THEOREM-QUALIFICATION.md",
+    "sha256": "d8c921a9edb318f4482074c19ad0be7d8db345314b3f9437685d71837c958bde"
+  },
+  {
+    "source": "research/v0.2/math-finalization-007/CONCRETE-MATHEMATICAL-SPECIFICATION-QUALIFICATION.md",
+    "public_path": "analysis/v0.2/math-finalization-007/CONCRETE-MATHEMATICAL-SPECIFICATION-QUALIFICATION.md",
+    "sha256": "c32718104238638b095edd7a6371e5001522832aedec461cd112a8b9c1dfda90"
+  },
+  {
+    "source": "research/v0.2/cp10/session-003-r2-astra/DIAGNOSTIC-CODEC-CONTRACT.md",
+    "public_path": "docs/v0.2/publication/CP10-DIAGNOSTIC-CODEC-CONTRACT.md",
+    "sha256": "f228b6a5f45b6b95cb496f732564a7062fce5b07792444aab26e471deaf75c9a"
+  },
+  {
+    "source": "research/v0.2/cp10/session-003-r2-astra/abi-contract.json",
+    "public_path": "analysis/v0.2/cp10/abi-contract.json",
+    "sha256": "15f61428f5a2395e78e98a451557bd61c3bed17a261d9187278774202ee88f16"
+  },
+  {
+    "source": "research/v0.2/cp10/session-003-r2-build/test-results.json",
+    "public_path": "analysis/v0.2/cp10/evidence/test-results.json",
+    "sha256": "450c935651bcca40828b8b4d99da4951d94fcbffb90617de80aec7c3a7771b8c"
+  },
+  {
+    "source": "research/v0.2/cp10/session-003-r2-build/evidence/11-ws-test.log",
+    "public_path": "analysis/v0.2/cp10/evidence/workspace-test.log",
+    "sha256": "5c835540b617baa65b755f71311f5a5e3fa4b3cae98648991357403c5a9eb603"
+  },
+  {
+    "source": "research/v0.2/cp10/session-003-r2-build/evidence/10-clippy.log",
+    "public_path": "analysis/v0.2/cp10/evidence/clippy.log",
+    "sha256": "16126d45c0801a1cec9ea1d582e6d1130c42b6d450bb025ef8a82f23c2357539"
+  },
+  {
+    "source": "research/v0.2/cp10/session-003-r2-build/evidence/exit-status.txt",
+    "public_path": "analysis/v0.2/cp10/evidence/exit-status.txt",
+    "sha256": "3bf077c95685b69f0f712917ca06e7747dcd2168b35aa5dc6953b4a0bcb082fc"
+  },
+  {
+    "source": "docs/release/cp10-mathematical-implementation-handoff-001/implementation-readiness-matrix.json",
+    "public_path": "analysis/v0.2/cp10/initial-readiness-matrix.json",
+    "sha256": "5fee505c5969fde78de3756aad3b7172c4ea8443247a8b4958a2fca4443ba366"
+  },
+  {
+    "source": "research/v0.2/cp2f/CP2F-H320-INTEGRATED-THEOREM.md",
+    "public_path": "analysis/v0.2/cp2f/CP2F-H320-INTEGRATED-THEOREM.md",
+    "sha256": "42fae905cc9a82884208fbf8a5c33e7e276f36113f6874787c9e6b11ae2f1ce4"
+  },
+  {
+    "source": "research/v0.2/BQS-SECURITY-OBJECTIVE-V0.2.md",
+    "public_path": "analysis/v0.2/BQS-SECURITY-OBJECTIVE-V0.2.md",
+    "sha256": "84c6d26fb6a5d471f3a0e61597f6451605bcfb41f8ae57c65d8e9ecaa25f3a6a"
+  },
+  {
+    "source": "research/v0.2/math-finalization-008/input-provenance.json",
+    "public_path": "analysis/v0.2/math-finalization-008/input-provenance.json",
+    "sha256": "81170118d3e44963f9e03d03ce1c63da30691d9e8440a6faed4c4a7c05f8510b"
+  }
+]

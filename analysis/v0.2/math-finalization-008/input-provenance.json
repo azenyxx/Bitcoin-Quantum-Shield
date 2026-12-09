@@ -1,0 +1,50 @@
+[
+  {
+    "input": "A",
+    "file": "BQS-V0.2-CP9-CUMULATIVE-SCIENTIFIC-BASELINE-001.tar(5).gz",
+    "sha256": "c4acb7b3b2a681e3b0053c0bba1de8fe3c29fc05112abc5c13de304d44d43970",
+    "manifest_entries": 1474
+  },
+  {
+    "input": "B",
+    "file": "BQS-V0.2-MATH-RESOLUTION-001-DELTA.tar.gz",
+    "sha256": "21266a638f9bacda5737b8df8ca1e7441b46d02dd98f7b258bb107b69516187a",
+    "manifest_entries": 24
+  },
+  {
+    "input": "C",
+    "file": "BQS-V0.2-MATH-FINALIZATION-002-DELTA.tar.gz",
+    "sha256": "605111fe868a0f19965958f90afa11e67196b4c0df2a1fae353b8273d03455c7",
+    "manifest_entries": 24
+  },
+  {
+    "input": "D",
+    "file": "BQS-V0.2-MATH-FINALIZATION-003-DELTA.tar.gz",
+    "sha256": "20656313f396e10bf384e49e74e4d31b1cef356fd7874c1a7f698d570786ab29",
+    "manifest_entries": 14
+  },
+  {
+    "input": "E",
+    "file": "BQS-V0.2-MATH-FINALIZATION-004-DELTA.tar.gz",
+    "sha256": "e03d2d2b5eb59c399f7bf2690067482d0941641ea4b2ebf253c91eb1150f3b6b",
+    "manifest_entries": 21
+  },
+  {
+    "input": "F",
+    "file": "BQS-V0.2-MATH-FINALIZATION-005-DELTA.tar.gz",
+    "sha256": "76571fff0a4d9265733d31dcdfc11d8800f3e5b1f2c9d2783a7f6a4737610852",
+    "manifest_entries": 22
+  },
+  {
+    "input": "G",
+    "file": "BQS-V0.2-MATH-FINALIZATION-006-DELTA.tar.gz",
+    "sha256": "54bbb8a0c218f77f27ff90a9cd236ac94e9c90019755b89dcbb0d67eb607b834",
+    "manifest_entries": 14
+  },
+  {
+    "input": "H",
+    "file": "BQS-V0.2-MATH-FINALIZATION-007-DELTA.tar.gz",
+    "sha256": "9a778a6abb87bacea74f8f4e945f92de836d587fd271e61fbcf0f1e51100718e",
+    "manifest_entries": 18
+  }
+]

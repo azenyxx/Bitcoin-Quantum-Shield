@@ -1,0 +1,47 @@
+[
+  {
+    "component": "budget",
+    "original": "research/v0.2/math-resolution-001/cpp/budget.cpp",
+    "sha256": "e55ecb986e69f2f76ecba7c4637cf7446ee526f02b37baa40fd0d33042205949",
+    "build_exit": 0,
+    "execution_exit": 0,
+    "passed": true,
+    "assertions": 11
+  },
+  {
+    "component": "bounds",
+    "original": "research/v0.2/math-finalization-002/cpp/bounds.cpp",
+    "sha256": "b2350ea3d7005c4454f9fbc1f01aa29def343edaf1884b9cb31e30c343723420",
+    "build_exit": 0,
+    "execution_exit": 0,
+    "passed": true,
+    "assertions": 12
+  },
+  {
+    "component": "lifecycle_model",
+    "original": "research/v0.2/math-finalization-004/cpp/lifecycle_model.cpp",
+    "sha256": "56d934308c8e1fd5a20b5cf1b9f3d51c114e8ceb8db2dfc794e57b3775da0701",
+    "build_exit": 0,
+    "execution_exit": 0,
+    "passed": true,
+    "assertions": 20
+  },
+  {
+    "component": "seed_admission_model",
+    "original": "research/v0.2/math-finalization-005/cpp/seed_admission_model.cpp",
+    "sha256": "540309306350984887fdb15dec265bf50df686b133b7357ba52958c8de05a32a",
+    "build_exit": 0,
+    "execution_exit": 0,
+    "passed": true,
+    "assertions": 12
+  },
+  {
+    "component": "layout",
+    "original": "research/v0.2/math-finalization-007/cpp/layout.cpp",
+    "sha256": "d7816e50948d48e24eb178e89c1995f26f21d6279fa7516d14b70e78006c8e54",
+    "build_exit": 0,
+    "execution_exit": 0,
+    "passed": true,
+    "assertions": 87
+  }
+]

@@ -1,0 +1,2 @@
+# Reproduce the five components
+From the checkpoint directory run `python3 cpp/runner/run.py`. Optional argument: an empty output directory. Requires Python 3, a C++20 compiler available as c++, and GMP/GMPXX development libraries. The runner checks original source hashes, builds separate temporary binaries with strict warnings, records stdout/stderr and exit codes, and returns failure on a component mismatch. The evidence directory contains this delivery run. No network or project checkout is needed for this suite.

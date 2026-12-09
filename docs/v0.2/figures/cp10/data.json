@@ -1,0 +1,10 @@
+{
+  "note": "Archived source values only. Different evidence categories are not additive security measures. Lifecycle projections differ. Initial readiness is not completion.",
+  "formal": {"labels": ["A1Inc.R2", "RustCommit", "BQSAMV2Serialization", "AuthorizationHistory", "ScopedAuthorizationBinding"], "counts": [8,20,22,34,24], "source":"analysis/v0.2/math-finalization-008/formal/inventory.json; CP9 public checker evidence"},
+  "cpp": {"labels":["Mathematical budget","Probability bounds","Lifecycle model","Admission model","Structural layout"], "counts":[11,12,20,12,87], "source":"analysis/v0.2/math-finalization-008/reference-suite-results.json"},
+  "rust":{"labels":["Baseline","Session 1","Session 2","Session 3","R2 codec"],"counts":[82,94,108,112,121],"source":"accepted CP7/CP10 historical execution logs; final log analysis/v0.2/cp10/evidence/workspace-test.log"},
+  "lifecycle":{"cpp":[19680,3200],"rust":[4008,1134],"source":"FINALIZATION-004 and CP10 Session 2 build logs; depth 4; zero observed violations; distinct projections"},
+  "readiness":{"labels":["Diagnostic implementation","Owner approval","Implementation assurance","Mathematical dependency"],"counts":[16,3,5,1],"source":"analysis/v0.2/cp10/initial-readiness-matrix.json"},
+  "admission":{"total":4096,"completed":2880,"aborted":1216,"source":"FINALIZATION-005 and Session 2 build"},
+  "v7":{"actual_max":5.97624543e-7,"conservative_max":5.98654574e-7,"conditional_ceiling":6e-7,"source":"V0.2 technical report and CP5 conservative rational reproduction"}
+}
