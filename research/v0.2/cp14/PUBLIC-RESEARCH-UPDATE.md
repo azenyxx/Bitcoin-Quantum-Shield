@@ -22,15 +22,10 @@ c++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror research/v0.2/cp12/probabili
 /tmp/bqs-probability-reference
 ```
 
-Lean 4.24.0: compile the existing CP9 dependencies followed by the new modules in an isolated directory:
+Lean 4.24.0: run the isolated verification entry point from the repository root. The CP14–CP14.2 Lean sources are now in [formal/](../../../formal/); the CP9 dependencies retain their historical paths.
 
 ```sh
-VERIFY=$(mktemp -d)
-cp analysis/v0.2/cp9/formal/{A1IncR2,BQSAMV2Serialization,AuthorizationHistory}.lean "$VERIFY/"
-cp research/v0.2/cp14/canonical-coverage-proof-001/formal/CanonicalCoverage.lean "$VERIFY/"
-cp research/v0.2/cp14/canonical-semantic-closure-001/*.lean "$VERIFY/"
-cp research/v0.2/cp14/implementation-correspondence-001/*.lean "$VERIFY/"
-(cd "$VERIFY" && export LEAN_PATH="$PWD" && lean -o A1IncR2.olean A1IncR2.lean && lean -o BQSAMV2Serialization.olean BQSAMV2Serialization.lean && lean -o AuthorizationHistory.olean AuthorizationHistory.lean && lean -o CanonicalCoverage.olean CanonicalCoverage.lean && lean -o CanonicalSemanticClosure.olean CanonicalSemanticClosure.lean && lean CheckSemanticClosure.lean && lean -o CanonicalImplementationCorrespondence.olean CanonicalImplementationCorrespondence.lean && lean CheckImplementationCorrespondence.lean)
+bash formal/verify.sh
 ```
 
 The full quantitative security target remains a research objective. No new Python development is included.
