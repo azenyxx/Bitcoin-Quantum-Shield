@@ -1,0 +1,12 @@
+[package]
+name = "bqs-c2-lifecycle"
+version = "0.1.0-exp"
+edition = "2024"
+rust-version = "1.87"
+description = "UNQUALIFIED experimental C2-EXP-1 lifecycle and mock recovery model: synthetic identifiers, abstract transitions, no cryptography"
+publish = false
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"

@@ -1,0 +1,13 @@
+[package]
+name = "bqs-c2-exp1"
+version = "0.1.0-exp"
+edition = "2024"
+rust-version = "1.87"
+description = "UNQUALIFIED experimental C2-EXP-1 public-data components: rank codec, witness serialization, size accounting, vector reader"
+publish = false
+
+[dependencies]
+sha2 = { version = "=0.10.9", default-features = false }
+
+[lints.rust]
+unsafe_code = "forbid"

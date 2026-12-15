@@ -1,0 +1,52 @@
+{
+  "witness": {
+    "V0.2": 31141,
+    "Forest-80": 24793,
+    "V0.3 c2": 3069,
+    "objective ceiling": 5776
+  },
+  "comparison": {
+    "BQS c2 serialized witness": 3069,
+    "SHRINCS original stateless signature": 5777,
+    "SHRINCS ring proposal signature": 3429
+  },
+  "transaction": {
+    "stripped_bytes": 102,
+    "marker_flag_bytes": 2,
+    "witness_item_bytes": 3065,
+    "serialized_witness_bytes": 3069,
+    "total_bytes": 3173,
+    "weight_WU": 3479,
+    "vsize_vB": 870
+  },
+  "timing": {
+    "cpp-ossl30": {
+      "samples": 2700,
+      "median_ms": 12.727,
+      "max_ms": 21.15
+    },
+    "cpp-ossl35": {
+      "samples": 2700,
+      "median_ms": 10.786,
+      "max_ms": 17.014
+    },
+    "rust": {
+      "samples": 2700,
+      "median_ms": 6.687,
+      "max_ms": 14.231
+    }
+  },
+  "formal": {
+    "archived_axiom_reports": 8,
+    "owner_reported_axioms": 1,
+    "open_primary": 6
+  },
+  "tests": {
+    "cross_language": 40,
+    "lifecycle": 16,
+    "integration": 8,
+    "accounting": 13,
+    "bitcoin_offline_decode": 3
+  },
+  "scope": "Historical observations; not equal-security comparisons or network validation."
+}

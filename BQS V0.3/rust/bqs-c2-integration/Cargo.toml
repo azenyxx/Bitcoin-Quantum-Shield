@@ -1,0 +1,14 @@
+[package]
+name = "bqs-c2-integration"
+version = "0.1.0-exp"
+edition = "2024"
+rust-version = "1.87"
+description = "UNQUALIFIED experimental integration of C2-EXP-1 public-data verification with the abstract lifecycle model; synthetic data only"
+publish = false
+
+[dependencies]
+bqs-c2-exp1 = { path = "../bqs-c2-exp1" }
+bqs-c2-lifecycle = { path = "../bqs-c2-lifecycle" }
+
+[lints.rust]
+unsafe_code = "forbid"

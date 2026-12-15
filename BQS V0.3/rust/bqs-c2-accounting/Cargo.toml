@@ -1,0 +1,9 @@
+[package]
+name = "bqs-c2-accounting"
+version = "0.1.0-exp"
+edition = "2024"
+rust-version = "1.87"
+publish = false
+description = "Deterministic size, weight and fee accounting over synthetic public size descriptors (BQS C2-EXP-1, experimental)"
+
+[dependencies]
