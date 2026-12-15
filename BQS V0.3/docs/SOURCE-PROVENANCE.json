@@ -1,0 +1,485 @@
+[
+  {
+    "path": "BQS V0.3/fixtures/c2-exp-1.vec",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/fixtures/c2-exp-1.vec",
+    "sha256": "ed338105c510baa2c653a6a0d86bdfd222da60d2cb0431378f1ca39a36288b79",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-integration/src/registry.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-integration/src/registry.rs",
+    "sha256": "201caca3a181fe99f4ff44c4c79d47d340791641e059b4e39222b8bc2d899e98",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-integration/src/lib.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-integration/src/lib.rs",
+    "sha256": "28079396251eece6c8367892dfd08c9adc48709dd16e725881480b1e2b287902",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-integration/src/error.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-integration/src/error.rs",
+    "sha256": "83159eeaa620bb2f2f26ee8d5ec58c9989bc7d5af225c292b149de062722c77a",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-integration/src/public.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-integration/src/public.rs",
+    "sha256": "74c2b7d0c07e7f01e0aa5950869aa0066d125965be3eacbe3ec9bccb992333fb",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-integration/src/harness.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-integration/src/harness.rs",
+    "sha256": "6daea9be716cda08c10b9d1fccfd863f5ec4377e6f0d9751f55acedbdd768fb4",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-integration/Cargo.toml",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-integration/Cargo.toml",
+    "sha256": "662e8087ffacf1fb16bfbafba9abb0e946285bd7a318d8e79eb40af37f9aec37",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-integration/tests/integration.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-integration/tests/integration.rs",
+    "sha256": "64ced5f773ece4185b4443907fa22b62f9b8da98c0e01b340db691b69d18735d",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-integration/Cargo.lock",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-integration/Cargo.lock",
+    "sha256": "fde6c176f58a22806ea5a212ae90c9b6d54371e905ef616af4811701284571ef",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-integration/rustfmt.toml",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-integration/rustfmt.toml",
+    "sha256": "c9511f04fe1c6229c42e745918ce10179dbbe5d70eba82e43a4412a33d2f7f5a",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-exp1/src/witness.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-exp1/src/witness.rs",
+    "sha256": "355f9c8e4475022c286428867fb795c22ae7f4c5b34c7a14dc5f380aef146af6",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-exp1/src/big.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-exp1/src/big.rs",
+    "sha256": "d7c4913d9802566ad4df13fbb14e685b2f7fe747b6bfbc3c18b2b08744c8721a",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-exp1/src/verify.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-exp1/src/verify.rs",
+    "sha256": "0452ceb410fcecf4e3f47c4723de250ed7ceca022073aedd609b4f7c3d9d12e0",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-exp1/src/size.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-exp1/src/size.rs",
+    "sha256": "a8ba16898c8194853f10b2d82af5ecb9408b29742511808b583d7a6994343234",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-exp1/src/codec.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-exp1/src/codec.rs",
+    "sha256": "e37f8c09f01bc0060583f2e8f0f47350eb8f11020bf3362cecf46499db58768c",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-exp1/src/lib.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-exp1/src/lib.rs",
+    "sha256": "bdbcced774c6d279462158dd411a13975f8f359ec0d8bb05a38790abb3f0054e",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-exp1/src/vectors.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-exp1/src/vectors.rs",
+    "sha256": "b446d59023ce42634287f374dfc4ebce93dd566468ae72f5304e513997dd1170",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-exp1/src/error.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-exp1/src/error.rs",
+    "sha256": "675672f14eb026c3f50ef4b2be9f9a8192fcbe84abe2d55c14393f94e6b45ee7",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-exp1/src/frame.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-exp1/src/frame.rs",
+    "sha256": "23d29d01c0fedcd72c27787437a78e224c006d3642b92b77452f171e20f8a085",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-exp1/src/bin/c2_bench.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-exp1/src/bin/c2_bench.rs",
+    "sha256": "c964d83018cccd593e4a3fde53d1f9b0abdfb4c42f16c8e2806fff08e7e8b6c0",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-exp1/src/bin/c2_vectors_report.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-exp1/src/bin/c2_vectors_report.rs",
+    "sha256": "e8e4109a59578259a83374cbd6c1503ac1e84591dd0d96e428c8548bc5c224e5",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-exp1/src/hash.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-exp1/src/hash.rs",
+    "sha256": "bd8a5fef18cda106c4fdb71e7c3a2c090fc98a58fcac98fff6f48a13cbbf8879",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-exp1/Cargo.toml",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-exp1/Cargo.toml",
+    "sha256": "8d18984271b7690ca37ad80e7884082c9d9709dfb810072b8787813e35cb41c1",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-exp1/tests/fixture_conformance.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-exp1/tests/fixture_conformance.rs",
+    "sha256": "f7e6e0a1ec4a62184002ddb44a08942f9c7a43ef97490382c79ec59148a799cc",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-exp1/Cargo.lock",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-exp1/Cargo.lock",
+    "sha256": "d6986a38e8fdf9573a9696542e364e6b0f753bcb51c8f4fd0998653539476617",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-lifecycle/src/journal.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-lifecycle/src/journal.rs",
+    "sha256": "4a89de26b7b9ec5b2538099b294d8b5458a639c2535a8e343290abab174f40d0",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-lifecycle/src/model.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-lifecycle/src/model.rs",
+    "sha256": "82ad0dbb0974f6203a6e7ac76f8e6a57dc46f6793d08d9b53a0e3880067d20d5",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-lifecycle/src/lib.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-lifecycle/src/lib.rs",
+    "sha256": "09dba8a4e10be5f227df362f330488af0e9718fb08e11a04ef2cd83c17109911",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-lifecycle/src/error.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-lifecycle/src/error.rs",
+    "sha256": "02619d2e55625a553520db88d05387537c1cfe8f795b908ce470e85ad7a4d0b8",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-lifecycle/src/recovery.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-lifecycle/src/recovery.rs",
+    "sha256": "841fdf75640e5370fde288fb16c64c5a3c666576b98bb82ab86436e1804b99a3",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-lifecycle/src/table.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-lifecycle/src/table.rs",
+    "sha256": "501cdebb1f4e1618676be2eb8470917c250efd4acd78611407d06e611729a175",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-lifecycle/src/bin/lc_table.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-lifecycle/src/bin/lc_table.rs",
+    "sha256": "c31da6c40b49b920c9c716ce73842ded33e8250b91df9825be23d379697e0170",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-lifecycle/Cargo.toml",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-lifecycle/Cargo.toml",
+    "sha256": "244aef754462047392b053ea3e16c4e85913ac7374d9146092e9b633401beef4",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-lifecycle/tests/qualification.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-lifecycle/tests/qualification.rs",
+    "sha256": "e319becd5ad129a96ef2cd51b95f142d63562300e57556a8b15b1f4fcac21d98",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-lifecycle/tests/invariants.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-lifecycle/tests/invariants.rs",
+    "sha256": "5a58b3d832ac7b369acdcfac099b66249018a47397dfbf2f12efedbf0b9fc8a3",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-lifecycle/tests/counter.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-lifecycle/tests/counter.rs",
+    "sha256": "7e6e800cedf6cb2a1be063b485f6d8584c85cc905e00ebd821d6f88d2094d7d6",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-lifecycle/Cargo.lock",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-lifecycle/Cargo.lock",
+    "sha256": "d02f0bafb1583ed6c0f40802e27b023f65a7147dcc893069ed7269d0f47fe39d",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-lifecycle/rustfmt.toml",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/rust/bqs-c2-lifecycle/rustfmt.toml",
+    "sha256": "c9511f04fe1c6229c42e745918ce10179dbbe5d70eba82e43a4412a33d2f7f5a",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/cpp/include/bqs/c2/hash.hpp",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/include/bqs/c2/hash.hpp",
+    "sha256": "06eb0c4040fc19158115680ae7ed216f2223492b97ad312dae29ed1db5ae8c36",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/cpp/include/bqs/c2/codec.hpp",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/include/bqs/c2/codec.hpp",
+    "sha256": "8d8eb03edaa2f68fef5ec85754de7426b5d08b4ac2ec07c360c758411221a1ef",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/cpp/include/bqs/c2/frame.hpp",
+    "source_archive": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-010-CONSOLIDATED-EXPERIMENTAL-BASELINE/baseline/include/bqs/c2/frame.hpp",
+    "sha256": "471abe9df7d938637802e5c78d33ff09f7be08ea899b65e868d2c7ac0ebbb644",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-accounting/src/lib.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-013-PROVIDER-AND-ACCOUNTING-DELTA.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-013-PROVIDER-AND-ACCOUNTING-DELTA/rust/bqs-c2-accounting/src/lib.rs",
+    "sha256": "3d8947dfa87453ff834bea7fdee0fbaa1d6a0275b8ab396cbe91a86b6a690be5",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-accounting/src/bin/c2_accounting_report.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-013-PROVIDER-AND-ACCOUNTING-DELTA.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-013-PROVIDER-AND-ACCOUNTING-DELTA/rust/bqs-c2-accounting/src/bin/c2_accounting_report.rs",
+    "sha256": "2ff4274ad1d31f67b5b66960f0f31ffdc2eacbccf9e7fbfbbef5a4353a917c53",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-accounting/Cargo.toml",
+    "source_archive": "BQS-V0.3-ENGINEERING-013-PROVIDER-AND-ACCOUNTING-DELTA.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-013-PROVIDER-AND-ACCOUNTING-DELTA/rust/bqs-c2-accounting/Cargo.toml",
+    "sha256": "bd1c34d10b23fc12554c5fc5b43133259d73f28f446f40fc9999da242cc66c19",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-accounting/tests/accounting.rs",
+    "source_archive": "BQS-V0.3-ENGINEERING-013-PROVIDER-AND-ACCOUNTING-DELTA.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-013-PROVIDER-AND-ACCOUNTING-DELTA/rust/bqs-c2-accounting/tests/accounting.rs",
+    "sha256": "54f56c157efdbf59650963b74bec998ed37afa886ed8b3056eeb26549cc98207",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-accounting/Cargo.lock",
+    "source_archive": "BQS-V0.3-ENGINEERING-013-PROVIDER-AND-ACCOUNTING-DELTA.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-013-PROVIDER-AND-ACCOUNTING-DELTA/rust/bqs-c2-accounting/Cargo.lock",
+    "sha256": "e42bfea174c17b9997efba66b619b7e3396d10b5fa49b4680465dfe4863f2d26",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/rust/bqs-c2-accounting/rustfmt.toml",
+    "source_archive": "BQS-V0.3-ENGINEERING-013-PROVIDER-AND-ACCOUNTING-DELTA.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-013-PROVIDER-AND-ACCOUNTING-DELTA/rust/bqs-c2-accounting/rustfmt.toml",
+    "sha256": "71d797e18ba00c0adab03216a75260b637479accd010b96c313d04a7aec01bd1",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/lean/BQSLifecycle.lean",
+    "source_archive": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT/lean/BQSLifecycle.lean",
+    "sha256": "29085dc5265d3cb45d7344f80d6d7a71641b586f487eb7f49f4a4015d8c2baf1",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/lean/lakefile.lean",
+    "source_archive": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT/lean/lakefile.lean",
+    "sha256": "3a7abb66d15aac11dd198daccce73a9a6a8057f2d65773b6142f734fbd9f6838",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/lean/BQSLifecycle/Model.lean",
+    "source_archive": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT/lean/BQSLifecycle/Model.lean",
+    "sha256": "66c4b6d22d7c22f9132012f6cefc2658e0b011f6eb06211a043cd6d7adce66d2",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/lean/BQSLifecycle/Proofs.lean",
+    "source_archive": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT/lean/BQSLifecycle/Proofs.lean",
+    "sha256": "b79e851237667edc561423b98e05dda217a5dd522eac5e6ce80981d19f001848",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/lean/BQSLifecycle/Proofs/Replay.lean",
+    "source_archive": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT/lean/BQSLifecycle/Proofs/Replay.lean",
+    "sha256": "e2d6fe2d62a21e78b61671d15fcdfef1bc5d651ceaaa40b1e28f4b7204482880",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/lean/BQSLifecycle/Proofs/WF.lean",
+    "source_archive": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT/lean/BQSLifecycle/Proofs/WF.lean",
+    "sha256": "3741fcd36b9002595e6f752755b864b20925c812bc775b02276afc845f07a332",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/lean/BQSLifecycle/Proofs/Common.lean",
+    "source_archive": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT/lean/BQSLifecycle/Proofs/Common.lean",
+    "sha256": "e4e57fbda8fdf3306d6b450a66c8e521e84436e8dff3659f530cee4d598f5896",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/lean/BQSLifecycle/Proofs/Frame.lean",
+    "source_archive": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT/lean/BQSLifecycle/Proofs/Frame.lean",
+    "sha256": "0721c14ec57171ace8aca180ab3042530a8b2afec620a513c439ecdaed30fcf9",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/lean/BQSLifecycle/Table.lean",
+    "source_archive": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT/lean/BQSLifecycle/Table.lean",
+    "sha256": "ff936edea1058dba0ad7298bd6a3117f77d7b3a1d0ca750344658ca4d0c8e4cf",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/lean/BQSLifecycle/Invariants.lean",
+    "source_archive": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT/lean/BQSLifecycle/Invariants.lean",
+    "sha256": "ffbe334cdc583753eeab64d0c4ed36ee1d06fee820c368143761532f6c828258",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/lean/CheckProofs.lean",
+    "source_archive": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT/lean/CheckProofs.lean",
+    "sha256": "0ab06fbd3a3f4f3f824a0866521a5f1b5cce15bb7837a2fd547ff718106d539e",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/lean/lean-toolchain",
+    "source_archive": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT/lean/lean-toolchain",
+    "sha256": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/lean/CheckProofsBase.lean",
+    "source_archive": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-018-CORRECTED-LEAN-PROJECT/lean/CheckProofsBase.lean",
+    "sha256": "290447120b876871035fe555239a10dab32476e5522b9b27157e946e748c9fae",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/evidence/benchmarks/raw-cpp-ossl30-rep2.csv",
+    "source_archive": "BQS-V0.3-ENGINEERING-014-VALIDATION-COST-QUALIFICATION-DELTA.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-014-VALIDATION-COST-QUALIFICATION-DELTA/evidence/eng-014/raw-cpp-ossl30-rep2.csv",
+    "sha256": "9783276f9190066929e1c4d526259d3fc101598e79596633ac3245e01917e232",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/evidence/benchmarks/raw-rust-rep3.csv",
+    "source_archive": "BQS-V0.3-ENGINEERING-014-VALIDATION-COST-QUALIFICATION-DELTA.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-014-VALIDATION-COST-QUALIFICATION-DELTA/evidence/eng-014/raw-rust-rep3.csv",
+    "sha256": "d56dd2a3237fa61b7aad79319344d0a811d69efffc36338cf24a406df5d95158",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/evidence/benchmarks/raw-cpp-ossl35-rep2.csv",
+    "source_archive": "BQS-V0.3-ENGINEERING-014-VALIDATION-COST-QUALIFICATION-DELTA.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-014-VALIDATION-COST-QUALIFICATION-DELTA/evidence/eng-014/raw-cpp-ossl35-rep2.csv",
+    "sha256": "3fed3b30c7c3be99058c632fddbe39c800ab0bcdb3f116e41c2fd644c33a144a",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/evidence/benchmarks/raw-rust-rep1.csv",
+    "source_archive": "BQS-V0.3-ENGINEERING-014-VALIDATION-COST-QUALIFICATION-DELTA.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-014-VALIDATION-COST-QUALIFICATION-DELTA/evidence/eng-014/raw-rust-rep1.csv",
+    "sha256": "a499e459fefe735481f14fe25208e2dbb50d1faa38a0c265c874ea4f53d5dd12",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/evidence/benchmarks/raw-cpp-ossl35-rep1.csv",
+    "source_archive": "BQS-V0.3-ENGINEERING-014-VALIDATION-COST-QUALIFICATION-DELTA.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-014-VALIDATION-COST-QUALIFICATION-DELTA/evidence/eng-014/raw-cpp-ossl35-rep1.csv",
+    "sha256": "3385631341d6d0a17fbe24a71fa967dfd6d853ee23fd73a2ab3c26440d556d28",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/evidence/benchmarks/raw-cpp-ossl30-rep1.csv",
+    "source_archive": "BQS-V0.3-ENGINEERING-014-VALIDATION-COST-QUALIFICATION-DELTA.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-014-VALIDATION-COST-QUALIFICATION-DELTA/evidence/eng-014/raw-cpp-ossl30-rep1.csv",
+    "sha256": "9bcff7bc18a87792917438cc1334f62f12bb213632876975f581acd36a8da1a4",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/evidence/benchmarks/raw-cpp-ossl35-rep3.csv",
+    "source_archive": "BQS-V0.3-ENGINEERING-014-VALIDATION-COST-QUALIFICATION-DELTA.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-014-VALIDATION-COST-QUALIFICATION-DELTA/evidence/eng-014/raw-cpp-ossl35-rep3.csv",
+    "sha256": "a096f2d11f884e325641be049d3d8556704d4d602ccf414b64e98eb3140dd3d2",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/evidence/benchmarks/raw-rust-rep2.csv",
+    "source_archive": "BQS-V0.3-ENGINEERING-014-VALIDATION-COST-QUALIFICATION-DELTA.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-014-VALIDATION-COST-QUALIFICATION-DELTA/evidence/eng-014/raw-rust-rep2.csv",
+    "sha256": "4d341160c1b819d05137906d02c51ceedbba592d1652dbcb605461c5e9f55ad7",
+    "scope": "byte-identical source or data extract"
+  },
+  {
+    "path": "BQS V0.3/evidence/benchmarks/raw-cpp-ossl30-rep3.csv",
+    "source_archive": "BQS-V0.3-ENGINEERING-014-VALIDATION-COST-QUALIFICATION-DELTA.tar.gz",
+    "source_member": "BQS-V0.3-ENGINEERING-014-VALIDATION-COST-QUALIFICATION-DELTA/evidence/eng-014/raw-cpp-ossl30-rep3.csv",
+    "sha256": "18ed99c8423cbc2ae002744771cf128044b3127ae25506ce75fa4de0ee253033",
+    "scope": "byte-identical source or data extract"
+  }
+]
