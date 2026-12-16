@@ -12,8 +12,9 @@ The central engineering achievement is a **3,069-byte serialized witness**, a re
 
 The canonical A2 research objective is defined at the quantum-query budget
 
-<!-- LaTeX: Q_{\mathrm{target}}=2^{128},\qquad \mathrm{Adv}_{A2}(2^{128})\lt\frac{1}{2}. -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-01.svg" alt="Q_{\mathrm{target}}=2^{128},\qquad \mathrm{Adv}_{A2}(2^{128})\lt\frac{1}{2}." width="640"></p>
+$$
+Q_{\mathrm{target}}=2^{128},\qquad \mathrm{Adv}_{A2}(2^{128})<\frac{1}{2}.
+$$
 
 This is the explicit qualification target for the new construction, rather than a certified security level. V0.3 combines quantitative research, exact size accounting, C++20/Rust conformance, Lean 4 structural verification and Bitcoin Core format compatibility. The compactness result is established for the recorded reference fixtures; the canonical proof program continues.
 
@@ -28,19 +29,63 @@ V0.3 brings compact serialization, cross-language implementation and independent
 <div align="center">
 <table align="center">
 <thead>
-<tr><th align="center">Research metric</th><th align="center">Recorded result</th><th align="center">Evidence scope</th></tr>
+<tr>
+<th align="center">Research metric</th>
+<th align="center">Recorded result</th>
+<th align="center">Evidence scope</th>
+</tr>
 </thead>
 <tbody>
-<tr><td align="center">Quantum-query objective</td><td align="center"><strong>128 bits</strong></td><td align="center">Canonical A2 criterion</td></tr>
-<tr><td align="center">Serialized reference witness</td><td align="center"><strong>3,069 B</strong></td><td align="center">Three positive synthetic references</td></tr>
-<tr><td align="center">Reference transaction</td><td align="center">3,173 B / 3,479 WU / 870 vB</td><td align="center">Single-input reference shape</td></tr>
-<tr><td align="center">Witness reduction</td><td align="center">90.14%</td><td align="center">Against V0.2 reference</td></tr>
-<tr><td align="center">Size ceiling margin</td><td align="center">2,707 B</td><td align="center">Against 5,776 B objective</td></tr>
-<tr><td align="center">Cross-language conformance</td><td align="center">40/40</td><td align="center">C++20 and Rust records</td></tr>
-<tr><td align="center">Rust verification median</td><td align="center">6.687 ms</td><td align="center">2,700 observed samples</td></tr>
-<tr><td align="center">C++20 verification median</td><td align="center">10.786 ms</td><td align="center">OpenSSL 3.5.10 diagnostic configuration</td></tr>
-<tr><td align="center">Structural theorem evidence</td><td align="center">9/15</td><td align="center">Eight archived; one owner-reported axiom result</td></tr>
-<tr><td align="center">Bitcoin Core decoding</td><td align="center">3/3 PASS</td><td align="center">Offline format check</td></tr>
+<tr>
+<td align="center">Quantum-query objective</td>
+<td align="center"><strong>128 bits</strong></td>
+<td align="center">Canonical A2 criterion</td>
+</tr>
+<tr>
+<td align="center">Serialized reference witness</td>
+<td align="center"><strong>3,069 B</strong></td>
+<td align="center">Three positive synthetic references</td>
+</tr>
+<tr>
+<td align="center">Reference transaction</td>
+<td align="center">3,173 B / 3,479 WU / 870 vB</td>
+<td align="center">Single-input reference shape</td>
+</tr>
+<tr>
+<td align="center">Witness reduction</td>
+<td align="center">90.14%</td>
+<td align="center">Against V0.2 reference</td>
+</tr>
+<tr>
+<td align="center">Size ceiling margin</td>
+<td align="center">2,707 B</td>
+<td align="center">Against 5,776 B objective</td>
+</tr>
+<tr>
+<td align="center">Cross-language conformance</td>
+<td align="center">40/40</td>
+<td align="center">C++20 and Rust records</td>
+</tr>
+<tr>
+<td align="center">Rust verification median</td>
+<td align="center">6.687 ms</td>
+<td align="center">2,700 observed samples</td>
+</tr>
+<tr>
+<td align="center">C++20 verification median</td>
+<td align="center">10.786 ms</td>
+<td align="center">OpenSSL 3.5.10 diagnostic configuration</td>
+</tr>
+<tr>
+<td align="center">Structural theorem evidence</td>
+<td align="center">9/15</td>
+<td align="center">Eight archived; one owner-reported axiom result</td>
+</tr>
+<tr>
+<td align="center">Bitcoin Core decoding</td>
+<td align="center">3/3 PASS</td>
+<td align="center">Offline format check</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -51,8 +96,9 @@ V0.3 brings compact serialization, cross-language implementation and independent
 
 The reduction is exact for these two reference sizes:
 
-<!-- LaTeX: \frac{31141-3069}{31141}\times100\approx90.14\%\quad\mathrm{(rounded)}. -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-02.svg" alt="\frac{31141-3069}{31141}\times100\approx90.14\%\quad\mathrm{(rounded)}." width="640"></p>
+$$
+\frac{31141-3069}{31141}\times100\approx90.14\%\quad\text{(rounded)}.
+$$
 
 ## 2. V0.3 research milestone
 
@@ -61,16 +107,48 @@ ENGINEERING-001 through ENGINEERING-020 establish the cumulative V0.3 research r
 <div align="center">
 <table align="center">
 <thead>
-<tr><th align="center">Workstream</th><th align="center">Recorded milestone</th><th align="center">Disposition</th></tr>
+<tr>
+<th align="center">Workstream</th>
+<th align="center">Recorded milestone</th>
+<th align="center">Disposition</th>
+</tr>
 </thead>
 <tbody>
-<tr><td align="center">Native C++20 / Rust</td><td align="center">Public-data components and fixture conformance</td><td align="center">Scoped engineering results</td></tr>
-<tr><td align="center">Lifecycle and integration</td><td align="center">Abstract state models and bounded tests</td><td align="center">Structural evidence</td></tr>
-<tr><td align="center">Quantitative assurance</td><td align="center">Exact size and arithmetic results</td><td align="center">QQ2</td></tr>
-<tr><td align="center">Lean 4</td><td align="center">Nine primary theorem results</td><td align="center">FC2</td></tr>
-<tr><td align="center">Bitcoin Core</td><td align="center">Three successful offline decodes</td><td align="center">BC2</td></tr>
-<tr><td align="center">Cumulative freeze</td><td align="center">20 checkpoints; 37 original archives</td><td align="center">FQ2</td></tr>
-<tr><td align="center">Independent review</td><td align="center">Integrity and scientific claim consistency</td><td align="center">FR2</td></tr>
+<tr>
+<td align="center">Native C++20 / Rust</td>
+<td align="center">Public-data components and fixture conformance</td>
+<td align="center">Scoped engineering results</td>
+</tr>
+<tr>
+<td align="center">Lifecycle and integration</td>
+<td align="center">Abstract state models and bounded tests</td>
+<td align="center">Structural evidence</td>
+</tr>
+<tr>
+<td align="center">Quantitative assurance</td>
+<td align="center">Exact size and arithmetic results</td>
+<td align="center">QQ2</td>
+</tr>
+<tr>
+<td align="center">Lean 4</td>
+<td align="center">Nine primary theorem results</td>
+<td align="center">FC2</td>
+</tr>
+<tr>
+<td align="center">Bitcoin Core</td>
+<td align="center">Three successful offline decodes</td>
+<td align="center">BC2</td>
+</tr>
+<tr>
+<td align="center">Cumulative freeze</td>
+<td align="center">20 checkpoints; 37 original archives</td>
+<td align="center">FQ2</td>
+</tr>
+<tr>
+<td align="center">Independent review</td>
+<td align="center">Integrity and scientific claim consistency</td>
+<td align="center">FR2</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -81,13 +159,15 @@ ENGINEERING-001 through ENGINEERING-020 establish the cumulative V0.3 research r
 
 Let Q denote the total number of oracle queries under the canonical A2 definition, and let the advantage function describe the probability of success in that experiment. The 50% security exponent is
 
-<!-- LaTeX: \mathrm{QSEC}_{50}=\log_2\inf\{Q:\mathrm{Adv}_{A2}(Q)\geq\frac{1}{2}\}. -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-03.svg" alt="\mathrm{QSEC}_{50}=\log_2\inf\{Q:\mathrm{Adv}_{A2}(Q)\geq\frac{1}{2}\}." width="640"></p>
+$$
+\mathrm{QSEC}_{50}=\log_2\inf\{Q:\mathrm{Adv}_{A2}(Q)\geq\frac{1}{2}\}.
+$$
 
 By monotonicity in the query budget, the following implication expresses the research criterion:
 
-<!-- LaTeX: \mathrm{Adv}_{A2}(2^{128})\lt\frac{1}{2}\quad\Rightarrow\quad\mathrm{QSEC}_{50}\geq128. -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-04.svg" alt="\mathrm{Adv}_{A2}(2^{128})\lt\frac{1}{2}\quad\Rightarrow\quad\mathrm{QSEC}_{50}\geq128." width="640"></p>
+$$
+\mathrm{Adv}_{A2}(2^{128})<\frac{1}{2}\quad\Rightarrow\quad\mathrm{QSEC}_{50}\geq128.
+$$
 
 The metric is quantum queries, not elapsed time, gate count or physical resources. The implication is definitional; satisfying its premise requires a quantitative bound for the actual canonical construction.
 
@@ -95,13 +175,15 @@ The metric is quantum queries, not elapsed time, gate count or physical resource
 
 The recorded c2 combinatorial domain has a 518-bit integer cardinality, with logarithm 517.5987. The fixed-width rank range is contained in that domain:
 
-<!-- LaTeX: \log_2|D|\approx517.5987,\qquad 2^{512}\lt|D|. -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-05.svg" alt="\log_2|D|\approx517.5987,\qquad 2^{512}\lt|D|." width="640"></p>
+$$
+\log_2|D|\approx517.5987,\qquad 2^{512}<|D|.
+$$
 
 The ratio between the fixed-width rank range and the full combinatorial domain is approximately:
 
-<!-- LaTeX: \frac{2^{512}}{|D|}\approx2^{-5.5987}. -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-06.svg" alt="\frac{2^{512}}{|D|}\approx2^{-5.5987}." width="640"></p>
+$$
+\frac{2^{512}}{|D|}\approx2^{-5.5987}.
+$$
 
 The resulting 512-bit rank-range fraction is an arithmetic property of the representation, not an entropy or quantum-security estimate. Exact counting and independent arithmetic agreement are recorded in the quantitative assurance report. A separate construction-level analysis must connect these properties to the canonical probability model.
 
@@ -109,8 +191,9 @@ The resulting 512-bit rank-range fraction is an arithmetic property of the repre
 
 A sufficient composition criterion uses upper bounds for events in the same probability model. If each contribution is justified under the common canonical experiment, the union-bound framework gives
 
-<!-- LaTeX: \Pr\left(\bigcup_j E_j\right)\leq\sum_j\Pr(E_j). -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-07.svg" alt="\Pr\left(\bigcup_j E_j\right)\leq\sum_j\Pr(E_j)." width="640"></p>
+$$
+\Pr\left(\bigcup_j E_j\right)\leq\sum_j\Pr(E_j).
+$$
 
 No constituent numerical canonical bound for c2 is asserted here. The complete numerical qualification depends on concrete specification, history correspondence, event coverage and implementation correspondence. The implementation-deviation contribution remains unknown: neither a zero value nor strict positivity is justified.
 
@@ -125,14 +208,32 @@ The quantitative assessment (QQ2) distinguishes exact arithmetic, conditional im
 <div align="center">
 <table align="center">
 <thead>
-<tr><th align="center">Result</th><th align="center">Classification</th></tr>
+<tr>
+<th align="center">Result</th>
+<th align="center">Classification</th>
+</tr>
 </thead>
 <tbody>
-<tr><td align="center">Domain logarithm 517.5987</td><td align="center">Exact-count-derived arithmetic</td></tr>
-<tr><td align="center">3,069 B reference witness</td><td align="center">Verified size arithmetic</td></tr>
-<tr><td align="center">2,707 B margin</td><td align="center">Verified size arithmetic</td></tr>
-<tr><td align="center">Canonical 128-bit criterion</td><td align="center">Research objective</td></tr>
-<tr><td align="center">Complete stateless guarantee</td><td align="center">Open qualification</td></tr>
+<tr>
+<td align="center">Domain logarithm 517.5987</td>
+<td align="center">Exact-count-derived arithmetic</td>
+</tr>
+<tr>
+<td align="center">3,069 B reference witness</td>
+<td align="center">Verified size arithmetic</td>
+</tr>
+<tr>
+<td align="center">2,707 B margin</td>
+<td align="center">Verified size arithmetic</td>
+</tr>
+<tr>
+<td align="center">Canonical 128-bit criterion</td>
+<td align="center">Research objective</td>
+</tr>
+<tr>
+<td align="center">Complete stateless guarantee</td>
+<td align="center">Open qualification</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -145,13 +246,15 @@ V0.3 focuses on the compact c2 representation, public verification consistency, 
 
 The two controlling engineering and scientific targets are distinct:
 
-<!-- LaTeX: \mathrm{QSEC}_{50}\geq128,\qquad S_{\mathrm{stateless}}\leq5776\ \mathrm{bytes}. -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-08.svg" alt="\mathrm{QSEC}_{50}\geq128,\qquad S_{\mathrm{stateless}}\leq5776\ \mathrm{bytes}." width="640"></p>
+$$
+\mathrm{QSEC}_{50}\geq128,\qquad S_{\mathrm{stateless}}\leq5776\ \mathrm{bytes}.
+$$
 
 For the reference witness alone,
 
-<!-- LaTeX: 5776-3069=2707\ \mathrm{bytes}. -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-09.svg" alt="5776-3069=2707\ \mathrm{bytes}." width="640"></p>
+$$
+5776-3069=2707\ \mathrm{bytes}.
+$$
 
 The numeric margin is established for the reference format. The research objective additionally requires a complete stateless witness guarantee under the appropriate security experiment. Evidence is classified as exact arithmetic, archived measurement, structural theorem, local format check or research objective; none substitutes for another.
 
@@ -179,14 +282,17 @@ The research architecture separates mathematical qualification, source component
 
 The reference transaction contains 102 stripped bytes, two marker/flag bytes and 3,069 bytes of serialized witness. The witness item itself occupies 3,065 bytes. The four remaining bytes are serialization overhead. For the recorded reference shape:
 
-<!-- LaTeX: S_{\mathrm{total}}=102+2+3069=3173\ \mathrm{B}. -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-10.svg" alt="S_{\mathrm{total}}=102+2+3069=3173\ \mathrm{B}." width="640"></p>
+$$
+S_{\mathrm{total}}=102+2+3069=3173\ \mathrm{B}.
+$$
 
-<!-- LaTeX: W=3S_{\mathrm{stripped}}+S_{\mathrm{total}}=3479\ \mathrm{WU}. -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-11.svg" alt="W=3S_{\mathrm{stripped}}+S_{\mathrm{total}}=3479\ \mathrm{WU}." width="640"></p>
+$$
+W=3S_{\mathrm{stripped}}+S_{\mathrm{total}}=3479\ \mathrm{WU}.
+$$
 
-<!-- LaTeX: v=\left\lceil\frac{3479}{4}\right\rceil=870\ \mathrm{vB}. -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-12.svg" alt="v=\left\lceil\frac{3479}{4}\right\rceil=870\ \mathrm{vB}." width="640"></p>
+$$
+v=\left\lceil\frac{3479}{4}\right\rceil=870\ \mathrm{vB}.
+$$
 
 <p align="center"><img src="readme-assets/v0.3-r3/fig-04-transaction.svg" alt="fig 04 transaction" width="820"></p>
 
@@ -200,17 +306,44 @@ The local ENG-019 evidence records successful offline decoding of three syntheti
 <div align="center">
 <table align="center">
 <thead>
-<tr><th align="center">Verification</th><th align="center">Recorded result</th></tr>
+<tr>
+<th align="center">Verification</th>
+<th align="center">Recorded result</th>
+</tr>
 </thead>
 <tbody>
-<tr><td align="center">Bitcoin Core</td><td align="center">v32.1.0</td></tr>
-<tr><td align="center">Platform</td><td align="center">macOS 15.0.1 / x86_64</td></tr>
-<tr><td align="center">SHA256SUMS</td><td align="center">PASS</td></tr>
-<tr><td align="center">Offline decoding</td><td align="center">3/3 PASS</td></tr>
-<tr><td align="center">Comparison mismatches</td><td align="center">0</td></tr>
-<tr><td align="center">Decode errors</td><td align="center">0</td></tr>
-<tr><td align="center">Output type</td><td align="center">witness_unknown</td></tr>
-<tr><td align="center">Signed manifest verification</td><td align="center">Pending; GPG unavailable</td></tr>
+<tr>
+<td align="center">Bitcoin Core</td>
+<td align="center">v32.1.0</td>
+</tr>
+<tr>
+<td align="center">Platform</td>
+<td align="center">macOS 15.0.1 / x86_64</td>
+</tr>
+<tr>
+<td align="center">SHA256SUMS</td>
+<td align="center">PASS</td>
+</tr>
+<tr>
+<td align="center">Offline decoding</td>
+<td align="center">3/3 PASS</td>
+</tr>
+<tr>
+<td align="center">Comparison mismatches</td>
+<td align="center">0</td>
+</tr>
+<tr>
+<td align="center">Decode errors</td>
+<td align="center">0</td>
+</tr>
+<tr>
+<td align="center">Output type</td>
+<td align="center">witness_unknown</td>
+</tr>
+<tr>
+<td align="center">Signed manifest verification</td>
+<td align="center">Pending; GPG unavailable</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -225,12 +358,36 @@ ENGINEERING-014 records three implementation configurations on a shared two-vCPU
 <div align="center">
 <table align="center">
 <thead>
-<tr><th align="center">Implementation</th><th align="center">Median (ms)</th><th align="center">P90 (ms)</th><th align="center">P99 (ms)</th><th align="center">Observed maximum (ms)</th></tr>
+<tr>
+<th align="center">Implementation</th>
+<th align="center">Median (ms)</th>
+<th align="center">P90 (ms)</th>
+<th align="center">P99 (ms)</th>
+<th align="center">Observed maximum (ms)</th>
+</tr>
 </thead>
 <tbody>
-<tr><td align="center">Rust / sha2 0.10.9</td><td align="center">6.687</td><td align="center">6.848</td><td align="center">10.967</td><td align="center">14.231</td></tr>
-<tr><td align="center">C++20 / OpenSSL 3.5.10</td><td align="center">10.786</td><td align="center">11.326</td><td align="center">15.242</td><td align="center">17.014</td></tr>
-<tr><td align="center">C++20 / OpenSSL 3.0.13</td><td align="center">12.727</td><td align="center">13.447</td><td align="center">16.965</td><td align="center">21.150</td></tr>
+<tr>
+<td align="center">Rust / sha2 0.10.9</td>
+<td align="center">6.687</td>
+<td align="center">6.848</td>
+<td align="center">10.967</td>
+<td align="center">14.231</td>
+</tr>
+<tr>
+<td align="center">C++20 / OpenSSL 3.5.10</td>
+<td align="center">10.786</td>
+<td align="center">11.326</td>
+<td align="center">15.242</td>
+<td align="center">17.014</td>
+</tr>
+<tr>
+<td align="center">C++20 / OpenSSL 3.0.13</td>
+<td align="center">12.727</td>
+<td align="center">13.447</td>
+<td align="center">16.965</td>
+<td align="center">21.150</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -241,8 +398,9 @@ ENGINEERING-014 records three implementation configurations on a shared two-vCPU
 
 The median ratio between the diagnostic C++ 3.5.10 and Rust configurations is
 
-<!-- LaTeX: \frac{10.786}{6.687}\approx1.61. -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-13.svg" alt="\frac{10.786}{6.687}\approx1.61." width="640"></p>
+$$
+\frac{10.786}{6.687}\approx1.61.
+$$
 
 This is a comparison of the recorded configurations, not an inherent language-performance factor or a worst-case validation bound. A per-block budget and reference-hardware qualification remain separate research tasks.
 
@@ -260,20 +418,37 @@ These are structural checks over synthetic data. Authentication, physical durabi
 
 The current primary statement set contains 15 obligations. Eight have archived axiom reports. The corrected Replay module supports one additional theorem, `S1_replayHead_holds`; its axiom list is recorded in the owner's terminal transcript: `propext`, `Classical.choice`, `Quot.sound`.
 
-<!-- LaTeX: \frac{8+1}{15}=0.60. -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-14.svg" alt="\frac{8+1}{15}=0.60." width="640"></p>
+$$
+\frac{8+1}{15}=0.60.
+$$
 
 This is the fraction of the primary structural statement set supported by machine-check evidence, not a percentage of total cryptographic correctness.
 
 <div align="center">
 <table align="center">
 <thead>
-<tr><th align="center">Primary statement group</th><th align="center">Count</th><th align="center">Evidence</th></tr>
+<tr>
+<th align="center">Primary statement group</th>
+<th align="center">Count</th>
+<th align="center">Evidence</th>
+</tr>
 </thead>
 <tbody>
-<tr><td align="center">Base theorems</td><td align="center">8</td><td align="center">Archived build and axiom reports</td></tr>
-<tr><td align="center">Replay theorem S1</td><td align="center">1</td><td align="center">Compiled; owner-reported axiom list</td></tr>
-<tr><td align="center">Frame / WF candidates</td><td align="center">6</td><td align="center">Open; combined build incomplete</td></tr>
+<tr>
+<td align="center">Base theorems</td>
+<td align="center">8</td>
+<td align="center">Archived build and axiom reports</td>
+</tr>
+<tr>
+<td align="center">Replay theorem S1</td>
+<td align="center">1</td>
+<td align="center">Compiled; owner-reported axiom list</td>
+</tr>
+<tr>
+<td align="center">Frame / WF candidates</td>
+<td align="center">6</td>
+<td align="center">Open; combined build incomplete</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -291,15 +466,43 @@ The public tree preserves selected C++20 headers, four Rust components and Lean 
 <div align="center">
 <table align="center">
 <thead>
-<tr><th align="center">Component</th><th align="center">Scope</th><th align="center">Public path</th></tr>
+<tr>
+<th align="center">Component</th>
+<th align="center">Scope</th>
+<th align="center">Public path</th>
+</tr>
 </thead>
 <tbody>
-<tr><td align="center">C++20</td><td align="center">Public-data codec, frame and hash headers</td><td align="center"><a href="BQS%20V0.3/cpp/">cpp/</a></td></tr>
-<tr><td align="center">Rust c2</td><td align="center">Public verification and fixture checks</td><td align="center"><a href="BQS%20V0.3/rust/bqs-c2-exp1/">bqs-c2-exp1/</a></td></tr>
-<tr><td align="center">Rust lifecycle</td><td align="center">Abstract state and journal model</td><td align="center"><a href="BQS%20V0.3/rust/bqs-c2-lifecycle/">bqs-c2-lifecycle/</a></td></tr>
-<tr><td align="center">Rust integration</td><td align="center">Component correspondence</td><td align="center"><a href="BQS%20V0.3/rust/bqs-c2-integration/">bqs-c2-integration/</a></td></tr>
-<tr><td align="center">Rust accounting</td><td align="center">Checked size arithmetic</td><td align="center"><a href="BQS%20V0.3/rust/bqs-c2-accounting/">bqs-c2-accounting/</a></td></tr>
-<tr><td align="center">Lean 4</td><td align="center">Structural theorem source</td><td align="center"><a href="BQS%20V0.3/lean/">lean/</a></td></tr>
+<tr>
+<td align="center">C++20</td>
+<td align="center">Public-data codec, frame and hash headers</td>
+<td align="center"><a href="BQS%20V0.3/cpp/">cpp/</a></td>
+</tr>
+<tr>
+<td align="center">Rust c2</td>
+<td align="center">Public verification and fixture checks</td>
+<td align="center"><a href="BQS%20V0.3/rust/bqs-c2-exp1/">bqs-c2-exp1/</a></td>
+</tr>
+<tr>
+<td align="center">Rust lifecycle</td>
+<td align="center">Abstract state and journal model</td>
+<td align="center"><a href="BQS%20V0.3/rust/bqs-c2-lifecycle/">bqs-c2-lifecycle/</a></td>
+</tr>
+<tr>
+<td align="center">Rust integration</td>
+<td align="center">Component correspondence</td>
+<td align="center"><a href="BQS%20V0.3/rust/bqs-c2-integration/">bqs-c2-integration/</a></td>
+</tr>
+<tr>
+<td align="center">Rust accounting</td>
+<td align="center">Checked size arithmetic</td>
+<td align="center"><a href="BQS%20V0.3/rust/bqs-c2-accounting/">bqs-c2-accounting/</a></td>
+</tr>
+<tr>
+<td align="center">Lean 4</td>
+<td align="center">Structural theorem source</td>
+<td align="center"><a href="BQS%20V0.3/lean/">lean/</a></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -311,15 +514,43 @@ The C++20 and Rust historical checks agree on all 40 synthetic conformance recor
 <div align="center">
 <table align="center">
 <thead>
-<tr><th align="center">Evidence group</th><th align="center">Recorded result</th><th align="center">Qualification</th></tr>
+<tr>
+<th align="center">Evidence group</th>
+<th align="center">Recorded result</th>
+<th align="center">Qualification</th>
+</tr>
 </thead>
 <tbody>
-<tr><td align="center">Cross-language fixture records</td><td align="center">40/40</td><td align="center">Scoped record agreement</td></tr>
-<tr><td align="center">Rust public verification suite</td><td align="center">11/11</td><td align="center">Historical debug/release results</td></tr>
-<tr><td align="center">Rust lifecycle suite</td><td align="center">16/16</td><td align="center">Abstract structural model</td></tr>
-<tr><td align="center">Rust integration suite</td><td align="center">8/8</td><td align="center">Component model boundary</td></tr>
-<tr><td align="center">Rust accounting suite</td><td align="center">13/13</td><td align="center">Size arithmetic</td></tr>
-<tr><td align="center">Bitcoin Core offline decoding</td><td align="center">3/3</td><td align="center">Reference format</td></tr>
+<tr>
+<td align="center">Cross-language fixture records</td>
+<td align="center">40/40</td>
+<td align="center">Scoped record agreement</td>
+</tr>
+<tr>
+<td align="center">Rust public verification suite</td>
+<td align="center">11/11</td>
+<td align="center">Historical debug/release results</td>
+</tr>
+<tr>
+<td align="center">Rust lifecycle suite</td>
+<td align="center">16/16</td>
+<td align="center">Abstract structural model</td>
+</tr>
+<tr>
+<td align="center">Rust integration suite</td>
+<td align="center">8/8</td>
+<td align="center">Component model boundary</td>
+</tr>
+<tr>
+<td align="center">Rust accounting suite</td>
+<td align="center">13/13</td>
+<td align="center">Size arithmetic</td>
+</tr>
+<tr>
+<td align="center">Bitcoin Core offline decoding</td>
+<td align="center">3/3</td>
+<td align="center">Reference format</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -335,21 +566,39 @@ V0.3 surpasses the original SHRINCS reference in **raw byte compactness**: the e
 <div align="center">
 <table align="center">
 <thead>
-<tr><th align="center">Construction / quantity</th><th align="center">Bytes</th><th align="center">BQS size difference</th></tr>
+<tr>
+<th align="center">Construction / quantity</th>
+<th align="center">Bytes</th>
+<th align="center">BQS size difference</th>
+</tr>
 </thead>
 <tbody>
-<tr><td align="center">Original SHRINCS stateless signature</td><td align="center">5,777</td><td align="center">2,708 B smaller (46.88%)</td></tr>
-<tr><td align="center">SHRINCS ring proposal signature</td><td align="center">3,429</td><td align="center">360 B smaller (10.50%)</td></tr>
-<tr><td align="center">BQS V0.3 serialized reference witness</td><td align="center"><strong>3,069</strong></td><td align="center">Reference</td></tr>
+<tr>
+<td align="center">Original SHRINCS stateless signature</td>
+<td align="center">5,777</td>
+<td align="center">2,708 B smaller (46.88%)</td>
+</tr>
+<tr>
+<td align="center">SHRINCS ring proposal signature</td>
+<td align="center">3,429</td>
+<td align="center">360 B smaller (10.50%)</td>
+</tr>
+<tr>
+<td align="center">BQS V0.3 serialized reference witness</td>
+<td align="center"><strong>3,069</strong></td>
+<td align="center">Reference</td>
+</tr>
 </tbody>
 </table>
 </div>
 
-<!-- LaTeX: \frac{5777-3069}{5777}\times100\approx46.88\%. -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-15.svg" alt="\frac{5777-3069}{5777}\times100\approx46.88\%." width="640"></p>
+$$
+\frac{5777-3069}{5777}\times100\approx46.88\%.
+$$
 
-<!-- LaTeX: \frac{3429-3069}{3429}\times100\approx10.50\%. -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-16.svg" alt="\frac{3429-3069}{3429}\times100\approx10.50\%." width="640"></p>
+$$
+\frac{3429-3069}{3429}\times100\approx10.50\%.
+$$
 
 <p align="center"><img src="readme-assets/v0.3-r3/fig-09-shrincs.svg" alt="BQS and published SHRINCS size references" width="820"></p>
 
@@ -361,21 +610,43 @@ SHRINCS provides an important compact post-quantum signature research reference.
 
 For the 870 vB reference transaction, the illustrative fee at a rate r measured in satoshis per virtual byte is
 
-<!-- LaTeX: F(r)=870r\ \mathrm{sat}. -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-17.svg" alt="F(r)=870r\ \mathrm{sat}." width="640"></p>
+$$
+F(r)=870r\ \mathrm{sat}.
+$$
 
 <div align="center">
 <table align="center">
 <thead>
-<tr><th align="center">Fee rate (sat/vB)</th><th align="center">Reference fee (sat)</th></tr>
+<tr>
+<th align="center">Fee rate (sat/vB)</th>
+<th align="center">Reference fee (sat)</th>
+</tr>
 </thead>
 <tbody>
-<tr><td align="center">1</td><td align="center">870</td></tr>
-<tr><td align="center">5</td><td align="center">4,350</td></tr>
-<tr><td align="center">10</td><td align="center">8,700</td></tr>
-<tr><td align="center">25</td><td align="center">21,750</td></tr>
-<tr><td align="center">50</td><td align="center">43,500</td></tr>
-<tr><td align="center">100</td><td align="center">87,000</td></tr>
+<tr>
+<td align="center">1</td>
+<td align="center">870</td>
+</tr>
+<tr>
+<td align="center">5</td>
+<td align="center">4,350</td>
+</tr>
+<tr>
+<td align="center">10</td>
+<td align="center">8,700</td>
+</tr>
+<tr>
+<td align="center">25</td>
+<td align="center">21,750</td>
+</tr>
+<tr>
+<td align="center">50</td>
+<td align="center">43,500</td>
+</tr>
+<tr>
+<td align="center">100</td>
+<td align="center">87,000</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -392,8 +663,9 @@ A comparative fee claim requires the same transaction shape, complete witness ac
 
 The 8,100 archived measurements support a distribution-level comparison, rather than only a comparison of median values. For each configuration, let tᵢ be its recorded verification latency and n = 2,700.
 
-<!-- LaTeX: F_n(t)=\frac{1}{n}\sum_{i=1}^{n}\mathbf{1}_{\{t_i\leq t\}}. -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-18.svg" alt="F_n(t)=\frac{1}{n}\sum_{i=1}^{n}\mathbf{1}_{\{t_i\leq t\}}." width="640"></p>
+$$
+F_n(t)=\frac{1}{n}\sum_{i=1}^{n}\mathbb{1}_{\{t_i\leq t\}}.
+$$
 
 <p align="center"><img src="readme-assets/v0.3-r3/fig-11-ecdf.svg" alt="Empirical cumulative distributions of verification latency" width="820"></p>
 
@@ -403,18 +675,43 @@ The 8,100 archived measurements support a distribution-level comparison, rather 
 
 Each process contributes 900 observations (300 rounds of the three positive synthetic fixtures). The archived quantile convention is the zero-based order statistic at index floor((n−1)p), where p is between 0 and 1.
 
-<!-- LaTeX: q_p=t_{(\lfloor(n-1)p\rfloor)}. -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-19.svg" alt="q_p=t_{(\lfloor(n-1)p\rfloor)}." width="640"></p>
+$$
+q_p=t_{(\lfloor(n-1)p\rfloor)}.
+$$
 
 <p align="center"><img src="readme-assets/v0.3-r3/fig-12-repeatability.svg" alt="Median verification latency by process repetition" width="820"></p>
 
 <p align="center"><em>Figure 12. Per-process medians derived from the original raw observations; the common vertical scale preserves the difference between configurations.</em></p>
 
 <div align="center">
-<table><thead><tr><th>Configuration</th><th>Run 1 (ms)</th><th>Run 2 (ms)</th><th>Run 3 (ms)</th></tr></thead><tbody>
-<tr><td>Rust / sha2</td><td align="center">6.703</td><td align="center">6.647</td><td align="center">6.705</td></tr>
-<tr><td>C++ / OpenSSL 3.5.10</td><td align="center">10.823</td><td align="center">10.753</td><td align="center">10.790</td></tr>
-<tr><td>C++ / OpenSSL 3.0.13</td><td align="center">12.626</td><td align="center">12.669</td><td align="center">12.874</td></tr>
+<table align="center">
+<thead>
+<tr>
+<th align="center">Configuration</th>
+<th align="center">Run 1 (ms)</th>
+<th align="center">Run 2 (ms)</th>
+<th align="center">Run 3 (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">Rust / sha2</td>
+<td align="center">6.703</td>
+<td align="center">6.647</td>
+<td align="center">6.705</td>
+</tr>
+<tr>
+<td align="center">C++ / OpenSSL 3.5.10</td>
+<td align="center">10.823</td>
+<td align="center">10.753</td>
+<td align="center">10.790</td>
+</tr>
+<tr>
+<td align="center">C++ / OpenSSL 3.0.13</td>
+<td align="center">12.626</td>
+<td align="center">12.669</td>
+<td align="center">12.874</td>
+</tr>
 </tbody></table>
 </div>
 
@@ -427,10 +724,34 @@ The distributions include timing variation from a shared virtual machine. The co
 ENG-014 measured initialization separately from verification. The three configurations retain the following recorded ranges and peak resident memory. The original Linux VmHWM values are converted from KiB to MiB by division by 1,024.
 
 <div align="center">
-<table><thead><tr><th>Configuration</th><th>Initialization (ms)</th><th>Peak RSS (KiB)</th><th>Peak RSS (MiB)</th></tr></thead><tbody>
-<tr><td>Rust</td><td>86.5–94.3</td><td>105,508</td><td>103.04</td></tr>
-<tr><td>C++ / OpenSSL 3.5.10</td><td>62.5–67.5</td><td>110,848</td><td>108.25</td></tr>
-<tr><td>C++ / OpenSSL 3.0.13</td><td>59.8–74.5</td><td>110,212</td><td>107.63</td></tr>
+<table align="center">
+<thead>
+<tr>
+<th align="center">Configuration</th>
+<th align="center">Initialization (ms)</th>
+<th align="center">Peak RSS (KiB)</th>
+<th align="center">Peak RSS (MiB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">Rust</td>
+<td align="center">86.5–94.3</td>
+<td align="center">105,508</td>
+<td align="center">103.04</td>
+</tr>
+<tr>
+<td align="center">C++ / OpenSSL 3.5.10</td>
+<td align="center">62.5–67.5</td>
+<td align="center">110,848</td>
+<td align="center">108.25</td>
+</tr>
+<tr>
+<td align="center">C++ / OpenSSL 3.0.13</td>
+<td align="center">59.8–74.5</td>
+<td align="center">110,212</td>
+<td align="center">107.63</td>
+</tr>
 </tbody></table>
 </div>
 
@@ -442,8 +763,9 @@ ENG-014 measured initialization separately from verification. The three configur
 
 V0.3 uses 53.13% of the 5,776-byte research ceiling, leaving 46.87% of that byte budget. This is a serialization result; the stateless security qualification remains a separate workstream.
 
-<!-- LaTeX: \frac{3069}{5776}\times100\approx53.13\%,\qquad\frac{2707}{5776}\times100\approx46.87\%. -->
-<p align="center"><img src="readme-assets/v0.3-r3/eq-20.svg" alt="\frac{3069}{5776}\times100\approx53.13\%,\qquad\frac{2707}{5776}\times100\approx46.87\%." width="640"></p>
+$$
+\frac{3069}{5776}\times100\approx53.13\%,\qquad\frac{2707}{5776}\times100\approx46.87\%.
+$$
 
 <p align="center"><img src="readme-assets/v0.3-r3/fig-14-budget.svg" alt="Reference witness size and remaining margin" width="820"></p>
 
@@ -462,14 +784,32 @@ The next research program retains the 128-bit quantum-query criterion and the co
 <div align="center">
 <table align="center">
 <thead>
-<tr><th align="center">Workstream</th><th align="center">Next scientific or engineering goal</th></tr>
+<tr>
+<th align="center">Workstream</th>
+<th align="center">Next scientific or engineering goal</th>
+</tr>
 </thead>
 <tbody>
-<tr><td align="center">Canonical assurance</td><td align="center">Resolve C2-INST, LC-A2-MAP and AUD2 obligations</td></tr>
-<tr><td align="center">Formal verification</td><td align="center">Complete six primary candidates and deferred statement groups</td></tr>
-<tr><td align="center">Compactness</td><td align="center">Reduce witness weight while retaining the required security model</td></tr>
-<tr><td align="center">Provider and portability</td><td align="center">Qualify dependency provenance and build correspondence</td></tr>
-<tr><td align="center">Bitcoin validation</td><td align="center">Establish scoped validation budgets and independent integration evidence</td></tr>
+<tr>
+<td align="center">Canonical assurance</td>
+<td align="center">Resolve C2-INST, LC-A2-MAP and AUD2 obligations</td>
+</tr>
+<tr>
+<td align="center">Formal verification</td>
+<td align="center">Complete six primary candidates and deferred statement groups</td>
+</tr>
+<tr>
+<td align="center">Compactness</td>
+<td align="center">Reduce witness weight while retaining the required security model</td>
+</tr>
+<tr>
+<td align="center">Provider and portability</td>
+<td align="center">Qualify dependency provenance and build correspondence</td>
+</tr>
+<tr>
+<td align="center">Bitcoin validation</td>
+<td align="center">Establish scoped validation budgets and independent integration evidence</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -507,7 +847,7 @@ From the repository root, verify the unchanged files listed by the original publ
 awk 'substr($0,67) != "README.md"' "BQS V0.3/PUBLIC-MANIFEST.sha256" | shasum -a 256 -c -
 # Linux: replace shasum -a 256 -c - with sha256sum -c -
 # Original source figures: regenerate only in a separate working copy
-# The root README R3 figures are a separate documentation overlay.
+# The root README figures are a separate documentation overlay.
 ```
 
 Contributions to the mathematical program, reference-data reproducibility, structural proof work and compactness research are welcome. Refer to the [source scope and licensing record](BQS%20V0.3/docs/SOURCE-SCOPE.md) for the applicable publication boundaries. The historical V0.2 license remains available [here](BQS%20V0.2/LICENSE).
