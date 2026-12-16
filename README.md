@@ -2,23 +2,25 @@
 
 **Cyberdyne Systems**
 
-### Post-Quantum Bitcoin Research — Toward 128-bit Quantum Security
+### Post-Quantum Bitcoin Protection — 128-bit Quantum Security Research
 
-Bitcoin Quantum Shield (BQS) is an open research initiative advancing compact hash-based authorization for Bitcoin. V0.3 brings together mathematical research, public-data reference components, structural formalization and reproducible transaction-size evidence. Our objective is to combine a **128-bit quantum-query security target** with compact authorization data and practical verification cost.
+Bitcoin Quantum Shield (BQS) is a research and engineering initiative developing compact post-quantum authorization for Bitcoin. Its central scientific objective is **at least 128 bits of quantum-query security** with practical transaction weight and verification cost.
 
-### Progress toward compact Bitcoin authorization
+**V0.3 delivers a 3,069-byte serialized reference witness — 90.14% smaller than V0.2 — and an 870 vB reference transaction.** The complete reference witness is also 46.88% smaller in byte count than the original 5,777-byte SHRINCS stateless signature. These are recorded size results under distinct construction and assurance assumptions.
 
-The V0.3 c2 reference profile records a **3,069-byte serialized witness** and a **870 vB reference transaction**. This is a 90.14% reduction in serialized witness bytes relative to the recorded V0.2 reference. The historical engineering campaign includes 40/40 cross-language conformance records, 8,100 verification timing observations and nine machine-checked primary structural statements, including one owner-reported axiom result.
+### The 128-bit security program
+
+The canonical A2 qualification criterion is explicit:
 
 $$
-W_{\mathrm{ref}}=3069\ \mathrm{B},\qquad v_{\mathrm{ref}}=870\ \mathrm{vB}.
+\boxed{\mathrm{QSEC}_{50}\geq128},\qquad \operatorname{Adv}_{A2}(2^{128})<\tfrac12\quad\text{(research objectives)}.
 $$
 
-**Current research milestone: V0.3 / ENGINEERING-020 (FQ2) / FINAL-REVIEW-001 (FR2)**
+V0.3 couples this quantitative security program with C++20 and Rust conformance evidence, Lean 4 structural proofs, 8,100 archived verification measurements and successful offline decoding of three reference transactions in Bitcoin Core. The compactness milestone is established for the reference data; canonical cryptographic qualification is ongoing.
 
-Rust / C++20 / Lean 4.37.0 / Python figure reproduction · [V0.2 historical baseline](BQS%20V0.2/README.md) · [V0.3 source scope](BQS%20V0.3/docs/SOURCE-SCOPE.md) · [Evidence map](BQS%20V0.3/docs/CLAIM-EVIDENCE-MAP.md) · [Obligation register](BQS%20V0.3/docs/UNIFIED-OBLIGATIONS.json) · [Support](#22-support-the-research)
+**Current development milestone: V0.3 / ENGINEERING-020 — cumulative engineering freeze**
 
-The release class is experimental research. The 128-bit objective is the target of the canonical proof program, rather than a certified system security level. The reference data must not be used to protect or transfer real funds. Source extracts in this candidate require source-level release and license approval separately from the FR2 documentary review.
+Rust / C++20 / Lean 4.37.0 / Python · [V0.2 historical baseline](BQS%20V0.2/README.md) · [V0.3 source scope](BQS%20V0.3/docs/SOURCE-SCOPE.md) · [Mathematical results](#3-mathematical-and-formal-results--consolidated-baseline) · [SHRINCS comparison](#15-compactness-comparison-with-shrincs) · [Build and reproduce](#21-build-reproduce-and-contribute) · [Support](#22-support-the-research)
 
 ## 1. Research highlights
 
@@ -224,6 +226,26 @@ Owner logs; signed provenance pending
 
 <p align="center"><em>Figure 1. Reference witness sizes across recorded research baselines. A smaller reference size does not demonstrate equivalent security.</em></p>
 
+### 1.1. Quantified engineering improvement
+
+$$
+\Delta W=31{,}141-3{,}069=28{,}072\ \mathrm{B},\qquad
+R_W=100\left(1-\frac{3{,}069}{31{,}141}\right)\%=90.14\%\quad\text{(rounded)}.
+$$
+
+The reference witness is approximately 10.15 times smaller than the V0.2 reference. In addition to the smaller representation, V0.3 provides independent-language conformance records, structural lifecycle checks and transaction accounting. These are distinct achievements, not a composite security score.
+
+<div align="center">
+<table align="center">
+<thead><tr><th align="center">Milestone</th><th align="center">Recorded value</th><th align="center">Interpretation</th></tr></thead>
+<tbody>
+<tr><td align="center">V0.2 reference witness</td><td align="center">31,141 B</td><td align="center">Historical architecture</td></tr>
+<tr><td align="center">V0.3 reference witness</td><td align="center"><strong>3,069 B</strong></td><td align="center">Compact c2 reference</td></tr>
+<tr><td align="center">Reference byte reduction</td><td align="center"><strong>28,072 B (90.14%)</strong></td><td align="center">Measured representation difference</td></tr>
+<tr><td align="center">Reference below size objective</td><td align="center">2,707 B</td><td align="center">Stateless qualification is separate</td></tr>
+</tbody></table>
+</div>
+
 ## 2. V0.3 research milestone — cumulative engineering freeze
 
 The program advances V0.2 through fundamental architecture research, native reference development, scoped qualification and a final cumulative freeze. The private preservation archive retains the controlling research history; this public review candidate uses selected, byte-identical source and evidence extracts.
@@ -389,6 +411,25 @@ $$
 
 The target is $\mathrm{QSEC}_{50}\geq128$. Quantum queries are the metric, not physical gate count, elapsed attack time or a measured security level. The canonical instantiation, history correspondence and quantitative proof terms remain separate workstreams.
 
+#### 3.1.1. Historical mathematical foundation
+
+The V0.2 restricted A1-R result supplies a conditional research milestone at the same target query budget:
+
+$$
+\operatorname{Adv}_{A1\text{-}R}(2^{128})\leq 6\times10^{-7}.
+$$
+
+This bound belongs to the original restricted experiment and its ideal-oracle and independence hypotheses, detailed in the [historical mathematical report](BQS%20V0.2/README.md). V0.3 advances the compactness and engineering track; transferring quantitative assurance to canonical A2 for c2 is a separate proof obligation.
+
+
+<p align="center"><img src="BQS%20V0.2/docs/v0.2/figures/cp10/fig-v7-maxima.svg" alt="Historical restricted V7 conditional maxima" width="820"></p>
+
+<p align="center"><em>Figure 2. Historical V0.2 V7 exact-arithmetic evaluation. The truncated axis resolves the two conditional maxima; this is not a c2 security bound.</em></p>
+
+<p align="center"><img src="BQS%20V0.2/docs/v0.2/figures/cp10/fig-conditional-event-transfer.svg" alt="Conditional event inclusion in a common probability space" width="820"></p>
+
+<p align="center"><em>Figure 3. Historical event-transfer model. Its inclusion requires a justified common coupling; diagram areas are not probabilities.</em></p>
+
 ### 3.2. Established exact-arithmetic facts
 
 The recorded compact profile has a finite coding domain whose base-two logarithmic cardinality is approximately 517.5987. Its integer representation uses 518 bits. These facts establish representation capacity, not entropy or security.
@@ -403,13 +444,33 @@ The proof program retains distinct opening, signature, message and simulation co
 
 Conditional results retain their stated hypotheses; earlier V0.2 bounds are not transferred to c2 by analogy.
 
+#### 3.3.1. Canonical assurance structure
+
+The scientific program distinguishes a mathematical argument, correspondence with the implementation, and the final security criterion. The following schematic shows research dependencies, not established implication arrows.
+
+```mermaid
+flowchart TD
+    A[Canonical mathematical model] --> D[Quantitative assurance qualification]
+    B[Structural lifecycle evidence] --> D
+    C[Implementation correspondence] --> D
+    D --> E[128-bit quantum-query criterion]
+    classDef blue fill:#edf4f8,stroke:#1F77B4,color:#222222;
+    classDef neutral fill:#f2f2f2,stroke:#7F7F7F,color:#222222;
+    classDef open fill:#fff4e8,stroke:#FF7F0E,color:#222222;
+    class A,B,C blue;
+    class D neutral;
+    class E open;
+```
+
+<p align="center"><em>Figure 4. V0.3 assurance dependencies; the 128-bit criterion is the research target.</em></p>
+
 ### 3.4. Formal structural verification
 
 Lean 4.37.0 provides machine-checked evidence for nine of fifteen primary abstract structural claims. Eight have archived axiom reports. The ninth, Replay, compiled and has an owner-reported standard-axiom list. Six candidates remain open, and the combined proof project has outstanding compilation failures. See the [formal status](BQS%20V0.3/docs/FORMAL-STATUS.md).
 
 <p align="center"><img src="BQS%20V0.3/docs/figures/fig-formal.svg" alt="Formal statement status" width="820"></p>
 
-<p align="center"><em>Figure 2. Eight archived axiom reports, one owner-reported axiom result and six open primary candidates. Counts are not cryptographic proof coverage.</em></p>
+<p align="center"><em>Figure 5. Eight archived axiom reports, one owner-reported axiom result and six open primary candidates. Counts are not cryptographic proof coverage.</em></p>
 
 ## 4. Abstract
 
@@ -512,7 +573,7 @@ A target for subsequent qualification
 
 <p align="center"><img src="BQS%20V0.3/docs/figures/fig-size-objective.svg" alt="Witness and ceiling" width="820"></p>
 
-<p align="center"><em>Figure 3. The observed reference is 2,707 bytes below the research size ceiling. The stateless worst-case property is a separate qualification.</em></p>
+<p align="center"><em>Figure 6. The observed reference is 2,707 bytes below the research size ceiling. The stateless worst-case property is a separate qualification.</em></p>
 
 ## 6. Threat model and research boundaries
 
@@ -528,7 +589,30 @@ The architecture separates public-data processing, structural lifecycle models, 
 
 <p align="center"><img src="BQS%20V0.3/docs/figures/fig-research-architecture.svg" alt="Research component relationships" width="820"></p>
 
-<p align="center"><em>Figure 4. Conceptual component separation; no production storage, signing or consensus interface is implied.</em></p>
+<p align="center"><em>Figure 7. Conceptual component separation; no production storage, signing or consensus interface is implied.</em></p>
+
+### 8.1. Separation of research layers
+
+The measured representation, software correspondence and formal reasoning have independent evidence requirements. The selected public source tree preserves these layers rather than conflating an offline reference verifier with network authorization.
+
+```mermaid
+flowchart TD
+    A[Public reference data] --> B[C++20 and Rust conformance records]
+    A --> C[Transaction accounting]
+    D[Lean structural model] --> E[Lifecycle evidence]
+    B --> F[Engineering evidence]
+    C --> F
+    E --> F
+    F --> G[Independent evidence review]
+    classDef blue fill:#edf4f8,stroke:#1F77B4,color:#222222;
+    classDef green fill:#eff6ed,stroke:#2CA02C,color:#222222;
+    classDef neutral fill:#f2f2f2,stroke:#7F7F7F,color:#222222;
+    class A,B,C,D,E blue;
+    class F green;
+    class G neutral;
+```
+
+<p align="center"><em>Figure 8. V0.3 evidence architecture; arrows describe evidence relationships, not operational transaction processing.</em></p>
 
 ## 9. Authorization representation and transaction binding
 
@@ -643,13 +727,45 @@ Virtual size
 </table>
 </div>
 
+### 9.1. Reference transaction accounting
+
+```mermaid
+flowchart TD
+    A[Stripped transaction: 102 B] --> D[Reference transaction: 3173 B]
+    B[Marker and flag: 2 B] --> D
+    C[Serialized witness: 3069 B] --> D
+    D --> E[Weight: 3479 WU]
+    E --> F[Virtual size: 870 vB]
+    classDef blue fill:#edf4f8,stroke:#1F77B4,color:#222222;
+    classDef green fill:#eff6ed,stroke:#2CA02C,color:#222222;
+    class A,B,C blue;
+    class D,E,F green;
+```
+
+<p align="center"><em>Figure 9. Accounting of the measured reference transaction. The weight uses the stripped-size multiplier, not a direct conversion of total bytes.</em></p>
+
 ## 10. Validation scaling and computational efficiency
 
 The archived campaign records per-input latency with three repetitions for each implementation configuration, using the same three synthetic references. The raw numeric datasets and figure source are included. A reference-hardware worst-case and per-block validation budget remain future qualification requirements; transaction weight alone does not establish validation cost.
 
 <p align="center"><img src="BQS%20V0.3/docs/figures/fig-validation-median.svg" alt="Median validation latency" width="820"></p>
 
-<p align="center"><em>Figure 5. Pooled observations, 2,700 per configuration. C++ providers are diagnostic. Results are not cross-system or worst-case benchmarks.</em></p>
+<p align="center"><em>Figure 10. Pooled observations, 2,700 per configuration. C++ providers are diagnostic. Results are not cross-system or worst-case benchmarks.</em></p>
+
+### 10.1. Historical context scaling — V0.2 CP8A
+
+The archived 16-input V0.2 reference family records a reduction in parsed bytes from 7,667,872 to 479,242 using a shared transaction context:
+
+$$
+\frac{7{,}667{,}872}{479{,}242}=16,\qquad 100(1-1/16)\%=93.75\%.
+$$
+
+This historical operation-count result motivates continued work on shared validation costs. It is not a V0.3 latency or throughput benchmark.
+
+
+<p align="center"><img src="BQS%20V0.2/docs/report/assets/charts/context-scaling.svg" alt="Historical CP8A shared context scaling" width="820"></p>
+
+<p align="center"><em>Figure 11. V0.2 CP8A historical parsed-byte scaling; the logarithmic axis does not imply a measured 16-fold speedup.</em></p>
 
 ## 11. Abstract lifecycle and integration model
 
@@ -736,6 +852,26 @@ C++/Rust conformance records
 
 Historical commitment results belong to their original oracle and experiment hypotheses. The compact profile retains the canonical research objectives and its independent proof obligations. The arithmetic size of public or private representation material is not a lower bound on quantum resistance. Work continues on canonical correspondence and defensible quantitative assurance.
 
+### 12.1. Historical conditional entropy research
+
+The V0.2 program records conditional entropy thresholds and candidate entropy bounds. The historical averaged predictability metric is defined by
+
+$$
+\operatorname{Pred}_{\mathrm{avg}}(X\mid R)=\mathbb E_R[\max_x\Pr(X=x\mid R)],\qquad
+\widetilde H_\infty=-\log_2\operatorname{Pred}_{\mathrm{avg}}.
+$$
+
+The archived Lemma K evaluation at the registered static inventory reports 369.80 bits of conditional averaged entropy. Under its original hypotheses this is numerically above the 334-bit sufficient threshold. The entropy measure is distinct from a quantum security exponent, and the comparison does not transfer to c2 without a proof.
+
+
+<p align="center"><img src="BQS%20V0.2/docs/v0.2/figures/polished/fig2-leaf-entropy-thresholds.svg" alt="Historical sufficient conditional leaf entropy" width="820"></p>
+
+<p align="center"><em>Figure 12. Historical CP2C/CP2E thresholds under the original restricted forest model.</em></p>
+
+<p align="center"><img src="BQS%20V0.2/docs/v0.2/figures/polished/fig3-certified-entropy-vs-threshold.svg" alt="Historical conditional entropy bounds" width="820"></p>
+
+<p align="center"><em>Figure 13. Historical CP2E candidate bounds and sufficient threshold; the horizontal axis starts at 240 bits.</em></p>
+
 ## 13. Signature assurance and repeated-use research
 
 The security objective requires a canonical statement of the setup and admissible histories. Public verifier statelessness is distinct from stateless security of the complete authorization lifecycle. AUD2-HIST and related obligations are retained; the program does not replace a canonical proof by a policy assumption. The [unified register](BQS%20V0.3/docs/UNIFIED-OBLIGATIONS.json) preserves the outstanding dependencies.
@@ -746,17 +882,33 @@ The security objective requires a canonical statement of the setup and admissibl
 
 Machine-checked structural statements and bounded software tests are complementary. The ninth axiom result is owner-reported; the other eight are supported by archived axiom records. Frame and WF remain research candidates in the corrected Lean tree.
 
+#### 14.1.1. Structural induction as a proof method
+
+For an abstract transition relation, the induction principle has the form
+
+$$
+I(S_0)\land\bigl(\forall S,S'.\ I(S)\land\mathrm{Transition}(S,S')\Rightarrow I(S')\bigr)
+\Rightarrow \forall S\in\mathrm{Reachable}(S_0).\ I(S).
+$$
+
+The principle requires proof of both hypotheses for each concrete invariant. The six remaining V0.3 primary obligations are retained in the [formal status](BQS%20V0.3/docs/FORMAL-STATUS.md).
+
+
+<p align="center"><img src="BQS%20V0.2/docs/v0.2/figures/cp10/fig-lifecycle-invariant-preservation.svg" alt="Inductive invariant preservation" width="820"></p>
+
+<p align="center"><em>Figure 14. Historical V0.2 schematic of structural induction, shown as a proof-method reference rather than a completed V0.3 invariant theorem.</em></p>
+
 ### 14.2. Canonical lifecycle qualification
 
 The future proof program covers canonical identity and history, independent owner authorization, authenticated recovery, freshness and entropy assumptions. It does not infer cryptographic assurance from finite transition checks.
 
 <p align="center"><img src="BQS%20V0.3/docs/figures/fig-conformance.svg" alt="Recorded conformance and structural checks" width="820"></p>
 
-<p align="center"><em>Figure 6. Different scopes and evidence origins; the counts must not be added as a single test-coverage measure.</em></p>
+<p align="center"><em>Figure 15. Different scopes and evidence origins; the counts must not be added as a single test-coverage measure.</em></p>
 
 ## 15. Compactness comparison with SHRINCS
 
-A principal engineering milestone is that the BQS c2 reference witness is smaller in recorded byte count than the original SHRINCS stateless signature and the recently proposed SHRINCS ring-based signature. This comparison distinguishes a complete BQS reference witness from SHRINCS signature-only figures. It is a byte-size observation, not a conclusion of equivalent security, fee or computational superiority.
+**BQS V0.3 surpasses the original SHRINCS published size reference by 2,708 bytes (46.88%).** Its complete 3,069-byte reference witness is also 360 bytes (10.50%) smaller than the 3,429-byte ring proposal signature. The byte-size result is a concrete compactness milestone. Signature-only and serialized-witness quantities are identified separately; a like-for-like security, fee and computational comparison requires a common qualified model.
 
 $$
 \Delta_{\mathrm{bytes}}(s)=100\left(1-\frac{3069}{s}\right)\%.
@@ -929,9 +1081,9 @@ No common benchmark
 
 <p align="center"><img src="BQS%20V0.3/docs/figures/fig-shrincs-size.svg" alt="BQS and SHRINCS reported byte quantities" width="820"></p>
 
-<p align="center"><em>Figure 7. The BQS reference is 2,708 bytes below the original draft signature and 360 bytes below the ring proposal signature. Quantities and security assumptions differ.</em></p>
+<p align="center"><em>Figure 16. The BQS reference is 2,708 bytes below the original draft signature and 360 bytes below the ring proposal signature. Quantities and security assumptions differ.</em></p>
 
-We intend to continue reducing transaction weight, improving verification efficiency and qualifying the canonical security model. Our goal is to contribute a leading compact research architecture for future post-quantum Bitcoin authorization. Sources: [SHRINCS first draft](https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8) · [Original construction](https://github.com/AppliedPQC/pqc-research/blob/main/shrincs-construction.md) · [December 2026 stateless size research](https://delvingbitcoin.org/t/reducing-the-stateless-shrincs-signature-size-constructions-trade-offs-and-open-research/3454).
+The next compactness objective is to reduce witness bytes and transaction weight further while strengthening the canonical 128-bit security argument. BQS aims to set a leading research standard for compact post-quantum Bitcoin authorization, with security and engineering claims supported by reproducible evidence. Sources: [SHRINCS first draft](https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8) · [Original construction](https://github.com/AppliedPQC/pqc-research/blob/main/shrincs-construction.md) · [December 2026 stateless size research](https://delvingbitcoin.org/t/reducing-the-stateless-shrincs-signature-size-constructions-trade-offs-and-open-research/3454).
 
 ## 16. Benchmarks and test evidence
 
@@ -1038,7 +1190,15 @@ C++20 / OpenSSL 3.0.13
 
 <p align="center"><img src="BQS%20V0.3/docs/figures/fig-validation-max.svg" alt="Observed maximum latency" width="820"></p>
 
-<p align="center"><em>Figure 8. Observed sample maxima, not worst-case bounds. Shared VM measurement conditions apply.</em></p>
+<p align="center"><em>Figure 17. Observed sample maxima, not worst-case bounds. Shared VM measurement conditions apply.</em></p>
+
+### 16.1.1. Relative observed verification cost
+
+Within the recorded shared-VM campaign, Rust and the C++20/OpenSSL 3.5.10 configuration have pooled medians of 6.687 ms and 10.786 ms, respectively. The ratio of these medians is about 1.61; the Rust median is 38.00% lower (rounded). This comparison applies to the measured configurations and is not a general language performance conclusion.
+
+$$
+R_{\mathrm{median}}=100\left(1-\frac{6.687}{10.786}\right)\%\approx38.00\%.
+$$
 
 ### 16.2. Transaction fee arithmetic
 
@@ -1052,13 +1212,28 @@ No live fee quote or comparative economic guarantee is implied.
 
 <p align="center"><img src="BQS%20V0.3/docs/figures/fig-fee-arithmetic.svg" alt="Reference fee arithmetic" width="820"></p>
 
-<p align="center"><em>Figure 9. Illustrative rates only, based on the 870 vB reference.</em></p>
+<p align="center"><em>Figure 18. Illustrative rates only, based on the 870 vB reference.</em></p>
 
 ## 17. Research and engineering milestones
 
 ### 17.1. Bitcoin Core format compatibility
 
 Owner-executed Bitcoin Core v32.1.0 offline decoding recorded three successful fixture decodes. The recorded checksums matched the manifest; signed manifest authentication remains open because GPG was unavailable. The result concerns serialization and decoding, not node validation, regtest, relay or consensus enforcement. Standard Bitcoin consensus does not provide c2 authorization; never fund reference outputs.
+
+<div align="center">
+<table align="center">
+<thead><tr><th align="center">Local compatibility check</th><th align="center">Recorded result</th></tr></thead>
+<tbody>
+<tr><td align="center">Bitcoin Core version</td><td align="center">v32.1.0</td></tr>
+<tr><td align="center">Platform</td><td align="center">macOS 15.0.1 / Intel x86_64</td></tr>
+<tr><td align="center">Offline reference decodes</td><td align="center"><strong>3/3 PASS</strong></td></tr>
+<tr><td align="center">Reference size / weight / vsize</td><td align="center">3,173 B / 3,479 WU / 870 vB</td></tr>
+<tr><td align="center">Supervisor field comparison</td><td align="center">27/27 PASS (reported)</td></tr>
+<tr><td align="center">Checksum / signed provenance</td><td align="center">PASS / pending GPG authentication</td></tr>
+</tbody></table>
+</div>
+
+The local decoding evidence identifies the reference output as an unknown witness version. It is format evidence only; the current Bitcoin consensus does not enforce c2 protection. Use synthetic data only.
 
 ### 17.2. Native reference components
 
@@ -1070,7 +1245,7 @@ The controlling private freeze contains 37 original archives. The final independ
 
 ## 19. Development roadmap and scientific qualification
 
-The next research program prioritizes compactness, canonical proofs, structural completion and practical verification. The frozen record retains the complete obligation identifiers at their original scopes. Review findings F01–F06 are reflected in the public documentation; FQ2 and FR2 remain the controlling verdicts.
+The next research program prioritizes compactness, canonical proofs, structural completion and practical verification. The frozen record retains the complete obligation identifiers at their original scopes. Review findings F01–F06 are reflected in the public documentation; FQ2 and FR2 remain the controlling verdicts. The independent review concerns research evidence and documentary readiness, not source-code security certification. Current work is a research baseline: canonical 128-bit assurance, stateless security and consensus enforcement remain qualification requirements. Do not use the reference data for real funds.
 
 <div align="center">
 <table align="center">
@@ -1179,7 +1354,7 @@ Reduce witness and transaction weight
 
 <p align="center"><img src="BQS%20V0.3/docs/figures/fig-roadmap.svg" alt="Scientific qualification roadmap" width="820"></p>
 
-<p align="center"><em>Figure 10. Independent engineering, mathematical and integration workstreams toward the canonical objective.</em></p>
+<p align="center"><em>Figure 19. Independent engineering, mathematical and integration workstreams toward the canonical objective.</em></p>
 
 ## 20. References
 
@@ -1193,14 +1368,18 @@ Reduce witness and transaction weight
 
 ## 21. Build, reproduce and contribute
 
-The selected sources and historical results are available for review. The package is not a unified qualified build. Verify the candidate manifest from the repository root; the figure generator reproduces the data views without new cryptographic experiments.
+The selected sources and historical results are available for review. The package is not a unified qualified build. The original publication manifest is preserved verbatim as a historical record. The root README has since been revised; check the remaining entries from the repository root without replacing the historical manifest. The figure generator reproduces the data views without new cryptographic experiments.
 
 ```sh
-shasum -a 256 -c "BQS V0.3/PUBLIC-MANIFEST.sha256"
+# Verify unchanged V0.3 assets and source files (macOS).
+# The original README hash is intentionally historical.
+awk '$2 != "README.md"' "BQS V0.3/PUBLIC-MANIFEST.sha256" | shasum -a 256 -c -
+# Linux: use sha256sum -c - in place of shasum.
+# Reproduce existing academic SVGs in a separate working copy.
 python3 "BQS V0.3/docs/figures/generate_figures.py"
 ```
 
-The second command requires Matplotlib and regenerates SVGs; use a separate working copy if preserving the exact publication manifest. See the [source scope and release gate](BQS%20V0.3/docs/SOURCE-SCOPE.md), [formal status](BQS%20V0.3/docs/FORMAL-STATUS.md) and [historical V0.2 license](BQS%20V0.2/LICENSE). Contributions to the mathematical proof program, reproducibility, source review and compactness research are welcome. Confirm the applicable V0.3 license and third-party notices before public source distribution.
+The figure-generation command requires Matplotlib and regenerates SVGs; use a separate working copy if preserving the exact publication manifest. See the [source scope and release gate](BQS%20V0.3/docs/SOURCE-SCOPE.md), [formal status](BQS%20V0.3/docs/FORMAL-STATUS.md) and [historical V0.2 license](BQS%20V0.2/LICENSE). Contributions to the mathematical proof program, reproducibility, source review and compactness research are welcome. Confirm the applicable V0.3 license and third-party notices before public source distribution.
 
 ## 22. Support the research
 
