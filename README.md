@@ -90,7 +90,7 @@ V0.3 brings compact serialization, cross-language implementation and independent
 </table>
 </div>
 
-<p align="center"><img src="readme-assets/v0.3-r3/fig-01-compactness.svg" alt="Reference witness size evolution" width="820"></p>
+<p align="center"><img src="BQS%20V0.3/readme-assets/v0.3-r3/fig-01-compactness.svg" alt="Reference witness size evolution" width="820"></p>
 
 <p align="center"><em>Figure 1. V0.3 compactness progression against the prior reference constructions; not a comparison of equal-security systems.</em></p>
 
@@ -197,7 +197,7 @@ $$
 
 No constituent numerical canonical bound for c2 is asserted here. The complete numerical qualification depends on concrete specification, history correspondence, event coverage and implementation correspondence. The implementation-deviation contribution remains unknown: neither a zero value nor strict positivity is justified.
 
-<p align="center"><img src="readme-assets/v0.3-r3/fig-02-a2.svg" alt="fig 02 a2" width="820"></p>
+<p align="center"><img src="BQS%20V0.3/readme-assets/v0.3-r3/fig-02-a2.svg" alt="fig 02 a2" width="820"></p>
 
 <p align="center"><em>Figure 2. V0.3 canonical assurance dependencies. The diagram represents research obligations, not a completed reduction.</em></p>
 
@@ -274,7 +274,7 @@ The longer-term objective is compact stateless authorization with an independent
 
 The research architecture separates mathematical qualification, source components and Bitcoin format accounting. C++20 and Rust supply public-data components; Lean 4 supplies abstract structural statements. Public verification evidence and lifecycle evidence remain distinct from the canonical cryptographic assurance program.
 
-<p align="center"><img src="readme-assets/v0.3-r3/fig-03-architecture.svg" alt="V0.3 research component relationships" width="820"></p>
+<p align="center"><img src="BQS%20V0.3/readme-assets/v0.3-r3/fig-03-architecture.svg" alt="V0.3 research component relationships" width="820"></p>
 
 <p align="center"><em>Figure 3. V0.3 engineering layers and their corresponding qualification scopes.</em></p>
 
@@ -294,7 +294,7 @@ $$
 v=\left\lceil\frac{3479}{4}\right\rceil=870\ \mathrm{vB}.
 $$
 
-<p align="center"><img src="readme-assets/v0.3-r3/fig-04-transaction.svg" alt="fig 04 transaction" width="820"></p>
+<p align="center"><img src="BQS%20V0.3/readme-assets/v0.3-r3/fig-04-transaction.svg" alt="fig 04 transaction" width="820"></p>
 
 <p align="center"><em>Figure 4. Exact accounting decomposition of the V0.3 reference transaction; not a consensus authorization diagram.</em></p>
 
@@ -392,7 +392,7 @@ ENGINEERING-014 records three implementation configurations on a shared two-vCPU
 </table>
 </div>
 
-<p align="center"><img src="readme-assets/v0.3-r3/fig-05-latency.svg" alt="Measured verification medians" width="820"></p>
+<p align="center"><img src="BQS%20V0.3/readme-assets/v0.3-r3/fig-05-latency.svg" alt="Measured verification medians" width="820"></p>
 
 <p align="center"><em>Figure 5. P10–P90 intervals, medians (circles) and P99 (diamonds); 2,700 observations per configuration.</em></p>
 
@@ -410,7 +410,7 @@ The V0.3 lifecycle campaign develops a finite structural transition model, a jou
 
 These are structural checks over synthetic data. Authentication, physical durability, independent owner authorization and canonical history correspondence require additional assurance.
 
-<p align="center"><img src="readme-assets/v0.3-r3/fig-06-lifecycle.svg" alt="fig 06 lifecycle" width="820"></p>
+<p align="center"><img src="BQS%20V0.3/readme-assets/v0.3-r3/fig-06-lifecycle.svg" alt="fig 06 lifecycle" width="820"></p>
 
 <p align="center"><em>Figure 6. V0.3 abstract lifecycle evidence boundary; the external authority is a separate research requirement.</em></p>
 
@@ -453,7 +453,7 @@ This is the fraction of the primary structural statement set supported by machin
 </table>
 </div>
 
-<p align="center"><img src="readme-assets/v0.3-r3/fig-07-formal.svg" alt="fig 07 formal" width="820"></p>
+<p align="center"><img src="BQS%20V0.3/readme-assets/v0.3-r3/fig-07-formal.svg" alt="fig 07 formal" width="820"></p>
 
 <p align="center"><em>Figure 7. Distribution of the V0.3 primary statement evidence, preserving the different provenance of the ninth result.</em></p>
 
@@ -555,7 +555,7 @@ The C++20 and Rust historical checks agree on all 40 synthetic conformance recor
 </table>
 </div>
 
-<p align="center"><img src="readme-assets/v0.3-r3/fig-08-conformance.svg" alt="V0.3 conformance and structural checks" width="820"></p>
+<p align="center"><img src="BQS%20V0.3/readme-assets/v0.3-r3/fig-08-conformance.svg" alt="V0.3 conformance and structural checks" width="820"></p>
 
 <p align="center"><em>Figure 8. Recorded engineering checks by scope; counts are not additive and do not measure security.</em></p>
 
@@ -600,7 +600,7 @@ $$
 \frac{3429-3069}{3429}\times100\approx10.50\%.
 $$
 
-<p align="center"><img src="readme-assets/v0.3-r3/fig-09-shrincs.svg" alt="BQS and published SHRINCS size references" width="820"></p>
+<p align="center"><img src="BQS%20V0.3/readme-assets/v0.3-r3/fig-09-shrincs.svg" alt="BQS and published SHRINCS size references" width="820"></p>
 
 <p align="center"><em>Figure 9. Published signature sizes and the BQS serialized reference witness. These are distinct quantities and assurance models.</em></p>
 
@@ -651,7 +651,7 @@ $$
 </table>
 </div>
 
-<p align="center"><img src="readme-assets/v0.3-r3/fig-10-fees.svg" alt="Reference transaction fee arithmetic" width="820"></p>
+<p align="center"><img src="BQS%20V0.3/readme-assets/v0.3-r3/fig-10-fees.svg" alt="Reference transaction fee arithmetic" width="820"></p>
 
 <p align="center"><em>Figure 10. Linear reference fee arithmetic, not a network fee forecast or a security-equivalent SHRINCS cost comparison.</em></p>
 
@@ -667,7 +667,7 @@ $$
 F_n(t)=\frac{1}{n}\sum_{i=1}^{n}\mathbb{1}_{\{t_i\leq t\}}.
 $$
 
-<p align="center"><img src="readme-assets/v0.3-r3/fig-11-ecdf.svg" alt="Empirical cumulative distributions of verification latency" width="820"></p>
+<p align="center"><img src="BQS%20V0.3/readme-assets/v0.3-r3/fig-11-ecdf.svg" alt="Empirical cumulative distributions of verification latency" width="820"></p>
 
 <p align="center"><em>Figure 11. Empirical cumulative distributions calculated from the nine ENG-014 CSV files. No new benchmark was run.</em></p>
 
@@ -679,7 +679,7 @@ $$
 q_p=t_{(\lfloor(n-1)p\rfloor)}.
 $$
 
-<p align="center"><img src="readme-assets/v0.3-r3/fig-12-repeatability.svg" alt="Median verification latency by process repetition" width="820"></p>
+<p align="center"><img src="BQS%20V0.3/readme-assets/v0.3-r3/fig-12-repeatability.svg" alt="Median verification latency by process repetition" width="820"></p>
 
 <p align="center"><em>Figure 12. Per-process medians derived from the original raw observations; the common vertical scale preserves the difference between configurations.</em></p>
 
@@ -755,7 +755,7 @@ ENG-014 measured initialization separately from verification. The three configur
 </tbody></table>
 </div>
 
-<p align="center"><img src="readme-assets/v0.3-r3/fig-13-resources.svg" alt="Initialization ranges and peak resident memory" width="820"></p>
+<p align="center"><img src="BQS%20V0.3/readme-assets/v0.3-r3/fig-13-resources.svg" alt="Initialization ranges and peak resident memory" width="820"></p>
 
 <p align="center"><em>Figure 13. Separate time and memory axes; archived ENG-014 observations, not resource guarantees.</em></p>
 
@@ -767,7 +767,7 @@ $$
 \frac{3069}{5776}\times100\approx53.13\%,\qquad\frac{2707}{5776}\times100\approx46.87\%.
 $$
 
-<p align="center"><img src="readme-assets/v0.3-r3/fig-14-budget.svg" alt="Reference witness size and remaining margin" width="820"></p>
+<p align="center"><img src="BQS%20V0.3/readme-assets/v0.3-r3/fig-14-budget.svg" alt="Reference witness size and remaining margin" width="820"></p>
 
 <p align="center"><em>Figure 14. Numeric reference witness budget and remaining margin, independent of security qualification.</em></p>
 
@@ -777,7 +777,7 @@ The next compactness objective is to reduce serialized weight while preserving t
 
 The next research program retains the 128-bit quantum-query criterion and the complete stateless witness ceiling while pursuing additional compactness. The principal workstreams are quantitative canonical assurance, structural proof closure, implementation correspondence, reproducibility and Bitcoin validation qualification.
 
-<p align="center"><img src="readme-assets/v0.3-r3/fig-15-roadmap.svg" alt="V0.3 qualification roadmap" width="820"></p>
+<p align="center"><img src="BQS%20V0.3/readme-assets/v0.3-r3/fig-15-roadmap.svg" alt="V0.3 qualification roadmap" width="820"></p>
 
 <p align="center"><em>Figure 15. Parallel research workstreams toward the canonical security objective.</em></p>
 
@@ -840,7 +840,7 @@ See [evidence map](BQS%20V0.3/docs/CLAIM-EVIDENCE-MAP.md), [source provenance](B
 
 The source inventory identifies the selected V0.3 components and their original provenance. Reproduction of the published evidence is scoped by the [source scope](BQS%20V0.3/docs/SOURCE-SCOPE.md) and [formal status](BQS%20V0.3/docs/FORMAL-STATUS.md), rather than a claim of a fully qualified combined build.
 
-From the repository root, verify the unchanged files listed by the original publication manifest. The root README hash in that manifest refers to the original publication; documentation revisions and the new root readme-assets/ directory are tracked by Git. Neither versioned tree is modified.
+From the repository root, verify the unchanged files listed by the original publication manifest. The root README hash in that manifest refers to the original publication; documentation revisions and the BQS V0.3/readme-assets/ directory are tracked by Git. Original source files remain unchanged.
 
 ```sh
 # macOS: check all original manifest entries except the revised root README
