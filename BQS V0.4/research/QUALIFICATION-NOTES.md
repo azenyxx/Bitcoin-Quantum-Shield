@@ -14,3 +14,13 @@ The canonical quantum security objective is 128 bits.
 
 Cryptographic assurance and engineering conformance
 are treated as separate qualification disciplines.
+
+## Canonical Specification
+
+The qualification framework includes:
+
+- Canonical security objectives
+- Quantum query accounting
+- Lifecycle correspondence
+- Mathematical proof obligations
+- Implementation traceability
