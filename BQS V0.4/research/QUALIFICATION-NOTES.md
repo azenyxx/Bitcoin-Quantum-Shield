@@ -24,3 +24,14 @@ The qualification framework includes:
 - Lifecycle correspondence
 - Mathematical proof obligations
 - Implementation traceability
+
+## Compactness Objectives
+
+| Witness target | Reduction from c2 |
+|---|---:|
+| 2,560 bytes | 16.59% |
+| 2,048 bytes | 33.27% |
+| 1,536 bytes | 49.95% |
+| 1,024 bytes | 66.63% |
+
+These values define candidate research targets.
