@@ -35,3 +35,14 @@ The qualification framework includes:
 | 1,024 bytes | 66.63% |
 
 These values define candidate research targets.
+
+## Scientific Qualification Roadmap
+
+- Independent mathematical assessment
+- Canonical security qualification
+- Cryptographic architecture refinement
+- Lean 4 formal verification
+- Rust and C++20 conformance
+- Bitcoin compatibility assessment
+
+The existing V0.2 and V0.3 baselines remain preserved.
