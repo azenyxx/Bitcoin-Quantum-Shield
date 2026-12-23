@@ -28,3 +28,27 @@ identified conditions.
 - Reproducible mathematical qualification.
 
 The security objectives remain subject to formal proof.
+
+## Rust Engineering Direction
+
+BQS V0.4 introduces an isolated Rust assurance layer
+for structured specification and evidence validation.
+
+### Initial Development Scope
+
+- Typed scientific evidence records.
+- Assurance obligation tracking.
+- Documentary dependency validation.
+- Deterministic conformance tests.
+- Preservation of the frozen c2 reference.
+
+### Qualification Roadmap
+
+1. Canonical specification development.
+2. Mathematical assurance.
+3. Architecture and witness optimization.
+4. Rust and C++20 conformance.
+5. Lean 4 formal verification.
+6. Bitcoin compatibility assessment.
+
+Implementation results will be published after verification.
