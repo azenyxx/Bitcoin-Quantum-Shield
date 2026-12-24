@@ -178,14 +178,9 @@ to c2 has not been established.
 The current structural research framework separates
 the relevant conditional assurance contributions:
 
-$$
-\mathrm{Adv}_{A_2}(Q)
-\leq
-B_{\mathrm{OPEN}}(Q)
-+\varepsilon_{\mathrm{SIG}}^{*}(Q)
-+B_{\mathrm{MSG}}^{*}(Q)
-+\delta_{\mathrm{SIM}}^{*}(Q)
-$$
+```math
+\mathrm{Adv}_{A_2}(Q) \leq B_{\mathrm{OPEN}}(Q) + \varepsilon_{\mathrm{SIG}}^{\ast}(Q) + B_{\mathrm{MSG}}^{\ast}(Q) + \delta_{\mathrm{SIM}}^{\ast}(Q)
+```
 
 This expression is a structural research framework,
 not a completed numerical security bound.
