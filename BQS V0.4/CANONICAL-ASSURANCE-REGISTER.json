@@ -1,0 +1,314 @@
+{
+ "register": "BQS-V0.4-ASSURANCE-001 canonical assurance register",
+ "basis": "RESEARCH-003 register (F, preserved); obligation text, dependencies and acceptance carried verbatim",
+ "closure_rule": "No obligation is closed by documentation improvement",
+ "F01": "E_OTHER/PO-IMPL magnitude UNKNOWN; neither equality to zero nor strict positivity established; no unresolved term is set to zero (OBJ §3).",
+ "F02": {
+  "specification": "C2-INST-1..4 and LC-A2-MAP-1..4 retained individually (see spec_items)",
+  "LA-1": "withdrawn: enrolled/unlocked is a structural precondition only; consent needs LC-A2-MAP-3 (E16-OB)",
+  "AUD2-CN": "preserved; applicability depends on HIST",
+  "ENG-COST-WORST": "separate from aggregate ENG-COST / P-VC-5; worst case not evaluated",
+  "BC-INT-2": [
+   "ENG-COST",
+   "AUD2-WIN"
+  ],
+  "ENG-017": {
+   "O-1": "QSEC50 open",
+   "O-2": "Adv_A2 objective open",
+   "O-3": "size established (3,069 B); stateless assurance open",
+   "C-2": "conditional expressions in N6/N7; canonical contribution unknown"
+  }
+ },
+ "spec_items": {
+  "C2-INST": [
+   "C2-INST-1",
+   "C2-INST-2",
+   "C2-INST-3",
+   "C2-INST-4"
+  ],
+  "LC-A2-MAP": [
+   "LC-A2-MAP-1",
+   "LC-A2-MAP-2",
+   "LC-A2-MAP-3",
+   "LC-A2-MAP-4"
+  ]
+ },
+ "approval_items": [
+  {
+   "id": "MC-01",
+   "component": "C2-INST-1",
+   "clause": "Adjudication boundary",
+   "status": "PENDING OWNER APPROVAL"
+  },
+  {
+   "id": "MC-02",
+   "component": "C2-INST-2",
+   "clause": "Setup distribution",
+   "status": "PENDING OWNER APPROVAL"
+  },
+  {
+   "id": "MC-03",
+   "component": "C2-INST-4",
+   "clause": "c2 win instantiation via BQSF; BQSAM_v2 as coverage reference",
+   "status": "PENDING OWNER APPROVAL"
+  },
+  {
+   "id": "MC-04",
+   "component": "C2-INST-3",
+   "clause": "A-TRUNC-c2",
+   "status": "PENDING OWNER APPROVAL"
+  },
+  {
+   "id": "MC-05",
+   "component": "C2-INST-4",
+   "clause": "CONV-1/3/4 ratification",
+   "status": "PENDING OWNER APPROVAL"
+  },
+  {
+   "id": "MC-06",
+   "component": "LC-A2-MAP-1",
+   "clause": "Effective identity",
+   "status": "PENDING OWNER APPROVAL"
+  },
+  {
+   "id": "MC-07",
+   "component": "LC-A2-MAP-2",
+   "clause": "Initial view, no lifetime cap",
+   "status": "PENDING OWNER APPROVAL"
+  },
+  {
+   "id": "MC-08",
+   "component": "LC-A2-MAP-3",
+   "clause": "Auth predicate and H-SIGN",
+   "status": "PENDING OWNER APPROVAL"
+  },
+  {
+   "id": "MC-09",
+   "component": "LC-A2-MAP-4",
+   "clause": "Recovery and clone semantics",
+   "status": "PENDING OWNER APPROVAL"
+  },
+  {
+   "id": "MC-10",
+   "component": "ACCOUNTING",
+   "clause": "Proof-clock convention",
+   "status": "PENDING OWNER APPROVAL"
+  }
+ ],
+ "ri_accounting": {
+  "RI-01": "C2-INST V1.0 draft",
+  "RI-02": "LC-A2-MAP V1.0 draft",
+  "RI-03": "LC-A2-MAP-3 candidate correspondence + MC-01",
+  "RI-04": "reference located; MC-03, DSR-01",
+  "RI-05": "MC-04",
+  "RI-06": "accounting specification; MC-10",
+  "RI-07": "MC-05"
+ },
+ "errata": {
+  "E-R003-01": "BQSAM_v2 reference exists in A (NATIVE-010); RI-04 'not located' superseded"
+ },
+ "obligations": [
+  {
+   "id": "C2-INST",
+   "kind": "specification",
+   "original_source": "E16-AD C2-INST-1..4 (A UNIFIED-OBLIGATIONS)",
+   "original_text": null,
+   "depends_on": [],
+   "status": "OPEN (V1.0 draft delivered; owner approval and independent readiness confirmation pending)",
+   "acceptance": "Controlled document covering C2-INST-1..4; independent consistency review. Definitions only; no proof is a precondition.",
+   "release_gate_relevance": "Blocks posing of every AUD2 term; classes 2,3,4",
+   "closed": false,
+   "v1_draft": "C2-INST-V1.0.md (draft; MC-01..05 pending)",
+   "evidence": [
+    {
+     "id": "EV-OS1",
+     "class": "Established",
+     "statement": "O s1 identified as OBJ v0.2 section 1 (citation only)",
+     "source": "H2-MATHEMATICAL-QUALIFICATION.md",
+     "sha256": "c3ddb2cd7a688159a1ba56d8a33f8cc9ae5d59ae66f8a546f8b44c403bc41854"
+    }
+   ]
+  },
+  {
+   "id": "LC-A2-MAP",
+   "kind": "specification",
+   "original_source": "E16-AD LC-A2-MAP-1..4; LA-1 withdrawal (E16-OB)",
+   "original_text": null,
+   "depends_on": [
+    "C2-INST"
+   ],
+   "status": "OPEN (V1.0 draft delivered; owner approval and independent readiness confirmation pending)",
+   "acceptance": "Controlled document covering LC-A2-MAP-1..4 with an explicit initial view; consistency review against C2-INST and the 9/15 Lean model scope. Definitions only.",
+   "release_gate_relevance": "Blocks HIST, REC, WIN; classes 2,3,4",
+   "closed": false,
+   "v1_draft": "LC-A2-MAP-V1.0.md (draft; MC-06..09 pending)",
+   "evidence": []
+  },
+  {
+   "id": "AUD2-HIST",
+   "kind": "decision",
+   "original_source": "AUD2-PO",
+   "original_text": "Determine from O s1 and D whether an admissible A2 history can contain >=2 distinct released rank vectors for one effective c2 identity; keep A2, A3, A4 and stress distinct; T is a target-population limit, not a release cap",
+   "depends_on": [
+    "C2-INST",
+    "LC-A2-MAP"
+   ],
+   "status": "OPEN",
+   "acceptance": "Independently reviewed determination over all admissible histories; at most one -> archived route continues to C1/JOINT/RES/WIN; two or more, or undeterminable without narrowing -> HQ3 for the current c2 kernel (AUD2-DEC). Branch decision for the archived route only.",
+   "release_gate_relevance": "classes 1,3,4; does not by itself establish statelessness",
+   "closed": false,
+   "evidence": []
+  },
+  {
+   "id": "AUD2-C1",
+   "kind": "proof",
+   "original_source": "AUD2-PO",
+   "original_text": "Bound equal 512-bit H_20 rank on distinct frames under shared oracle with an authenticated QROM theorem",
+   "depends_on": [
+    "C2-INST",
+    "AUD2-HIST"
+   ],
+   "status": "OPEN",
+   "acceptance": "Authenticated QROM theorem for equal H_20 ranks on distinct frames under the shared oracle; explicit partition if already contained in C (N6).",
+   "release_gate_relevance": "classes 3,4; single-vector branch",
+   "closed": false,
+   "evidence": []
+  },
+  {
+   "id": "AUD2-CN",
+   "kind": "proof",
+   "original_source": "AUD2-PO",
+   "original_text": "Bound Pr(C) for >=2 releases, if HIST admits them",
+   "depends_on": [
+    "AUD2-HIST"
+   ],
+   "status": "OPEN",
+   "acceptance": "Bound for the multi-release part of C, or inapplicability by a reviewed HIST determination. No present exclusion.",
+   "release_gate_relevance": "classes 3,4; multi-vector branch",
+   "closed": false,
+   "evidence": []
+  },
+  {
+   "id": "AUD2-REC",
+   "kind": "proof",
+   "original_source": "AUD2-PO",
+   "original_text": "15264-bit start entropy or QROM expansion argument; authenticated backup, clone and rollback semantics",
+   "depends_on": [
+    "C2-INST",
+    "LC-A2-MAP"
+   ],
+   "status": "OPEN",
+   "acceptance": "Entropy or QROM expansion argument with an explicit advantage term; authenticated backup, clone and rollback semantics within admissible histories.",
+   "release_gate_relevance": "classes 3,4",
+   "closed": false,
+   "evidence": []
+  },
+  {
+   "id": "AUD2-JOINT",
+   "kind": "proof",
+   "original_source": "AUD2-PO",
+   "original_text": "Independent proof of both kernel comparisons and c1->c2 membership transfer in one common experiment",
+   "depends_on": [
+    "C2-INST",
+    "LC-A2-MAP",
+    "AUD2-REC"
+   ],
+   "status": "OPEN",
+   "acceptance": "Both kernel comparisons and the c1->c2 membership transfer, proved in one common experiment with the required conditional joint laws (absorbs C2-DEF-07).",
+   "release_gate_relevance": "classes 3,4",
+   "closed": false,
+   "evidence": [
+    {
+     "id": "EV-CR03",
+     "class": "Conditional",
+     "statement": "Kernel estimate Pr(E) <= Pr(C) + [4h^2+(2h+1)^2]/2^288 under unproved comparisons",
+     "source": "NATIVE-006 proof-obligations.json",
+     "sha256": "26bd48e1f1a13dda0f64569ab76ec325fcf30320df11e314444d1bfd620cfc4d"
+    }
+   ]
+  },
+  {
+   "id": "AUD2-RES",
+   "kind": "proof",
+   "original_source": "AUD2-PO",
+   "original_text": "Derive x+r <= 2^129-q and justify L; charge stopped-game discrepancies",
+   "depends_on": [
+    "C2-INST",
+    "LC-A2-MAP"
+   ],
+   "status": "OPEN",
+   "acceptance": "Derivation of x+r <= 2^129-q and justification of L across service ledger, event ledger and proof clock; stopped-game discrepancies charged. A population cap T is not an attempt cap.",
+   "release_gate_relevance": "classes 3,4",
+   "closed": false,
+   "note": "Ledger definitions in CANONICAL-ACCOUNTING-SPECIFICATION.md; MC-10 pending; derivation remains proof",
+   "evidence": []
+  },
+  {
+   "id": "AUD2-WIN",
+   "kind": "proof",
+   "original_source": "AUD2-PO",
+   "original_text": "BQSF frame to BQSAM_v2 correspondence; frame freshness implies WinAt or nonfresh wins charged",
+   "depends_on": [
+    "C2-INST",
+    "LC-A2-MAP"
+   ],
+   "status": "OPEN",
+   "acceptance": "BQSF->BQSAM_v2 correspondence; frame freshness implies WinAt or nonfresh wins charged; requires the SR-02 ruling.",
+   "release_gate_relevance": "classes 3,4; F02: BC-INT-2 -> ENG-COST and AUD2-WIN",
+   "closed": false,
+   "note": "BQSAM_v2 reference located (E-R003-01); MC-03 and DSR-01 pending",
+   "evidence": [
+    {
+     "id": "EV-BQSAM",
+     "class": "Established",
+     "statement": "BQSAM_v2 138-byte reference located for BQS-320-HIGH (not a c2 specification)",
+     "source": "BQSAM-V2-SECURITY-ANALYSIS.md",
+     "sha256": "c50ae20ed8c7dff301420d60a054957c54fd2ad8d86e6339dd4f9fbde866d0c4"
+    }
+   ]
+  },
+  {
+   "id": "AUD2-FULL",
+   "kind": "proof",
+   "original_source": "AUD2-PO",
+   "original_text": "Same-game sum of explicit upper bounds at Q=2^128 strictly < 1/2",
+   "depends_on": [
+    "AUD2-HIST",
+    "AUD2-C1",
+    "AUD2-CN",
+    "AUD2-REC",
+    "AUD2-JOINT",
+    "AUD2-RES",
+    "AUD2-WIN",
+    "E_OTHER/PO-IMPL"
+   ],
+   "status": "OPEN",
+   "acceptance": "Same-game sum of explicit upper bounds at Q=2^128 strictly below 1/2, including E_msg and overrun discrepancies; each unproved term accounted; unknown terms never set to zero.",
+   "release_gate_relevance": "Final gate for QSEC50 >= 128; classes 3,4",
+   "closed": false,
+   "evidence": []
+  },
+  {
+   "id": "E_OTHER/PO-IMPL",
+   "kind": "implementation layer",
+   "original_source": "OBJ §5; B F01",
+   "original_text": "Verifier deviation is not assumed negligible; explicit, currently unbounded term (OBJ §5)",
+   "depends_on": [],
+   "status": "OPEN",
+   "acceptance": "Justified bound linking specification to implementation. Magnitude UNKNOWN; neither equality to zero nor strict positivity established (F01).",
+   "release_gate_relevance": "classes 3,4; separate layer for system claims",
+   "closed": false,
+   "evidence": [
+    {
+     "id": "EV-IMPL",
+     "class": "Unresolved",
+     "statement": "Implementation contribution UNKNOWN; neither zero nor strict positivity established",
+     "source": "BQS-SECURITY-OBJECTIVE-V0.2.md",
+     "sha256": "84c6d26fb6a5d471f3a0e61597f6451605bcfb41f8ae57c65d8e9ecaa25f3a6a"
+    }
+   ]
+  }
+ ],
+ "closed_in_this_checkpoint": [],
+ "rust_mirror": "rust/bqs-assurance/src/canonical.rs (generated from this table)"
+}

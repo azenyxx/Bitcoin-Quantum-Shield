@@ -1,0 +1,13 @@
+[package]
+name = "bqs-assurance"
+version = "0.4.3"
+edition = "2021"
+rust-version = "1.70"
+description = "BQS V0.4 non-cryptographic assurance-record validation (std only)"
+license = "UNLICENSED"
+publish = false
+
+[dependencies]
+
+# Standalone: never joins a parent workspace or the frozen c2 crates.
+[workspace]
